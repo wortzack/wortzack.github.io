@@ -50,7 +50,6 @@
   --st-bad: #b3352b;
   --st-wash: #e3e8fa;
   --spark: #f5b700;
-  --bar: #2f4bb5;
   --off-bg: #e8ebf2;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* type scale */
@@ -75,6 +74,7 @@
   --r-pill: 999px;
   /* control heights */
   --h-btn: 48px;
+  --h-bar: 56px;
   --h-btn-sm: 40px;
   --h-btn-lg: 56px;
   --fs-word: 28px;
@@ -679,9 +679,10 @@ button.chip[aria-pressed="true"] {
 }
 /* the heading of the modes stops under the app bar when the page scrolls to it */
 .modes-h {
-  scroll-margin-top: calc(64px + env(safe-area-inset-top) + var(--s-2));
+  scroll-margin-top: calc(var(--h-bar) + env(safe-area-inset-top) + var(--s-2));
 }
-/* app bar: always on top, blue under the status bar; logo home, statistics and settings */
+/* app bar: always on top, the colour of the page (white with a line once the page scrolls);
+   logo home, statistics and settings */
 .appbar {
   position: sticky;
   top: 0;
@@ -689,97 +690,110 @@ button.chip[aria-pressed="true"] {
   display: flex;
   align-items: center;
   gap: var(--s-1);
-  height: 64px;
-  padding: env(safe-area-inset-top) var(--s-2) 0 var(--s-4);
+  height: var(--h-bar);
+  padding: env(safe-area-inset-top) var(--s-1) 0 var(--s-3);
   box-sizing: content-box;
-  background: var(--bar);
-  color: #fff;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  color: var(--ink);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.appbar.scrolled {
+  background: var(--card);
+  border-bottom-color: var(--line);
 }
 .appbar .home {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--s-2);
   min-height: var(--h-btn);
   padding: 0;
   border: 0;
   background: none;
-  color: #fff;
-  font: 700 21px / 1 var(--font);
+  color: var(--ink);
+  font: 700 19px / 1 var(--font);
   letter-spacing: -0.02em;
 }
 .appbar .home svg {
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
   flex: none;
 }
 .appbar .sp {
   flex: 1;
 }
-/* how many people are online: a small green circle with the number, left of the stats button */
+/* how many people are online: a small green dot and the number, left of the stats button */
 .appbar .onl {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
+  gap: 6px;
   margin-right: var(--s-1);
-  padding: 0 4px;
-  box-sizing: border-box;
-  border-radius: 9px;
-  background: #1d8a50;
-  color: #fff;
-  font: 700 11px / 1 var(--font);
+  color: var(--mute);
+  font: 500 13px / 1 var(--font);
   font-variant-numeric: tabular-nums;
+}
+.appbar .onl::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1d9a5a;
 }
 .appbar .onl[hidden] {
   display: none;
 }
 .appbar .ib {
   position: relative;
-  width: var(--h-btn);
-  height: var(--h-btn);
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
-  border-radius: var(--r-md);
+  border-radius: 50%;
   background: none;
-  color: #fff;
+  color: var(--mute);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .appbar .ib.on {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--off-bg);
+  color: var(--ink);
 }
 .appbar .ib:disabled {
   opacity: 0.5;
 }
 .appbar .ib svg {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.9;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .appbar .ib .lk {
   position: absolute;
-  right: 6px;
-  bottom: 6px;
+  right: 4px;
+  bottom: 4px;
   width: 14px;
   height: 14px;
   stroke-width: 2.2;
 }
 .appbar .ib .lk rect {
-  fill: var(--bar);
+  fill: var(--bg);
 }
-/* the logo in the bar is inverted: white bubble, blue w, yellow umlaut */
+.appbar.scrolled .ib .lk rect {
+  fill: var(--card);
+}
+/* the logo: blue bubble, a w the colour of the page, yellow umlaut */
 .logo-b {
-  fill: #fff;
+  fill: var(--accent);
 }
 .logo-l {
   fill: none;
-  stroke: var(--bar);
+  stroke: var(--on-accent);
   stroke-width: 9.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1491,8 +1505,8 @@ body.inround main {
   display: flex;
   flex-direction: column;
   /* the screen under the app bar */
-  min-height: calc(100vh - 64px - env(safe-area-inset-top));
-  min-height: calc(100dvh - 64px - env(safe-area-inset-top));
+  min-height: calc(100vh - var(--h-bar) - env(safe-area-inset-top));
+  min-height: calc(100dvh - var(--h-bar) - env(safe-area-inset-top));
   padding-bottom: max(var(--s-4), env(safe-area-inset-bottom));
 }
 body.inround #view {

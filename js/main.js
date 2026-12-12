@@ -156,6 +156,10 @@ async function init() {
   }
 }
 init();
+// the app bar takes the colour of the page; once the page scrolls under it, it turns white with a line
+const appBar = document.getElementById?.("tabs");
+const barShade = () => appBar?.classList?.toggle("scrolled", window.scrollY > 0);
+window.addEventListener?.("scroll", barShade, { passive: true });
 // offline and installable: only on a real site (https or localhost), not inside Claude or from a file
 const sw = window.navigator?.serviceWorker,
   loc = window.location;

@@ -180,11 +180,11 @@ test("tapping a block brings its modes to the top of the screen", { timeout: 600
     await tiles.last().scrollIntoViewIfNeeded();
     await tiles.last().click();
     // the page scrolls smoothly: wait until it stops; the heading of the modes is right under the app bar
-    // (64px), and the modes with it
+    // (56px), and the modes with it
     await page.waitForFunction(() => {
       const h = document.querySelector(".modes-h")?.getBoundingClientRect();
       const m = document.querySelector(".modes")?.getBoundingClientRect();
-      return !!h && !!m && h.top >= 64 && h.top <= 90 && m.bottom <= innerHeight;
+      return !!h && !!m && h.top >= 56 && h.top <= 90 && m.bottom <= innerHeight;
     });
     assert.deepEqual(problems, []);
   });

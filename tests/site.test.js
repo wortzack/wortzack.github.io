@@ -10,11 +10,28 @@ const ROOT = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 test("the colour of the browser frame is the colour of the app bar, everywhere", () => {
-  const bar = read("styles.css").match(/--bar:\s*(#[0-9a-f]{6})/i)?.[1];
-  assert.ok(bar, "--bar is defined");
-  assert.equal(JSON.parse(read("manifest.webmanifest")).theme_color, bar, "manifest.webmanifest");
-  for (const f of ["index.html", "privacy.html", "licenses.html", "words.html"])
-    assert.match(read(f), new RegExp(`<meta\\s+name="theme-color"\\s+content="${bar}"`, "i"), f);
+  // the app bar is the colour of the page: light and dark
+  const css = read("styles.css");
+  const light = css.match(/:root \{[\s\S]*?--bg:\s*(#[0-9a-f]{6})/i)?.[1];
+  const dark = css.match(/:root\[data-theme="dark"\] \{[\s\S]*?--bg:\s*(#[0-9a-f]{6})/i)?.[1];
+  assert.ok(light && dark, "--bg is defined for both themes");
+  assert.equal(JSON.parse(read("manifest.webmanifest")).theme_color, light, "manifest.webmanifest");
+  const app = read("index.html");
+  for (const [scheme, c] of [
+    ["light", light],
+    ["dark", dark],
+  ])
+    assert.match(
+      app,
+      new RegExp(
+        `<meta\\s+name="theme-color"\\s+content="${c}"\\s+media="\\(prefers-color-scheme: ${scheme}\\)"`,
+        "i",
+      ),
+      `index.html, ${scheme}`,
+    );
+  // the pages around the app keep their blue header, and the frame is that blue
+  for (const f of ["privacy.html", "licenses.html", "words.html"])
+    assert.match(read(f), /<meta\s+name="theme-color"\s+content="#2f4bb5"/i, f);
 });
 
 test("with reduced motion asked for, nothing animates", () => {
