@@ -31,14 +31,24 @@ const canon = (o) =>
         )
       : v,
   );
+const isFav = (r) => r.section === "fav" && Array.isArray(r.list);
+const joinFav = (a, b) => [...new Set([...a.list, ...b.list])].sort((x, y) => x - y);
 // two copies of one record: the later edit wins; without a time, the one with more answers;
-// favourites without a time: both lists together
+// favourites without a time, or starred without signing in (g): both lists together, so signing in
+// loses neither the stars of this device nor those of the account
+function pickFav(a, b) {
+  if (a.g || b.g) {
+    const { g: _g, ...rest } = later(a, b);
+    return { ...rest, list: joinFav(a, b) };
+  }
+  return a.u || b.u ? later(a, b) : { ...a, list: joinFav(a, b) };
+}
+const later = (a, b) => ((a.u || 0) >= (b.u || 0) ? a : b);
 function pickDoc(a, b) {
   if (!a) return b;
   if (!b) return a;
-  if (a.u || b.u) return (a.u || 0) >= (b.u || 0) ? a : b;
-  if (a.section === "fav" && b.section === "fav" && Array.isArray(a.list) && Array.isArray(b.list))
-    return { ...a, list: [...new Set([...a.list, ...b.list])].sort((x, y) => x - y) };
+  if (isFav(a) && isFav(b)) return pickFav(a, b);
+  if (a.u || b.u) return later(a, b);
   const n = (r) => (Array.isArray(r.answers) ? r.answers.length : 0);
   return n(a) > n(b) ? a : n(b) > n(a) ? b : b.abandoned ? b : a;
 }

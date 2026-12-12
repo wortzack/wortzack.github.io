@@ -121,21 +121,37 @@ test("block words are a list of their own; favourites have their own section und
   assert.ok(app.text().includes("1 слово"), "the favourites card follows the star at once");
 });
 
-test("a guest sees no stars and is asked to sign in for favourites", async () => {
+test("a guest has favourites too: stars in the block and in a round, kept in the browser", async () => {
   const app = await loadApp({ signedIn: false });
   const s = app.scope;
   s.go("inf");
-  assert.ok(app.text().includes("Избранное — после входа"));
-  assert.equal(app.buttons().filter((b) => b.className === "star").length, 0);
-  assert.ok(app.text().includes("Слова блока"), "the block's words are still listed");
+  assert.ok(!app.text().includes("после входа"), "no sign-in asked for");
+  const stars = app.buttons().filter((b) => b.className === "star");
+  assert.equal(stars.length, s.blockWords("inf", 0).length, "a star by every word of the block");
+  stars[0].click();
+  assert.deepEqual([...s.favSet()], [s.blockWords("inf", 0)[0].n]);
+  assert.equal(s.rounds.favorites.g, 1, "marked as starred without signing in");
+  assert.ok(app.text().includes("1 слово"));
   s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
   s.render();
-  assert.equal(app.buttons().filter((b) => b.className === "star").length, 0, "no star in a round");
-  s.round = null;
-  // signing in shows them
+  assert.equal(app.buttons().filter((b) => b.className === "star").length, 1, "a star in a round");
+});
+
+test("signing in joins the guest's stars with the account's, then the later edit wins again", async () => {
+  const { scope: s } = await loadApp({ signedIn: false });
+  const guest = { section: "fav", list: [1, 2], u: 200, g: 1 };
+  const cloud = { section: "fav", list: [2, 5], u: 100 };
+  const joined = s.pickDoc(guest, cloud);
+  assert.deepEqual(joined.list, [1, 2, 5]);
+  assert.equal(joined.g, undefined, "joined once: the mark goes");
+  assert.equal(joined.u, 200);
+  assert.deepEqual(s.pickDoc(cloud, guest).list, [1, 2, 5], "either way round");
+  // both edited while signed in: the later one, a removed star stays removed
+  assert.deepEqual(s.pickDoc({ section: "fav", list: [1], u: 300 }, cloud).list, [1]);
+  // a star set while signed in carries no mark
   s.cloudUser = { uid: "u1" };
-  s.go("inf");
-  assert.ok(app.buttons().some((b) => b.className === "star"));
+  s.toggleFav(3);
+  assert.equal(s.rounds.favorites.g, undefined);
 });
 
 test("inside Claude, where there is no sign-in, favourites stay open", async () => {

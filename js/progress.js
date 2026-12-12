@@ -1,12 +1,11 @@
 // Statistics of a word and of a section, the favourites.
 
 import { pool } from "./blocks.js";
-import { cloudUser, fb, loadFirebase, signIn } from "./cloud.js";
+import { cloudUser } from "./cloud.js";
 import { ITEMS } from "./data.js";
-import { lockIcon } from "./home.js";
-import { dirty, local, rounds } from "./state.js";
+import { dirty, rounds } from "./state.js";
 import { flush } from "./store.js";
-import { btn, el } from "./util.js";
+import { el } from "./util.js";
 
 // what one answer does to the numbers of its word
 function tally(x, a, roundAt) {
@@ -62,43 +61,12 @@ function toggleFav(n, sec = "inf") {
   if (f.has(n)) f.delete(n);
   else f.add(n);
   rounds[id] = { section: "fav", list: [...f].sort((a, b) => a - b), u: Date.now() };
+  // starred without signing in: on sign-in this list joins the one in the cloud instead of replacing it
+  if (!cloudUser) rounds[id].g = 1;
   dirty.add(id);
   flush();
 }
-// favourites are for signed-in users; inside Claude there is no sign-in, so there they stay open
-export const favOn = () => !local || !!cloudUser;
-// what a guest sees in place of the favourites
-export function favGuest() {
-  const b = btn(fb ? "Войти через Google" : "Загружаю…", signIn, "primary");
-  b.disabled = !fb;
-  if (!fb)
-    loadFirebase().then(
-      () => {
-        b.textContent = "Войти через Google";
-        b.disabled = false;
-      },
-      () => {
-        b.textContent = "Нет связи";
-      },
-    );
-  const h = el(
-    "div",
-    { className: "lockh" },
-    lockIcon(),
-    el("b", { textContent: "Избранное — после входа" }),
-  );
-  return [
-    h,
-    el("p", {
-      className: "mute",
-      textContent:
-        "Отмечайте трудные слова звёздочкой ☆ и тренируйте их отдельным раундом. Избранное хранится в аккаунте и есть на всех устройствах.",
-    }),
-    el("div", { className: "acts" }, b),
-  ];
-}
 export function starBtn(v, after) {
-  if (!favOn()) return null;
   const n = v.vn || v.n;
   const b = el("button", { type: "button", className: "star" });
   const upd = () => {

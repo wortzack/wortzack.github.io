@@ -95,6 +95,8 @@ interface StoredRound {
   answers?: StoredAnswer[];
   /** set when the round was dropped before its end */
   abandoned?: boolean;
+  /** favourites: starred without signing in, so on sign-in they join the account's instead of replacing them */
+  g?: number;
 }
 
 // biome-ignore lint/suspicious/noExplicitAny: the Firebase SDK is loaded from a CDN, without types

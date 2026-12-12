@@ -27,7 +27,7 @@ import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, ruNum, topicTabs } from 
 import { render } from "./main.js";
 import { options, recogOptions } from "./options.js";
 import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, subText, updFavCard } from "./prefs.js";
-import { favGuest, favOn, favWords, starBtn } from "./progress.js";
+import { favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
 import { $, btn, el, field, focusLater, svgEl } from "./util.js";
@@ -605,7 +605,7 @@ function wordsDetails(sec, b) {
           ),
           el("span", { className: "wru", textContent: w.ru }),
           wordSpeak(sec, w),
-          favOn() ? starBtn({ sec, n: w.n }, () => updFavCard()) : null,
+          starBtn({ sec, n: w.n }, () => updFavCard()),
         ),
       ),
     ),
@@ -654,9 +654,8 @@ function favSection(sec) {
   ];
   const fillFav = () => {
     favCard.textContent = "";
-    const fw = favOn() ? favWords(sec) : [];
-    if (!favOn()) favCard.append(...favGuest());
-    else if (!fw.length)
+    const fw = favWords(sec);
+    if (!fw.length)
       favCard.append(
         el("p", {
           className: "mute",
