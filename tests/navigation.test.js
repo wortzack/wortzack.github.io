@@ -53,8 +53,12 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   s.go("pos:verb");
   assert.equal(s.tab, "inf", "the old address of the verbs leads to their blocks");
 
-  app.button("Прогон 1").click();
-  assert.ok(s.round);
+  // the lead button starts the cards; Узнавание before them is there, but not needed for the block
+  app
+    .byClass("primary")
+    .find((b) => b.textContent === "Прогон 1")
+    .click();
+  assert.equal(s.round.mode, "cards");
   playRound(app, { limit: 3 });
   app
     .buttons()

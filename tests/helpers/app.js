@@ -222,7 +222,7 @@ async function loadApp({
     button: (prefix) => buttons().find((b) => walk(b).some((e) => e._t.startsWith(prefix))),
     byClass: (cls) => nodes().filter((e) => e.className === cls),
     /** first option button in a choice/spelling round */
-    firstOption: () => nodes().find((e) => e.className === "opts").kids[0],
+    firstOption: () => nodes().find((e) => /^opts\b/.test(e.className)).kids[0],
   };
 }
 
@@ -239,7 +239,7 @@ function playRound(app, { typed = (item) => item.de, limit = Infinity } = {}) {
     if (mode === "cards") {
       app.button("Показать").click();
       app.button("Знал").click();
-    } else if (mode === "choice") {
+    } else if (mode === "choice" || mode === "recog") {
       app.firstOption().click();
       app.button("Дальше").click();
     } else {

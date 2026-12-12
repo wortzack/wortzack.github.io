@@ -279,3 +279,70 @@ test("B1 became a level of its own: a pass saved with the numbering before it st
   assert.equal(s.passes("inf", b - 1, "choice"), 0);
   assert.equal(s.BLOCK_V, 4);
 });
+
+test("recog: the German word asks, four Russian meanings answer, none of them shares a word with the right one", async () => {
+  const { scope: s } = await loadApp();
+  const words = (ru) =>
+    ru
+      .toLowerCase()
+      .replace(/\([^)]*\)/g, " ")
+      .split(/[^а-яё-]+/)
+      .filter((w) => w.length > 2 && !/-то$|^себ|^для$|^при$/.test(w));
+  for (const sec of ["inf", "wfrag"])
+    for (const v of s.ITEMS[sec]) {
+      const o = s.recogOptions(v);
+      assert.equal(o.length, 4, v.de);
+      assert.equal(o.filter((x) => x.key === v.key).length, 1, v.de + ": one right answer");
+      assert.equal(new Set(o.map((x) => x.label)).size, 4, v.de + ": four different meanings");
+      const mine = new Set(words(v.ru));
+      for (const x of o.filter((y) => y.key !== v.key)) {
+        assert.ok(
+          !words(s.ITEMS[sec].find((w) => w.key === x.key).ru).some((w) => mine.has(w)),
+          v.de + " / " + x.de,
+        );
+        assert.ok(!v.alt.includes(x.de), v.de + ": not a synonym");
+      }
+    }
+  // the same meaning never stands twice: bekommen is not asked with erhalten
+  const bekommen = s.ITEMS.inf.find((v) => v.de === "bekommen");
+  for (let i = 0; i < 50; i++) assert.ok(!s.recogOptions(bekommen).some((x) => x.de === "erhalten"));
+  assert.equal(s.firstMeaning("мочь, уметь"), "мочь");
+  assert.equal(s.firstMeaning("быть должным (необходимость)"), "быть должным (необходимость)");
+  // the others are of its own level, while it has enough of them
+  const a1 = s.ITEMS.inf.find((v) => v.level === "A1");
+  for (let i = 0; i < 20; i++)
+    assert.ok(s.recogOptions(a1).every((x) => s.ITEMS.inf.find((w) => w.key === x.key).level === "A1"));
+});
+
+test("recog: first in the block of a translation topic, counted, but not needed for the block", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  assert.deepEqual(s.modesOf("inf"), ["recog", "cards", "choice", "type"]);
+  for (const sec of ["per", "perf", "prep", "plur", "comp"])
+    assert.ok(!s.modesOf(sec).includes("recog"), sec);
+  s.go("inf");
+  const stages = app.byClass("stage");
+  assert.equal(stages.length, 4);
+  assert.ok(app.text().includes("1. Узнавание") && app.text().includes("4. Написание"));
+  s.go("perf");
+  assert.equal(app.byClass("stage").length, 3, "Perfekt has no recog");
+  // a pass of recog: the options are the Russian meanings, the word is German
+  s.go("inf");
+  s.start("inf", s.blockItems("inf", 0, "recog"), "recog", 0);
+  const v = s.round.list[0];
+  assert.ok(app.text().includes(v.de));
+  const opts = app.nodes().find((e) => /^opts\b/.test(e.className)).kids;
+  const right = s.round.options.findIndex((o) => o.key === v.key);
+  assert.ok(opts[right].textContent.startsWith(s.firstMeaning(v.ru).replace(/\s*\(.*$/, "")));
+  assert.ok(!opts.some((b) => b.textContent === v.de), "no German options");
+  opts[right].click();
+  assert.equal(s.round.result.ok, true);
+  app.button("Дальше").click();
+  playRound(app);
+  assert.equal(s.passes("inf", 0, "recog"), 1, "the pass counts");
+  assert.equal(s.total("inf", 0), 0, "but not for the block");
+  assert.equal(s.nextMode("inf", 0), "cards", "the next step is still the cards");
+  // right answers in recog do not make a word learned: only typing does
+  const st = s.stats("inf");
+  assert.equal(s.state(st[v.key]), "mid");
+});

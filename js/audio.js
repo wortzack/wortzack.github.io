@@ -92,6 +92,10 @@ function speedBtn(className, label, play, text) {
   paint();
   return b;
 }
+// the word said once on its own, when it is the question (recog: verbs only, they have the recordings)
+export const sayWord = (v) => {
+  if (canSpeak() && v.sec === "inf") speak(v.de, false, false);
+};
 // the speaker in the corner of the word card: a tap plays the German word (verbs only: they have the recordings)
 export const cardSpeak = (v) =>
   canSpeak() && v.sec === "inf"

@@ -39,14 +39,20 @@ export const LOCKED = {
   wfrag: true,
 };
 export const ROUND = 10;
-export const MODES = { cards: "Карточки", choice: "Выбор", type: "Написание" };
+// recog goes the other way: the German word, Russian options. It comes first, as the easiest step, and is
+// not needed to finish a block (CORE): its passes count, the block is done by the other three
+export const MODES = { recog: "Узнавание", cards: "Карточки", choice: "Выбор", type: "Написание" };
 // what a mode asks of you: said under its name in a block's card
 export const MODE_HINT = {
+  recog: "узнай слово · по желанию",
   cards: "вспомни перевод",
   choice: "выбери из вариантов",
   type: "напечатай слово сам",
 };
 export const CORE = ["cards", "choice", "type"];
+// recog asks for the meaning, so only the topics whose answer is a translation have it (not a form of the word)
+const RECOG = ["inf", "noun", "adj", "wfrag"];
+export const modesOf = (sec) => Object.keys(MODES).filter((m) => m !== "recog" || RECOG.includes(sec));
 export const PASSES = 3;
 export const PAIRS = [
   [0, 1],

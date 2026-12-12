@@ -1,6 +1,6 @@
 // The round screen: card, choice and spelling.
 
-import { cardSpeak, exSpeak, wordSpeak } from "./audio.js";
+import { cardSpeak, exSpeak, sayWord, wordSpeak } from "./audio.js";
 import {
   abandon,
   badItems,
@@ -22,10 +22,10 @@ import {
   shuffle,
   total,
 } from "./blocks.js";
-import { CORE, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS } from "./config.js";
+import { CORE, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS, modesOf } from "./config.js";
 import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, ruNum, topicTabs } from "./home.js";
 import { render } from "./main.js";
-import { options } from "./options.js";
+import { options, recogOptions } from "./options.js";
 import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, subText, updFavCard } from "./prefs.js";
 import { favGuest, favOn, favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
@@ -135,7 +135,8 @@ const corner = (v) => {
 // away, so the speaker is there from the start (its room is kept) but invisible until the answer comes
 function speaker(v, rd) {
   const b = cardSpeak(v);
-  if (b && !(rd.mode === "cards" ? rd.open : rd.result)) b.style.setProperty("visibility", "hidden");
+  if (b && rd.mode !== "recog" && !(rd.mode === "cards" ? rd.open : rd.result))
+    b.style.setProperty("visibility", "hidden");
   return b;
 }
 // the block of the word card that holds the word and what comes under it (the answer, the transcription)
@@ -148,17 +149,28 @@ const wordCard = (v, rd) => {
   const sp = speaker(v, rd);
   // cards: the speaker sits beside the German answer (wordCard leaves it out of the corner)
   const inCorner = rd.mode !== "cards";
+  // recog asks with the German word; its picture would give the meaning away, so it comes with the answer
+  // (its room is kept, so nothing jumps)
+  const recog = rd.mode === "recog";
   const group = el(
     "div",
     { className: "wgroup" },
-    el("div", { className: "wline" }, el("div", { className: "ru", textContent: onLines(v.q) })),
-    subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
+    el(
+      "div",
+      { className: "wline" },
+      recog
+        ? el("div", { className: "ru", lang: "de", textContent: v.show })
+        : el("div", { className: "ru", textContent: onLines(v.q) }),
+    ),
+    !recog && subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
   );
+  const pic = v.pic ? picEl(v) : null;
+  if (pic && recog && !rd.result) pic.style.setProperty("visibility", "hidden");
   const card = el(
     "div",
     { className: "qrow wcard" + (sp && inCorner ? " spk" : "") },
     corner(v),
-    v.pic ? picEl(v) : null,
+    pic,
     inCorner ? sp : null,
     group,
   );
@@ -281,38 +293,70 @@ function swipe(node) {
     x0 = null;
   };
 }
-function renderChoice(view, v, rd) {
-  const res = rd.result;
-  rd.options = rd.options || options(v);
-  const box = el("div", { className: "opts" });
-  for (const o of rd.options) {
-    const right = o.key === v.key || o.de === v.de;
-    const mark = !res ? "" : right ? "good" : o.de === res.text ? "bad" : "";
-    const b = btn(
-      o.de,
-      () => {
-        if (rd.result) return;
-        const ok = right;
-        rd.result = { ok, text: o.de };
-        rd.anim = true;
-        buzz(ok);
-        save(v, ok, o.de);
-        render();
-        advance();
-      },
-      mark,
-    );
-    b.disabled = !!res;
-    box.append(b);
-  }
-  const parts = header(v, rd);
-  // how the word sounds, under the Russian word: shown after the answer, but its line is there from the
-  // start (invisible), so the picture and the word do not jump when it appears
+// one answer button of a choice; recog shows a Russian meaning, the others a German word
+function optBtn(v, rd, o) {
+  const res = rd.result,
+    recog = rd.mode === "recog";
+  const right = recog ? o.key === v.key : o.key === v.key || o.de === v.de;
+  const text = recog ? o.label : o.de;
+  const mark = !res ? "" : right ? "good" : text === res.text ? "bad" : "";
+  // a note in brackets goes small, on a line of its own: "тратить" / "(деньги)"
+  const note = recog ? text.match(/^(.+?)\s*(\(.+\))$/) : null;
+  const b = btn(
+    note ? note[1] : text,
+    () => {
+      if (rd.result) return;
+      rd.result = { ok: right, text };
+      rd.anim = true;
+      buzz(right);
+      save(v, right, text);
+      render();
+      advance();
+    },
+    mark,
+  );
+  if (note) b.append(el("small", { className: "onote", textContent: note[2] }));
+  b.disabled = !!res;
+  return b;
+}
+// a long Russian word (сосредотачиваться) does not fit half the width: then the options go in one column
+const longLabel = (l) => /[^\s(]{11,}/.test(l) || l.replace(/\s*\(.*$/, "").length > 22;
+function optionsBox(v, rd) {
+  rd.options = rd.options || (rd.mode === "recog" ? recogOptions(v) : options(v));
+  const one = rd.mode === "recog" && rd.options.some((o) => longLabel(o.label));
+  return el("div", { className: one ? "opts one" : "opts" }, ...rd.options.map((o) => optBtn(v, rd, o)));
+}
+// under the word: how it sounds, and in recog the example with its translation. What comes with the answer
+// has its room from the start (invisible), so the picture and the word do not jump when it appears
+function underWord(v, rd, group) {
+  const recog = rd.mode === "recog",
+    hide = (x) => x.style.setProperty("visibility", "hidden");
   const chip = ipaEl(v);
   if (chip) {
-    if (!res) chip.style.setProperty("visibility", "hidden");
-    groups.get(parts[1]).append(chip);
+    if (!rd.result && !recog) hide(chip);
+    group.append(chip);
   }
+  if (!recog || !v.sde) return;
+  const ex = el(
+    "div",
+    { className: "rex" },
+    el("div", { lang: "de", textContent: v.sde }),
+    el("div", { className: "mute", textContent: v.sru }),
+  );
+  if (!rd.result) hide(ex);
+  group.append(ex);
+}
+function renderChoice(view, v, rd) {
+  const res = rd.result,
+    recog = rd.mode === "recog";
+  // recog: the German word is said once, when it comes up
+  if (recog && !res && rd.said !== rd.i) {
+    rd.said = rd.i;
+    sayWord(v);
+  }
+  const box = optionsBox(v, rd);
+  const parts = header(v, rd);
+  underWord(v, rd, groups.get(parts[1]));
   // the verdict and "Дальше" make one panel at the bottom; their room is kept (invisible) before the
   // answer, so nothing moves when it comes
   const panel = verdict(v, rd, res);
@@ -327,7 +371,8 @@ function renderChoice(view, v, rd) {
       : el("div", { className: "acts slot" }),
   );
   if (res) animOnce(rd, card);
-  card.append(exFoot(rd));
+  // recog shows its example with the answer; the button would give the meaning away before it
+  card.append(recog ? el("span") : exFoot(rd));
   view.append(card);
   if (res) focusLater($("next"), { preventScroll: true });
 }
@@ -361,7 +406,7 @@ document.addEventListener("keydown", (e) => {
     }
     return;
   }
-  if (round.mode !== "choice" || round.result) return;
+  if ((round.mode !== "choice" && round.mode !== "recog") || round.result) return;
   const b = /** @type {HTMLButtonElement | undefined} */ (
     document.querySelectorAll(".opts button")[Number(e.key) - 1]
   );
@@ -488,9 +533,10 @@ function modesCard(sec, b) {
   const card = el("div", { className: "card lst modes" });
   const todo = nextMode(sec, b);
   // one primary button: an unfinished pass of the next mode, else any unfinished one, else the next pass
-  const openOf = Object.fromEntries(Object.keys(MODES).map((m) => [m, openFor(sec, b, m)]));
-  const lead = todo && openOf[todo] ? todo : Object.keys(MODES).find((m) => openOf[m]) || todo;
-  for (const [i, m] of Object.keys(MODES).entries()) card.append(stageRow(sec, b, m, i, lead, openOf[m]));
+  const modes = modesOf(sec);
+  const openOf = Object.fromEntries(modes.map((m) => [m, openFor(sec, b, m)]));
+  const lead = todo && openOf[todo] ? todo : modes.find((m) => openOf[m]) || todo;
+  for (const [i, m] of modes.entries()) card.append(stageRow(sec, b, m, i, lead, openOf[m]));
   return card;
 }
 
@@ -601,8 +647,8 @@ function favSection(sec) {
     el(
       "div",
       { className: "acts fmodes" },
-      ...Object.keys(MODES).map((m, i) =>
-        btn(MODES[m], () => start(sec, favList(sec), m, null, "fav"), i ? "" : "primary"),
+      ...modesOf(sec).map((m) =>
+        btn(MODES[m], () => start(sec, favList(sec), m, null, "fav"), m === "cards" ? "primary" : ""),
       ),
     ),
   ];
@@ -979,6 +1025,6 @@ export function renderQuiz(view) {
   if (round.i >= round.list.length) return renderResults(view, round);
   const v = round.list[round.i];
   if (round.mode === "cards") return renderCard(view, v, round);
-  if (round.mode === "choice") return renderChoice(view, v, round);
+  if (round.mode === "choice" || round.mode === "recog") return renderChoice(view, v, round);
   return renderSpelling(view, v, round);
 }
