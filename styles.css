@@ -484,6 +484,10 @@ button.sq.bad {
   border: 2px solid var(--st-bad);
   color: var(--st-bad);
 }
+button.sq.two {
+  font-size: 8px;
+  letter-spacing: -1px;
+}
 button.sq[aria-pressed="true"] {
   outline: 2px solid var(--ink);
   outline-offset: 1px;
@@ -1335,12 +1339,44 @@ button.row2.off {
   padding: var(--s-1) var(--s-1);
 }
 button.star {
+  /* one width for ☆, ★ and ★★, so nothing beside it moves */
+  width: 44px;
+  flex: none;
   font-size: 1.5rem;
   line-height: 1;
-  padding: 2px var(--s-2);
+  padding: 2px 0;
   border: none;
   background: transparent;
   color: var(--accent);
+}
+/* ★★: two stars in the room of one */
+button.star.two {
+  font-size: 1.05rem;
+  letter-spacing: -2px;
+}
+/* what a tap on the star did, for a moment at the bottom of the screen */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--s-6), env(safe-area-inset-bottom));
+  z-index: 50;
+  transform: translate(-50%, 8px);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--card);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+.toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 a.lrow {
   display: flex;
@@ -1373,6 +1409,31 @@ a.lrow::after {
   justify-content: space-between;
   font-size: var(--fs-md);
 }
+/* ★ all the favourites / ★★ only the hardest: which list the round takes */
+.favc .segs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--off-bg);
+}
+.favc .seg {
+  min-height: 40px;
+  white-space: nowrap;
+  padding: 0 var(--s-2);
+  border: none;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--mute);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.favc .seg.on {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+}
 .favc .chips {
   margin: var(--s-2) 0;
 }
@@ -1384,7 +1445,7 @@ a.lrow::after {
 }
 .fmodes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-2);
   margin-top: var(--s-3);
 }

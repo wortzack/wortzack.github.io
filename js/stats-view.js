@@ -5,7 +5,7 @@ import { LOCKED, PERSONS, SECS } from "./config.js";
 import { BYKEY, ITEMS, VERBS } from "./data.js";
 import { pageTop, secLabel } from "./home.js";
 import { render } from "./main.js";
-import { favSet, state, stats } from "./progress.js";
+import { favLevel, state, stats } from "./progress.js";
 import { backName } from "./settings.js";
 import { backFromStats, setStatPick, setStatSec, statPick, statSec } from "./state.js";
 import { btn, el } from "./util.js";
@@ -72,15 +72,15 @@ const STAT_WORD = {
 function wordSquare(sec, v, s) {
   const x = s[v.n],
     k = state(x),
-    fav = favSet(sec).has(v.n),
+    fav = favLevel(v.n, sec),
     about = v.de + " — " + v.ru + ": " + STAT_WORD[k] + (x.seen ? ", верно " + x.ok + " из " + x.seen : "");
   const q = btn(
-    fav ? "★" : "",
+    ["", "★", "★★"][fav],
     () => {
       setStatPick(statPick === v.n ? null : v.n);
       render();
     },
-    "sq " + k + (fav ? " fav" : ""),
+    "sq " + k + (fav ? " fav" : "") + (fav === 2 ? " two" : ""),
   );
   q.title = about;
   q.setAttribute("aria-label", about);
@@ -140,7 +140,7 @@ function statPersons(sec, s) {
     g.append(
       el("div", {
         className: "cell",
-        textContent: (favSet(sec).has(v.n) ? "★ " : "") + v.de,
+        textContent: ["", "★ ", "★★ "][favLevel(v.n, sec)] + v.de,
       }),
     );
     for (let p = 0; p < 6; p++) {

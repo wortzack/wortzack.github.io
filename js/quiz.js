@@ -99,8 +99,8 @@ function roundTop(v, rd) {
   if (x) back.append(x);
   back.setAttribute("aria-label", "К блокам");
   const what =
-    rd.kind === "fav"
-      ? "Избранное"
+    rd.kind === "fav" || rd.kind === "fav2"
+      ? FAV_NAME[rd.kind]
       : rd.kind === "err"
         ? "Повторение ошибок"
         : "Блок " + blockName(rd.sec, rd.block);
@@ -229,6 +229,9 @@ function toggleEx() {
   const b = field("answer");
   if (b && t) b.value = t;
 }
+// the rounds of the favourites: all of them (★), or only the hardest (★★)
+const FAV_NAME = { fav: "Избранное", fav2: "Самые трудные" };
+const FAV_STAR = { fav: "★", fav2: "★★" };
 const nextBtn = () => Object.assign(btn("Дальше", next, "primary"), { id: "next" });
 function renderCard(view, v, rd) {
   const parts = header(v, rd),
@@ -551,7 +554,9 @@ function otherRounds(sec) {
         el(
           "span",
           {},
-          (r.kind === "fav" ? "★ Избранное" : "Повторение ошибок") + " · " + MODES[r.mode],
+          (FAV_NAME[r.kind] ? FAV_STAR[r.kind] + " " + FAV_NAME[r.kind] : "Повторение ошибок") +
+            " · " +
+            MODES[r.mode],
           openNote(r, "Сбросить", () => {
             abandon(r.id);
             render();
@@ -621,49 +626,86 @@ function moreCard(sec, b) {
   return more;
 }
 
-// favourites: a section of their own, right under the block; the second value redraws it
+// favourites: a section of their own, right under the block; the second value redraws it.
+// With ★★ words there are two lists to train: all the favourites, or only the hardest
+const favPick = {};
 /** @returns {[HTMLElement, () => void]} */
 function favSection(sec) {
   const favCard = el("div", { className: "card favc" });
-  const filled = (fw) => [
-    el(
+  const pickRow = (all, two) => {
+    const seg = (k, text) => {
+      const b = btn(
+        text,
+        () => {
+          favPick[sec] = k;
+          fillFav();
+        },
+        "seg" + ((favPick[sec] || "fav") === k ? " on" : ""),
+      );
+      b.setAttribute("aria-pressed", String((favPick[sec] || "fav") === k));
+      return b;
+    };
+    return el(
       "div",
-      { className: "fhead" },
-      el("span", { textContent: ruNum(fw.length, "слово", "слова", "слов") }),
-      el("small", { className: "mute", textContent: "из всех блоков" }),
-    ),
-    el(
-      "div",
-      { className: "chips" },
-      ...fw.map((w) => el("span", { className: "fchip", lang: "de", textContent: "★ " + w.de })),
-    ),
-    el("p", {
-      className: "mute",
-      textContent:
-        sec === "per"
-          ? "В раунде все избранные глаголы вперемешку, каждый в двух случайных лицах."
-          : "В раунде все избранные слова вперемешку.",
-    }),
-    el(
-      "div",
-      { className: "acts fmodes" },
-      ...modesOf(sec).map((m) =>
-        btn(MODES[m], () => start(sec, favList(sec), m, null, "fav"), m === "cards" ? "primary" : ""),
+      { className: "segs" },
+      seg("fav", "★ Все · " + all.length),
+      seg("fav2", "★★ Трудные · " + two.length),
+    );
+  };
+  const filled = (all, two) => {
+    const k = two.length && favPick[sec] === "fav2" ? "fav2" : "fav";
+    const fw = k === "fav2" ? two : all,
+      hard = new Set(two.map((w) => w.n));
+    return [
+      two.length
+        ? pickRow(all, two)
+        : el(
+            "div",
+            { className: "fhead" },
+            el("span", { textContent: ruNum(fw.length, "слово", "слова", "слов") }),
+            el("small", { className: "mute", textContent: "из всех блоков" }),
+          ),
+      el(
+        "div",
+        { className: "chips" },
+        ...fw.map((w) =>
+          el("span", { className: "fchip", lang: "de", textContent: (hard.has(w.n) ? "★★ " : "★ ") + w.de }),
+        ),
       ),
-    ),
-  ];
+      el("p", {
+        className: "mute",
+        textContent:
+          (sec === "per"
+            ? "В раунде все эти глаголы вперемешку, каждый в двух случайных лицах."
+            : "В раунде все эти слова вперемешку.") +
+          (two.length ? "" : " Нажмите на ★ у слова ещё раз — оно станет ★★, самым трудным."),
+      }),
+      el(
+        "div",
+        { className: "acts fmodes" },
+        ...modesOf(sec).map((m) =>
+          btn(
+            MODES[m],
+            () => start(sec, favList(sec, k === "fav2"), m, null, k),
+            m === "cards" ? "primary" : "",
+          ),
+        ),
+      ),
+    ];
+  };
   const fillFav = () => {
     favCard.textContent = "";
-    const fw = favWords(sec);
-    if (!fw.length)
+    const all = favWords(sec),
+      two = favWords(sec, true);
+    if (!all.length)
       favCard.append(
         el("p", {
           className: "mute",
           textContent:
-            "Отмечайте трудные слова звёздочкой ☆ в «Словах блока» или в раунде — они соберутся здесь из всех блоков.",
+            "Отмечайте трудные слова звёздочкой ☆ в «Словах блока» или в раунде — они соберутся здесь из всех блоков. Вторая звёздочка ★★ — для самых трудных.",
         }),
       );
-    else favCard.append(...filled(fw));
+    else favCard.append(...filled(all, two));
   };
   return [favCard, fillFav];
 }
@@ -702,12 +744,11 @@ function renderBlocks(view, sec) {
 // ---- the end of a round: the score, the mistakes, where to go next ----
 
 function resultLabel(rs, rd) {
-  const where =
-    rd.kind === "fav"
-      ? "Избранное"
-      : rd.block === null
-        ? "Повторение ошибок"
-        : "Блок " + blockName(rs, rd.block);
+  const where = FAV_NAME[rd.kind]
+    ? FAV_NAME[rd.kind]
+    : rd.block === null
+      ? "Повторение ошибок"
+      : "Блок " + blockName(rs, rd.block);
   return where + " · " + MODES[rd.mode] + " · " + SECS[rs];
 }
 // the words to go over: the German word big, the meaning under it, the speaker; what was answered, struck
@@ -828,14 +869,18 @@ function renderResults(view, rd) {
     row.append(
       btn(
         "Повторить " + ruNum(again.length, "слово", "слова", "слов"),
-        () => start(rs, again, mode, null, kind === "fav" ? "fav" : "err"),
+        () => start(rs, again, mode, null, FAV_NAME[kind] ? kind : "err"),
         "primary",
       ),
     );
   if (rd.block !== null) nextRun(rs, rd.block, row, again.length ? "" : "primary");
-  if (kind === "fav")
+  if (FAV_NAME[kind])
     row.append(
-      btn("Ещё раз", () => start(rs, favList(rs), mode, null, "fav"), again.length ? "" : "primary"),
+      btn(
+        "Ещё раз",
+        () => start(rs, favList(rs, kind === "fav2"), mode, null, kind),
+        again.length ? "" : "primary",
+      ),
     );
   row.append(
     btn(

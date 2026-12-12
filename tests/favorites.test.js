@@ -161,3 +161,64 @@ test("inside Claude, where there is no sign-in, favourites stay open", async () 
   s.go("inf");
   assert.ok(app.buttons().some((b) => b.className === "star"));
 });
+
+test("the star goes round: ☆ → ★ → ★★ → ☆, and ★★ words are favourites too", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  const n = s.blockWords("inf", 0)[0].n;
+  const star = () => app.buttons().filter((b) => /^star/.test(b.className))[0];
+  assert.equal(star().textContent, "☆");
+  star().click();
+  assert.equal(star().textContent, "★");
+  assert.equal(s.favLevel(n), 1);
+  assert.equal(app.ids.toast.textContent, "★ В избранном", "the tap is said");
+  star().click();
+  assert.equal(star().textContent, "★★");
+  assert.equal(star().className, "star two");
+  assert.equal(s.favLevel(n), 2);
+  assert.ok(s.favSet().has(n) && s.superSet().has(n), "in both lists");
+  assert.equal(app.ids.toast.textContent, "★★ В супер-избранном");
+  star().click();
+  assert.equal(star().textContent, "☆");
+  assert.ok(!s.favSet().has(n) && !s.superSet().has(n), "out of both");
+  assert.equal(app.ids.toast.textContent, "Убрано из избранного");
+  // a ★★ list synced without its favourite does not count
+  s.rounds.favorites2 = { section: "fav", list: [n], u: 1 };
+  assert.equal(s.favLevel(n), 0);
+  assert.deepEqual(s.favWords("inf", true), []);
+});
+
+test("favourites with ★★ words: two lists to train, all of them or only the hardest", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const [a, b, c] = s.blockWords("inf", 0).map((w) => w.n);
+  s.toggleFav(a);
+  s.toggleFav(b);
+  s.go("inf");
+  assert.ok(app.text().includes("оно станет ★★"), "how to get the second star, said while there are none");
+  assert.equal(app.byClass("seg").length + app.byClass("seg on").length, 0, "one list: no switch");
+  s.setFav(c, "inf", 2);
+  s.go("inf");
+  assert.ok(app.text().includes("★ Все · 3") && app.text().includes("★★ Трудные · 1"));
+  app.button("★★ Трудные · 1").click();
+  assert.equal(app.byClass("seg on")[0].textContent, "★★ Трудные · 1");
+  app.button("Карточки").click();
+  assert.equal(s.round.kind, "fav2");
+  assert.deepEqual(
+    s.round.list.map((v) => v.n),
+    [c],
+    "only the ★★ word",
+  );
+  assert.ok(app.text().includes("Самые трудные · Карточки"));
+  s.round = null;
+  s.go("inf");
+  app.button("★ Все · 3").click();
+  app.button("Карточки").click();
+  assert.equal(s.round.kind, "fav");
+  assert.equal(s.round.list.length, 3);
+  // the statistics show the second star
+  s.round = null;
+  s.go("stats");
+  assert.ok(app.nodes().some((e) => e.className === "sq new fav two" && e._t === "★★"));
+});

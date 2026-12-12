@@ -51,35 +51,79 @@ const favDoc = (sec) =>
           ? "favwfrag"
           : "favorites";
 export const favSet = (sec = "inf") => new Set((rounds[favDoc(sec)] && rounds[favDoc(sec)].list) || []);
-export const favWords = (sec = "inf") => {
+// ★★, the hardest of the favourites: a list of its own, beside the favourites; it counts only for words
+// that are favourites too, so the two lists, synced apart, can never disagree
+const superDoc = (sec) => favDoc(sec) + "2";
+export const superSet = (sec = "inf") => {
   const f = favSet(sec);
+  return new Set(((rounds[superDoc(sec)] && rounds[superDoc(sec)].list) || []).filter((n) => f.has(n)));
+};
+/** 0 no star, 1 ★, 2 ★★ */
+export const favLevel = (n, sec = "inf") => (favSet(sec).has(n) ? (superSet(sec).has(n) ? 2 : 1) : 0);
+// the favourites, or with two only the ★★ ones
+export const favWords = (sec = "inf", two = false) => {
+  const f = two ? superSet(sec) : favSet(sec);
   return pool(sec).filter((v) => f.has(v.n));
 };
-function toggleFav(n, sec = "inf") {
-  const f = favSet(sec),
-    id = favDoc(sec);
-  if (f.has(n)) f.delete(n);
-  else f.add(n);
-  rounds[id] = { section: "fav", list: [...f].sort((a, b) => a - b), u: Date.now() };
+function writeList(id, set) {
+  rounds[id] = { section: "fav", list: [...set].sort((a, b) => a - b), u: Date.now() };
   // starred without signing in: on sign-in this list joins the one in the cloud instead of replacing it
   if (!cloudUser) rounds[id].g = 1;
   dirty.add(id);
+}
+// set a word's stars: 0, 1 or 2
+function setFav(n, sec, level) {
+  const f = favSet(sec),
+    two = superSet(sec);
+  if (level ? !f.has(n) : f.has(n)) {
+    if (level) f.add(n);
+    else f.delete(n);
+    writeList(favDoc(sec), f);
+  }
+  if (level === 2 ? !two.has(n) : two.has(n)) {
+    if (level === 2) two.add(n);
+    else two.delete(n);
+    writeList(superDoc(sec), two);
+  }
   flush();
+}
+// a star on or off (off takes the second one too)
+function toggleFav(n, sec = "inf") {
+  setFav(n, sec, favSet(sec).has(n) ? 0 : 1);
+}
+// a tap on the star goes round: ☆ → ★ → ★★ → ☆
+const cycleFav = (n, sec = "inf") => setFav(n, sec, (favLevel(n, sec) + 1) % 3);
+const STAR_TEXT = ["☆", "★", "★★"];
+const STAR_LABEL = ["Добавить в избранное", "Добавить в супер-избранное", "Убрать из избранного"];
+const STAR_SAID = ["Убрано из избранного", "★ В избранном", "★★ В супер-избранном"];
+// a short line at the bottom of the screen: what the tap did
+let sayTimer = 0;
+function sayStar(text) {
+  const t = typeof document !== "undefined" ? document.getElementById("toast") : null;
+  if (!t) return;
+  t.textContent = text;
+  t.className = "toast on";
+  clearTimeout(sayTimer);
+  sayTimer = setTimeout(() => {
+    t.className = "toast";
+  }, 1600);
 }
 export function starBtn(v, after) {
   const n = v.vn || v.n;
   const b = el("button", { type: "button", className: "star" });
   const upd = () => {
-    const on = favSet(v.sec).has(n);
-    b.textContent = on ? "★" : "☆";
-    b.setAttribute("aria-pressed", String(on));
-    b.setAttribute("aria-label", on ? "Убрать из избранного" : "Добавить в избранное");
-    b.title = b.getAttribute("aria-label") ?? "";
+    const k = favLevel(n, v.sec);
+    b.textContent = STAR_TEXT[k];
+    b.className = k === 2 ? "star two" : "star";
+    b.setAttribute("aria-pressed", String(k > 0));
+    b.setAttribute("aria-label", STAR_LABEL[k]);
+    b.title = STAR_LABEL[k];
   };
   upd();
   b.onclick = () => {
-    toggleFav(n, v.sec);
+    cycleFav(n, v.sec);
     upd();
+    sayStar(STAR_SAID[favLevel(n, v.sec)]);
     if (after) after();
   };
   return b;

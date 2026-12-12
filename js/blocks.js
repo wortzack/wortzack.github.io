@@ -190,8 +190,8 @@ export function blockItems(sec, b, m) {
   const pair = persPair(passes("per", b, m));
   return blockWords(sec, b).flatMap((v) => pair.map((p) => BYKEY.per[v.n * 10 + p]));
 }
-function favItems(sec) {
-  const fw = favWords(sec);
+function favItems(sec, two) {
+  const fw = favWords(sec, two);
   if (sec !== "per") return fw.map((v) => BYKEY[sec][v.n]);
   return fw.flatMap((v) =>
     shuffle([0, 1, 2, 3, 4, 5])
@@ -199,5 +199,5 @@ function favItems(sec) {
       .map((p) => BYKEY.per[v.n * 10 + p]),
   );
 }
-// the round of the favourites asks all of them, in a random order
-export const favList = (sec) => shuffle(favItems(sec));
+// the round of the favourites asks all of them, in a random order; two: only the ★★ ones
+export const favList = (sec, two = false) => shuffle(favItems(sec, two));
