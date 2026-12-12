@@ -20,9 +20,13 @@ test("verbs-data: every record has the expected shape", () => {
     );
     assert.deepEqual(extra, [], `${where}: unknown fields`);
     for (const f of ["de", "ru", "en", "pic"]) assert.ok(nonEmpty(v[f]), `${where}: ${f}`);
-    // IPA from Wiktionary: stressed, no brackets or spaces except the pronoun of a reflexive verb
+    // IPA from Wiktionary: stressed, no brackets; a space only after the pronoun of a reflexive verb
+    // and between the words of a verb of two words (stehen bleiben)
     assert.ok(nonEmpty(v.ipa), `${where}: ipa`);
-    const body = v.de.startsWith("sich ") ? v.ipa.replace(/^zɪç /, "") : v.ipa;
+    const words = v.de.replace(/^sich /, "").split(" ").length;
+    const parts = (v.de.startsWith("sich ") ? v.ipa.replace(/^zɪç /, "") : v.ipa).split(" ");
+    assert.equal(parts.length, words, `${where}: ipa words ${v.ipa}`);
+    const body = parts.join("");
     assert.ok(!/[\s[\]/]/.test(body), `${where}: ipa ${v.ipa}`);
     assert.ok(/ˈ|^[\u032f\u0329\u0361a-zçʁɪʊɛɔœøʏəɐŋʃʒɡːɑ]+$/.test(body), `${where}: ipa letters ${v.ipa}`);
     assert.deepEqual(keysOf(v.example), ["de", "ru"], `${where}: example`);
@@ -67,11 +71,11 @@ test("verbs-data: reflexive verbs keep sich in every form", () => {
 
 test("item counts", async () => {
   const { scope: s } = await loadApp();
-  assert.equal(s.VERBS.length, 275);
-  assert.equal(s.ITEMS.inf.length, 275);
-  assert.equal(s.ITEMS.per.length, 1650);
-  assert.equal(s.ITEMS.perf.length, 275);
-  assert.equal(s.TOPIC_SUB.inf, "275 слов", "the topic card counts from the data");
+  assert.equal(s.VERBS.length, 670);
+  assert.equal(s.ITEMS.inf.length, 670);
+  assert.equal(s.ITEMS.per.length, 4020);
+  assert.equal(s.ITEMS.perf.length, 670);
+  assert.equal(s.TOPIC_SUB.inf, "670 слов", "the topic card counts from the data");
   for (const sec of ["inf", "prep", "noun", "adj", "comp", "wfrag"]) {
     const words = s.blocksOf(sec).flatMap((b) => b.words);
     assert.equal(words.length, s.pool(sec).length, sec + ": blocks cover every word once");
@@ -114,8 +118,10 @@ test("item counts", async () => {
         "111–120",
         "121–126",
       ].map((r) => "A2 · " + r),
+      // B1: 395 words, the tail of 5 is half a block and stays one
+      ...Array.from({ length: 40 }, (_, i) => "B1 · " + (i * 10 + 1) + "–" + Math.min(i * 10 + 10, 395)),
     ],
-    "A1 blocks first, then A2; a short tail joins the block before it",
+    "A1 blocks first, then A2, then B1; a short tail joins the block before it",
   );
   assert.equal(s.ITEMS.prep.length, 30);
   assert.equal(s.nBlocks("prep"), 3);

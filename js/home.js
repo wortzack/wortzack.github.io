@@ -293,11 +293,11 @@ export function renderHome(view) {
 // the whole list of the verbs as a page of its own (words.html, for search too): it belongs to the part of
 // speech, not to one of its topics
 export function allVerbs() {
-  const n = VERBS.filter((w) => w.level === "A1" || w.level === "A2").length;
+  const n = VERBS.length;
   return el(
     "a",
     { className: "lrow", href: "words.html#verbs" },
-    el("span", { textContent: "Все глаголы A1–A2 списком" }),
+    el("span", { textContent: "Все глаголы A1–B1 списком" }),
     el("span", { className: "mute", textContent: String(n) }),
   );
 }

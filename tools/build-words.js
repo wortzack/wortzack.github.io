@@ -32,10 +32,9 @@ const SOURCES = [
 function build() {
   const verbs = JSON.parse(read("data/verbs.json"));
   const by = (l) => verbs.filter((v) => v.level === l);
-  // B1 words (a few, not all of them from the lists) stay in the app only
-  const levels = ["A1", "A2"].map((l) => [l, by(l)]).filter(([, list]) => list.length);
+  const levels = ["A1", "A2", "B1"].map((l) => [l, by(l)]).filter(([, list]) => list.length);
   const n = (l) => by(l).length;
-  const shown = n("A1") + n("A2");
+  const shown = verbs.length;
   const perf = (v) => v.perfekt.aux + " " + (v.de.startsWith("sich ") ? "sich " : "") + v.perfekt.participle;
   const row = (v) =>
     `<tr><td lang="de" class="de">${esc(v.de)}${v.ipa ? `<span class="ipa">[${esc(v.ipa)}]</span>` : ""}</td><td class="ru">${esc(v.ru)}</td>` +
@@ -52,15 +51,19 @@ function build() {
     ],
     [
       "Сколько глаголов добавляется на уровне A2?",
-      `Список Goethe-Zertifikat A2 добавляет к A1 ещё ${ruNum(n("A2"), "глагол", "глагола", "глаголов")}. Всего на этой странице ${ruNum(shown, "глагол", "глагола", "глаголов")}.`,
+      `Список Goethe-Zertifikat A2 добавляет к A1 ещё ${ruNum(n("A2"), "глагол", "глагола", "глаголов")}.`,
+    ],
+    [
+      "Сколько глаголов добавляется на уровне B1?",
+      `Список Goethe-Zertifikat B1 добавляет к A1 и A2 ещё ${ruNum(n("B1"), "глагол", "глагола", "глаголов")}. Всего на этой странице ${ruNum(shown, "глагол", "глагола", "глаголов")}.`,
     ],
     [
       "Откуда взяты слова и уровни?",
       "Из официальных списков слов Goethe-Institut и telc: Start Deutsch 1 (A1), Goethe-Zertifikat A2 и B1, Deutsch-Test für Zuwanderer. Перевод, примеры и формы Perfekt составлены для Wortzack.",
     ],
   ];
-  const title = "Немецкие слова A1–A2 с переводом: глаголы по спискам Goethe и telc — Wortzack";
-  const desc = `Все ${ruNum(shown, "немецкий глагол", "немецких глагола", "немецких глаголов")} уровней A1–A2 из официальных списков Goethe и telc: перевод на русский, Perfekt и пример. С тренажёром для запоминания.`;
+  const title = "Немецкие слова A1–B1 с переводом: глаголы по спискам Goethe и telc — Wortzack";
+  const desc = `Все ${ruNum(shown, "немецкий глагол", "немецких глагола", "немецких глаголов")} уровней A1–B1 из официальных списков Goethe и telc: перевод на русский, Perfekt и пример. С тренажёром для запоминания.`;
   const ld = [
     {
       "@context": "https://schema.org",
@@ -143,8 +146,8 @@ td.ex{font-size:13px;color:#5d6580}
 <body>
 <header><nav><a class="home" href="./">Wortzack</a><a class="go" href="./">Учить слова →</a></nav></header>
 <main>
-<h1>Немецкие слова A1–A2 с переводом</h1>
-<p class="lead">Слова из официальных списков Goethe и telc для уровней A1 и A2: перевод на русский, формы и примеры. Списки сверены с PDF экзаменов. Сейчас здесь глаголы; существительные и другие части речи появятся, когда будут готовы в приложении.</p>
+<h1>Немецкие слова A1–B1 с переводом</h1>
+<p class="lead">Слова из официальных списков Goethe и telc для уровней A1, A2 и B1: перевод на русский, формы и примеры. Списки сверены с PDF экзаменов. Сейчас здесь глаголы; существительные и другие части речи появятся, когда будут готовы в приложении.</p>
 <ul class="toc">
 ${levels.map(([l, list]) => `<li><a href="#verbs-${l.toLowerCase()}">Глаголы ${l} · ${list.length}</a></li>`).join("\n")}
 <li><a href="#faq">Частые вопросы</a></li>

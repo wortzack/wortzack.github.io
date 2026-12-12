@@ -100,7 +100,7 @@ test("statistics: the level once as a heading, a block's numbers on its row", as
     .nodes()
     .filter((e) => e.className === "blv")
     .map((e) => e._t);
-  assert.deepEqual(levels, ["A1", "A2"]);
+  assert.deepEqual(levels, ["A1", "A2", "B1"]);
   const rows = app
     .nodes()
     .filter((e) => e.className === "bl")
@@ -367,14 +367,17 @@ test("the level and the star sit in the corner of the word card", async () => {
   assert.ok(app.byClass("qrow wcard")[0].kids.includes(corner), "the corner is inside the card");
 });
 
-test("B1 comes under a lock in every open topic", async () => {
+test("B1 is the last level of every open topic: its blocks, or a lock while it has no B1 words", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
   for (const sec of Object.keys(s.SECS).filter((k) => !s.LOCKED[k])) {
     s.go(sec);
     assert.equal(app.byClass("blv").at(-1).textContent, "B1", sec + ": B1 is the last level");
-    assert.equal(app.byClass("lockb").length, 1, sec + ": one closed tile");
+    const hasB1 = s.blocksOf(sec).some((b) => b.level === "B1");
+    assert.equal(app.byClass("lockb").length, hasB1 ? 0 : 1, sec + ": a closed tile only without B1 words");
   }
+  // the verbs have their B1 words now
+  assert.ok(s.blocksOf("inf").some((b) => b.level === "B1"));
 });
 
 test("visits: each screen has its own path", async () => {
@@ -573,7 +576,7 @@ test("home: the part of speech shows how many words are learned, and the share i
     s.round = null;
   }
   s.go("home");
-  assert.ok(app.text().includes("выучено 1 (0,4%)"), "tenths of a percent, a comma");
+  assert.ok(app.text().includes("выучено 1 (0,1%)"), "tenths of a percent, a comma");
   assert.equal(s.pct(0), "0%");
   assert.equal(s.pct(0.5), "50%");
   assert.equal(s.pct(35 / 275), "12,7%");

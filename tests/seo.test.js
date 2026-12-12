@@ -16,7 +16,7 @@ const URL = "https://wortzack.github.io/";
 
 test("title, description and canonical address", () => {
   const title = html.match(/<title>([^<]*)<\/title>/)[1];
-  assert.ok(title.length <= 65 && /A1–A2/.test(title), title);
+  assert.ok(title.length <= 65 && /A1–B1/.test(title), title);
   const d = meta("name", "description");
   assert.ok(d && d.length >= 70 && d.length <= 170, "description of a search snippet's length: " + d);
   assert.match(html, new RegExp(`<link rel="canonical" href="${URL}"`));
@@ -60,16 +60,15 @@ test("words.html is built from the data as it is now", () => {
   assert.equal(read("words.html"), build(), "run: node tools/build-words.js");
 });
 
-test("words.html: every A1 and A2 verb, and its questions as structured data", () => {
+test("words.html: every verb by level, and its questions as structured data", () => {
   const page = read("words.html");
   const verbs = JSON.parse(read("data/verbs.json"));
-  const shown = verbs.filter((v) => v.level === "A1" || v.level === "A2");
   const rows = [
     ...page.matchAll(/<td lang="de" class="de">([^<]+)(?:<span class="ipa">[^<]*<\/span>)?<\/td>/g),
   ].map((m) => m[1]);
   assert.deepEqual(
     rows,
-    [...shown.filter((v) => v.level === "A1"), ...shown.filter((v) => v.level === "A2")].map((v) => v.de),
+    ["A1", "A2", "B1"].flatMap((l) => verbs.filter((v) => v.level === l).map((v) => v.de)),
   );
   const ld = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(ld[0]["@type"], "FAQPage");

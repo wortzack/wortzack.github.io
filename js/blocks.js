@@ -14,21 +14,22 @@ export const pool = (sec) =>
     : sec === "noun" || sec === "plur"
       ? ITEMS.noun
       : VERBS;
-// blocks go by level: the A1 words first, then A2 (B1 words join A2 for now: B1 shows as a closed tile); ROUND words a block,
+// blocks go by level: the A1 words first, then A2, then B1; ROUND words a block,
 // a tail of fewer than half a block joins the block before it, and so does a level that small
 // block rounds name their block by number, with the version of the numbering in lv:
 // none — saved before the split by level, no longer counted;
 // 2 — before words were added to an earlier level (which moves the numbers): found by their words;
-// 3 — now.
-export const BLOCK_V = 3;
-const LEVELS = ["A1", "A2"];
+// 3 — before B1 became a level of its own (its words were in the last blocks of A2): found by their words too;
+// 4 — now.
+export const BLOCK_V = 4;
+const LEVELS = ["A1", "A2", "B1"];
 const blockCache = {};
 export function blocksOf(sec) {
   const l = pool(sec);
   if (blockCache[sec] && blockCache[sec].len === l.length) return blockCache[sec].list;
   const out = [];
   for (const lv of LEVELS) {
-    const words = l.filter((v) => (v.level === "A1" ? "A1" : "A2") === lv);
+    const words = l.filter((v) => v.level === lv);
     if (!words.length) continue;
     const last = out[out.length - 1];
     if (words.length < ROUND / 2 && last) {
@@ -59,7 +60,7 @@ function roundBlock(r) {
   if (r.lv === BLOCK_V) return r.block;
   // without a list (early records): the words answered; a finished pass has answered them all
   const keys = Array.isArray(r.list) ? r.list : Array.isArray(r.answers) ? r.answers.map((a) => a.n) : null;
-  if (r.lv !== 2 || !keys) return -1;
+  if ((r.lv !== 2 && r.lv !== 3) || !keys) return -1;
   const sec = r.section,
     list = blocksOf(sec);
   let m = blockByWords[sec];

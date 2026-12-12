@@ -1,10 +1,10 @@
 # Wortzack
 
-Тренажёр немецких слов A1–A2 для русскоговорящих, которые готовятся к экзаменам Goethe, telc и ÖSD (A1 для визы, A2, B1 для гражданства).
+Тренажёр немецких слов A1–B1 для русскоговорящих, которые готовятся к экзаменам Goethe, telc и ÖSD (A1 для визы, A2, B1 для гражданства).
 
 **Сайт: https://wortzack.github.io/**
 
-Сейчас открыты 275 глаголов: перевод, транскрипция (IPA), озвучка слова и примера (обычная и медленная), форма Perfekt. Существительные, прилагательные, предлоги и вопросительные слова уже лежат в данных, но в приложении пока закрыты (`LOCKED` в `js/config.js`).
+Сейчас открыты 670 глаголов: перевод, транскрипция (IPA), озвучка слова и примера (обычная и медленная), форма Perfekt. Существительные, прилагательные, предлоги и вопросительные слова уже лежат в данных, но в приложении пока закрыты (`LOCKED` в `js/config.js`).
 
 Слова и уровни сверены с официальными списками: [Start Deutsch 1 (A1)](https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf), [Goethe A2](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf), [Goethe B1](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf), [telc DTZ](https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf).
 

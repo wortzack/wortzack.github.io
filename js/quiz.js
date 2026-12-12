@@ -417,7 +417,8 @@ function blockGrid(sec, b) {
       grid.append(el("div", { className: "blv", textContent: lv }));
     grid.append(blockTile(sec, i, b));
   }
-  // B1 is coming: a closed tile under its own heading, in every topic
+  // B1 is coming where a topic has no B1 words yet: a closed tile under its own heading
+  if (blocksOf(sec).some((x) => x.level === "B1")) return grid;
   const b1 = el(
     "button",
     { type: "button", className: "lockb", disabled: true, title: "B1 — в разработке" },

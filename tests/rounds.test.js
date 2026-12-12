@@ -256,3 +256,26 @@ test("words added to A1 move the A2 block numbers; an earlier pass stays with it
   assert.equal(s.rounds[s.round.id].lv, s.BLOCK_V);
   assert.equal(s.rounds[s.round.id].block, b1);
 });
+
+test("B1 became a level of its own: a pass saved with the numbering before it stays with its words", async () => {
+  const { scope: s } = await loadApp();
+  const list = s.blocksOf("inf");
+  const b = list.findIndex((x) => x.level === "B1");
+  assert.ok(b > 0, "the verbs have B1 blocks");
+  const words = list[b].words.map((v) => v.n);
+  s.rounds.r_v3 = {
+    section: "inf",
+    mode: "choice",
+    block: b - 1,
+    kind: "block",
+    lv: 3,
+    size: words.length,
+    list: words,
+    at: 1,
+    answers: words.map((n) => ({ n, ok: true, m: "choice", t: 1 })),
+  };
+  assert.equal(s.roundBlock(s.rounds.r_v3), b);
+  assert.equal(s.passes("inf", b, "choice"), 1);
+  assert.equal(s.passes("inf", b - 1, "choice"), 0);
+  assert.equal(s.BLOCK_V, 4);
+});
