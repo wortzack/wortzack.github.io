@@ -39,19 +39,19 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   assert.ok(app.ids["tab-learn"].onclick && app.ids["tab-set"].onclick, "logo and settings in the app bar");
   assert.notEqual(app.ids["tab-stats"].disabled, true, "statistics is open");
 
+  // verbs open straight on the blocks of the infinitive; the topics are tabs over them
   app.button("Глаголы").click();
-  assert.equal(s.tab, "pos:verb");
-  assert.ok(has("Инфинитив") && has("Лица") && has("в разработке"));
-  assert.ok(has("Модальные глаголы"), "modal verbs: a planned topic");
+  assert.equal(s.tab, "inf");
+  assert.equal(app.button("Инфинитив").className, "ttab on", "the open topic, chosen");
+  assert.ok(has("Лица") && has("Модальные глаголы"), "the planned topics are named");
   assert.equal(app.button("Модальные глаголы"), undefined, "locked");
   assert.equal(app.button("Лица"), undefined, "locked topic is not a button");
-
-  app.button("Инфинитив").click();
-  assert.equal(s.tab, "inf");
   assert.ok(
-    app.buttons().some((b) => b.title === "Назад: Глаголы"),
-    "back to the verbs",
+    app.buttons().some((b) => b.title === "Назад: Учить"),
+    "back to home",
   );
+  s.go("pos:verb");
+  assert.equal(s.tab, "inf", "the old address of the verbs leads to their blocks");
 
   app.button("Прогон 1").click();
   assert.ok(s.round);
@@ -233,11 +233,13 @@ test("nouns: two topics; the article is required, the plural may be typed withou
   const s = app.scope;
   const has = (t) => app.text().includes(t);
   app.button("Существительные").click();
-  assert.equal(s.tab, "pos:noun");
+  assert.equal(s.tab, "noun", "straight to the first topic");
   assert.ok(has("С артиклем") && has("Множественное число"));
+  app.button("Множественное число").click();
+  assert.equal(s.tab, "plur", "the tabs switch the topic");
   app.button("С артиклем").click();
   assert.equal(s.tab, "noun");
-  assert.ok(app.buttons().some((b) => b.title === "Назад: Существительные"));
+  assert.ok(app.buttons().some((b) => b.title === "Назад: Учить"));
 
   const tisch = s.ITEMS.noun.find((x) => x.word === "Tisch");
   s.start("noun", [tisch, tisch], "type", null, "err");
@@ -268,7 +270,7 @@ test("adjectives: words and comparison; favourites shared by both topics", async
   const has = (t) => app.text().includes(t);
 
   app.button("Прилагательные").click();
-  assert.equal(s.tab, "pos:adj");
+  assert.equal(s.tab, "adj");
   assert.ok(has("Слова") && has("Сравнение"));
   app.button("Сравнение").click();
   assert.equal(s.tab, "comp");
@@ -315,9 +317,9 @@ test("question words: open from Местоимения; synonyms and other forms
 
   assert.ok(has("20 слов"), "the home card counts the open topic");
   app.button("Местоимения").click();
-  app.button("Вопросительные слова").click();
-  assert.equal(s.tab, "wfrag");
-  assert.ok(app.buttons().some((b) => b.title === "Назад: Местоимения"));
+  assert.equal(s.tab, "wfrag", "straight to the open topic");
+  assert.equal(app.button("Вопросительные слова").className, "ttab on");
+  assert.ok(app.buttons().some((b) => b.title === "Назад: Учить"));
 
   const q = (de) => s.ITEMS.wfrag.find((x) => x.de === de);
   s.start("wfrag", [q("warum"), q("welcher"), q("wie viel")], "type", null, "err");

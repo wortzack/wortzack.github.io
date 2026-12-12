@@ -2,7 +2,7 @@
 
 import { renderConsent, trackScreen } from "./analytics.js";
 import { cloudWanted, startCloud } from "./cloud.js";
-import { lockIcon, renderHome, renderTopics } from "./home.js";
+import { lockIcon, posTarget, renderHome, renderTopics } from "./home.js";
 import { startOnline } from "./online.js";
 import { renderQuiz } from "./quiz.js";
 import { renderSettings } from "./settings.js";
@@ -74,6 +74,7 @@ function dockActions(view) {
   if (card?.classList) card.classList.add("q");
 }
 export function go(t) {
+  t = posTarget(t);
   // one over the other, both lead back to where you came from, not to each other
   if (t === "set" && tab !== "set") setBackFromSet(tab === "stats" ? backFromStats : tab);
   if (t === "stats" && tab !== "stats") setBackFromStats(tab === "set" ? backFromSet : tab);

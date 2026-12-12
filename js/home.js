@@ -228,11 +228,10 @@ function posRow(p) {
     st = loaded ? stats(k) : {},
     learned = Object.values(st).filter((x) => state(x) === "good").length,
     all = ITEMS[k].length;
-  // one topic: straight to its blocks
-  const to = p.topics.length > 1 ? "pos:" + p.id : k;
+  // straight to the blocks of its first open topic; the other topics are tabs there
   return el(
     "button",
-    { type: "button", className: "row2 pos", onclick: () => go(to) },
+    { type: "button", className: "row2 pos", onclick: () => go(k) },
     el("div", { className: "ico", textContent: p.pic }),
     el(
       "div",
@@ -293,18 +292,41 @@ export function renderHome(view) {
 }
 // the whole list of the verbs as a page of its own (words.html, for search too): it belongs to the part of
 // speech, not to one of its topics
-function allVerbs() {
+export function allVerbs() {
   const n = VERBS.filter((w) => w.level === "A1" || w.level === "A2").length;
   return el(
-    "div",
-    { className: "card lst" },
-    el(
-      "a",
-      { className: "lrow", href: "words.html#verbs" },
-      el("span", { textContent: "Все глаголы A1–A2 списком" }),
-      el("span", { className: "mute", textContent: String(n) }),
-    ),
+    "a",
+    { className: "lrow", href: "words.html#verbs" },
+    el("span", { textContent: "Все глаголы A1–A2 списком" }),
+    el("span", { className: "mute", textContent: String(n) }),
   );
+}
+// the topics of a part of speech as a row of tabs over its blocks: the open ones switch, the others are locked
+export function topicTabs(p, sec) {
+  const row = el(
+    "div",
+    { className: "ttabs" },
+    ...p.topics.map((k) => {
+      if (LOCKED[k])
+        return el("span", { className: "ttab off", title: SECS[k] + " — в разработке" }, lockIcon(), SECS[k]);
+      const b = el(
+        "button",
+        { type: "button", className: k === sec ? "ttab on" : "ttab", onclick: () => go(k) },
+        SECS[k],
+      );
+      b.setAttribute("aria-pressed", k === sec ? "true" : "false");
+      return b;
+    }),
+  );
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", "Темы");
+  return row;
+}
+// a part of speech with an open topic opens on its blocks; one still in the works shows its topics, locked
+export function posTarget(t) {
+  if (!String(t).startsWith("pos:")) return t;
+  const p = POS.find((x) => "pos:" + x.id === t);
+  return p?.topics.find((k) => !LOCKED[k]) ?? t;
 }
 export function renderTopics(view, id) {
   const p = POS.find((x) => x.id === id) || POS[0];
@@ -348,5 +370,4 @@ export function renderTopics(view, id) {
       ),
     );
   }
-  if (p.id === "verb") view.append(allVerbs());
 }

@@ -23,7 +23,7 @@ import {
   total,
 } from "./blocks.js";
 import { CORE, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS } from "./config.js";
-import { TOPIC_SUB, lockIcon, pageTop, posOf, ruNum } from "./home.js";
+import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, ruNum, topicTabs } from "./home.js";
 import { render } from "./main.js";
 import { options } from "./options.js";
 import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, subText, updFavCard } from "./prefs.js";
@@ -570,6 +570,7 @@ function moreCard(sec, b) {
   more.append(...otherRounds(sec));
   if (bad.length) more.append(badRow(sec, bad));
   more.append(wordsDetails(sec, b));
+  if (posOf(sec).id === "verb") more.append(allVerbs());
   return more;
 }
 
@@ -633,9 +634,8 @@ function renderBlocks(view, sec) {
   const [favCard, fillFav] = favSection(sec);
   const pp = posOf(sec);
   view.append(
-    pp.topics.length > 1
-      ? pageTop(SECS[sec], pp.name, "pos:" + pp.id, pp.name)
-      : pageTop(pp.name, TOPIC_SUB[sec], "home", "Учить"),
+    pageTop(pp.name, TOPIC_SUB[sec], "home", "Учить"),
+    ...(pp.topics.length > 1 ? [topicTabs(pp, sec)] : []),
     grid,
     el(
       "div",

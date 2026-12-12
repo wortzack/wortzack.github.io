@@ -2361,3 +2361,43 @@ body.inround .card.q {
 .soonc button.chip:hover {
   color: var(--ink);
 }
+
+/* the topics of a part of speech: a row of tabs over its blocks, scrolls sideways on a narrow screen */
+.ttabs {
+  display: flex;
+  gap: var(--s-2);
+  margin: 0 calc(-1 * var(--s-3)) var(--s-3);
+  padding: 2px var(--s-3);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ttabs::-webkit-scrollbar {
+  display: none;
+}
+.ttab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--off-bg);
+  color: var(--ink);
+  font: 500 15px / 1 var(--font);
+  white-space: nowrap;
+}
+.ttab.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.ttab.off {
+  color: var(--mute);
+  padding: 0 var(--s-3);
+}
+.ttab .lk {
+  width: 13px;
+  height: 13px;
+}

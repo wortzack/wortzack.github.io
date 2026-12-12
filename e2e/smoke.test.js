@@ -87,10 +87,9 @@ async function shot(page, name, step) {
   }
 }
 
-/** home → Глаголы → the first topic: its blocks, three modes */
+/** home → Глаголы: the blocks of its first topic, three modes */
 async function toBlocks(page) {
   await page.locator(".row2.pos").first().click();
-  await page.locator("button.row2").first().click();
   await page.locator(".stage").first().waitFor();
 }
 /** the card mode of the first block, answered "Знал" to the end */

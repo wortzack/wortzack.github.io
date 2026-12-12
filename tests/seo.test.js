@@ -90,10 +90,10 @@ test("the app links the word list from the static text and from the page of the 
   const { loadApp } = require("./helpers/app.js");
   const app = await loadApp();
   const link = () => app.nodes().some((e) => e.tag === "a" && e.href === "words.html#verbs");
-  app.scope.go("pos:verb");
-  assert.ok(link(), "on the page of the verbs");
   app.scope.go("inf");
-  assert.ok(!link(), "not on the page of one topic");
+  assert.ok(link(), "on the page of the verbs");
+  app.scope.go("noun");
+  assert.ok(!link(), "not on the page of another part of speech");
 });
 
 test("the site is at the root of its domain: robots.txt names the sitemap, favicon.ico is there", () => {
