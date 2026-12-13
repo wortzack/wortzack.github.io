@@ -232,7 +232,7 @@ function sourcesCard() {
         { href: "https://creativecommons.org/licenses/by-sa/4.0/deed.ru", target: "_blank", rel: "noopener" },
         "CC BY-SA 4.0",
       ),
-      ". Озвучка — синтез голоса Thorsten (проект Piper, CC0). ",
+      ". Озвучка — синтез голосов Thorsten и Kerstin (проект Piper, CC0). ",
       el("a", { href: "licenses.html" }, "Все источники и лицензии"),
       ".",
     ),

@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Makes audio for every verb in data/verbs.json with the Piper voice Thorsten (CC0):
+"""Makes audio for every verb in data/verbs.json with a Piper voice: Thorsten or Kerstin (both CC0).
+Thorsten (the main voice):
   audio/<word>.mp3 and audio/slow/<word>.mp3          the word, normal and slow
   audio/ex/<word>.mp3 and audio/ex/slow/<word>.mp3    its example sentence, normal and slow
+Any other voice gets the same four folders under audio/<voice>/, e.g. audio/kerstin/slow/<word>.mp3.
+The voice is the second part of the model's file name (de_DE-kerstin-medium.onnx: kerstin).
 
 Set up once (any folder outside the repo):
   python3 -m venv pv && ./pv/bin/pip install piper-tts
   curl -L -O https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx
   curl -L -O https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json
+  curl -L -O https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx
+  curl -L -O https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx.json
 Run from the repo root (needs ffmpeg):
   ./pv/bin/python tools/make-audio.py path/to/de_DE-thorsten-medium.onnx [--only-new]
+  ./pv/bin/python tools/make-audio.py path/to/de_DE-kerstin-medium.onnx [--only-new]
 
 The file name comes from the word: lower case, ä ö ü ß as ae oe ue ss, anything else as _ (see audioName in js/audio.js).
 """
@@ -18,14 +24,16 @@ from piper import PiperVoice
 from piper.config import SynthesisConfig
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "audio")
-# (folder, how much longer each sound lasts, where the text comes from)
-SPEEDS = [
-    (OUT, 1.0, lambda v: v["de"]),
-    (os.path.join(OUT, "slow"), 1.7, lambda v: v["de"]),
-    (os.path.join(OUT, "ex"), 1.0, lambda v: v["example"]["de"]),
-    (os.path.join(OUT, "ex", "slow"), 1.7, lambda v: v["example"]["de"]),
-]
+
+
+def speeds(out):
+    """(folder, how much longer each sound lasts, where the text comes from)"""
+    return [
+        (out, 1.0, lambda v: v["de"]),
+        (os.path.join(out, "slow"), 1.7, lambda v: v["de"]),
+        (os.path.join(out, "ex"), 1.0, lambda v: v["example"]["de"]),
+        (os.path.join(out, "ex", "slow"), 1.7, lambda v: v["example"]["de"]),
+    ]
 
 
 def slug(de):
@@ -38,6 +46,9 @@ def slug(de):
 def main():
     model = sys.argv[1]
     only_new = "--only-new" in sys.argv
+    name = os.path.basename(model).split("-")[1]
+    out = os.path.join(ROOT, "audio") if name == "thorsten" else os.path.join(ROOT, "audio", name)
+    SPEEDS = speeds(out)
     for folder, _, _ in SPEEDS:
         os.makedirs(folder, exist_ok=True)
     with open(os.path.join(ROOT, "data", "verbs.json"), encoding="utf-8") as f:
