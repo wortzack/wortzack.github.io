@@ -20,14 +20,15 @@ async function startBlock(nav) {
   return { s, audio: fetched.filter((u) => u.startsWith("audio/")) };
 }
 
-test("a round that starts fetches the four recordings of each of its words", async () => {
+test("a round that starts fetches the four recordings of each of its words, in both voices", async () => {
   const { s, audio } = await startBlock({ serviceWorker: { controller: {} }, onLine: true });
   const words = s.round.list.map((v) => s.audioName(v.de));
   assert.equal(words.length, 10);
-  assert.equal(audio.length, 40);
+  assert.equal(audio.length, 80);
   for (const w of words)
-    for (const dir of ["", "slow/", "ex/", "ex/slow/"])
-      assert.ok(audio.includes(`audio/${dir}${w}.mp3`), `${dir}${w}`);
+    for (const voice of ["", "kerstin/"])
+      for (const dir of ["", "slow/", "ex/", "ex/slow/"])
+        assert.ok(audio.includes(`audio/${voice}${dir}${w}.mp3`), `${voice}${dir}${w}`);
 });
 
 test("nothing is fetched without a worker to keep it, offline or with data saving on", async () => {

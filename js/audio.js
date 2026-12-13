@@ -21,12 +21,18 @@ const canSpeak = () =>
 const audioCache = new Map();
 /** @type {HTMLAudioElement | null} */
 let playing = null;
-// audio/<word>.mp3, audio/slow/…; the example sentence of the word: audio/ex/<word>.mp3, audio/ex/slow/…
-const audioUrl = (de, slow, ex) =>
-  "audio/" + (ex ? "ex/" : "") + (slow ? "slow/" : "") + audioName(de) + ".mp3";
+// The voices, in the order the speaker goes through them: Thorsten in audio/, Kerstin in audio/kerstin/
+const VOICES = [
+  { dir: "", name: "Торстен" },
+  { dir: "kerstin/", name: "Керстин" },
+];
+// audio/<word>.mp3, audio/slow/…; the example sentence of the word: audio/ex/<word>.mp3, audio/ex/slow/…;
+// the other voices the same under their folder: audio/kerstin/slow/<word>.mp3
+const audioUrl = (de, slow, ex, voice = 0) =>
+  "audio/" + VOICES[voice].dir + (ex ? "ex/" : "") + (slow ? "slow/" : "") + audioName(de) + ".mp3";
 const warmed = new Set();
 // The recordings of a round's words are fetched when it starts: the service worker keeps them,
-// so the round can be heard without a network too (about 30 KB a word, in four files).
+// so the round can be heard without a network too (about 70 KB a word, in four files a voice).
 // Not on a metered connection, and not without the worker: nothing would keep them.
 export function warmAudio(items) {
   const nav = window.navigator;
@@ -34,20 +40,21 @@ export function warmAudio(items) {
   if (nav.onLine === false || nav.connection?.saveData) return;
   for (const v of items)
     if (v.sec === "inf")
-      for (const [slow, ex] of [
-        [false, false],
-        [false, true],
-        [true, false],
-        [true, true],
-      ]) {
-        const url = audioUrl(v.de, slow, ex);
-        if (warmed.has(url)) continue;
-        warmed.add(url);
-        fetch(url).catch(() => warmed.delete(url));
-      }
+      for (let voice = 0; voice < VOICES.length; voice++)
+        for (const [slow, ex] of [
+          [false, false],
+          [false, true],
+          [true, false],
+          [true, true],
+        ]) {
+          const url = audioUrl(v.de, slow, ex, voice);
+          if (warmed.has(url)) continue;
+          warmed.add(url);
+          fetch(url).catch(() => warmed.delete(url));
+        }
 }
-async function playWord(de, slow, ex) {
-  const url = audioUrl(de, slow, ex);
+async function playWord(de, slow, ex, voice) {
+  const url = audioUrl(de, slow, ex, voice);
   let src = audioCache.get(url);
   if (!src) {
     // fetched as a whole (not as a media stream): the service worker answers it offline too
@@ -72,21 +79,30 @@ function speakSynth(text, slow) {
     synth.speak(u);
   } catch {}
 }
-// `de` names the word; `text` is what the device's voice reads when there is no recording
-function speak(de, slow, ex, text) {
-  playWord(de, slow, ex).catch(() => speakSynth(text || de, slow));
+// `de` names the word; `text` is what the device's voice reads when there is no recording.
+// Another voice than Thorsten falls back to his recording first.
+function speak(de, slow, ex, text, voice = 0) {
+  playWord(de, slow, ex, voice)
+    .catch((e) => {
+      if (!voice) throw e;
+      return playWord(de, slow, ex, 0);
+    })
+    .catch(() => speakSynth(text || de, slow));
 }
-// one button for both speeds: a tap plays at the speed its icon shows, then the icon turns to the other one
+// one button for both speeds and every voice: Thorsten, Thorsten slow, Kerstin, Kerstin slow, and round again.
+// A tap plays what its icon shows (🔊 normal, 🐢 slow), then the icon turns to the next one
 function speedBtn(className, label, play, text) {
-  let slow = false;
+  let step = 0;
   const b = el("button", { type: "button", className });
   const paint = () => {
+    const slow = step % 2 === 1,
+      voice = VOICES[step >> 1];
     b.textContent = (slow ? "🐢" : "🔊") + (text ? " " + text : "");
-    b.setAttribute("aria-label", slow ? label + " медленно" : label);
+    b.setAttribute("aria-label", label + (slow ? " медленно" : "") + ", голос " + voice.name);
   };
   b.onclick = () => {
-    play(slow);
-    slow = !slow;
+    play(step % 2 === 1, step >> 1);
+    step = (step + 1) % (VOICES.length * 2);
     paint();
   };
   paint();
@@ -99,15 +115,15 @@ export const sayWord = (v) => {
 // the speaker in the corner of the word card: a tap plays the German word (verbs only: they have the recordings)
 export const cardSpeak = (v) =>
   canSpeak() && v.sec === "inf"
-    ? speedBtn("cspeak", "Произнести: " + v.de, (slow) => speak(v.de, slow, false))
+    ? speedBtn("cspeak", "Произнести: " + v.de, (slow, voice) => speak(v.de, slow, false, undefined, voice))
     : null;
 // the word read aloud in the list of a block (verbs only: they have the recordings)
 export const wordSpeak = (sec, v) =>
   canSpeak() && sec === "inf"
-    ? speedBtn("wspeak", "Произнести: " + v.de, (slow) => speak(v.de, slow, false))
+    ? speedBtn("wspeak", "Произнести: " + v.de, (slow, voice) => speak(v.de, slow, false, undefined, voice))
     : null;
 // the example sentence read aloud (verbs only: they have the recordings)
 export const exSpeak = (v) =>
   canSpeak() && v.sec === "inf"
-    ? speedBtn("exspeak", "Произнести пример", (slow) => speak(v.de, slow, true, v.sde))
+    ? speedBtn("exspeak", "Произнести пример", (slow, voice) => speak(v.de, slow, true, v.sde, voice))
     : null;
