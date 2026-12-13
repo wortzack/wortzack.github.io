@@ -14626,5 +14626,4375 @@
         "ru": "Мои родители развелись пять лет назад."
       }
     }
+  },
+  {
+    "de": "bezeichnen",
+    "level": "B2",
+    "ru": "называть, обозначать",
+    "en": "to call, to designate",
+    "ipa": "bəˈt͡saɪ̯çnən",
+    "pic": "🏷️",
+    "example": {
+      "de": "Man bezeichnet ihn als Experten.",
+      "ru": "Его называют экспертом."
+    },
+    "present": ["bezeichne", "bezeichnest", "bezeichnet", "bezeichnen", "bezeichnet", "bezeichnen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bezeichnet",
+      "example": {
+        "de": "Sie hat das Projekt als Erfolg bezeichnet.",
+        "ru": "Она назвала проект успехом."
+      }
+    }
+  },
+  {
+    "de": "erscheinen",
+    "level": "B2",
+    "ru": "появляться; выходить (о книге)",
+    "en": "to appear; to be published",
+    "ipa": "ɛɐ̯ˈʃaɪ̯nən",
+    "pic": "📰",
+    "example": {
+      "de": "Die Zeitschrift erscheint jeden Monat.",
+      "ru": "Журнал выходит каждый месяц."
+    },
+    "present": ["erscheine", "erscheinst", "erscheint", "erscheinen", "erscheint", "erscheinen"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "erschienen",
+      "reason": "event",
+      "example": {
+        "de": "Sein neues Buch ist im Mai erschienen.",
+        "ru": "Его новая книга вышла в мае."
+      }
+    }
+  },
+  {
+    "de": "bilden",
+    "level": "B2",
+    "ru": "образовывать, составлять",
+    "en": "to form",
+    "ipa": "ˈbɪldn̩",
+    "pic": "🧩",
+    "example": {
+      "de": "Die Schüler bilden kleine Gruppen.",
+      "ru": "Ученики образуют небольшие группы."
+    },
+    "present": ["bilde", "bildest", "bildet", "bilden", "bildet", "bilden"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gebildet",
+      "example": {
+        "de": "Vor dem Haus hat sich eine lange Schlange gebildet.",
+        "ru": "Перед домом образовалась длинная очередь."
+      }
+    }
+  },
+  {
+    "de": "erfolgen",
+    "level": "B2",
+    "ru": "происходить, осуществляться",
+    "en": "to take place, to be carried out",
+    "ipa": "ɛɐ̯ˈfɔlɡn̩",
+    "pic": "✅",
+    "example": {
+      "de": "Die Zahlung erfolgt per Überweisung.",
+      "ru": "Оплата производится переводом."
+    },
+    "present": ["erfolge", "erfolgst", "erfolgt", "erfolgen", "erfolgt", "erfolgen"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "erfolgt",
+      "reason": "event",
+      "example": {
+        "de": "Die Lieferung ist pünktlich erfolgt.",
+        "ru": "Доставка произошла вовремя."
+      }
+    }
+  },
+  {
+    "de": "gebären",
+    "level": "B2",
+    "ru": "рожать",
+    "en": "to give birth",
+    "ipa": "ɡəˈbɛːʁən",
+    "pic": "👶",
+    "example": {
+      "de": "Viele Frauen gebären heute später als früher.",
+      "ru": "Многие женщины сегодня рожают позже, чем раньше."
+    },
+    "present": ["gebäre", "gebärst", "gebärt", "gebären", "gebärt", "gebären"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geboren",
+      "example": {
+        "de": "Sie hat im März eine Tochter geboren.",
+        "ru": "В марте она родила дочь."
+      }
+    }
+  },
+  {
+    "de": "betragen",
+    "level": "B2",
+    "ru": "составлять (о сумме)",
+    "en": "to amount to",
+    "ipa": "bəˈtʁaːɡn̩",
+    "pic": "💶",
+    "example": {
+      "de": "Die Miete beträgt 800 Euro.",
+      "ru": "Аренда составляет 800 евро."
+    },
+    "present": ["betrage", "beträgst", "beträgt", "betragen", "betragt", "betragen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "betragen",
+      "example": {
+        "de": "Der Unterschied hat nur zwei Prozent betragen.",
+        "ru": "Разница составила всего два процента."
+      }
+    }
+  },
+  {
+    "de": "erzielen",
+    "level": "B2",
+    "ru": "достигать (результата)",
+    "en": "to achieve, to score",
+    "ipa": "ɛɐ̯ˈt͡siːlən",
+    "pic": "🎯",
+    "example": {
+      "de": "Die Firma erzielt hohe Gewinne.",
+      "ru": "Фирма получает высокую прибыль."
+    },
+    "present": ["erziele", "erzielst", "erzielt", "erzielen", "erzielt", "erzielen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erzielt",
+      "example": {
+        "de": "Wir haben einen guten Kompromiss erzielt.",
+        "ru": "Мы достигли хорошего компромисса."
+      }
+    }
+  },
+  {
+    "de": "betreffen",
+    "level": "B2",
+    "ru": "касаться",
+    "en": "to concern, to affect",
+    "ipa": "bəˈtʁɛfn̩",
+    "pic": "👉",
+    "example": {
+      "de": "Die neue Regel betrifft alle Mitarbeiter.",
+      "ru": "Новое правило касается всех сотрудников."
+    },
+    "present": ["betreffe", "betriffst", "betrifft", "betreffen", "betrefft", "betreffen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "betroffen",
+      "example": {
+        "de": "Der Streik hat viele Reisende betroffen.",
+        "ru": "Забастовка затронула многих пассажиров."
+      }
+    }
+  },
+  {
+    "de": "bestimmen",
+    "level": "B2",
+    "ru": "определять; решать",
+    "en": "to determine, to decide",
+    "ipa": "bəˈʃtɪmən",
+    "pic": "🧭",
+    "example": {
+      "de": "Das Wetter bestimmt unsere Pläne.",
+      "ru": "Погода определяет наши планы."
+    },
+    "present": ["bestimme", "bestimmst", "bestimmt", "bestimmen", "bestimmt", "bestimmen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bestimmt",
+      "example": {
+        "de": "Wer hat das bestimmt?",
+        "ru": "Кто это решил?"
+      }
+    }
+  },
+  {
+    "de": "ergeben",
+    "level": "B2",
+    "ru": "давать в результате",
+    "en": "to result in, to yield",
+    "ipa": "ɛɐ̯ˈɡeːbn̩",
+    "pic": "🧮",
+    "example": {
+      "de": "Drei mal drei ergibt neun.",
+      "ru": "Трижды три — девять."
+    },
+    "present": ["ergebe", "ergibst", "ergibt", "ergeben", "ergebt", "ergeben"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ergeben",
+      "example": {
+        "de": "Die Umfrage hat ein klares Bild ergeben.",
+        "ru": "Опрос дал ясную картину."
+      }
+    }
+  },
+  {
+    "de": "entsprechen",
+    "level": "B2",
+    "ru": "соответствовать",
+    "en": "to correspond to, to meet",
+    "ipa": "ɛntˈʃpʁɛçn̩",
+    "pic": "🟰",
+    "example": {
+      "de": "Das Zimmer entspricht nicht unseren Erwartungen.",
+      "ru": "Номер не соответствует нашим ожиданиям."
+    },
+    "present": ["entspreche", "entsprichst", "entspricht", "entsprechen", "entsprecht", "entsprechen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "entsprochen",
+      "example": {
+        "de": "Das Ergebnis hat genau der Planung entsprochen.",
+        "ru": "Результат точно соответствовал плану."
+      }
+    }
+  },
+  {
+    "de": "lauten",
+    "level": "B2",
+    "ru": "гласить, звучать (о тексте)",
+    "en": "to read, to be (worded)",
+    "ipa": "ˈlaʊ̯tn̩",
+    "pic": "📜",
+    "example": {
+      "de": "Die Frage lautet: Wer kommt mit?",
+      "ru": "Вопрос звучит так: кто идёт с нами?"
+    },
+    "present": ["laute", "lautest", "lautet", "lauten", "lautet", "lauten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gelautet",
+      "example": {
+        "de": "Die Antwort hat anders gelautet.",
+        "ru": "Ответ звучал иначе."
+      }
+    }
+  },
+  {
+    "de": "sich beziehen",
+    "level": "B2",
+    "ru": "относиться (к чему-то)",
+    "en": "to refer to",
+    "ipa": "zɪç bəˈt͡siːən",
+    "pic": "🔗",
+    "example": {
+      "de": "Meine Frage bezieht sich auf Ihren Brief.",
+      "ru": "Мой вопрос относится к вашему письму."
+    },
+    "present": [
+      "beziehe mich",
+      "beziehst dich",
+      "bezieht sich",
+      "beziehen uns",
+      "bezieht euch",
+      "beziehen sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bezogen",
+      "example": {
+        "de": "Er hat sich auf den Artikel bezogen.",
+        "ru": "Он сослался на статью."
+      }
+    }
+  },
+  {
+    "de": "sich richten",
+    "level": "B2",
+    "ru": "руководствоваться, равняться (на)",
+    "en": "to go by, to depend on",
+    "ipa": "zɪç ˈʁɪçtn̩",
+    "pic": "📐",
+    "example": {
+      "de": "Wir richten uns nach dem Fahrplan.",
+      "ru": "Мы ориентируемся на расписание."
+    },
+    "present": [
+      "richte mich",
+      "richtest dich",
+      "richtet sich",
+      "richten uns",
+      "richtet euch",
+      "richten sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gerichtet",
+      "example": {
+        "de": "Der Preis hat sich nach der Nachfrage gerichtet.",
+        "ru": "Цена зависела от спроса."
+      }
+    }
+  },
+  {
+    "de": "gestalten",
+    "level": "B2",
+    "ru": "оформлять, организовывать",
+    "en": "to design, to shape",
+    "ipa": "ɡəˈʃtaltn̩",
+    "pic": "🎨",
+    "example": {
+      "de": "Die Kinder gestalten ihr Klassenzimmer.",
+      "ru": "Дети оформляют свой класс."
+    },
+    "present": ["gestalte", "gestaltest", "gestaltet", "gestalten", "gestaltet", "gestalten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gestaltet",
+      "example": {
+        "de": "Wer hat dieses Plakat gestaltet?",
+        "ru": "Кто оформил этот плакат?"
+      }
+    }
+  },
+  {
+    "de": "sich äußern",
+    "level": "B2",
+    "ru": "высказываться",
+    "en": "to express one's opinion",
+    "ipa": "zɪç ˈɔɪ̯sɐn",
+    "pic": "💬",
+    "example": {
+      "de": "Der Minister äußert sich nicht zu dem Thema.",
+      "ru": "Министр не высказывается на эту тему."
+    },
+    "present": ["äußere mich", "äußerst dich", "äußert sich", "äußern uns", "äußert euch", "äußern sich"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geäußert",
+      "example": {
+        "de": "Sie hat sich kritisch geäußert.",
+        "ru": "Она высказалась критически."
+      }
+    }
+  },
+  {
+    "de": "verfügen",
+    "level": "B2",
+    "ru": "располагать (чем-то)",
+    "en": "to have at one's disposal",
+    "ipa": "fɛɐ̯ˈfyːɡn̩",
+    "pic": "🗃️",
+    "example": {
+      "de": "Das Hotel verfügt über einen Pool.",
+      "ru": "В отеле есть бассейн."
+    },
+    "present": ["verfüge", "verfügst", "verfügt", "verfügen", "verfügt", "verfügen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verfügt",
+      "example": {
+        "de": "Die Schule hat über wenig Geld verfügt.",
+        "ru": "Школа располагала небольшими деньгами."
+      }
+    }
+  },
+  {
+    "de": "ermöglichen",
+    "level": "B2",
+    "ru": "делать возможным",
+    "en": "to make possible, to enable",
+    "ipa": "ɛɐ̯ˈmøːklɪçn̩",
+    "pic": "🔓",
+    "example": {
+      "de": "Das Stipendium ermöglicht mir das Studium.",
+      "ru": "Стипендия даёт мне возможность учиться."
+    },
+    "present": ["ermögliche", "ermöglichst", "ermöglicht", "ermöglichen", "ermöglicht", "ermöglichen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ermöglicht",
+      "example": {
+        "de": "Die Spende hat den Bau ermöglicht.",
+        "ru": "Пожертвование сделало стройку возможной."
+      }
+    }
+  },
+  {
+    "de": "verweisen",
+    "level": "B2",
+    "ru": "ссылаться; отсылать",
+    "en": "to refer to",
+    "ipa": "fɛɐ̯ˈvaɪ̯zn̩",
+    "pic": "↗️",
+    "example": {
+      "de": "Der Autor verweist auf eine Studie.",
+      "ru": "Автор ссылается на исследование."
+    },
+    "present": ["verweise", "verweist", "verweist", "verweisen", "verweist", "verweisen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verwiesen",
+      "example": {
+        "de": "Man hat mich an einen Kollegen verwiesen.",
+        "ru": "Меня направили к коллеге."
+      }
+    }
+  },
+  {
+    "de": "herrschen",
+    "level": "B2",
+    "ru": "царить; править",
+    "en": "to prevail; to rule",
+    "ipa": "ˈhɛʁʃn̩",
+    "pic": "👑",
+    "example": {
+      "de": "Im Büro herrscht eine gute Stimmung.",
+      "ru": "В офисе царит хорошее настроение."
+    },
+    "present": ["herrsche", "herrschst", "herrscht", "herrschen", "herrscht", "herrschen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geherrscht",
+      "example": {
+        "de": "Damals hat ein König über das Land geherrscht.",
+        "ru": "Тогда страной правил король."
+      }
+    }
+  },
+  {
+    "de": "betrachten",
+    "level": "B2",
+    "ru": "рассматривать",
+    "en": "to look at, to consider",
+    "ipa": "bəˈtʁaxtn̩",
+    "pic": "🔍",
+    "example": {
+      "de": "Er betrachtet das Bild lange.",
+      "ru": "Он долго рассматривает картину."
+    },
+    "present": ["betrachte", "betrachtest", "betrachtet", "betrachten", "betrachtet", "betrachten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "betrachtet",
+      "example": {
+        "de": "Wir haben das Problem von allen Seiten betrachtet.",
+        "ru": "Мы рассмотрели проблему со всех сторон."
+      }
+    }
+  },
+  {
+    "de": "erläutern",
+    "level": "B2",
+    "ru": "разъяснять",
+    "en": "to explain (in detail)",
+    "ipa": "ɛɐ̯ˈlɔɪ̯tɐn",
+    "pic": "🧑‍🏫",
+    "example": {
+      "de": "Der Lehrer erläutert die Aufgabe.",
+      "ru": "Учитель разъясняет задание."
+    },
+    "present": ["erläutere", "erläuterst", "erläutert", "erläutern", "erläutert", "erläutern"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erläutert",
+      "example": {
+        "de": "Sie hat uns die Regeln genau erläutert.",
+        "ru": "Она подробно разъяснила нам правила."
+      }
+    }
+  },
+  {
+    "de": "aufbauen",
+    "level": "B2",
+    "ru": "строить, создавать",
+    "en": "to build up, to set up",
+    "ipa": "ˈaʊ̯fˌbaʊ̯ən",
+    "pic": "🏗️",
+    "example": {
+      "de": "Wir bauen das Zelt auf.",
+      "ru": "Мы ставим палатку."
+    },
+    "present": ["baue auf", "baust auf", "baut auf", "bauen auf", "baut auf", "bauen auf"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "aufgebaut",
+      "example": {
+        "de": "Er hat eine eigene Firma aufgebaut.",
+        "ru": "Он создал собственную фирму."
+      }
+    }
+  },
+  {
+    "de": "durchführen",
+    "level": "B2",
+    "ru": "проводить, осуществлять",
+    "en": "to carry out",
+    "ipa": "ˈdʊʁçˌfyːʁən",
+    "pic": "🧪",
+    "example": {
+      "de": "Die Uni führt eine Umfrage durch.",
+      "ru": "Университет проводит опрос."
+    },
+    "present": ["führe durch", "führst durch", "führt durch", "führen durch", "führt durch", "führen durch"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "durchgeführt",
+      "example": {
+        "de": "Wir haben das Experiment zweimal durchgeführt.",
+        "ru": "Мы провели эксперимент дважды."
+      }
+    }
+  },
+  {
+    "de": "erheben",
+    "level": "B2",
+    "ru": "взимать; поднимать",
+    "en": "to levy; to raise",
+    "ipa": "ɛɐ̯ˈheːbn̩",
+    "pic": "🧾",
+    "example": {
+      "de": "Die Stadt erhebt eine Gebühr für Parkplätze.",
+      "ru": "Город взимает плату за парковку."
+    },
+    "present": ["erhebe", "erhebst", "erhebt", "erheben", "erhebt", "erheben"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erhoben",
+      "example": {
+        "de": "Das Museum hat keinen Eintritt erhoben.",
+        "ru": "Музей не брал плату за вход."
+      }
+    }
+  },
+  {
+    "de": "verpflichten",
+    "level": "B2",
+    "ru": "обязывать",
+    "en": "to oblige, to commit",
+    "ipa": "fɛɐ̯ˈp͡flɪçtn̩",
+    "pic": "📝",
+    "example": {
+      "de": "Der Vertrag verpflichtet uns zu Pünktlichkeit.",
+      "ru": "Договор обязывает нас к пунктуальности."
+    },
+    "present": [
+      "verpflichte",
+      "verpflichtest",
+      "verpflichtet",
+      "verpflichten",
+      "verpflichtet",
+      "verpflichten"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verpflichtet",
+      "example": {
+        "de": "Er hat sich zu zwei Jahren Arbeit verpflichtet.",
+        "ru": "Он обязался проработать два года."
+      }
+    }
+  },
+  {
+    "de": "prägen",
+    "level": "B2",
+    "ru": "оставлять отпечаток, формировать",
+    "en": "to shape, to leave a mark on",
+    "ipa": "ˈpʁɛːɡn̩",
+    "pic": "🪙",
+    "example": {
+      "de": "Die Kindheit prägt den Menschen.",
+      "ru": "Детство формирует человека."
+    },
+    "present": ["präge", "prägst", "prägt", "prägen", "prägt", "prägen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geprägt",
+      "example": {
+        "de": "Diese Reise hat mich sehr geprägt.",
+        "ru": "Эта поездка оставила во мне сильный след."
+      }
+    }
+  },
+  {
+    "de": "vorsehen",
+    "level": "B2",
+    "ru": "предусматривать",
+    "en": "to provide for, to plan",
+    "ipa": "ˈfoːɐ̯ˌzeːən",
+    "pic": "🗓️",
+    "example": {
+      "de": "Der Plan sieht eine Pause um zwölf vor.",
+      "ru": "План предусматривает перерыв в двенадцать."
+    },
+    "present": ["sehe vor", "siehst vor", "sieht vor", "sehen vor", "seht vor", "sehen vor"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vorgesehen",
+      "example": {
+        "de": "Für das Projekt hat man drei Monate vorgesehen.",
+        "ru": "На проект предусмотрели три месяца."
+      }
+    }
+  },
+  {
+    "de": "umfassen",
+    "level": "B2",
+    "ru": "охватывать, включать в себя",
+    "en": "to comprise, to include",
+    "ipa": "ʊmˈfasn̩",
+    "pic": "📦",
+    "example": {
+      "de": "Der Kurs umfasst zehn Lektionen.",
+      "ru": "Курс включает десять уроков."
+    },
+    "present": ["umfasse", "umfasst", "umfasst", "umfassen", "umfasst", "umfassen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "umfasst",
+      "example": {
+        "de": "Das Angebot hat auch das Frühstück umfasst.",
+        "ru": "Предложение включало и завтрак."
+      }
+    }
+  },
+  {
+    "de": "ermitteln",
+    "level": "B2",
+    "ru": "выяснять; расследовать",
+    "en": "to determine; to investigate",
+    "ipa": "ɛɐ̯ˈmɪtl̩n",
+    "pic": "🕵️",
+    "example": {
+      "de": "Die Polizei ermittelt gegen den Fahrer.",
+      "ru": "Полиция ведёт расследование против водителя."
+    },
+    "present": ["ermittle", "ermittelst", "ermittelt", "ermitteln", "ermittelt", "ermitteln"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ermittelt",
+      "example": {
+        "de": "Wir haben den Gewinner per Los ermittelt.",
+        "ru": "Мы определили победителя жребием."
+      }
+    }
+  },
+  {
+    "de": "veranstalten",
+    "level": "B2",
+    "ru": "устраивать, проводить (мероприятие)",
+    "en": "to organize, to host",
+    "ipa": "fɛɐ̯ˈʔanʃtaltn̩",
+    "pic": "🎪",
+    "example": {
+      "de": "Die Stadt veranstaltet ein Sommerfest.",
+      "ru": "Город устраивает летний праздник."
+    },
+    "present": [
+      "veranstalte",
+      "veranstaltest",
+      "veranstaltet",
+      "veranstalten",
+      "veranstaltet",
+      "veranstalten"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "veranstaltet",
+      "example": {
+        "de": "Der Verein hat ein Konzert veranstaltet.",
+        "ru": "Клуб устроил концерт."
+      }
+    }
+  },
+  {
+    "de": "vergeben",
+    "level": "B2",
+    "ru": "выдавать, присуждать; прощать",
+    "en": "to award; to forgive",
+    "ipa": "fɛɐ̯ˈɡeːbn̩",
+    "pic": "🎟️",
+    "example": {
+      "de": "Die Firma vergibt zwei Praktikumsplätze.",
+      "ru": "Фирма предоставляет два места для стажировки."
+    },
+    "present": ["vergebe", "vergibst", "vergibt", "vergeben", "vergebt", "vergeben"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vergeben",
+      "example": {
+        "de": "Sie hat ihm seinen Fehler vergeben.",
+        "ru": "Она простила ему ошибку."
+      }
+    }
+  },
+  {
+    "de": "absolvieren",
+    "level": "B2",
+    "ru": "проходить, оканчивать (курс, обучение)",
+    "en": "to complete",
+    "ipa": "apzɔlˈviːʁən",
+    "pic": "🎓",
+    "example": {
+      "de": "Er absolviert gerade ein Praktikum.",
+      "ru": "Он сейчас проходит стажировку."
+    },
+    "present": ["absolviere", "absolvierst", "absolviert", "absolvieren", "absolviert", "absolvieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "absolviert",
+      "example": {
+        "de": "Sie hat ihre Ausbildung in Berlin absolviert.",
+        "ru": "Она окончила обучение в Берлине."
+      }
+    }
+  },
+  {
+    "de": "erwerben",
+    "level": "B2",
+    "ru": "приобретать",
+    "en": "to acquire",
+    "ipa": "ɛɐ̯ˈvɛʁbn̩",
+    "pic": "🛍️",
+    "example": {
+      "de": "Im Kurs erwirbt man wichtige Kenntnisse.",
+      "ru": "На курсе приобретают важные знания."
+    },
+    "present": ["erwerbe", "erwirbst", "erwirbt", "erwerben", "erwerbt", "erwerben"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erworben",
+      "example": {
+        "de": "Er hat das Haus vor zehn Jahren erworben.",
+        "ru": "Он приобрёл дом десять лет назад."
+      }
+    }
+  },
+  {
+    "de": "vermitteln",
+    "level": "B2",
+    "ru": "передавать (знания); быть посредником",
+    "en": "to convey; to mediate",
+    "ipa": "fɛɐ̯ˈmɪtl̩n",
+    "pic": "🤲",
+    "example": {
+      "de": "Die Lehrerin vermittelt den Stoff sehr gut.",
+      "ru": "Учительница очень хорошо объясняет материал."
+    },
+    "present": ["vermittle", "vermittelst", "vermittelt", "vermitteln", "vermittelt", "vermitteln"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vermittelt",
+      "example": {
+        "de": "Die Agentur hat mir eine Wohnung vermittelt.",
+        "ru": "Агентство подыскало мне квартиру."
+      }
+    }
+  },
+  {
+    "de": "profitieren",
+    "level": "B2",
+    "ru": "извлекать выгоду",
+    "en": "to benefit, to profit",
+    "ipa": "pʁofiˈtiːʁən",
+    "pic": "📈",
+    "example": {
+      "de": "Alle profitieren von dem neuen Angebot.",
+      "ru": "Все выигрывают от нового предложения."
+    },
+    "present": ["profitiere", "profitierst", "profitiert", "profitieren", "profitiert", "profitieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "profitiert",
+      "example": {
+        "de": "Die Region hat vom Tourismus profitiert.",
+        "ru": "Регион получил выгоду от туризма."
+      }
+    }
+  },
+  {
+    "de": "sich widmen",
+    "level": "B2",
+    "ru": "посвящать себя (чему-то)",
+    "en": "to devote oneself to",
+    "ipa": "zɪç ˈvɪtmən",
+    "pic": "🎗️",
+    "example": {
+      "de": "Sie widmet sich ganz ihrer Familie.",
+      "ru": "Она полностью посвящает себя семье."
+    },
+    "present": ["widme mich", "widmest dich", "widmet sich", "widmen uns", "widmet euch", "widmen sich"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gewidmet",
+      "example": {
+        "de": "Er hat sich lange der Forschung gewidmet.",
+        "ru": "Он долго посвящал себя науке."
+      }
+    }
+  },
+  {
+    "de": "räumen",
+    "level": "B2",
+    "ru": "убирать, освобождать (место)",
+    "en": "to clear, to vacate",
+    "ipa": "ˈʁɔɪ̯mən",
+    "pic": "📤",
+    "example": {
+      "de": "Ich räume die Bücher ins Regal.",
+      "ru": "Я убираю книги на полку."
+    },
+    "present": ["räume", "räumst", "räumt", "räumen", "räumt", "räumen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geräumt",
+      "example": {
+        "de": "Die Mieter haben die Wohnung geräumt.",
+        "ru": "Жильцы освободили квартиру."
+      }
+    }
+  },
+  {
+    "de": "beitragen",
+    "level": "B2",
+    "ru": "вносить вклад, способствовать",
+    "en": "to contribute",
+    "ipa": "ˈbaɪ̯ˌtʁaːɡn̩",
+    "pic": "➕",
+    "example": {
+      "de": "Jeder trägt etwas zum Fest bei.",
+      "ru": "Каждый вносит что-то в праздник."
+    },
+    "present": ["trage bei", "trägst bei", "trägt bei", "tragen bei", "tragt bei", "tragen bei"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beigetragen",
+      "example": {
+        "de": "Sport hat zu seiner Gesundheit beigetragen.",
+        "ru": "Спорт способствовал его здоровью."
+      }
+    }
+  },
+  {
+    "de": "aufstellen",
+    "level": "B2",
+    "ru": "ставить, устанавливать; составлять",
+    "en": "to put up; to draw up",
+    "ipa": "ˈaʊ̯fˌʃtɛlən",
+    "pic": "🪧",
+    "example": {
+      "de": "Wir stellen hier ein Schild auf.",
+      "ru": "Мы ставим здесь табличку."
+    },
+    "present": ["stelle auf", "stellst auf", "stellt auf", "stellen auf", "stellt auf", "stellen auf"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "aufgestellt",
+      "example": {
+        "de": "Er hat einen neuen Rekord aufgestellt.",
+        "ru": "Он установил новый рекорд."
+      }
+    }
+  },
+  {
+    "de": "bereiten",
+    "level": "B2",
+    "ru": "доставлять (радость, проблемы)",
+    "en": "to cause, to give",
+    "ipa": "bəˈʁaɪ̯tn̩",
+    "pic": "🎁",
+    "example": {
+      "de": "Die Aufgabe bereitet mir Probleme.",
+      "ru": "Задание доставляет мне проблемы."
+    },
+    "present": ["bereite", "bereitest", "bereitet", "bereiten", "bereitet", "bereiten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bereitet",
+      "example": {
+        "de": "Das Geschenk hat ihr große Freude bereitet.",
+        "ru": "Подарок доставил ей большую радость."
+      }
+    }
+  },
+  {
+    "de": "eingehen",
+    "level": "B2",
+    "ru": "вникать, реагировать (на что-то)",
+    "en": "to go into, to respond to",
+    "ipa": "ˈaɪ̯nˌɡeːən",
+    "pic": "🗨️",
+    "example": {
+      "de": "Der Arzt geht auf meine Fragen ein.",
+      "ru": "Врач отвечает на мои вопросы."
+    },
+    "present": ["gehe ein", "gehst ein", "geht ein", "gehen ein", "geht ein", "gehen ein"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "eingegangen",
+      "reason": "motion",
+      "example": {
+        "de": "Die Firma ist auf unseren Vorschlag eingegangen.",
+        "ru": "Фирма приняла наше предложение."
+      }
+    }
+  },
+  {
+    "de": "auszeichnen",
+    "level": "B2",
+    "ru": "награждать",
+    "en": "to award, to honor",
+    "ipa": "ˈaʊ̯sˌt͡saɪ̯çnən",
+    "pic": "🏅",
+    "example": {
+      "de": "Die Stadt zeichnet den Künstler aus.",
+      "ru": "Город награждает художника."
+    },
+    "present": [
+      "zeichne aus",
+      "zeichnest aus",
+      "zeichnet aus",
+      "zeichnen aus",
+      "zeichnet aus",
+      "zeichnen aus"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgezeichnet",
+      "example": {
+        "de": "Man hat sie mit einem Preis ausgezeichnet.",
+        "ru": "Её наградили премией."
+      }
+    }
+  },
+  {
+    "de": "ausbauen",
+    "level": "B2",
+    "ru": "расширять, развивать",
+    "en": "to expand, to extend",
+    "ipa": "ˈaʊ̯sˌbaʊ̯ən",
+    "pic": "🛤️",
+    "example": {
+      "de": "Die Stadt baut das Radwegenetz aus.",
+      "ru": "Город расширяет сеть велодорожек."
+    },
+    "present": ["baue aus", "baust aus", "baut aus", "bauen aus", "baut aus", "bauen aus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgebaut",
+      "example": {
+        "de": "Wir haben das Dachgeschoss ausgebaut.",
+        "ru": "Мы перестроили мансарду."
+      }
+    }
+  },
+  {
+    "de": "verteidigen",
+    "level": "B2",
+    "ru": "защищать",
+    "en": "to defend",
+    "ipa": "fɛɐ̯ˈtaɪ̯dɪɡn̩",
+    "pic": "🛡️",
+    "example": {
+      "de": "Sie verteidigt ihre Meinung.",
+      "ru": "Она отстаивает своё мнение."
+    },
+    "present": ["verteidige", "verteidigst", "verteidigt", "verteidigen", "verteidigt", "verteidigen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verteidigt",
+      "example": {
+        "de": "Der Anwalt hat den Angeklagten verteidigt.",
+        "ru": "Адвокат защищал обвиняемого."
+      }
+    }
+  },
+  {
+    "de": "streichen",
+    "level": "B2",
+    "ru": "красить; вычёркивать; мазать",
+    "en": "to paint; to cross out; to spread",
+    "ipa": "ˈʃtʁaɪ̯çn̩",
+    "pic": "🖌️",
+    "example": {
+      "de": "Wir streichen die Wand weiß.",
+      "ru": "Мы красим стену в белый."
+    },
+    "present": ["streiche", "streichst", "streicht", "streichen", "streicht", "streichen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gestrichen",
+      "example": {
+        "de": "Der Chef hat zwei Termine gestrichen.",
+        "ru": "Шеф отменил две встречи."
+      }
+    }
+  },
+  {
+    "de": "anlegen",
+    "level": "B2",
+    "ru": "создавать; вкладывать (деньги)",
+    "en": "to lay out; to invest",
+    "ipa": "ˈanˌleːɡn̩",
+    "pic": "🌱",
+    "example": {
+      "de": "Wir legen einen Garten an.",
+      "ru": "Мы разбиваем сад."
+    },
+    "present": ["lege an", "legst an", "legt an", "legen an", "legt an", "legen an"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "angelegt",
+      "example": {
+        "de": "Er hat sein Geld in Aktien angelegt.",
+        "ru": "Он вложил деньги в акции."
+      }
+    }
+  },
+  {
+    "de": "steigern",
+    "level": "B2",
+    "ru": "повышать, увеличивать",
+    "en": "to increase",
+    "ipa": "ˈʃtaɪ̯ɡɐn",
+    "pic": "⏫",
+    "example": {
+      "de": "Die Firma steigert ihren Umsatz.",
+      "ru": "Фирма увеличивает оборот."
+    },
+    "present": ["steigere", "steigerst", "steigert", "steigern", "steigert", "steigern"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gesteigert",
+      "example": {
+        "de": "Sie hat ihre Leistung deutlich gesteigert.",
+        "ru": "Она заметно улучшила свои результаты."
+      }
+    }
+  },
+  {
+    "de": "formulieren",
+    "level": "B2",
+    "ru": "формулировать",
+    "en": "to formulate, to word",
+    "ipa": "fɔʁmuˈliːʁən",
+    "pic": "✍️",
+    "example": {
+      "de": "Formulieren Sie Ihre Frage bitte genauer.",
+      "ru": "Сформулируйте, пожалуйста, вопрос точнее."
+    },
+    "present": ["formuliere", "formulierst", "formuliert", "formulieren", "formuliert", "formulieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "formuliert",
+      "example": {
+        "de": "Er hat den Brief sehr höflich formuliert.",
+        "ru": "Он сформулировал письмо очень вежливо."
+      }
+    }
+  },
+  {
+    "de": "übertragen",
+    "level": "B2",
+    "ru": "транслировать; переносить",
+    "en": "to broadcast; to transfer",
+    "ipa": "ˌyːbɐˈtʁaːɡn̩",
+    "pic": "📡",
+    "example": {
+      "de": "Das Fernsehen überträgt das Spiel live.",
+      "ru": "Телевидение транслирует игру в прямом эфире."
+    },
+    "present": ["übertrage", "überträgst", "überträgt", "übertragen", "übertragt", "übertragen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "übertragen",
+      "example": {
+        "de": "Man hat ihm die Leitung übertragen.",
+        "ru": "Ему передали руководство."
+      }
+    }
+  },
+  {
+    "de": "begeistern",
+    "level": "B2",
+    "ru": "восхищать, воодушевлять",
+    "en": "to inspire, to delight",
+    "ipa": "bəˈɡaɪ̯stɐn",
+    "pic": "🤩",
+    "example": {
+      "de": "Das Konzert begeistert das Publikum.",
+      "ru": "Концерт восхищает публику."
+    },
+    "present": ["begeistere", "begeisterst", "begeistert", "begeistern", "begeistert", "begeistern"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "begeistert",
+      "example": {
+        "de": "Die Idee hat alle begeistert.",
+        "ru": "Идея всех воодушевила."
+      }
+    }
+  },
+  {
+    "de": "unterliegen",
+    "level": "B2",
+    "ru": "подлежать; проигрывать",
+    "en": "to be subject to; to lose",
+    "ipa": "ˌʊntɐˈliːɡn̩",
+    "pic": "⚖️",
+    "example": {
+      "de": "Diese Daten unterliegen dem Datenschutz.",
+      "ru": "Эти данные подлежат защите."
+    },
+    "present": ["unterliege", "unterliegst", "unterliegt", "unterliegen", "unterliegt", "unterliegen"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "unterlegen",
+      "reason": "exception",
+      "example": {
+        "de": "Unsere Mannschaft ist knapp unterlegen.",
+        "ru": "Наша команда проиграла с небольшим отрывом."
+      }
+    }
+  },
+  {
+    "de": "berücksichtigen",
+    "level": "B2",
+    "ru": "учитывать",
+    "en": "to take into account",
+    "ipa": "bəˈʁʏkˌzɪçtɪɡn̩",
+    "pic": "☑️",
+    "example": {
+      "de": "Bitte berücksichtigen Sie die Öffnungszeiten.",
+      "ru": "Пожалуйста, учитывайте часы работы."
+    },
+    "present": [
+      "berücksichtige",
+      "berücksichtigst",
+      "berücksichtigt",
+      "berücksichtigen",
+      "berücksichtigt",
+      "berücksichtigen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "berücksichtigt",
+      "example": {
+        "de": "Wir haben Ihre Wünsche berücksichtigt.",
+        "ru": "Мы учли ваши пожелания."
+      }
+    }
+  },
+  {
+    "de": "gefährden",
+    "level": "B2",
+    "ru": "подвергать опасности",
+    "en": "to endanger",
+    "ipa": "ɡəˈfɛːɐ̯dn̩",
+    "pic": "⚠️",
+    "example": {
+      "de": "Rauchen gefährdet die Gesundheit.",
+      "ru": "Курение угрожает здоровью."
+    },
+    "present": ["gefährde", "gefährdest", "gefährdet", "gefährden", "gefährdet", "gefährden"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gefährdet",
+      "example": {
+        "de": "Der Fahrer hat andere Menschen gefährdet.",
+        "ru": "Водитель подверг опасности других людей."
+      }
+    }
+  },
+  {
+    "de": "vornehmen",
+    "level": "B2",
+    "ru": "предпринимать; намечать себе",
+    "en": "to carry out; to resolve to",
+    "ipa": "ˈfoːɐ̯ˌneːmən",
+    "pic": "📌",
+    "example": {
+      "de": "Ich nehme mir vor, mehr Sport zu machen.",
+      "ru": "Я собираюсь больше заниматься спортом."
+    },
+    "present": ["nehme vor", "nimmst vor", "nimmt vor", "nehmen vor", "nehmt vor", "nehmen vor"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vorgenommen",
+      "example": {
+        "de": "Die Werkstatt hat eine Reparatur vorgenommen.",
+        "ru": "Мастерская произвела ремонт."
+      }
+    }
+  },
+  {
+    "de": "sich befassen",
+    "level": "B2",
+    "ru": "заниматься (вопросом)",
+    "en": "to deal with",
+    "ipa": "zɪç bəˈfasn̩",
+    "pic": "🗂️",
+    "example": {
+      "de": "Der Kurs befasst sich mit Geschichte.",
+      "ru": "Курс посвящён истории."
+    },
+    "present": [
+      "befasse mich",
+      "befasst dich",
+      "befasst sich",
+      "befassen uns",
+      "befasst euch",
+      "befassen sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "befasst",
+      "example": {
+        "de": "Wir haben uns lange mit dem Problem befasst.",
+        "ru": "Мы долго занимались этой проблемой."
+      }
+    }
+  },
+  {
+    "de": "übergeben",
+    "level": "B2",
+    "ru": "передавать, вручать",
+    "en": "to hand over",
+    "ipa": "yːbɐˈɡeːbn̩",
+    "pic": "🤝",
+    "example": {
+      "de": "Der Vermieter übergibt uns die Schlüssel.",
+      "ru": "Арендодатель передаёт нам ключи."
+    },
+    "present": ["übergebe", "übergibst", "übergibt", "übergeben", "übergebt", "übergeben"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "übergeben",
+      "example": {
+        "de": "Er hat den Brief persönlich übergeben.",
+        "ru": "Он передал письмо лично."
+      }
+    }
+  },
+  {
+    "de": "zulassen",
+    "level": "B2",
+    "ru": "допускать, разрешать",
+    "en": "to allow, to admit",
+    "ipa": "ˈt͡suːˌlasn̩",
+    "pic": "🚪",
+    "example": {
+      "de": "Die Regeln lassen keine Ausnahme zu.",
+      "ru": "Правила не допускают исключений."
+    },
+    "present": ["lasse zu", "lässt zu", "lässt zu", "lassen zu", "lasst zu", "lassen zu"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "zugelassen",
+      "example": {
+        "de": "Man hat ihn zur Prüfung zugelassen.",
+        "ru": "Его допустили к экзамену."
+      }
+    }
+  },
+  {
+    "de": "füllen",
+    "level": "B2",
+    "ru": "наполнять, заполнять",
+    "en": "to fill",
+    "ipa": "ˈfʏlən",
+    "pic": "🫗",
+    "example": {
+      "de": "Ich fülle die Flasche mit Wasser.",
+      "ru": "Я наполняю бутылку водой."
+    },
+    "present": ["fülle", "füllst", "füllt", "füllen", "füllt", "füllen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gefüllt",
+      "example": {
+        "de": "Die Gäste haben den Saal gefüllt.",
+        "ru": "Гости заполнили зал."
+      }
+    }
+  },
+  {
+    "de": "erarbeiten",
+    "level": "B2",
+    "ru": "разрабатывать",
+    "en": "to work out, to develop",
+    "ipa": "ɛɐ̯ˈʔaʁbaɪ̯tn̩",
+    "pic": "🛠️",
+    "example": {
+      "de": "Die Gruppe erarbeitet einen Plan.",
+      "ru": "Группа разрабатывает план."
+    },
+    "present": ["erarbeite", "erarbeitest", "erarbeitet", "erarbeiten", "erarbeitet", "erarbeiten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erarbeitet",
+      "example": {
+        "de": "Wir haben gemeinsam eine Lösung erarbeitet.",
+        "ru": "Мы вместе выработали решение."
+      }
+    }
+  },
+  {
+    "de": "verbreiten",
+    "level": "B2",
+    "ru": "распространять",
+    "en": "to spread",
+    "ipa": "fɛɐ̯ˈbʁaɪ̯tn̩",
+    "pic": "📢",
+    "example": {
+      "de": "Das Internet verbreitet Nachrichten schnell.",
+      "ru": "Интернет быстро распространяет новости."
+    },
+    "present": ["verbreite", "verbreitest", "verbreitet", "verbreiten", "verbreitet", "verbreiten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verbreitet",
+      "example": {
+        "de": "Jemand hat falsche Informationen verbreitet.",
+        "ru": "Кто-то распространил ложную информацию."
+      }
+    }
+  },
+  {
+    "de": "bewerten",
+    "level": "B2",
+    "ru": "оценивать (ставить оценку)",
+    "en": "to evaluate, to rate",
+    "ipa": "bəˈveːɐ̯tn̩",
+    "pic": "⭐",
+    "example": {
+      "de": "Die Lehrerin bewertet die Aufsätze.",
+      "ru": "Учительница оценивает сочинения."
+    },
+    "present": ["bewerte", "bewertest", "bewertet", "bewerten", "bewertet", "bewerten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bewertet",
+      "example": {
+        "de": "Viele Kunden haben das Hotel gut bewertet.",
+        "ru": "Многие клиенты хорошо оценили отель."
+      }
+    }
+  },
+  {
+    "de": "verhandeln",
+    "level": "B2",
+    "ru": "вести переговоры",
+    "en": "to negotiate",
+    "ipa": "fɛɐ̯ˈhandl̩n",
+    "pic": "🗣️",
+    "example": {
+      "de": "Die Gewerkschaft verhandelt über höhere Löhne.",
+      "ru": "Профсоюз ведёт переговоры о повышении зарплат."
+    },
+    "present": ["verhandle", "verhandelst", "verhandelt", "verhandeln", "verhandelt", "verhandeln"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verhandelt",
+      "example": {
+        "de": "Wir haben lange über den Preis verhandelt.",
+        "ru": "Мы долго торговались о цене."
+      }
+    }
+  },
+  {
+    "de": "absehen",
+    "level": "B2",
+    "ru": "отказываться (от); предвидеть",
+    "en": "to refrain from; to foresee",
+    "ipa": "ˈapˌz̥eːən",
+    "pic": "🔭",
+    "example": {
+      "de": "Wir sehen diesmal von einer Strafe ab.",
+      "ru": "На этот раз мы отказываемся от наказания."
+    },
+    "present": ["sehe ab", "siehst ab", "sieht ab", "sehen ab", "seht ab", "sehen ab"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "abgesehen",
+      "example": {
+        "de": "Die Firma hat von einer Preiserhöhung abgesehen.",
+        "ru": "Фирма отказалась от повышения цен."
+      }
+    }
+  },
+  {
+    "de": "sich orientieren",
+    "level": "B2",
+    "ru": "ориентироваться (на местности, в ситуации)",
+    "en": "to orientate oneself",
+    "ipa": "zɪç oʁiɛnˈtiːʁən",
+    "pic": "🗺️",
+    "example": {
+      "de": "In der neuen Stadt orientiere ich mich schnell.",
+      "ru": "В новом городе я быстро ориентируюсь."
+    },
+    "present": [
+      "orientiere mich",
+      "orientierst dich",
+      "orientiert sich",
+      "orientieren uns",
+      "orientiert euch",
+      "orientieren sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "orientiert",
+      "example": {
+        "de": "Wir haben uns an der Karte orientiert.",
+        "ru": "Мы ориентировались по карте."
+      }
+    }
+  },
+  {
+    "de": "erzeugen",
+    "level": "B2",
+    "ru": "производить, создавать",
+    "en": "to produce, to generate",
+    "ipa": "ɛɐ̯ˈt͡sɔɪ̯ɡn̩",
+    "pic": "⚡",
+    "example": {
+      "de": "Das Windrad erzeugt Strom.",
+      "ru": "Ветряк вырабатывает электричество."
+    },
+    "present": ["erzeuge", "erzeugst", "erzeugt", "erzeugen", "erzeugt", "erzeugen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erzeugt",
+      "example": {
+        "de": "Die Musik hat eine schöne Stimmung erzeugt.",
+        "ru": "Музыка создала прекрасное настроение."
+      }
+    }
+  },
+  {
+    "de": "aussetzen",
+    "level": "B2",
+    "ru": "подвергать; прерываться",
+    "en": "to expose; to stop for a while",
+    "ipa": "ˈaʊ̯sˌzɛt͡sn̩",
+    "pic": "⏸️",
+    "example": {
+      "de": "Der Motor setzt manchmal aus.",
+      "ru": "Мотор иногда глохнет."
+    },
+    "present": ["setze aus", "setzt aus", "setzt aus", "setzen aus", "setzt aus", "setzen aus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgesetzt",
+      "example": {
+        "de": "Sie haben das Kind dem Lärm nicht ausgesetzt.",
+        "ru": "Они не подвергали ребёнка шуму."
+      }
+    }
+  },
+  {
+    "de": "schildern",
+    "level": "B2",
+    "ru": "описывать, рассказывать",
+    "en": "to describe",
+    "ipa": "ˈʃɪldɐn",
+    "pic": "🖼️",
+    "example": {
+      "de": "Schildern Sie bitte, was passiert ist.",
+      "ru": "Опишите, пожалуйста, что произошло."
+    },
+    "present": ["schildere", "schilderst", "schildert", "schildern", "schildert", "schildern"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geschildert",
+      "example": {
+        "de": "Er hat uns seine Reise genau geschildert.",
+        "ru": "Он подробно описал нам свою поездку."
+      }
+    }
+  },
+  {
+    "de": "sich qualifizieren",
+    "level": "B2",
+    "ru": "получать квалификацию; проходить отбор",
+    "en": "to qualify",
+    "ipa": "zɪç kvalifiˈt͡siːʁən",
+    "pic": "🏆",
+    "example": {
+      "de": "Mit dem Kurs qualifiziere ich mich für den Job.",
+      "ru": "Этим курсом я получаю квалификацию для работы."
+    },
+    "present": [
+      "qualifiziere mich",
+      "qualifizierst dich",
+      "qualifiziert sich",
+      "qualifizieren uns",
+      "qualifiziert euch",
+      "qualifizieren sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "qualifiziert",
+      "example": {
+        "de": "Die Mannschaft hat sich für das Finale qualifiziert.",
+        "ru": "Команда вышла в финал."
+      }
+    }
+  },
+  {
+    "de": "versorgen",
+    "level": "B2",
+    "ru": "обеспечивать, снабжать; ухаживать",
+    "en": "to supply; to look after",
+    "ipa": "fɛɐ̯ˈzɔʁɡn̩",
+    "pic": "🩹",
+    "example": {
+      "de": "Die Krankenschwester versorgt die Patienten.",
+      "ru": "Медсестра ухаживает за пациентами."
+    },
+    "present": ["versorge", "versorgst", "versorgt", "versorgen", "versorgt", "versorgen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "versorgt",
+      "example": {
+        "de": "Der Arzt hat die Wunde versorgt.",
+        "ru": "Врач обработал рану."
+      }
+    }
+  },
+  {
+    "de": "empfinden",
+    "level": "B2",
+    "ru": "ощущать, испытывать (чувство)",
+    "en": "to feel, to perceive",
+    "ipa": "ɛmˈp͡fɪndn̩",
+    "pic": "💓",
+    "example": {
+      "de": "Viele empfinden den Lärm als Belastung.",
+      "ru": "Многие воспринимают шум как нагрузку."
+    },
+    "present": ["empfinde", "empfindest", "empfindet", "empfinden", "empfindet", "empfinden"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "empfunden",
+      "example": {
+        "de": "Ich habe große Freude empfunden.",
+        "ru": "Я испытал большую радость."
+      }
+    }
+  },
+  {
+    "de": "nachweisen",
+    "level": "B2",
+    "ru": "доказывать, подтверждать",
+    "en": "to prove",
+    "ipa": "ˈnaːxˌvaɪ̯zn̩",
+    "pic": "🧾",
+    "example": {
+      "de": "Er weist seine Deutschkenntnisse mit einem Zertifikat nach.",
+      "ru": "Он подтверждает знание немецкого сертификатом."
+    },
+    "present": ["weise nach", "weist nach", "weist nach", "weisen nach", "weist nach", "weisen nach"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "nachgewiesen",
+      "example": {
+        "de": "Man hat ihm den Fehler nachgewiesen.",
+        "ru": "Ему доказали ошибку."
+      }
+    }
+  },
+  {
+    "de": "wahrnehmen",
+    "level": "B2",
+    "ru": "воспринимать, замечать; использовать (шанс)",
+    "en": "to perceive; to take (a chance)",
+    "ipa": "ˈvaːɐ̯ˌneːmən",
+    "pic": "👁️",
+    "example": {
+      "de": "Hunde nehmen Geräusche besser wahr als wir.",
+      "ru": "Собаки воспринимают звуки лучше нас."
+    },
+    "present": ["nehme wahr", "nimmst wahr", "nimmt wahr", "nehmen wahr", "nehmt wahr", "nehmen wahr"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "wahrgenommen",
+      "example": {
+        "de": "Sie hat die Chance sofort wahrgenommen.",
+        "ru": "Она сразу воспользовалась шансом."
+      }
+    }
+  },
+  {
+    "de": "verstärken",
+    "level": "B2",
+    "ru": "усиливать",
+    "en": "to strengthen, to amplify",
+    "ipa": "fɛɐ̯ˈʃtɛʁkn̩",
+    "pic": "📶",
+    "example": {
+      "de": "Das Mikrofon verstärkt die Stimme.",
+      "ru": "Микрофон усиливает голос."
+    },
+    "present": ["verstärke", "verstärkst", "verstärkt", "verstärken", "verstärkt", "verstärken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verstärkt",
+      "example": {
+        "de": "Die Firma hat ihr Team verstärkt.",
+        "ru": "Фирма усилила свою команду."
+      }
+    }
+  },
+  {
+    "de": "definieren",
+    "level": "B2",
+    "ru": "определять, давать определение",
+    "en": "to define",
+    "ipa": "defiˈniːʁən",
+    "pic": "📖",
+    "example": {
+      "de": "Wie definieren Sie Erfolg?",
+      "ru": "Как вы определяете успех?"
+    },
+    "present": ["definiere", "definierst", "definiert", "definieren", "definiert", "definieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "definiert",
+      "example": {
+        "de": "Wir haben die Ziele klar definiert.",
+        "ru": "Мы чётко определили цели."
+      }
+    }
+  },
+  {
+    "de": "sich anpassen",
+    "level": "B2",
+    "ru": "приспосабливаться",
+    "en": "to adapt, to adjust",
+    "ipa": "zɪç ˈanˌpasn̩",
+    "pic": "🦎",
+    "example": {
+      "de": "Kinder passen sich schnell an.",
+      "ru": "Дети быстро приспосабливаются."
+    },
+    "present": [
+      "passe mich an",
+      "passt dich an",
+      "passt sich an",
+      "passen uns an",
+      "passt euch an",
+      "passen sich an"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "angepasst",
+      "example": {
+        "de": "Er hat sich an das Klima angepasst.",
+        "ru": "Он привык к климату."
+      }
+    }
+  },
+  {
+    "de": "erfassen",
+    "level": "B2",
+    "ru": "регистрировать, учитывать; понимать",
+    "en": "to record; to grasp",
+    "ipa": "ɛɐ̯ˈfasn̩",
+    "pic": "🗄️",
+    "example": {
+      "de": "Das System erfasst alle Daten.",
+      "ru": "Система регистрирует все данные."
+    },
+    "present": ["erfasse", "erfasst", "erfasst", "erfassen", "erfasst", "erfassen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erfasst",
+      "example": {
+        "de": "Sie hat die Situation sofort erfasst.",
+        "ru": "Она сразу поняла ситуацию."
+      }
+    }
+  },
+  {
+    "de": "gelangen",
+    "level": "B2",
+    "ru": "попадать, добираться",
+    "en": "to reach, to get to",
+    "ipa": "ɡəˈlaŋən",
+    "pic": "🛬",
+    "example": {
+      "de": "Über diese Treppe gelangt man zum Ausgang.",
+      "ru": "По этой лестнице можно попасть к выходу."
+    },
+    "present": ["gelange", "gelangst", "gelangt", "gelangen", "gelangt", "gelangen"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "gelangt",
+      "reason": "motion",
+      "example": {
+        "de": "Die Nachricht ist schnell an die Presse gelangt.",
+        "ru": "Новость быстро попала в прессу."
+      }
+    }
+  },
+  {
+    "de": "steuern",
+    "level": "B2",
+    "ru": "управлять, рулить",
+    "en": "to steer, to control",
+    "ipa": "ˈʃtɔɪ̯ɐn",
+    "pic": "🕹️",
+    "example": {
+      "de": "Der Pilot steuert das Flugzeug.",
+      "ru": "Пилот управляет самолётом."
+    },
+    "present": ["steuere", "steuerst", "steuert", "steuern", "steuert", "steuern"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gesteuert",
+      "example": {
+        "de": "Sie hat das Boot sicher in den Hafen gesteuert.",
+        "ru": "Она уверенно привела лодку в гавань."
+      }
+    }
+  },
+  {
+    "de": "decken",
+    "level": "B2",
+    "ru": "покрывать; накрывать (на стол)",
+    "en": "to cover; to set (the table)",
+    "ipa": "ˈdɛkn̩",
+    "pic": "🍽️",
+    "example": {
+      "de": "Ich decke den Tisch.",
+      "ru": "Я накрываю на стол."
+    },
+    "present": ["decke", "deckst", "deckt", "decken", "deckt", "decken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gedeckt",
+      "example": {
+        "de": "Die Versicherung hat den Schaden gedeckt.",
+        "ru": "Страховка покрыла ущерб."
+      }
+    }
+  },
+  {
+    "de": "werten",
+    "level": "B2",
+    "ru": "засчитывать, оценивать (в спорте)",
+    "en": "to rate, to count",
+    "ipa": "ˈveːɐ̯tn̩",
+    "pic": "🏁",
+    "example": {
+      "de": "Die Jury wertet jeden Sprung.",
+      "ru": "Жюри оценивает каждый прыжок."
+    },
+    "present": ["werte", "wertest", "wertet", "werten", "wertet", "werten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gewertet",
+      "example": {
+        "de": "Der Schiedsrichter hat das Tor nicht gewertet.",
+        "ru": "Судья не засчитал гол."
+      }
+    }
+  },
+  {
+    "de": "überlassen",
+    "level": "B2",
+    "ru": "оставлять (на чьё-то усмотрение), уступать",
+    "en": "to leave to",
+    "ipa": "ˌyːbɐˈlasn̩",
+    "pic": "🫴",
+    "example": {
+      "de": "Ich überlasse dir die Entscheidung.",
+      "ru": "Я оставляю решение тебе."
+    },
+    "present": ["überlasse", "überlässt", "überlässt", "überlassen", "überlasst", "überlassen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "überlassen",
+      "example": {
+        "de": "Er hat uns seine Wohnung für den Sommer überlassen.",
+        "ru": "Он оставил нам свою квартиру на лето."
+      }
+    }
+  },
+  {
+    "de": "ausführen",
+    "level": "B2",
+    "ru": "выполнять; выгуливать",
+    "en": "to carry out; to walk (a dog)",
+    "ipa": "ˈaʊ̯sˌfyːʁən",
+    "pic": "🐕",
+    "example": {
+      "de": "Ich führe den Hund aus.",
+      "ru": "Я выгуливаю собаку."
+    },
+    "present": ["führe aus", "führst aus", "führt aus", "führen aus", "führt aus", "führen aus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgeführt",
+      "example": {
+        "de": "Die Firma hat den Auftrag schnell ausgeführt.",
+        "ru": "Фирма быстро выполнила заказ."
+      }
+    }
+  },
+  {
+    "de": "spenden",
+    "level": "B2",
+    "ru": "жертвовать",
+    "en": "to donate",
+    "ipa": "ˈʃpɛndn̩",
+    "pic": "💝",
+    "example": {
+      "de": "Viele Menschen spenden Geld für Kinder.",
+      "ru": "Многие люди жертвуют деньги детям."
+    },
+    "present": ["spende", "spendest", "spendet", "spenden", "spendet", "spenden"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gespendet",
+      "example": {
+        "de": "Ich habe Blut gespendet.",
+        "ru": "Я сдал кровь."
+      }
+    }
+  },
+  {
+    "de": "stützen",
+    "level": "B2",
+    "ru": "поддерживать, опираться",
+    "en": "to support, to prop up",
+    "ipa": "ˈʃtʏt͡sn̩",
+    "pic": "🦯",
+    "example": {
+      "de": "Die Großmutter stützt sich auf einen Stock.",
+      "ru": "Бабушка опирается на палку."
+    },
+    "present": ["stütze", "stützt", "stützt", "stützen", "stützt", "stützen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gestützt",
+      "example": {
+        "de": "Die Studie hat seine These gestützt.",
+        "ru": "Исследование подтвердило его тезис."
+      }
+    }
+  },
+  {
+    "de": "einleiten",
+    "level": "B2",
+    "ru": "начинать, вводить; возбуждать (дело)",
+    "en": "to initiate",
+    "ipa": "ˈaɪ̯nˌlaɪ̯tn̩",
+    "pic": "🎬",
+    "example": {
+      "de": "Ein kurzes Video leitet den Vortrag ein.",
+      "ru": "Короткое видео открывает доклад."
+    },
+    "present": ["leite ein", "leitest ein", "leitet ein", "leiten ein", "leitet ein", "leiten ein"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "eingeleitet",
+      "example": {
+        "de": "Die Polizei hat ein Verfahren eingeleitet.",
+        "ru": "Полиция возбудила дело."
+      }
+    }
+  },
+  {
+    "de": "verdanken",
+    "level": "B2",
+    "ru": "быть обязанным (кому-то чем-то)",
+    "en": "to owe",
+    "ipa": "fɛɐ̯ˈdaŋkn̩",
+    "pic": "🙏",
+    "example": {
+      "de": "Ich verdanke meinen Eltern sehr viel.",
+      "ru": "Я очень многим обязан своим родителям."
+    },
+    "present": ["verdanke", "verdankst", "verdankt", "verdanken", "verdankt", "verdanken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verdankt",
+      "example": {
+        "de": "Er hat seinen Erfolg vor allem dem Glück verdankt.",
+        "ru": "Своим успехом он был обязан прежде всего удаче."
+      }
+    }
+  },
+  {
+    "de": "verschaffen",
+    "level": "B2",
+    "ru": "добывать, обеспечивать",
+    "en": "to get, to provide",
+    "ipa": "fɛɐ̯ˈʃafn̩",
+    "pic": "🔑",
+    "example": {
+      "de": "Der Kurs verschafft dir einen guten Überblick.",
+      "ru": "Курс даёт тебе хороший обзор."
+    },
+    "present": ["verschaffe", "verschaffst", "verschafft", "verschaffen", "verschafft", "verschaffen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verschafft",
+      "example": {
+        "de": "Sie hat sich schnell Respekt verschafft.",
+        "ru": "Она быстро добилась уважения."
+      }
+    }
+  },
+  {
+    "de": "gewährleisten",
+    "level": "B2",
+    "ru": "гарантировать, обеспечивать",
+    "en": "to guarantee, to ensure",
+    "ipa": "ɡəˈvɛːɐ̯ˌlaɪ̯stn̩",
+    "pic": "🔒",
+    "example": {
+      "de": "Die Firma gewährleistet die Sicherheit der Daten.",
+      "ru": "Фирма гарантирует безопасность данных."
+    },
+    "present": [
+      "gewährleiste",
+      "gewährleistest",
+      "gewährleistet",
+      "gewährleisten",
+      "gewährleistet",
+      "gewährleisten"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gewährleistet",
+      "example": {
+        "de": "Die Polizei hat die Ordnung gewährleistet.",
+        "ru": "Полиция обеспечила порядок."
+      }
+    }
+  },
+  {
+    "de": "beurteilen",
+    "level": "B2",
+    "ru": "судить, оценивать",
+    "en": "to judge, to assess",
+    "ipa": "bəˈʔʊʁtaɪ̯lən",
+    "pic": "🧑‍⚖️",
+    "example": {
+      "de": "Das kann ich nicht beurteilen.",
+      "ru": "Об этом я не могу судить."
+    },
+    "present": ["beurteile", "beurteilst", "beurteilt", "beurteilen", "beurteilt", "beurteilen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beurteilt",
+      "example": {
+        "de": "Der Arzt hat die Lage richtig beurteilt.",
+        "ru": "Врач правильно оценил ситуацию."
+      }
+    }
+  },
+  {
+    "de": "begreifen",
+    "level": "B2",
+    "ru": "постигать, понимать",
+    "en": "to grasp, to comprehend",
+    "ipa": "bəˈɡʁaɪ̯fn̩",
+    "pic": "💡",
+    "example": {
+      "de": "Ich begreife nicht, warum er das macht.",
+      "ru": "Я не понимаю, зачем он это делает."
+    },
+    "present": ["begreife", "begreifst", "begreift", "begreifen", "begreift", "begreifen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "begriffen",
+      "example": {
+        "de": "Endlich hat sie die Regel begriffen.",
+        "ru": "Наконец она поняла правило."
+      }
+    }
+  },
+  {
+    "de": "verfassen",
+    "level": "B2",
+    "ru": "сочинять, составлять (текст)",
+    "en": "to write, to compose",
+    "ipa": "fɛɐ̯ˈfasn̩",
+    "pic": "🖋️",
+    "example": {
+      "de": "Er verfasst einen Artikel für die Zeitung.",
+      "ru": "Он пишет статью для газеты."
+    },
+    "present": ["verfasse", "verfasst", "verfasst", "verfassen", "verfasst", "verfassen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verfasst",
+      "example": {
+        "de": "Wer hat diesen Text verfasst?",
+        "ru": "Кто составил этот текст?"
+      }
+    }
+  },
+  {
+    "de": "dokumentieren",
+    "level": "B2",
+    "ru": "документировать",
+    "en": "to document",
+    "ipa": "dokumɛnˈtiːʁən",
+    "pic": "📂",
+    "example": {
+      "de": "Wir dokumentieren jeden Schritt.",
+      "ru": "Мы документируем каждый шаг."
+    },
+    "present": [
+      "dokumentiere",
+      "dokumentierst",
+      "dokumentiert",
+      "dokumentieren",
+      "dokumentiert",
+      "dokumentieren"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "dokumentiert",
+      "example": {
+        "de": "Der Film hat das Leben im Dorf dokumentiert.",
+        "ru": "Фильм запечатлел жизнь в деревне."
+      }
+    }
+  },
+  {
+    "de": "angreifen",
+    "level": "B2",
+    "ru": "нападать, атаковать",
+    "en": "to attack",
+    "ipa": "ˈanˌɡʁaɪ̯fn̩",
+    "pic": "⚔️",
+    "example": {
+      "de": "Der Hund greift niemanden an.",
+      "ru": "Собака ни на кого не нападает."
+    },
+    "present": ["greife an", "greifst an", "greift an", "greifen an", "greift an", "greifen an"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "angegriffen",
+      "example": {
+        "de": "In der Zeitung hat man den Politiker scharf angegriffen.",
+        "ru": "В газете политика резко раскритиковали."
+      }
+    }
+  },
+  {
+    "de": "unterzeichnen",
+    "level": "B2",
+    "ru": "подписывать (официально)",
+    "en": "to sign",
+    "ipa": "ʊntɐˈt͡saɪ̯çnən",
+    "pic": "✒️",
+    "example": {
+      "de": "Die Minister unterzeichnen den Vertrag.",
+      "ru": "Министры подписывают договор."
+    },
+    "present": [
+      "unterzeichne",
+      "unterzeichnest",
+      "unterzeichnet",
+      "unterzeichnen",
+      "unterzeichnet",
+      "unterzeichnen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "unterzeichnet",
+      "example": {
+        "de": "Haben Sie das Formular unterzeichnet?",
+        "ru": "Вы подписали формуляр?"
+      }
+    }
+  },
+  {
+    "de": "ergreifen",
+    "level": "B2",
+    "ru": "хватать; предпринимать (меры)",
+    "en": "to seize; to take (measures)",
+    "ipa": "ɛɐ̯ˈɡʁaɪ̯fn̩",
+    "pic": "✊",
+    "example": {
+      "de": "Die Stadt ergreift Maßnahmen gegen den Lärm.",
+      "ru": "Город принимает меры против шума."
+    },
+    "present": ["ergreife", "ergreifst", "ergreift", "ergreifen", "ergreift", "ergreifen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ergriffen",
+      "example": {
+        "de": "Er hat die Gelegenheit ergriffen.",
+        "ru": "Он воспользовался случаем."
+      }
+    }
+  },
+  {
+    "de": "aufweisen",
+    "level": "B2",
+    "ru": "иметь, показывать (признаки)",
+    "en": "to show, to have",
+    "ipa": "ˈaʊ̯fˌvaɪ̯zn̩",
+    "pic": "📊",
+    "example": {
+      "de": "Das Auto weist einige Mängel auf.",
+      "ru": "У машины есть некоторые недостатки."
+    },
+    "present": ["weise auf", "weist auf", "weist auf", "weisen auf", "weist auf", "weisen auf"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "aufgewiesen",
+      "example": {
+        "de": "Die Studie hat deutliche Unterschiede aufgewiesen.",
+        "ru": "Исследование показало явные различия."
+      }
+    }
+  },
+  {
+    "de": "bewältigen",
+    "level": "B2",
+    "ru": "справляться (с чем-то)",
+    "en": "to cope with, to manage",
+    "ipa": "bəˈvɛltɪɡn̩",
+    "pic": "🧗",
+    "example": {
+      "de": "Wir bewältigen die Arbeit nur zu dritt.",
+      "ru": "Мы справляемся с работой только втроём."
+    },
+    "present": ["bewältige", "bewältigst", "bewältigt", "bewältigen", "bewältigt", "bewältigen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bewältigt",
+      "example": {
+        "de": "Sie hat die schwere Zeit gut bewältigt.",
+        "ru": "Она хорошо справилась с тяжёлым временем."
+      }
+    }
+  },
+  {
+    "de": "verringern",
+    "level": "B2",
+    "ru": "уменьшать, сокращать",
+    "en": "to reduce",
+    "ipa": "fɛɐ̯ˈʁɪŋɐn",
+    "pic": "📉",
+    "example": {
+      "de": "Wir müssen die Kosten verringern.",
+      "ru": "Мы должны сократить расходы."
+    },
+    "present": ["verringere", "verringerst", "verringert", "verringern", "verringert", "verringern"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verringert",
+      "example": {
+        "de": "Die neue Ampel hat die Zahl der Unfälle verringert.",
+        "ru": "Новый светофор уменьшил число аварий."
+      }
+    }
+  },
+  {
+    "de": "einhalten",
+    "level": "B2",
+    "ru": "соблюдать",
+    "en": "to keep, to comply with",
+    "ipa": "ˈaɪ̯nˌhaltn̩",
+    "pic": "⏱️",
+    "example": {
+      "de": "Bitte halten Sie die Frist ein.",
+      "ru": "Пожалуйста, соблюдайте срок."
+    },
+    "present": ["halte ein", "hältst ein", "hält ein", "halten ein", "haltet ein", "halten ein"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "eingehalten",
+      "example": {
+        "de": "Er hat sein Versprechen eingehalten.",
+        "ru": "Он сдержал своё обещание."
+      }
+    }
+  },
+  {
+    "de": "argumentieren",
+    "level": "B2",
+    "ru": "аргументировать, приводить доводы",
+    "en": "to argue",
+    "ipa": "aʁɡumɛnˈtiːʁən",
+    "pic": "🧠",
+    "example": {
+      "de": "Sie argumentiert immer sehr logisch.",
+      "ru": "Она всегда аргументирует очень логично."
+    },
+    "present": [
+      "argumentiere",
+      "argumentierst",
+      "argumentiert",
+      "argumentieren",
+      "argumentiert",
+      "argumentieren"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "argumentiert",
+      "example": {
+        "de": "Er hat gegen das Verbot argumentiert.",
+        "ru": "Он выступил с доводами против запрета."
+      }
+    }
+  },
+  {
+    "de": "beherrschen",
+    "level": "B2",
+    "ru": "владеть (навыком); сдерживать",
+    "en": "to master; to control",
+    "ipa": "bəˈhɛʁʃn̩",
+    "pic": "🥋",
+    "example": {
+      "de": "Sie beherrscht drei Sprachen.",
+      "ru": "Она владеет тремя языками."
+    },
+    "present": ["beherrsche", "beherrschst", "beherrscht", "beherrschen", "beherrscht", "beherrschen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beherrscht",
+      "example": {
+        "de": "Er hat sich nicht mehr beherrscht.",
+        "ru": "Он больше не сдерживался."
+      }
+    }
+  },
+  {
+    "de": "beseitigen",
+    "level": "B2",
+    "ru": "устранять",
+    "en": "to remove, to eliminate",
+    "ipa": "bəˈzaɪ̯tɪɡn̩",
+    "pic": "🧹",
+    "example": {
+      "de": "Wir beseitigen den Fehler sofort.",
+      "ru": "Мы сразу устраняем ошибку."
+    },
+    "present": ["beseitige", "beseitigst", "beseitigt", "beseitigen", "beseitigt", "beseitigen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beseitigt",
+      "example": {
+        "de": "Die Stadt hat den Müll beseitigt.",
+        "ru": "Город убрал мусор."
+      }
+    }
+  },
+  {
+    "de": "ausdrücken",
+    "level": "B2",
+    "ru": "выражать",
+    "en": "to express",
+    "ipa": "ˈaʊ̯sˌdʁʏkn̩",
+    "pic": "🎭",
+    "example": {
+      "de": "Er drückt sich sehr klar aus.",
+      "ru": "Он выражается очень ясно."
+    },
+    "present": ["drücke aus", "drückst aus", "drückt aus", "drücken aus", "drückt aus", "drücken aus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgedrückt",
+      "example": {
+        "de": "Sie hat ihre Dankbarkeit mit Blumen ausgedrückt.",
+        "ru": "Она выразила свою благодарность цветами."
+      }
+    }
+  },
+  {
+    "de": "beeindrucken",
+    "level": "B2",
+    "ru": "впечатлять",
+    "en": "to impress",
+    "ipa": "bəˈʔaɪ̯nˌdʁʊkn̩",
+    "pic": "😮",
+    "example": {
+      "de": "Die Aussicht beeindruckt alle Besucher.",
+      "ru": "Вид впечатляет всех посетителей."
+    },
+    "present": ["beeindrucke", "beeindruckst", "beeindruckt", "beeindrucken", "beeindruckt", "beeindrucken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beeindruckt",
+      "example": {
+        "de": "Ihr Vortrag hat mich sehr beeindruckt.",
+        "ru": "Её доклад меня очень впечатлил."
+      }
+    }
+  },
+  {
+    "de": "bevorzugen",
+    "level": "B2",
+    "ru": "предпочитать",
+    "en": "to prefer",
+    "ipa": "bəˈfoːɐ̯ˌt͡suːɡn̩",
+    "pic": "🥇",
+    "example": {
+      "de": "Ich bevorzuge den Zug.",
+      "ru": "Я предпочитаю поезд."
+    },
+    "present": ["bevorzuge", "bevorzugst", "bevorzugt", "bevorzugen", "bevorzugt", "bevorzugen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bevorzugt",
+      "example": {
+        "de": "Die meisten Gäste haben das Zimmer mit Balkon bevorzugt.",
+        "ru": "Большинство гостей предпочли номер с балконом."
+      }
+    }
+  },
+  {
+    "de": "abhalten",
+    "level": "B2",
+    "ru": "удерживать; проводить (собрание)",
+    "en": "to keep from; to hold",
+    "ipa": "ˈapˌhaltn̩",
+    "pic": "🚧",
+    "example": {
+      "de": "Der Regen hält mich nicht vom Joggen ab.",
+      "ru": "Дождь не мешает мне бегать."
+    },
+    "present": ["halte ab", "hältst ab", "hält ab", "halten ab", "haltet ab", "halten ab"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "abgehalten",
+      "example": {
+        "de": "Der Verein hat seine Versammlung im Rathaus abgehalten.",
+        "ru": "Клуб провёл собрание в ратуше."
+      }
+    }
+  },
+  {
+    "de": "lehren",
+    "level": "B2",
+    "ru": "преподавать, учить",
+    "en": "to teach",
+    "ipa": "ˈleːʁən",
+    "pic": "👩‍🏫",
+    "example": {
+      "de": "Sie lehrt Mathematik an der Universität.",
+      "ru": "Она преподаёт математику в университете."
+    },
+    "present": ["lehre", "lehrst", "lehrt", "lehren", "lehrt", "lehren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gelehrt",
+      "example": {
+        "de": "Die Erfahrung hat mich Geduld gelehrt.",
+        "ru": "Опыт научил меня терпению."
+      }
+    }
+  },
+  {
+    "de": "verbergen",
+    "level": "B2",
+    "ru": "скрывать, прятать",
+    "en": "to hide, to conceal",
+    "ipa": "fɛɐ̯ˈbɛʁɡn̩",
+    "pic": "🙈",
+    "example": {
+      "de": "Er verbirgt seine Gefühle.",
+      "ru": "Он скрывает свои чувства."
+    },
+    "present": ["verberge", "verbirgst", "verbirgt", "verbergen", "verbergt", "verbergen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verborgen",
+      "example": {
+        "de": "Sie hat ihre Angst gut verborgen.",
+        "ru": "Она хорошо скрыла свой страх."
+      }
+    }
+  },
+  {
+    "de": "lenken",
+    "level": "B2",
+    "ru": "направлять; управлять (машиной)",
+    "en": "to steer, to direct",
+    "ipa": "ˈlɛŋkn̩",
+    "pic": "🚗",
+    "example": {
+      "de": "Sie lenkt das Gespräch auf ein anderes Thema.",
+      "ru": "Она переводит разговор на другую тему."
+    },
+    "present": ["lenke", "lenkst", "lenkt", "lenken", "lenkt", "lenken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gelenkt",
+      "example": {
+        "de": "Der Fahrer hat den Wagen in die Garage gelenkt.",
+        "ru": "Водитель завёл машину в гараж."
+      }
+    }
+  },
+  {
+    "de": "vorgehen",
+    "level": "B2",
+    "ru": "действовать; спешить (о часах)",
+    "en": "to proceed; to be fast (clock)",
+    "ipa": "ˈfoːɐ̯ˌɡeːən",
+    "pic": "🪜",
+    "example": {
+      "de": "Wie gehen wir jetzt vor?",
+      "ru": "Как мы теперь будем действовать?"
+    },
+    "present": ["gehe vor", "gehst vor", "geht vor", "gehen vor", "geht vor", "gehen vor"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "vorgegangen",
+      "reason": "motion",
+      "example": {
+        "de": "Die Polizei ist sehr vorsichtig vorgegangen.",
+        "ru": "Полиция действовала очень осторожно."
+      }
+    }
+  },
+  {
+    "de": "beinhalten",
+    "level": "B2",
+    "ru": "содержать, включать в себя",
+    "en": "to contain, to include",
+    "ipa": "bəˈʔɪnˌhaltn̩",
+    "pic": "🧺",
+    "example": {
+      "de": "Der Preis beinhaltet das Frühstück.",
+      "ru": "Цена включает завтрак."
+    },
+    "present": ["beinhalte", "beinhaltest", "beinhaltet", "beinhalten", "beinhaltet", "beinhalten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beinhaltet",
+      "example": {
+        "de": "Das Paket hat auch eine Versicherung beinhaltet.",
+        "ru": "Пакет включал и страховку."
+      }
+    }
+  },
+  {
+    "de": "abschaffen",
+    "level": "B2",
+    "ru": "отменять, упразднять",
+    "en": "to abolish",
+    "ipa": "ˈapˌʃafn̩",
+    "pic": "🗑️",
+    "example": {
+      "de": "Die Schule schafft die Noten ab.",
+      "ru": "Школа отменяет оценки."
+    },
+    "present": ["schaffe ab", "schaffst ab", "schafft ab", "schaffen ab", "schafft ab", "schaffen ab"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "abgeschafft",
+      "example": {
+        "de": "Viele Länder haben die Todesstrafe abgeschafft.",
+        "ru": "Многие страны отменили смертную казнь."
+      }
+    }
+  },
+  {
+    "de": "interpretieren",
+    "level": "B2",
+    "ru": "интерпретировать, толковать",
+    "en": "to interpret",
+    "ipa": "ɪntɐpʁeˈtiːʁən",
+    "pic": "🎼",
+    "example": {
+      "de": "Jeder interpretiert das Gedicht anders.",
+      "ru": "Каждый толкует стихотворение по-своему."
+    },
+    "present": [
+      "interpretiere",
+      "interpretierst",
+      "interpretiert",
+      "interpretieren",
+      "interpretiert",
+      "interpretieren"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "interpretiert",
+      "example": {
+        "de": "Sie hat seine Worte falsch interpretiert.",
+        "ru": "Она неправильно истолковала его слова."
+      }
+    }
+  },
+  {
+    "de": "einschränken",
+    "level": "B2",
+    "ru": "ограничивать",
+    "en": "to restrict, to limit",
+    "ipa": "ˈaɪ̯nˌʃʁɛŋkn̩",
+    "pic": "🚫",
+    "example": {
+      "de": "Die Krankheit schränkt ihn stark ein.",
+      "ru": "Болезнь сильно ограничивает его."
+    },
+    "present": [
+      "schränke ein",
+      "schränkst ein",
+      "schränkt ein",
+      "schränken ein",
+      "schränkt ein",
+      "schränken ein"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "eingeschränkt",
+      "example": {
+        "de": "Wir haben unsere Ausgaben eingeschränkt.",
+        "ru": "Мы ограничили свои расходы."
+      }
+    }
+  },
+  {
+    "de": "entnehmen",
+    "level": "B2",
+    "ru": "брать, извлекать; узнавать (из текста)",
+    "en": "to take from; to gather from",
+    "ipa": "ɛntˈneːmən",
+    "pic": "🧫",
+    "example": {
+      "de": "Dem Text entnehme ich, dass der Kurs ausfällt.",
+      "ru": "Из текста я понимаю, что курс отменяется."
+    },
+    "present": ["entnehme", "entnimmst", "entnimmt", "entnehmen", "entnehmt", "entnehmen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "entnommen",
+      "example": {
+        "de": "Die Ärztin hat mir Blut entnommen.",
+        "ru": "Врач взяла у меня кровь."
+      }
+    }
+  },
+  {
+    "de": "bearbeiten",
+    "level": "B2",
+    "ru": "обрабатывать, рассматривать (заявление)",
+    "en": "to process, to edit",
+    "ipa": "bəˈʔaʁbaɪ̯tn̩",
+    "pic": "🗃️",
+    "example": {
+      "de": "Das Amt bearbeitet Ihren Antrag.",
+      "ru": "Ведомство рассматривает ваше заявление."
+    },
+    "present": ["bearbeite", "bearbeitest", "bearbeitet", "bearbeiten", "bearbeitet", "bearbeiten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bearbeitet",
+      "example": {
+        "de": "Ich habe die Fotos am Computer bearbeitet.",
+        "ru": "Я обработал фотографии на компьютере."
+      }
+    }
+  },
+  {
+    "de": "zuordnen",
+    "level": "B2",
+    "ru": "соотносить, сопоставлять",
+    "en": "to match, to assign",
+    "ipa": "ˈt͡suːˌʔɔʁdnən",
+    "pic": "🔀",
+    "example": {
+      "de": "Ordnen Sie die Überschriften den Texten zu.",
+      "ru": "Соотнесите заголовки с текстами."
+    },
+    "present": ["ordne zu", "ordnest zu", "ordnet zu", "ordnen zu", "ordnet zu", "ordnen zu"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "zugeordnet",
+      "example": {
+        "de": "Ich habe alle Bilder richtig zugeordnet.",
+        "ru": "Я правильно сопоставил все картинки."
+      }
+    }
+  },
+  {
+    "de": "ansagen",
+    "level": "B2",
+    "ru": "объявлять",
+    "en": "to announce",
+    "ipa": "ˈanˌzaːɡn̩",
+    "pic": "📣",
+    "example": {
+      "de": "Der Zugführer sagt die nächste Haltestelle an.",
+      "ru": "Машинист объявляет следующую остановку."
+    },
+    "present": ["sage an", "sagst an", "sagt an", "sagen an", "sagt an", "sagen an"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "angesagt",
+      "example": {
+        "de": "Man hat eine Verspätung angesagt.",
+        "ru": "Объявили задержку."
+      }
+    }
+  },
+  {
+    "de": "austauschen",
+    "level": "B2",
+    "ru": "обмениваться; заменять",
+    "en": "to exchange; to replace",
+    "ipa": "ˈaʊ̯sˌtaʊ̯ʃn̩",
+    "pic": "🔄",
+    "example": {
+      "de": "Wir tauschen unsere Erfahrungen aus.",
+      "ru": "Мы обмениваемся опытом."
+    },
+    "present": ["tausche aus", "tauschst aus", "tauscht aus", "tauschen aus", "tauscht aus", "tauschen aus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ausgetauscht",
+      "example": {
+        "de": "Der Mechaniker hat die Bremsen ausgetauscht.",
+        "ru": "Механик заменил тормоза."
+      }
+    }
+  },
+  {
+    "de": "erschließen",
+    "level": "B2",
+    "ru": "осваивать; выводить (смысл)",
+    "en": "to develop; to work out",
+    "ipa": "ɛɐ̯ˈʃliːsn̩",
+    "pic": "🗝️",
+    "example": {
+      "de": "Die Bedeutung erschließe ich aus dem Kontext.",
+      "ru": "Значение я вывожу из контекста."
+    },
+    "present": ["erschließe", "erschließt", "erschließt", "erschließen", "erschließt", "erschließen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erschlossen",
+      "example": {
+        "de": "Die Firma hat neue Märkte erschlossen.",
+        "ru": "Фирма освоила новые рынки."
+      }
+    }
+  },
+  {
+    "de": "sich verständigen",
+    "level": "B2",
+    "ru": "объясняться, договариваться",
+    "en": "to communicate, to agree",
+    "ipa": "zɪç fɛɐ̯ˈʃtɛndɪɡn̩",
+    "pic": "🤙",
+    "example": {
+      "de": "Wir verständigen uns auf Englisch.",
+      "ru": "Мы объясняемся по-английски."
+    },
+    "present": [
+      "verständige mich",
+      "verständigst dich",
+      "verständigt sich",
+      "verständigen uns",
+      "verständigt euch",
+      "verständigen sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verständigt",
+      "example": {
+        "de": "Die Parteien haben sich auf einen Kompromiss verständigt.",
+        "ru": "Стороны договорились о компромиссе."
+      }
+    }
+  },
+  {
+    "de": "überarbeiten",
+    "level": "B2",
+    "ru": "перерабатывать, редактировать",
+    "en": "to revise",
+    "ipa": "ˌyːbɐˈʔaʁbaɪ̯tn̩",
+    "pic": "📝",
+    "example": {
+      "de": "Ich überarbeite meinen Lebenslauf.",
+      "ru": "Я переделываю своё резюме."
+    },
+    "present": [
+      "überarbeite",
+      "überarbeitest",
+      "überarbeitet",
+      "überarbeiten",
+      "überarbeitet",
+      "überarbeiten"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "überarbeitet",
+      "example": {
+        "de": "Die Autorin hat das Buch noch einmal überarbeitet.",
+        "ru": "Автор ещё раз отредактировала книгу."
+      }
+    }
+  },
+  {
+    "de": "erbringen",
+    "level": "B2",
+    "ru": "приносить (результат); оказывать (услугу)",
+    "en": "to produce, to provide",
+    "ipa": "ɛɐ̯ˈbʁɪŋən",
+    "pic": "📈",
+    "example": {
+      "de": "Die Suche erbringt kein Ergebnis.",
+      "ru": "Поиск не даёт результата."
+    },
+    "present": ["erbringe", "erbringst", "erbringt", "erbringen", "erbringt", "erbringen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erbracht",
+      "example": {
+        "de": "Er hat den Beweis erbracht.",
+        "ru": "Он представил доказательство."
+      }
+    }
+  },
+  {
+    "de": "dringen",
+    "level": "B2",
+    "ru": "проникать",
+    "en": "to penetrate, to get through",
+    "ipa": "ˈdʁɪŋən",
+    "pic": "💧",
+    "example": {
+      "de": "Wasser dringt durch das Dach.",
+      "ru": "Вода проникает через крышу."
+    },
+    "present": ["dringe", "dringst", "dringt", "dringen", "dringt", "dringen"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "gedrungen",
+      "reason": "motion",
+      "example": {
+        "de": "Der Lärm ist bis in mein Zimmer gedrungen.",
+        "ru": "Шум проник до моей комнаты."
+      }
+    }
+  },
+  {
+    "de": "verarbeiten",
+    "level": "B2",
+    "ru": "перерабатывать; осмыслять",
+    "en": "to process",
+    "ipa": "fɛɐ̯ˈʔaʁbaɪ̯tn̩",
+    "pic": "🏭",
+    "example": {
+      "de": "Die Fabrik verarbeitet Milch zu Käse.",
+      "ru": "Завод перерабатывает молоко в сыр."
+    },
+    "present": ["verarbeite", "verarbeitest", "verarbeitet", "verarbeiten", "verarbeitet", "verarbeiten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verarbeitet",
+      "example": {
+        "de": "Er hat die Trennung noch nicht verarbeitet.",
+        "ru": "Он ещё не пережил расставание."
+      }
+    }
+  },
+  {
+    "de": "vortragen",
+    "level": "B2",
+    "ru": "докладывать, исполнять (со сцены)",
+    "en": "to present, to recite",
+    "ipa": "ˈfoːɐ̯ˌtʁaːɡn̩",
+    "pic": "🎤",
+    "example": {
+      "de": "Sie trägt ein Gedicht vor.",
+      "ru": "Она читает стихотворение."
+    },
+    "present": ["trage vor", "trägst vor", "trägt vor", "tragen vor", "tragt vor", "tragen vor"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vorgetragen",
+      "example": {
+        "de": "Er hat seine Ergebnisse auf der Konferenz vorgetragen.",
+        "ru": "Он доложил свои результаты на конференции."
+      }
+    }
+  },
+  {
+    "de": "herausgeben",
+    "level": "B2",
+    "ru": "издавать; выдавать (сдачу)",
+    "en": "to publish; to give (change)",
+    "ipa": "hɛˈʁaʊ̯sˌɡeːbn̩",
+    "pic": "📚",
+    "example": {
+      "de": "Der Verlag gibt das Wörterbuch heraus.",
+      "ru": "Издательство выпускает словарь."
+    },
+    "present": ["gebe heraus", "gibst heraus", "gibt heraus", "geben heraus", "gebt heraus", "geben heraus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "herausgegeben",
+      "example": {
+        "de": "Die Kassiererin hat mir zu wenig herausgegeben.",
+        "ru": "Кассирша дала мне мало сдачи."
+      }
+    }
+  },
+  {
+    "de": "bedenken",
+    "level": "B2",
+    "ru": "обдумывать, учитывать",
+    "en": "to consider",
+    "ipa": "bəˈdɛŋkn̩",
+    "pic": "🤔",
+    "example": {
+      "de": "Bedenke bitte die Folgen!",
+      "ru": "Подумай, пожалуйста, о последствиях!"
+    },
+    "present": ["bedenke", "bedenkst", "bedenkt", "bedenken", "bedenkt", "bedenken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bedacht",
+      "example": {
+        "de": "Das haben wir nicht bedacht.",
+        "ru": "Об этом мы не подумали."
+      }
+    }
+  },
+  {
+    "de": "ablegen",
+    "level": "B2",
+    "ru": "сдавать (экзамен); снимать (одежду)",
+    "en": "to take (an exam); to take off",
+    "ipa": "ˈapˌleːɡn̩",
+    "pic": "📋",
+    "example": {
+      "de": "Bitte legen Sie Ihre Jacke ab.",
+      "ru": "Пожалуйста, снимите куртку."
+    },
+    "present": ["lege ab", "legst ab", "legt ab", "legen ab", "legt ab", "legen ab"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "abgelegt",
+      "example": {
+        "de": "Sie hat die Prüfung erfolgreich abgelegt.",
+        "ru": "Она успешно сдала экзамен."
+      }
+    }
+  },
+  {
+    "de": "ignorieren",
+    "level": "B2",
+    "ru": "игнорировать",
+    "en": "to ignore",
+    "ipa": "ɪɡnoˈʁiːʁən",
+    "pic": "🙉",
+    "example": {
+      "de": "Er ignoriert meine Nachrichten.",
+      "ru": "Он игнорирует мои сообщения."
+    },
+    "present": ["ignoriere", "ignorierst", "ignoriert", "ignorieren", "ignoriert", "ignorieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "ignoriert",
+      "example": {
+        "de": "Sie hat den Rat ihrer Freunde ignoriert.",
+        "ru": "Она пропустила мимо ушей совет друзей."
+      }
+    }
+  },
+  {
+    "de": "verdoppeln",
+    "level": "B2",
+    "ru": "удваивать",
+    "en": "to double",
+    "ipa": "fɛɐ̯ˈdɔpl̩n",
+    "pic": "✖️",
+    "example": {
+      "de": "Die Firma verdoppelt ihr Personal.",
+      "ru": "Фирма удваивает свой персонал."
+    },
+    "present": ["verdopple", "verdoppelst", "verdoppelt", "verdoppeln", "verdoppelt", "verdoppeln"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verdoppelt",
+      "example": {
+        "de": "Die Preise haben sich verdoppelt.",
+        "ru": "Цены удвоились."
+      }
+    }
+  },
+  {
+    "de": "veranlassen",
+    "level": "B2",
+    "ru": "побуждать; распоряжаться",
+    "en": "to cause; to arrange",
+    "ipa": "fɛɐ̯ˈʔanˌlasn̩",
+    "pic": "📨",
+    "example": {
+      "de": "Was veranlasst dich zu dieser Entscheidung?",
+      "ru": "Что побуждает тебя к этому решению?"
+    },
+    "present": ["veranlasse", "veranlasst", "veranlasst", "veranlassen", "veranlasst", "veranlassen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "veranlasst",
+      "example": {
+        "de": "Der Chef hat eine Kontrolle veranlasst.",
+        "ru": "Шеф распорядился провести проверку."
+      }
+    }
+  },
+  {
+    "de": "kennzeichnen",
+    "level": "B2",
+    "ru": "отмечать, маркировать",
+    "en": "to mark, to label",
+    "ipa": "ˈkɛnt͡saɪ̯çnən",
+    "pic": "🔖",
+    "example": {
+      "de": "Wir kennzeichnen alle Kartons mit Namen.",
+      "ru": "Мы помечаем все коробки именами."
+    },
+    "present": [
+      "kennzeichne",
+      "kennzeichnest",
+      "kennzeichnet",
+      "kennzeichnen",
+      "kennzeichnet",
+      "kennzeichnen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gekennzeichnet",
+      "example": {
+        "de": "Man hat den Weg mit Schildern gekennzeichnet.",
+        "ru": "Дорогу обозначили табличками."
+      }
+    }
+  },
+  {
+    "de": "anhalten",
+    "level": "B2",
+    "ru": "останавливать(ся); продолжаться",
+    "en": "to stop; to continue",
+    "ipa": "ˈanˌhaltn̩",
+    "pic": "✋",
+    "example": {
+      "de": "Der Bus hält vor der Schule an.",
+      "ru": "Автобус останавливается перед школой."
+    },
+    "present": ["halte an", "hältst an", "hält an", "halten an", "haltet an", "halten an"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "angehalten",
+      "example": {
+        "de": "Das schöne Wetter hat zwei Wochen angehalten.",
+        "ru": "Хорошая погода держалась две недели."
+      }
+    }
+  },
+  {
+    "de": "nachvollziehen",
+    "level": "B2",
+    "ru": "понимать (ход мысли)",
+    "en": "to understand, to follow",
+    "ipa": "ˈnaːxfɔlˌt͡siːən",
+    "pic": "🧩",
+    "example": {
+      "de": "Ich kann deine Entscheidung gut nachvollziehen.",
+      "ru": "Я хорошо понимаю твоё решение."
+    },
+    "present": [
+      "vollziehe nach",
+      "vollziehst nach",
+      "vollzieht nach",
+      "vollziehen nach",
+      "vollzieht nach",
+      "vollziehen nach"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "nachvollzogen",
+      "example": {
+        "de": "Wir haben seine Argumente nicht nachvollzogen.",
+        "ru": "Мы не поняли его доводов."
+      }
+    }
+  },
+  {
+    "de": "anordnen",
+    "level": "B2",
+    "ru": "распоряжаться, приказывать; располагать",
+    "en": "to order; to arrange",
+    "ipa": "ˈanˌʔɔʁdnən",
+    "pic": "📐",
+    "example": {
+      "de": "Der Arzt ordnet Bettruhe an.",
+      "ru": "Врач предписывает постельный режим."
+    },
+    "present": ["ordne an", "ordnest an", "ordnet an", "ordnen an", "ordnet an", "ordnen an"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "angeordnet",
+      "example": {
+        "de": "Die Polizei hat eine Kontrolle angeordnet.",
+        "ru": "Полиция распорядилась провести проверку."
+      }
+    }
+  },
+  {
+    "de": "mitwirken",
+    "level": "B2",
+    "ru": "участвовать, содействовать",
+    "en": "to participate, to contribute",
+    "ipa": "ˈmɪtˌvɪʁkn̩",
+    "pic": "🎻",
+    "example": {
+      "de": "Viele Schüler wirken am Theaterstück mit.",
+      "ru": "Многие ученики участвуют в спектакле."
+    },
+    "present": ["wirke mit", "wirkst mit", "wirkt mit", "wirken mit", "wirkt mit", "wirken mit"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "mitgewirkt",
+      "example": {
+        "de": "Sie hat an dem Projekt mitgewirkt.",
+        "ru": "Она участвовала в проекте."
+      }
+    }
+  },
+  {
+    "de": "ruhen",
+    "level": "B2",
+    "ru": "отдыхать, покоиться",
+    "en": "to rest",
+    "ipa": "ˈʁuːən",
+    "pic": "🛌",
+    "example": {
+      "de": "Am Sonntag ruht die Arbeit.",
+      "ru": "В воскресенье работа стоит."
+    },
+    "present": ["ruhe", "ruhst", "ruht", "ruhen", "ruht", "ruhen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geruht",
+      "example": {
+        "de": "Nach der Operation hat er zwei Tage geruht.",
+        "ru": "После операции он два дня отдыхал."
+      }
+    }
+  },
+  {
+    "de": "sich wandeln",
+    "level": "B2",
+    "ru": "меняться, превращаться",
+    "en": "to change, to transform",
+    "ipa": "zɪç ˈvandl̩n",
+    "pic": "🦋",
+    "example": {
+      "de": "Die Stadt wandelt sich schnell.",
+      "ru": "Город быстро меняется."
+    },
+    "present": [
+      "wandle mich",
+      "wandelst dich",
+      "wandelt sich",
+      "wandeln uns",
+      "wandelt euch",
+      "wandeln sich"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gewandelt",
+      "example": {
+        "de": "Die Rolle der Frau hat sich stark gewandelt.",
+        "ru": "Роль женщины сильно изменилась."
+      }
+    }
+  },
+  {
+    "de": "schmücken",
+    "level": "B2",
+    "ru": "украшать",
+    "en": "to decorate",
+    "ipa": "ˈʃmʏkn̩",
+    "pic": "🎄",
+    "example": {
+      "de": "Wir schmücken den Weihnachtsbaum.",
+      "ru": "Мы наряжаем ёлку."
+    },
+    "present": ["schmücke", "schmückst", "schmückt", "schmücken", "schmückt", "schmücken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geschmückt",
+      "example": {
+        "de": "Die Kinder haben den Raum mit Blumen geschmückt.",
+        "ru": "Дети украсили комнату цветами."
+      }
+    }
+  },
+  {
+    "de": "gestatten",
+    "level": "B2",
+    "ru": "позволять, разрешать",
+    "en": "to permit, to allow",
+    "ipa": "ɡəˈʃtatn̩",
+    "pic": "🆗",
+    "example": {
+      "de": "Gestatten Sie, dass ich mich setze?",
+      "ru": "Позвольте мне сесть?"
+    },
+    "present": ["gestatte", "gestattest", "gestattet", "gestatten", "gestattet", "gestatten"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gestattet",
+      "example": {
+        "de": "Man hat uns nicht gestattet, Fotos zu machen.",
+        "ru": "Нам не разрешили фотографировать."
+      }
+    }
+  },
+  {
+    "de": "überwachen",
+    "level": "B2",
+    "ru": "наблюдать, контролировать",
+    "en": "to monitor, to supervise",
+    "ipa": "ˌyːbɐˈvaxn̩",
+    "pic": "📹",
+    "example": {
+      "de": "Kameras überwachen den Bahnhof.",
+      "ru": "Камеры следят за вокзалом."
+    },
+    "present": ["überwache", "überwachst", "überwacht", "überwachen", "überwacht", "überwachen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "überwacht",
+      "example": {
+        "de": "Ein Lehrer hat die Prüfung überwacht.",
+        "ru": "Экзамен контролировал учитель."
+      }
+    }
+  },
+  {
+    "de": "verdeutlichen",
+    "level": "B2",
+    "ru": "пояснять, делать наглядным",
+    "en": "to illustrate, to make clear",
+    "ipa": "fɛɐ̯ˈdɔɪ̯tlɪçn̩",
+    "pic": "🔦",
+    "example": {
+      "de": "Ein Beispiel verdeutlicht das Problem.",
+      "ru": "Пример поясняет проблему."
+    },
+    "present": [
+      "verdeutliche",
+      "verdeutlichst",
+      "verdeutlicht",
+      "verdeutlichen",
+      "verdeutlicht",
+      "verdeutlichen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verdeutlicht",
+      "example": {
+        "de": "Die Grafik hat die Entwicklung gut verdeutlicht.",
+        "ru": "График хорошо показал развитие."
+      }
+    }
+  },
+  {
+    "de": "zusammenstellen",
+    "level": "B2",
+    "ru": "составлять, подбирать",
+    "en": "to compile, to put together",
+    "ipa": "t͡suˈzamənˌʃtɛlən",
+    "pic": "📋",
+    "example": {
+      "de": "Ich stelle eine Liste der Gäste zusammen.",
+      "ru": "Я составляю список гостей."
+    },
+    "present": [
+      "stelle zusammen",
+      "stellst zusammen",
+      "stellt zusammen",
+      "stellen zusammen",
+      "stellt zusammen",
+      "stellen zusammen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "zusammengestellt",
+      "example": {
+        "de": "Der Koch hat ein besonderes Menü zusammengestellt.",
+        "ru": "Повар составил особое меню."
+      }
+    }
+  },
+  {
+    "de": "aufteilen",
+    "level": "B2",
+    "ru": "делить, распределять",
+    "en": "to divide, to split",
+    "ipa": "ˈaʊ̯fˌtaɪ̯lən",
+    "pic": "🍰",
+    "example": {
+      "de": "Wir teilen die Arbeit unter uns auf.",
+      "ru": "Мы распределяем работу между собой."
+    },
+    "present": ["teile auf", "teilst auf", "teilt auf", "teilen auf", "teilt auf", "teilen auf"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "aufgeteilt",
+      "example": {
+        "de": "Sie haben die Kosten gerecht aufgeteilt.",
+        "ru": "Они справедливо поделили расходы."
+      }
+    }
+  },
+  {
+    "de": "erwecken",
+    "level": "B2",
+    "ru": "пробуждать, вызывать (чувство)",
+    "en": "to arouse, to awaken",
+    "ipa": "ɛɐ̯ˈvɛkn̩",
+    "pic": "🔔",
+    "example": {
+      "de": "Das Angebot erweckt mein Interesse.",
+      "ru": "Предложение вызывает мой интерес."
+    },
+    "present": ["erwecke", "erweckst", "erweckt", "erwecken", "erweckt", "erwecken"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erweckt",
+      "example": {
+        "de": "Er hat den Eindruck erweckt, dass er alles weiß.",
+        "ru": "Он создал впечатление, что всё знает."
+      }
+    }
+  },
+  {
+    "de": "einschätzen",
+    "level": "B2",
+    "ru": "оценивать (ситуацию), расценивать",
+    "en": "to assess, to estimate",
+    "ipa": "ˈaɪ̯nˌʃɛt͡sn̩",
+    "pic": "🔮",
+    "example": {
+      "de": "Wie schätzen Sie die Lage ein?",
+      "ru": "Как вы оцениваете ситуацию?"
+    },
+    "present": ["schätze ein", "schätzt ein", "schätzt ein", "schätzen ein", "schätzt ein", "schätzen ein"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "eingeschätzt",
+      "example": {
+        "de": "Ich habe die Entfernung falsch eingeschätzt.",
+        "ru": "Я неправильно оценил расстояние."
+      }
+    }
+  },
+  {
+    "de": "fällen",
+    "level": "B2",
+    "ru": "рубить (дерево); принимать (решение)",
+    "en": "to fell; to make (a decision)",
+    "ipa": "ˈfɛlən",
+    "pic": "🪓",
+    "example": {
+      "de": "Wir fällen heute eine Entscheidung.",
+      "ru": "Сегодня мы принимаем решение."
+    },
+    "present": ["fälle", "fällst", "fällt", "fällen", "fällt", "fällen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gefällt",
+      "example": {
+        "de": "Man hat den alten Baum gefällt.",
+        "ru": "Старое дерево срубили."
+      }
+    }
+  },
+  {
+    "de": "zielen",
+    "level": "B2",
+    "ru": "целиться, быть нацеленным",
+    "en": "to aim",
+    "ipa": "ˈt͡siːlən",
+    "pic": "🏹",
+    "example": {
+      "de": "Die Kampagne zielt auf junge Leute.",
+      "ru": "Кампания нацелена на молодёжь."
+    },
+    "present": ["ziele", "zielst", "zielt", "zielen", "zielt", "zielen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gezielt",
+      "example": {
+        "de": "Er hat genau auf die Mitte gezielt.",
+        "ru": "Он целился точно в центр."
+      }
+    }
+  },
+  {
+    "de": "grenzen",
+    "level": "B2",
+    "ru": "граничить",
+    "en": "to border",
+    "ipa": "ˈɡʁɛnt͡sn̩",
+    "pic": "🚩",
+    "example": {
+      "de": "Deutschland grenzt an neun Länder.",
+      "ru": "Германия граничит с девятью странами."
+    },
+    "present": ["grenze", "grenzt", "grenzt", "grenzen", "grenzt", "grenzen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gegrenzt",
+      "example": {
+        "de": "Unser Garten hat direkt an den Wald gegrenzt.",
+        "ru": "Наш сад граничил прямо с лесом."
+      }
+    }
+  },
+  {
+    "de": "umstellen",
+    "level": "B2",
+    "ru": "переставлять; переходить (на другое)",
+    "en": "to rearrange; to switch",
+    "ipa": "ˈʊmˌʃtɛlən",
+    "pic": "🔁",
+    "example": {
+      "de": "Wir stellen unsere Ernährung um.",
+      "ru": "Мы меняем своё питание."
+    },
+    "present": ["stelle um", "stellst um", "stellt um", "stellen um", "stellt um", "stellen um"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "umgestellt",
+      "example": {
+        "de": "Die Firma hat auf Ökostrom umgestellt.",
+        "ru": "Фирма перешла на экологичную электроэнергию."
+      }
+    }
+  },
+  {
+    "de": "schwächen",
+    "level": "B2",
+    "ru": "ослаблять",
+    "en": "to weaken",
+    "ipa": "ˈʃvɛçn̩",
+    "pic": "🪫",
+    "example": {
+      "de": "Die Krankheit schwächt den Körper.",
+      "ru": "Болезнь ослабляет организм."
+    },
+    "present": ["schwäche", "schwächst", "schwächt", "schwächen", "schwächt", "schwächen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geschwächt",
+      "example": {
+        "de": "Der Streit hat die Partei geschwächt.",
+        "ru": "Ссора ослабила партию."
+      }
+    }
+  },
+  {
+    "de": "untersagen",
+    "level": "B2",
+    "ru": "запрещать",
+    "en": "to prohibit, to forbid",
+    "ipa": "ˌʊntɐˈzaːɡn̩",
+    "pic": "⛔",
+    "example": {
+      "de": "Der Arzt untersagt mir das Rauchen.",
+      "ru": "Врач запрещает мне курить."
+    },
+    "present": ["untersage", "untersagst", "untersagt", "untersagen", "untersagt", "untersagen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "untersagt",
+      "example": {
+        "de": "Die Stadt hat das Grillen im Park untersagt.",
+        "ru": "Город запретил жарить шашлыки в парке."
+      }
+    }
+  },
+  {
+    "de": "täuschen",
+    "level": "B2",
+    "ru": "обманывать; ошибаться",
+    "en": "to deceive; to be mistaken",
+    "ipa": "ˈtɔɪ̯ʃn̩",
+    "pic": "🎭",
+    "example": {
+      "de": "Wenn ich mich nicht täusche, kenne ich ihn.",
+      "ru": "Если я не ошибаюсь, я его знаю."
+    },
+    "present": ["täusche", "täuschst", "täuscht", "täuschen", "täuscht", "täuschen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "getäuscht",
+      "example": {
+        "de": "Der erste Eindruck hat mich getäuscht.",
+        "ru": "Первое впечатление меня обмануло."
+      }
+    }
+  },
+  {
+    "de": "vorschreiben",
+    "level": "B2",
+    "ru": "предписывать",
+    "en": "to prescribe, to dictate",
+    "ipa": "ˈfoːɐ̯ˌʃʁaɪ̯bn̩",
+    "pic": "📏",
+    "example": {
+      "de": "Das Gesetz schreibt eine Pause vor.",
+      "ru": "Закон предписывает перерыв."
+    },
+    "present": [
+      "schreibe vor",
+      "schreibst vor",
+      "schreibt vor",
+      "schreiben vor",
+      "schreibt vor",
+      "schreiben vor"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vorgeschrieben",
+      "example": {
+        "de": "Niemand hat mir vorgeschrieben, was ich anziehen soll.",
+        "ru": "Никто не указывал мне, что надеть."
+      }
+    }
+  },
+  {
+    "de": "beeinträchtigen",
+    "level": "B2",
+    "ru": "ухудшать, мешать",
+    "en": "to impair, to affect",
+    "ipa": "bəˈʔaɪ̯nˌtʁɛçtɪɡn̩",
+    "pic": "🌫️",
+    "example": {
+      "de": "Der Nebel beeinträchtigt die Sicht.",
+      "ru": "Туман ухудшает видимость."
+    },
+    "present": [
+      "beeinträchtige",
+      "beeinträchtigst",
+      "beeinträchtigt",
+      "beeinträchtigen",
+      "beeinträchtigt",
+      "beeinträchtigen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "beeinträchtigt",
+      "example": {
+        "de": "Der Lärm hat meinen Schlaf beeinträchtigt.",
+        "ru": "Шум помешал моему сну."
+      }
+    }
+  },
+  {
+    "de": "unterschätzen",
+    "level": "B2",
+    "ru": "недооценивать",
+    "en": "to underestimate",
+    "ipa": "ˌʊntɐˈʃɛt͡sn̩",
+    "pic": "🐢",
+    "example": {
+      "de": "Man unterschätzt oft die Kosten.",
+      "ru": "Расходы часто недооценивают."
+    },
+    "present": [
+      "unterschätze",
+      "unterschätzt",
+      "unterschätzt",
+      "unterschätzen",
+      "unterschätzt",
+      "unterschätzen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "unterschätzt",
+      "example": {
+        "de": "Ich habe die Aufgabe unterschätzt.",
+        "ru": "Я недооценил задание."
+      }
+    }
+  },
+  {
+    "de": "erlernen",
+    "level": "B2",
+    "ru": "выучиваться, осваивать (профессию)",
+    "en": "to learn (a skill)",
+    "ipa": "ɛɐ̯ˈlɛʁnən",
+    "pic": "🧑‍🔧",
+    "example": {
+      "de": "Er erlernt den Beruf des Tischlers.",
+      "ru": "Он осваивает профессию столяра."
+    },
+    "present": ["erlerne", "erlernst", "erlernt", "erlernen", "erlernt", "erlernen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erlernt",
+      "example": {
+        "de": "Sie hat die Sprache in einem Jahr erlernt.",
+        "ru": "Она выучила язык за год."
+      }
+    }
+  },
+  {
+    "de": "hinzufügen",
+    "level": "B2",
+    "ru": "добавлять",
+    "en": "to add",
+    "ipa": "hɪnˈt͡suːˌfyːɡn̩",
+    "pic": "➕",
+    "example": {
+      "de": "Ich füge noch etwas Salz hinzu.",
+      "ru": "Я добавляю ещё немного соли."
+    },
+    "present": ["füge hinzu", "fügst hinzu", "fügt hinzu", "fügen hinzu", "fügt hinzu", "fügen hinzu"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "hinzugefügt",
+      "example": {
+        "de": "Er hat dem Brief ein Foto hinzugefügt.",
+        "ru": "Он добавил к письму фотографию."
+      }
+    }
+  },
+  {
+    "de": "formen",
+    "level": "B2",
+    "ru": "формировать, лепить",
+    "en": "to form, to shape",
+    "ipa": "ˈfɔʁmən",
+    "pic": "🏺",
+    "example": {
+      "de": "Die Kinder formen Figuren aus Ton.",
+      "ru": "Дети лепят фигурки из глины."
+    },
+    "present": ["forme", "formst", "formt", "formen", "formt", "formen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "geformt",
+      "example": {
+        "de": "Die Jahre im Ausland haben ihn geformt.",
+        "ru": "Годы за границей сформировали его."
+      }
+    }
+  },
+  {
+    "de": "voraussetzen",
+    "level": "B2",
+    "ru": "предполагать (как условие)",
+    "en": "to require, to presuppose",
+    "ipa": "foˈʁaʊ̯sˌzɛt͡sn̩",
+    "pic": "📑",
+    "example": {
+      "de": "Die Stelle setzt Erfahrung voraus.",
+      "ru": "Должность требует опыта."
+    },
+    "present": [
+      "setze voraus",
+      "setzt voraus",
+      "setzt voraus",
+      "setzen voraus",
+      "setzt voraus",
+      "setzen voraus"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vorausgesetzt",
+      "example": {
+        "de": "Ich habe vorausgesetzt, dass du Bescheid weißt.",
+        "ru": "Я исходил из того, что ты в курсе."
+      }
+    }
+  },
+  {
+    "de": "repräsentieren",
+    "level": "B2",
+    "ru": "представлять (кого-то)",
+    "en": "to represent",
+    "ipa": "ʁepʁɛzɛnˈtiːʁən",
+    "pic": "🎙️",
+    "example": {
+      "de": "Sie repräsentiert unsere Firma auf der Messe.",
+      "ru": "Она представляет нашу фирму на ярмарке."
+    },
+    "present": [
+      "repräsentiere",
+      "repräsentierst",
+      "repräsentiert",
+      "repräsentieren",
+      "repräsentiert",
+      "repräsentieren"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "repräsentiert",
+      "example": {
+        "de": "Er hat sein Land bei den Spielen repräsentiert.",
+        "ru": "Он представлял свою страну на играх."
+      }
+    }
+  },
+  {
+    "de": "strukturieren",
+    "level": "B2",
+    "ru": "структурировать",
+    "en": "to structure",
+    "ipa": "ʃtʁʊktuˈʁiːʁən",
+    "pic": "🗂️",
+    "example": {
+      "de": "Strukturieren Sie Ihren Text in drei Teile.",
+      "ru": "Разделите свой текст на три части."
+    },
+    "present": [
+      "strukturiere",
+      "strukturierst",
+      "strukturiert",
+      "strukturieren",
+      "strukturiert",
+      "strukturieren"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "strukturiert",
+      "example": {
+        "de": "Sie hat ihren Tag gut strukturiert.",
+        "ru": "Она хорошо распланировала свой день."
+      }
+    }
+  },
+  {
+    "de": "zusammenhängen",
+    "level": "B2",
+    "ru": "быть связанным",
+    "en": "to be connected",
+    "ipa": "t͡suˈzamənˌhɛŋən",
+    "pic": "🔗",
+    "example": {
+      "de": "Die Probleme hängen miteinander zusammen.",
+      "ru": "Проблемы связаны друг с другом."
+    },
+    "present": [
+      "hänge zusammen",
+      "hängst zusammen",
+      "hängt zusammen",
+      "hängen zusammen",
+      "hängt zusammen",
+      "hängen zusammen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "zusammengehangen",
+      "example": {
+        "de": "Seine Müdigkeit hat mit dem Stress zusammengehangen.",
+        "ru": "Его усталость была связана со стрессом."
+      }
+    }
+  },
+  {
+    "de": "simulieren",
+    "level": "B2",
+    "ru": "симулировать, моделировать",
+    "en": "to simulate",
+    "ipa": "zimuˈliːʁən",
+    "pic": "🖥️",
+    "example": {
+      "de": "Das Programm simuliert einen Flug.",
+      "ru": "Программа моделирует полёт."
+    },
+    "present": ["simuliere", "simulierst", "simuliert", "simulieren", "simuliert", "simulieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "simuliert",
+      "example": {
+        "de": "Er hat eine Krankheit simuliert.",
+        "ru": "Он симулировал болезнь."
+      }
+    }
+  },
+  {
+    "de": "abwägen",
+    "level": "B2",
+    "ru": "взвешивать (доводы)",
+    "en": "to weigh up",
+    "ipa": "ˈapˌvɛːɡn̩",
+    "pic": "⚖️",
+    "example": {
+      "de": "Ich wäge die Vor- und Nachteile ab.",
+      "ru": "Я взвешиваю плюсы и минусы."
+    },
+    "present": ["wäge ab", "wägst ab", "wägt ab", "wägen ab", "wägt ab", "wägen ab"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "abgewogen",
+      "example": {
+        "de": "Wir haben alle Möglichkeiten gut abgewogen.",
+        "ru": "Мы хорошо взвесили все возможности."
+      }
+    }
+  },
+  {
+    "de": "bedürfen",
+    "level": "B2",
+    "ru": "нуждаться (в чём-то)",
+    "en": "to require, to need",
+    "ipa": "bəˈdʏʁfn̩",
+    "pic": "🆘",
+    "example": {
+      "de": "Das bedarf einer Erklärung.",
+      "ru": "Это требует объяснения."
+    },
+    "present": ["bedarf", "bedarfst", "bedarf", "bedürfen", "bedürft", "bedürfen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "bedurft",
+      "example": {
+        "de": "Die Sache hat keiner langen Diskussion bedurft.",
+        "ru": "Дело не потребовало долгой дискуссии."
+      }
+    }
+  },
+  {
+    "de": "verneinen",
+    "level": "B2",
+    "ru": "отрицать, отвечать отрицательно",
+    "en": "to deny, to say no to",
+    "ipa": "fɛɐ̯ˈnaɪ̯nən",
+    "pic": "👎",
+    "example": {
+      "de": "Er verneint die Frage.",
+      "ru": "Он отвечает на вопрос отрицательно."
+    },
+    "present": ["verneine", "verneinst", "verneint", "verneinen", "verneint", "verneinen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verneint",
+      "example": {
+        "de": "Sie hat jede Schuld verneint.",
+        "ru": "Она отрицала всякую вину."
+      }
+    }
+  },
+  {
+    "de": "anleiten",
+    "level": "B2",
+    "ru": "руководить, инструктировать",
+    "en": "to guide, to instruct",
+    "ipa": "ˈanˌlaɪ̯tn̩",
+    "pic": "🧑‍🏭",
+    "example": {
+      "de": "Ein Trainer leitet die Gruppe an.",
+      "ru": "Тренер инструктирует группу."
+    },
+    "present": ["leite an", "leitest an", "leitet an", "leiten an", "leitet an", "leiten an"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "angeleitet",
+      "example": {
+        "de": "Der Meister hat den Lehrling angeleitet.",
+        "ru": "Мастер обучал ученика."
+      }
+    }
+  },
+  {
+    "de": "rekonstruieren",
+    "level": "B2",
+    "ru": "восстанавливать, реконструировать",
+    "en": "to reconstruct",
+    "ipa": "ʁekɔnstʁuˈiːʁən",
+    "pic": "🏛️",
+    "example": {
+      "de": "Die Polizei rekonstruiert den Unfall.",
+      "ru": "Полиция восстанавливает картину аварии."
+    },
+    "present": [
+      "rekonstruiere",
+      "rekonstruierst",
+      "rekonstruiert",
+      "rekonstruieren",
+      "rekonstruiert",
+      "rekonstruieren"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "rekonstruiert",
+      "example": {
+        "de": "Man hat das alte Schloss rekonstruiert.",
+        "ru": "Старый замок реконструировали."
+      }
+    }
+  },
+  {
+    "de": "zuschicken",
+    "level": "B2",
+    "ru": "присылать",
+    "en": "to send (to someone)",
+    "ipa": "ˈt͡suːˌʃɪkn̩",
+    "pic": "📬",
+    "example": {
+      "de": "Ich schicke Ihnen die Unterlagen zu.",
+      "ru": "Я пришлю вам документы."
+    },
+    "present": ["schicke zu", "schickst zu", "schickt zu", "schicken zu", "schickt zu", "schicken zu"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "zugeschickt",
+      "example": {
+        "de": "Die Firma hat mir den Vertrag zugeschickt.",
+        "ru": "Фирма прислала мне договор."
+      }
+    }
+  },
+  {
+    "de": "entgegenwirken",
+    "level": "B2",
+    "ru": "противодействовать",
+    "en": "to counteract",
+    "ipa": "ɛntˈɡeːɡn̩ˌvɪʁkn̩",
+    "pic": "🛑",
+    "example": {
+      "de": "Die Stadt wirkt dem Wohnungsmangel entgegen.",
+      "ru": "Город противодействует нехватке жилья."
+    },
+    "present": [
+      "wirke entgegen",
+      "wirkst entgegen",
+      "wirkt entgegen",
+      "wirken entgegen",
+      "wirkt entgegen",
+      "wirken entgegen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "entgegengewirkt",
+      "example": {
+        "de": "Die Regierung hat der Krise entgegengewirkt.",
+        "ru": "Правительство противодействовало кризису."
+      }
+    }
+  },
+  {
+    "de": "nachgeben",
+    "level": "B2",
+    "ru": "уступать, поддаваться",
+    "en": "to give in, to give way",
+    "ipa": "ˈnaːxˌɡeːbn̩",
+    "pic": "🏳️",
+    "example": {
+      "de": "Die Eltern geben dem Kind immer nach.",
+      "ru": "Родители всегда уступают ребёнку."
+    },
+    "present": ["gebe nach", "gibst nach", "gibt nach", "geben nach", "gebt nach", "geben nach"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "nachgegeben",
+      "example": {
+        "de": "Am Ende hat sie nachgegeben.",
+        "ru": "В конце концов она уступила."
+      }
+    }
+  },
+  {
+    "de": "einschlafen",
+    "level": "B2",
+    "ru": "засыпать",
+    "en": "to fall asleep",
+    "ipa": "ˈaɪ̯nˌʃlaːfn̩",
+    "pic": "😴",
+    "example": {
+      "de": "Das Baby schläft schnell ein.",
+      "ru": "Малыш быстро засыпает."
+    },
+    "present": ["schlafe ein", "schläfst ein", "schläft ein", "schlafen ein", "schlaft ein", "schlafen ein"],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "eingeschlafen",
+      "reason": "change",
+      "example": {
+        "de": "Ich bin vor dem Fernseher eingeschlafen.",
+        "ru": "Я уснул перед телевизором."
+      }
+    }
+  },
+  {
+    "de": "anrechnen",
+    "level": "B2",
+    "ru": "засчитывать, учитывать",
+    "en": "to credit, to count",
+    "ipa": "ˈanˌʁɛçnən",
+    "pic": "🧮",
+    "example": {
+      "de": "Die Uni rechnet die Kurse an.",
+      "ru": "Университет засчитывает курсы."
+    },
+    "present": ["rechne an", "rechnest an", "rechnet an", "rechnen an", "rechnet an", "rechnen an"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "angerechnet",
+      "example": {
+        "de": "Man hat mir die Praxiszeit angerechnet.",
+        "ru": "Мне засчитали время практики."
+      }
+    }
+  },
+  {
+    "de": "voranbringen",
+    "level": "B2",
+    "ru": "продвигать вперёд",
+    "en": "to advance, to move forward",
+    "ipa": "foˈʁanˌbʁɪŋən",
+    "pic": "🚀",
+    "example": {
+      "de": "Die Idee bringt das Projekt voran.",
+      "ru": "Идея продвигает проект вперёд."
+    },
+    "present": [
+      "bringe voran",
+      "bringst voran",
+      "bringt voran",
+      "bringen voran",
+      "bringt voran",
+      "bringen voran"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vorangebracht",
+      "example": {
+        "de": "Das Gespräch hat uns ein Stück vorangebracht.",
+        "ru": "Разговор немного продвинул нас вперёд."
+      }
+    }
+  },
+  {
+    "de": "benachrichtigen",
+    "level": "B2",
+    "ru": "уведомлять, извещать",
+    "en": "to notify",
+    "ipa": "bəˈnaːxˌʁɪçtɪɡn̩",
+    "pic": "🔔",
+    "example": {
+      "de": "Wir benachrichtigen Sie per E-Mail.",
+      "ru": "Мы уведомим вас по электронной почте."
+    },
+    "present": [
+      "benachrichtige",
+      "benachrichtigst",
+      "benachrichtigt",
+      "benachrichtigen",
+      "benachrichtigt",
+      "benachrichtigen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "benachrichtigt",
+      "example": {
+        "de": "Hat jemand die Feuerwehr benachrichtigt?",
+        "ru": "Кто-нибудь вызвал пожарных?"
+      }
+    }
+  },
+  {
+    "de": "vorbringen",
+    "level": "B2",
+    "ru": "выдвигать, приводить (доводы)",
+    "en": "to put forward",
+    "ipa": "ˈfoːɐ̯ˌbʁɪŋən",
+    "pic": "🗯️",
+    "example": {
+      "de": "Er bringt einen guten Einwand vor.",
+      "ru": "Он выдвигает хорошее возражение."
+    },
+    "present": ["bringe vor", "bringst vor", "bringt vor", "bringen vor", "bringt vor", "bringen vor"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vorgebracht",
+      "example": {
+        "de": "Sie hat ihre Wünsche beim Chef vorgebracht.",
+        "ru": "Она изложила свои пожелания шефу."
+      }
+    }
+  },
+  {
+    "de": "vermischen",
+    "level": "B2",
+    "ru": "смешивать",
+    "en": "to mix",
+    "ipa": "fɛɐ̯ˈmɪʃn̩",
+    "pic": "🥣",
+    "example": {
+      "de": "Ich vermische Mehl und Zucker.",
+      "ru": "Я смешиваю муку и сахар."
+    },
+    "present": ["vermische", "vermischst", "vermischt", "vermischen", "vermischt", "vermischen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vermischt",
+      "example": {
+        "de": "Er hat zwei Sprachen vermischt.",
+        "ru": "Он смешал два языка."
+      }
+    }
+  },
+  {
+    "de": "übereinstimmen",
+    "level": "B2",
+    "ru": "совпадать, соглашаться",
+    "en": "to agree, to match",
+    "ipa": "yːbɐˈʔaɪ̯nˌʃtɪmən",
+    "pic": "🤝",
+    "example": {
+      "de": "Die Angaben stimmen nicht überein.",
+      "ru": "Данные не совпадают."
+    },
+    "present": [
+      "stimme überein",
+      "stimmst überein",
+      "stimmt überein",
+      "stimmen überein",
+      "stimmt überein",
+      "stimmen überein"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "übereingestimmt",
+      "example": {
+        "de": "Unsere Meinungen haben völlig übereingestimmt.",
+        "ru": "Наши мнения полностью совпали."
+      }
+    }
+  },
+  {
+    "de": "anfragen",
+    "level": "B2",
+    "ru": "запрашивать, делать запрос",
+    "en": "to inquire",
+    "ipa": "ˈanˌfʁaːɡn̩",
+    "pic": "📧",
+    "example": {
+      "de": "Ich frage beim Hotel nach einem Zimmer an.",
+      "ru": "Я запрашиваю в отеле номер."
+    },
+    "present": ["frage an", "fragst an", "fragt an", "fragen an", "fragt an", "fragen an"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "angefragt",
+      "example": {
+        "de": "Wir haben schriftlich angefragt.",
+        "ru": "Мы сделали письменный запрос."
+      }
+    }
+  },
+  {
+    "de": "schwerfallen",
+    "level": "B2",
+    "ru": "даваться с трудом",
+    "en": "to be difficult for",
+    "ipa": "ˈʃveːɐ̯ˌfalən",
+    "pic": "🏋️",
+    "example": {
+      "de": "Die Grammatik fällt mir schwer.",
+      "ru": "Грамматика даётся мне с трудом."
+    },
+    "present": [
+      "falle schwer",
+      "fällst schwer",
+      "fällt schwer",
+      "fallen schwer",
+      "fallt schwer",
+      "fallen schwer"
+    ],
+    "perfekt": {
+      "aux": "ist",
+      "participle": "schwergefallen",
+      "reason": "event",
+      "example": {
+        "de": "Der Abschied ist uns schwergefallen.",
+        "ru": "Прощание далось нам тяжело."
+      }
+    }
+  },
+  {
+    "de": "vervollständigen",
+    "level": "B2",
+    "ru": "дополнять, заполнять до конца",
+    "en": "to complete",
+    "ipa": "fɛɐ̯ˈfɔlˌʃtɛndɪɡn̩",
+    "pic": "🧷",
+    "example": {
+      "de": "Vervollständigen Sie die Sätze.",
+      "ru": "Дополните предложения."
+    },
+    "present": [
+      "vervollständige",
+      "vervollständigst",
+      "vervollständigt",
+      "vervollständigen",
+      "vervollständigt",
+      "vervollständigen"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "vervollständigt",
+      "example": {
+        "de": "Ich habe die Liste vervollständigt.",
+        "ru": "Я дополнил список."
+      }
+    }
+  },
+  {
+    "de": "befolgen",
+    "level": "B2",
+    "ru": "следовать (совету, правилу)",
+    "en": "to follow, to obey",
+    "ipa": "bəˈfɔlɡn̩",
+    "pic": "📏",
+    "example": {
+      "de": "Ich befolge den Rat des Arztes.",
+      "ru": "Я следую совету врача."
+    },
+    "present": ["befolge", "befolgst", "befolgt", "befolgen", "befolgt", "befolgen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "befolgt",
+      "example": {
+        "de": "Er hat die Anweisungen genau befolgt.",
+        "ru": "Он точно следовал указаниям."
+      }
+    }
+  },
+  {
+    "de": "hinterlegen",
+    "level": "B2",
+    "ru": "оставлять на хранение, депонировать",
+    "en": "to deposit, to leave",
+    "ipa": "ˌhɪntɐˈleːɡn̩",
+    "pic": "🗝️",
+    "example": {
+      "de": "Ich hinterlege den Schlüssel beim Nachbarn.",
+      "ru": "Я оставляю ключ у соседа."
+    },
+    "present": ["hinterlege", "hinterlegst", "hinterlegt", "hinterlegen", "hinterlegt", "hinterlegen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "hinterlegt",
+      "example": {
+        "de": "Sie hat eine Kaution hinterlegt.",
+        "ru": "Она внесла залог."
+      }
+    }
+  },
+  {
+    "de": "modifizieren",
+    "level": "B2",
+    "ru": "видоизменять, модифицировать",
+    "en": "to modify",
+    "ipa": "modifiˈt͡siːʁən",
+    "pic": "🔧",
+    "example": {
+      "de": "Wir modifizieren das Programm.",
+      "ru": "Мы модифицируем программу."
+    },
+    "present": ["modifiziere", "modifizierst", "modifiziert", "modifizieren", "modifiziert", "modifizieren"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "modifiziert",
+      "example": {
+        "de": "Man hat das Rezept leicht modifiziert.",
+        "ru": "Рецепт немного изменили."
+      }
+    }
+  },
+  {
+    "de": "überfliegen",
+    "level": "B2",
+    "ru": "пробегать глазами (текст)",
+    "en": "to skim",
+    "ipa": "ˌyːbɐˈfliːɡn̩",
+    "pic": "👀",
+    "example": {
+      "de": "Ich überfliege den Text zuerst.",
+      "ru": "Сначала я бегло просматриваю текст."
+    },
+    "present": ["überfliege", "überfliegst", "überfliegt", "überfliegen", "überfliegt", "überfliegen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "überflogen",
+      "example": {
+        "de": "Er hat die Zeitung nur kurz überflogen.",
+        "ru": "Он лишь бегло просмотрел газету."
+      }
+    }
+  },
+  {
+    "de": "abraten",
+    "level": "B2",
+    "ru": "отговаривать",
+    "en": "to advise against",
+    "ipa": "ˈapˌʁaːtn̩",
+    "pic": "☝️",
+    "example": {
+      "de": "Ich rate dir von dieser Reise ab.",
+      "ru": "Я отговариваю тебя от этой поездки."
+    },
+    "present": ["rate ab", "rätst ab", "rät ab", "raten ab", "ratet ab", "raten ab"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "abgeraten",
+      "example": {
+        "de": "Der Arzt hat mir vom Sport abgeraten.",
+        "ru": "Врач не советовал мне заниматься спортом."
+      }
+    }
+  },
+  {
+    "de": "heraushören",
+    "level": "B2",
+    "ru": "улавливать на слух",
+    "en": "to pick out (by ear)",
+    "ipa": "hɛˈʁaʊ̯sˌhøːʁən",
+    "pic": "👂",
+    "example": {
+      "de": "Ich höre aus seiner Stimme Ärger heraus.",
+      "ru": "Я слышу в его голосе раздражение."
+    },
+    "present": ["höre heraus", "hörst heraus", "hört heraus", "hören heraus", "hört heraus", "hören heraus"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "herausgehört",
+      "example": {
+        "de": "Sie hat sofort den Akzent herausgehört.",
+        "ru": "Она сразу уловила акцент."
+      }
+    }
+  },
+  {
+    "de": "verklagen",
+    "level": "B2",
+    "ru": "подавать в суд (на кого-то)",
+    "en": "to sue",
+    "ipa": "fɛɐ̯ˈklaːɡn̩",
+    "pic": "🏛️",
+    "example": {
+      "de": "Der Mieter verklagt den Vermieter.",
+      "ru": "Жилец подаёт в суд на арендодателя."
+    },
+    "present": ["verklage", "verklagst", "verklagt", "verklagen", "verklagt", "verklagen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "verklagt",
+      "example": {
+        "de": "Sie hat die Firma auf Schadenersatz verklagt.",
+        "ru": "Она подала на фирму в суд о возмещении ущерба."
+      }
+    }
+  },
+  {
+    "de": "erschaffen",
+    "level": "B2",
+    "ru": "создавать, творить",
+    "en": "to create",
+    "ipa": "ɛɐ̯ˈʃafn̩",
+    "pic": "🌍",
+    "example": {
+      "de": "Der Künstler erschafft eine eigene Welt.",
+      "ru": "Художник создаёт свой собственный мир."
+    },
+    "present": ["erschaffe", "erschaffst", "erschafft", "erschaffen", "erschafft", "erschaffen"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "erschaffen",
+      "example": {
+        "de": "Der Autor hat eine spannende Figur erschaffen.",
+        "ru": "Автор создал увлекательного персонажа."
+      }
+    }
+  },
+  {
+    "de": "einsammeln",
+    "level": "B2",
+    "ru": "собирать (у всех)",
+    "en": "to collect",
+    "ipa": "ˈaɪ̯nˌzaml̩n",
+    "pic": "🧺",
+    "example": {
+      "de": "Der Lehrer sammelt die Hefte ein.",
+      "ru": "Учитель собирает тетради."
+    },
+    "present": ["sammle ein", "sammelst ein", "sammelt ein", "sammeln ein", "sammelt ein", "sammeln ein"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "eingesammelt",
+      "example": {
+        "de": "Wir haben Geld für ein Geschenk eingesammelt.",
+        "ru": "Мы собрали деньги на подарок."
+      }
+    }
+  },
+  {
+    "de": "koppeln",
+    "level": "B2",
+    "ru": "соединять, связывать",
+    "en": "to couple, to link",
+    "ipa": "ˈkɔpl̩n",
+    "pic": "🔌",
+    "example": {
+      "de": "Ich kopple das Handy mit dem Auto.",
+      "ru": "Я подключаю телефон к машине."
+    },
+    "present": ["kopple", "koppelst", "koppelt", "koppeln", "koppelt", "koppeln"],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "gekoppelt",
+      "example": {
+        "de": "Man hat die Prämie an den Erfolg gekoppelt.",
+        "ru": "Премию привязали к успеху."
+      }
+    }
+  },
+  {
+    "de": "sich wohlfühlen",
+    "level": "B2",
+    "ru": "хорошо себя чувствовать",
+    "en": "to feel good, to feel at home",
+    "ipa": "zɪç ˈvoːlˌfyːlən",
+    "pic": "😊",
+    "example": {
+      "de": "Ich fühle mich hier sehr wohl.",
+      "ru": "Мне здесь очень хорошо."
+    },
+    "present": [
+      "fühle mich wohl",
+      "fühlst dich wohl",
+      "fühlt sich wohl",
+      "fühlen uns wohl",
+      "fühlt euch wohl",
+      "fühlen sich wohl"
+    ],
+    "perfekt": {
+      "aux": "hat",
+      "participle": "wohlgefühlt",
+      "example": {
+        "de": "Wir haben uns in der neuen Wohnung sofort wohlgefühlt.",
+        "ru": "Мы сразу почувствовали себя уютно в новой квартире."
+      }
+    }
   }
 ]

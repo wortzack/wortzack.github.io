@@ -190,7 +190,7 @@ export function renderSettings(view) {
   // append() would print a null as the text "null"
   view.append(...parts.filter(Boolean));
 }
-// the official exam word lists the words and their levels come from
+// the word lists the words and their levels come from: the official exam lists, and a frequency list for B2
 const SOURCES = [
   [
     "A1 · Goethe / telc «Start Deutsch 1»",
@@ -208,16 +208,22 @@ const SOURCES = [
     "A2–B1 · telc «Deutsch-Test für Zuwanderer»",
     "https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf",
   ],
+  // B2 has no official word list: the most frequent verbs, checked against the model tests of Goethe and telc
+  [
+    "B2 · частотный список DeReWo (IDS Mannheim)",
+    "https://www.ids-mannheim.de/en/s/corpus-linguistics/projects/methods-of-analysis/corpus-based-lemma-and-word-form-lists/",
+    "Официального списка B2 нет: частые глаголы, сверенные с модельными тестами Goethe и telc B2",
+  ],
 ];
 function sourcesCard() {
   return el(
     "div",
     { className: "card lst srcs" },
-    ...SOURCES.map(([name, href]) =>
+    ...SOURCES.map(([name, href, hint = "Официальный список слов, PDF"]) =>
       el(
         "a",
         { href, target: "_blank", rel: "noopener" },
-        el("span", {}, name, el("small", { className: "hint" }, "Официальный список слов, PDF")),
+        el("span", {}, name, el("small", { className: "hint" }, hint)),
         el("i", { ariaHidden: "true", textContent: "↗" }),
       ),
     ),

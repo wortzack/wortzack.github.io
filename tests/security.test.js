@@ -66,6 +66,7 @@ test("CSP: every site the code loads from or connects to is allowed", () => {
     // links the user follows, not loads
     "de.wiktionary.org": null,
     "www.goethe.de": null,
+    "www.ids-mannheim.de": null,
     "creativecommons.org": null,
   };
   for (const [f, host] of found) {

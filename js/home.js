@@ -297,7 +297,7 @@ export function allVerbs() {
   return el(
     "a",
     { className: "lrow", href: "words.html#verbs" },
-    el("span", { textContent: "Все глаголы A1–B1 списком" }),
+    el("span", { textContent: "Все глаголы A1–B2 списком" }),
     el("span", { className: "mute", textContent: String(n) }),
   );
 }

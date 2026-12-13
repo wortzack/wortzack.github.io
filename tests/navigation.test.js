@@ -104,7 +104,7 @@ test("statistics: the level once as a heading, a block's numbers on its row", as
     .nodes()
     .filter((e) => e.className === "blv")
     .map((e) => e._t);
-  assert.deepEqual(levels, ["A1", "A2", "B1"]);
+  assert.deepEqual(levels, ["A1", "A2", "B1", "B2"]);
   const rows = app
     .nodes()
     .filter((e) => e.className === "bl")
@@ -398,17 +398,20 @@ test("the level and the star sit in the corner of the word card", async () => {
   assert.ok(app.byClass("qrow wcard")[0].kids.includes(corner), "the corner is inside the card");
 });
 
-test("B1 is the last level of every open topic: its blocks, or a lock while it has no B1 words", async () => {
+test("the levels of every open topic: its own up to B2, or a lock after them while it has no B1 words", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
   for (const sec of Object.keys(s.SECS).filter((k) => !s.LOCKED[k])) {
     s.go(sec);
-    assert.equal(app.byClass("segc lvseg")[0].kids.at(-1).kids[0]._t, "B1", sec + ": B1 is the last level");
     const hasB1 = s.blocksOf(sec).some((b) => b.level === "B1");
-    assert.equal(app.byClass("lockb").length, hasB1 ? 0 : 1, sec + ": a closed tile only without B1 words");
+    const last = s.blocksOf(sec).some((b) => b.level === "B2") ? "B2" : "B1";
+    const tabs = app.byClass("segc lvseg")[0].kids;
+    assert.equal(tabs.at(-1).kids[0]._t, last, sec + ": the last level tab");
+    assert.equal(app.byClass("lockb").length, hasB1 ? 0 : 1, sec + ": a closed tab only without B1 words");
   }
-  // the verbs have their B1 words now
-  assert.ok(s.blocksOf("inf").some((b) => b.level === "B1"));
+  // the verbs have their B1 and B2 words now, B2 after B1
+  const lv = [...new Set(s.blocksOf("inf").map((b) => b.level))];
+  assert.deepEqual(lv, ["A1", "A2", "B1", "B2"]);
 });
 
 test("visits: each screen has its own path", async () => {
@@ -555,7 +558,7 @@ test("statistics: Не надо is remembered; the switch in the settings turns 
   assert.equal(globalThis.window.dataLayer.length, n, "no more page views");
 });
 
-test("the settings link the official word lists the words come from", async () => {
+test("the settings link the word lists the words come from: the official ones, the frequency list for B2", async () => {
   const app = await loadApp();
   const s = app.scope;
   s.go("set");
@@ -564,10 +567,12 @@ test("the settings link the official word lists the words come from", async () =
     .nodes()
     .filter((e) => e.tag === "a")
     .map((a) => a.href);
-  for (const [, href] of s.SOURCES) {
-    assert.match(href, /^https:\/\/www\.goethe\.de\/.+\.pdf$/);
+  for (const [name, href] of s.SOURCES) {
+    if (name.startsWith("B2")) assert.match(href, /^https:\/\/www\.ids-mannheim\.de\//);
+    else assert.match(href, /^https:\/\/www\.goethe\.de\/.+\.pdf$/);
     assert.ok(hrefs.includes(href), href);
   }
+  assert.ok(app.text().includes("Официального списка B2 нет"), "B2 says where it comes from");
 });
 
 test("statistics has a back arrow to where it was opened, and the button closes it too", async () => {

@@ -136,9 +136,11 @@ export function options(v) {
     const picks = [...shuffle(forms), ...more].slice(0, 3);
     return shuffle([v, ...picks.map((x) => ({ key: "x" + x, de: x }))]);
   }
-  const others = ITEMS[v.sec]
-    .filter((o) => o.key !== v.key && !v.alt.includes(o.de))
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 3);
-  return [v, ...others].sort(() => Math.random() - 0.5);
+  const rest = shuffle(ITEMS[v.sec].filter((o) => o.key !== v.key && !v.alt.includes(o.de)));
+  if (v.sec !== "inf") return shuffle([v, ...rest.slice(0, 3)]);
+  // a verb: words of its own level first, and none that shares a word of the meaning
+  // ("называть, обозначать" is bezeichnen, so nennen "называть" is no wrong answer)
+  const mine = new Set(meaningWords(v.ru));
+  const near = [...rest.filter((o) => o.level === v.level), ...rest.filter((o) => o.level !== v.level)];
+  return shuffle([v, ...near.filter((o) => !meaningWords(o.ru).some((w) => mine.has(w))).slice(0, 3)]);
 }

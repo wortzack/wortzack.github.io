@@ -14,7 +14,7 @@ export const pool = (sec) =>
     : sec === "noun" || sec === "plur"
       ? ITEMS.noun
       : VERBS;
-// blocks go by level: the A1 words first, then A2, then B1; ROUND words a block,
+// blocks go by level: the A1 words first, then A2, B1, B2; ROUND words a block,
 // a tail of fewer than half a block joins the block before it, and so does a level that small
 // block rounds name their block by number, with the version of the numbering in lv:
 // none — saved before the split by level, no longer counted;
@@ -22,7 +22,7 @@ export const pool = (sec) =>
 // 3 — before B1 became a level of its own (its words were in the last blocks of A2): found by their words too;
 // 4 — now.
 export const BLOCK_V = 4;
-export const LEVELS = ["A1", "A2", "B1"];
+export const LEVELS = ["A1", "A2", "B1", "B2"];
 const blockCache = {};
 export function blocksOf(sec) {
   const l = pool(sec);

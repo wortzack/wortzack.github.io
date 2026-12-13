@@ -71,11 +71,11 @@ test("verbs-data: reflexive verbs keep sich in every form", () => {
 
 test("item counts", async () => {
   const { scope: s } = await loadApp();
-  assert.equal(s.VERBS.length, 670);
-  assert.equal(s.ITEMS.inf.length, 670);
-  assert.equal(s.ITEMS.per.length, 4020);
-  assert.equal(s.ITEMS.perf.length, 670);
-  assert.equal(s.TOPIC_SUB.inf, "670 слов", "the topic card counts from the data");
+  assert.equal(s.VERBS.length, 865);
+  assert.equal(s.ITEMS.inf.length, 865);
+  assert.equal(s.ITEMS.per.length, 5190);
+  assert.equal(s.ITEMS.perf.length, 865);
+  assert.equal(s.TOPIC_SUB.inf, "865 слов", "the topic card counts from the data");
   for (const sec of ["inf", "prep", "noun", "adj", "comp", "wfrag"]) {
     const words = s.blocksOf(sec).flatMap((b) => b.words);
     assert.equal(words.length, s.pool(sec).length, sec + ": blocks cover every word once");
@@ -123,8 +123,13 @@ test("item counts", async () => {
         { length: 40 },
         (_, i) => "B1 · " + (i + 1) + " (" + (i * 10 + 1) + "–" + Math.min(i * 10 + 10, 395) + ")",
       ),
+      // B2: 195 words, the tail of 5 stays a block too
+      ...Array.from(
+        { length: 20 },
+        (_, i) => "B2 · " + (i + 1) + " (" + (i * 10 + 1) + "–" + Math.min(i * 10 + 10, 195) + ")",
+      ),
     ],
-    "A1 blocks first, then A2, then B1; a short tail joins the block before it",
+    "A1 blocks first, then A2, B1, B2; a short tail joins the block before it",
   );
   assert.equal(s.ITEMS.prep.length, 30);
   assert.equal(s.nBlocks("prep"), 3);
@@ -191,7 +196,7 @@ test("pronoun is optional in the persons section", async () => {
 
 test("every word has a level and every item carries it", async () => {
   for (const f of ["verbs.json", "nouns.json", "adjs.json", "preps.json", "questions.json"])
-    for (const d of readData(f)) assert.ok(["A1", "A2", "B1"].includes(d.level), f + ": " + d.de);
+    for (const d of readData(f)) assert.ok(["A1", "A2", "B1", "B2"].includes(d.level), f + ": " + d.de);
   const { scope: s } = await loadApp();
   for (const sec of SECTIONS) for (const v of s.ITEMS[sec]) assert.ok(v.level, sec + ": " + v.de);
 });
