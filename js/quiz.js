@@ -6,9 +6,11 @@ import {
   badItems,
   blockItems,
   blockName,
+  blockNo,
   blockRange,
   blockWords,
   blocksOf,
+  LEVELS,
   done,
   favList,
   fill,
@@ -429,53 +431,109 @@ function renderLocked(view, sec) {
 
 // ---- the block screen: tiles, the three modes, the open rounds, the word list, favourites ----
 
-// after a tile is tapped, its heading and modes come to the top of the screen: they lie under the whole grid
+// a tile tapped, or a step with the arrows: the modes of the block come into view, if they are not
+// there yet (the grid of one level is short: mostly they are)
 function showModes() {
   const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   document
-    .querySelector?.(".modes-h")
-    ?.scrollIntoView?.({ block: "start", behavior: calm ? "auto" : "smooth" });
+    .querySelector?.(".modes")
+    ?.scrollIntoView?.({ block: "nearest", behavior: calm ? "auto" : "smooth" });
 }
-// one tile of the block grid: the range, the fill, the passes done
+const pick = (sec, i) => {
+  selected[sec] = i;
+  delete shownLevel[sec];
+  render();
+  showModes();
+};
+// one tile of the block grid: its number in the level, the fill, a tick once every pass is done
 function blockTile(sec, i, b) {
   const t = total(sec, i),
-    all = PASSES * CORE.length,
-    cnt = t === all ? "✓" : " ",
-    small = el("small", { textContent: cnt });
-  const x = btn(
-    blockRange(sec, i),
-    () => {
-      selected[sec] = i;
-      render();
-      showModes();
-    },
-    t === all ? "done" : "",
-  );
+    all = PASSES * CORE.length;
+  const x = btn(String(blockNo(sec, i)), () => pick(sec, i), t === all ? "done" : "");
   x.style.setProperty("--fill", Math.round(fill(sec, i) * 100) + "%");
   x.setAttribute("aria-label", "Блок " + blockName(sec, i) + ", прогонов " + t + " из " + all);
-  x.append(small);
+  x.title = "Слова " + blockRange(sec, i);
+  if (t === all) x.append(el("small", { textContent: "✓" }));
   x.setAttribute("aria-pressed", String(i === b));
   return x;
 }
+// the level whose blocks are shown, while it is not the one of the chosen block (a tab of the levels was tapped)
+/** @type {Record<string, string>} */
+const shownLevel = {};
+// the levels as tabs, each with its share done; under them the blocks of one level only. B1 is coming where a
+// topic has no B1 words yet: a closed tab
 function blockGrid(sec, b) {
-  const grid = el("div", { className: "blocks" });
-  for (let i = 0; i < nBlocks(sec); i++) {
-    const lv = blocksOf(sec)[i].level;
-    if (!i || blocksOf(sec)[i - 1].level !== lv)
-      grid.append(el("div", { className: "blv", textContent: lv }));
-    grid.append(blockTile(sec, i, b));
+  const list = blocksOf(sec),
+    cur = list[b]?.level ?? list[0].level,
+    lv = shownLevel[sec] && list.some((x) => x.level === shownLevel[sec]) ? shownLevel[sec] : cur;
+  const tabs = el("div", { className: "segc lvseg" });
+  tabs.setAttribute("role", "group");
+  tabs.setAttribute("aria-label", "Уровни");
+  for (const l of LEVELS) {
+    const ids = list.flatMap((x, i) => (x.level === l ? [i] : []));
+    if (!ids.length) {
+      if (l !== "B1") continue;
+      const lock = el(
+        "button",
+        { type: "button", className: "lockb", disabled: true, title: "B1 — в разработке" },
+        lockIcon(),
+        "B1",
+        el("small", { textContent: "скоро" }),
+      );
+      lock.setAttribute("aria-label", "Уровень B1 в разработке");
+      tabs.append(lock);
+      continue;
+    }
+    const f = ids.reduce((t, i) => t + fill(sec, i), 0) / ids.length,
+      fin = ids.filter((i) => total(sec, i) === PASSES * CORE.length).length;
+    const lvb = el(
+      "button",
+      {
+        type: "button",
+        onclick: () => {
+          if (l === cur) delete shownLevel[sec];
+          else shownLevel[sec] = l;
+          render();
+        },
+      },
+      l,
+      el("small", {
+        textContent: fin ? fin + " из " + ids.length : ruNum(ids.length, "блок", "блока", "блоков"),
+      }),
+      el("i", { className: "lvbar" }, el("b", { style: "width:" + Math.round(f * 100) + "%" })),
+    );
+    lvb.setAttribute("aria-pressed", String(l === lv));
+    lvb.setAttribute(
+      "aria-label",
+      l + ", " + ruNum(ids.length, "блок", "блока", "блоков") + ", пройдено " + fin,
+    );
+    tabs.append(lvb);
   }
-  // B1 is coming where a topic has no B1 words yet: a closed tile under its own heading
-  if (blocksOf(sec).some((x) => x.level === "B1")) return grid;
-  const b1 = el(
-    "button",
-    { type: "button", className: "lockb", disabled: true, title: "B1 — в разработке" },
-    lockIcon(),
-    el("small", { textContent: "скоро" }),
+  const grid = el("div", { className: "blocks" });
+  grid.setAttribute("aria-label", "Блоки " + lv);
+  list.forEach((x, i) => {
+    if (x.level === lv) grid.append(blockTile(sec, i, b));
+  });
+  return el("div", { className: "bpick" }, tabs, grid);
+}
+// the heading of the chosen block, with steps to the block before and after it
+function blockHead(sec, b) {
+  const step = (d, text, name) => {
+    const to = b + d,
+      x = btn(text, () => pick(sec, to), "bstep");
+    const ok = to >= 0 && to < nBlocks(sec);
+    x.disabled = !ok;
+    x.setAttribute("aria-label", ok ? name + ": блок " + blockName(sec, to) : name);
+    if (ok) x.title = name + ": " + blockName(sec, to);
+    return x;
+  };
+  return el(
+    "div",
+    { className: "sec modes-h bhead" },
+    step(-1, "‹", "Предыдущий"),
+    el("span", {}, "Блок " + blockName(sec, b), el("i", { textContent: SEC_HINT[sec] ?? "" })),
+    step(1, "›", "Следующий"),
   );
-  b1.setAttribute("aria-label", "Уровень B1 в разработке");
-  grid.append(el("div", { className: "blv", textContent: "B1" }), b1);
-  return grid;
 }
 
 const SEC_HINT = {
@@ -725,12 +783,7 @@ function renderBlocks(view, sec) {
     pageTop(pp.name, TOPIC_SUB[sec], "home", "Учить"),
     ...(pp.topics.length > 1 ? [topicTabs(pp, sec)] : []),
     grid,
-    el(
-      "div",
-      { className: "sec modes-h" },
-      "Блок " + blockName(sec, b),
-      el("i", { textContent: SEC_HINT[sec] ?? "" }),
-    ),
+    blockHead(sec, b),
     card,
     el("div", { className: "sec", textContent: "★ Избранное" }),
     favCard,

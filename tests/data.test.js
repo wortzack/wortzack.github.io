@@ -102,7 +102,7 @@ test("item counts", async () => {
         "121–130",
         "131–140",
         "141–149",
-      ].map((r) => "A1 · " + r),
+      ].map((r, i) => "A1 · " + (i + 1) + " (" + r + ")"),
       ...[
         "1–10",
         "11–20",
@@ -117,9 +117,12 @@ test("item counts", async () => {
         "101–110",
         "111–120",
         "121–126",
-      ].map((r) => "A2 · " + r),
+      ].map((r, i) => "A2 · " + (i + 1) + " (" + r + ")"),
       // B1: 395 words, the tail of 5 is half a block and stays one
-      ...Array.from({ length: 40 }, (_, i) => "B1 · " + (i * 10 + 1) + "–" + Math.min(i * 10 + 10, 395)),
+      ...Array.from(
+        { length: 40 },
+        (_, i) => "B1 · " + (i + 1) + " (" + (i * 10 + 1) + "–" + Math.min(i * 10 + 10, 395) + ")",
+      ),
     ],
     "A1 blocks first, then A2, then B1; a short tail joins the block before it",
   );

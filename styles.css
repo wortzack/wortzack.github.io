@@ -562,9 +562,10 @@ button.sq[aria-pressed="true"] {
   color: var(--bad);
   border-color: var(--bad);
 }
+/* the blocks of one level, by number, six to a row; the levels are tabs over them (.lvseg) */
 .blocks {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: var(--s-2);
   margin: 0 0 var(--s-3);
 }
@@ -589,10 +590,11 @@ button.sq[aria-pressed="true"] {
   vertical-align: 1px;
 }
 .blocks button {
-  padding: var(--s-2) 0;
-  line-height: 1.25;
-  font-size: var(--fs-sm);
-  white-space: nowrap;
+  position: relative;
+  height: var(--h-btn-sm);
+  padding: 0;
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
   background: linear-gradient(to top, var(--st-wash) var(--fill, 0%), var(--card) var(--fill, 0%));
 }
 .unf {
@@ -600,22 +602,70 @@ button.sq[aria-pressed="true"] {
   color: var(--mid);
   font-size: var(--fs-xs);
 }
+/* the tick of a block with every pass done, in its corner */
 .blocks small {
-  display: block;
-  color: var(--mute);
-  font-size: var(--fs-xs);
+  position: absolute;
+  top: 1px;
+  right: 4px;
+  color: var(--accent);
+  font-size: 10px;
+  line-height: 1.2;
 }
-.blocks button.lockb {
+.lvseg button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 2px;
+  gap: 1px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.lvseg small {
+  font-size: var(--fs-xs);
+  font-weight: 500;
   color: var(--mute);
-  background: transparent;
-  border-style: dashed;
-  opacity: 0.8;
-  cursor: default;
+}
+/* the share of the level done: a thin bar under its name */
+.lvseg .lvbar {
+  align-self: stretch;
+  height: 3px;
+  margin: 3px var(--s-3) 0;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.lvseg .lvbar b {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.lvseg button.lockb {
+  font-weight: 600;
+}
+.lvseg button.lockb svg.lk {
+  margin: 0;
+}
+/* the heading of the chosen block between its two steps: the block before, the block after */
+.bhead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+.bhead > span {
+  flex: 1;
+  text-align: center;
+}
+.bhead > span i {
+  display: block;
+}
+button.bstep {
+  width: var(--h-btn-sm);
+  height: var(--h-btn-sm);
+  flex: none;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--accent);
 }
 .blocks button.done {
   background: var(--st-wash);

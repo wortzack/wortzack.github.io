@@ -192,23 +192,50 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   assert.ok(has("30 предлогов"), "home card counts the prepositions");
   app.button("Предлоги").click();
   assert.equal(s.tab, "prep", "one topic: no in-between screen");
+  // the levels are tabs; under them the blocks of the level of the chosen block, by their number
+  const tabs = () => app.byClass("segc lvseg")[0].kids;
+  const tiles = () => app.byClass("blocks")[0].kids;
   assert.deepEqual(
-    app
-      .buttons()
-      .filter((b) => /^\d+–\d+/.test(b.textContent))
-      .map((b) => b.textContent.split(/\s/)[0]),
-    ["1–10", "11–21", "1–9"],
-    "21 A1 words in 2 blocks, then 9 A2 words",
-  );
-  assert.deepEqual(
-    app.byClass("blv").map((x) => x.textContent),
+    tabs().map((x) => x.kids[0]._t),
     ["A1", "A2", "B1"],
-    "a heading before each level, B1 too",
+    "a tab for each level, B1 too",
   );
+  assert.deepEqual(
+    tiles().map((b) => [b.textContent, b.title]),
+    [
+      ["1", "Слова 1–10"],
+      ["2", "Слова 11–21"],
+    ],
+    "21 A1 words in 2 blocks",
+  );
+  tabs()[1].click();
+  assert.equal(tabs()[1].getAttribute("aria-pressed"), "true", "A2 is shown");
+  assert.deepEqual(
+    tiles().map((b) => [b.textContent, b.title]),
+    [["1", "Слова 1–9"]],
+    "then 9 A2 words",
+  );
+  assert.equal(s.selected.prep ?? 0, 0, "a tab only shows the blocks, the chosen one stays");
   const b1 = app.byClass("lockb");
-  assert.equal(b1.length, 1, "B1: one closed tile");
+  assert.equal(b1.length, 1, "B1: one closed tab");
   assert.equal(b1[0].disabled, true, "it does not open");
   assert.equal(b1[0].getAttribute("aria-label"), "Уровень B1 в разработке");
+  tiles()[0].click();
+  assert.equal(s.selected.prep, 2, "the A2 block is chosen");
+  assert.ok(has("Блок A2 · 1 (1–9)"), "its heading");
+  const prev = app.buttons().find((b) => b.className === "bstep");
+  assert.equal(prev.getAttribute("aria-label"), "Предыдущий: блок A1 · 2 (11–21)");
+  prev.click();
+  assert.equal(s.selected.prep, 1, "a step back goes to the A1 block before it");
+  assert.equal(tabs()[0].getAttribute("aria-pressed"), "true", "and its level is shown");
+  const next = app.buttons().filter((b) => b.className === "bstep");
+  next[0].click();
+  assert.equal(s.selected.prep, 0);
+  assert.equal(
+    app.buttons().filter((b) => b.className === "bstep")[0].disabled,
+    true,
+    "nothing before the first",
+  );
   assert.ok(
     app.buttons().some((b) => b.title === "Назад: Учить"),
     "back to home",
@@ -376,7 +403,7 @@ test("B1 is the last level of every open topic: its blocks, or a lock while it h
   const s = app.scope;
   for (const sec of Object.keys(s.SECS).filter((k) => !s.LOCKED[k])) {
     s.go(sec);
-    assert.equal(app.byClass("blv").at(-1).textContent, "B1", sec + ": B1 is the last level");
+    assert.equal(app.byClass("segc lvseg")[0].kids.at(-1).kids[0]._t, "B1", sec + ": B1 is the last level");
     const hasB1 = s.blocksOf(sec).some((b) => b.level === "B1");
     assert.equal(app.byClass("lockb").length, hasB1 ? 0 : 1, sec + ": a closed tile only without B1 words");
   }

@@ -22,7 +22,7 @@ export const pool = (sec) =>
 // 3 — before B1 became a level of its own (its words were in the last blocks of A2): found by their words too;
 // 4 — now.
 export const BLOCK_V = 4;
-const LEVELS = ["A1", "A2", "B1"];
+export const LEVELS = ["A1", "A2", "B1"];
 const blockCache = {};
 export function blocksOf(sec) {
   const l = pool(sec);
@@ -84,9 +84,16 @@ export const blockRange = (sec, b) => {
   const x = blocksOf(sec)[b];
   return x ? x.from + "–" + x.to : "";
 };
+// the number of a block within its level, from 1: the tiles show it, the words' range goes with it in the names
+export const blockNo = (sec, b) => {
+  const list = blocksOf(sec),
+    x = list[b];
+  return x ? b - list.findIndex((y) => y.level === x.level) + 1 : 0;
+};
+// "A1 · 7 (61–70)"
 export const blockName = (sec, b) => {
   const x = blocksOf(sec)[b];
-  return x ? x.level + " · " + x.from + "–" + x.to : "";
+  return x ? x.level + " · " + blockNo(sec, b) + " (" + x.from + "–" + x.to + ")" : "";
 };
 export const shuffle = (l) =>
   l

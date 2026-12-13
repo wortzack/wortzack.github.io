@@ -1,6 +1,6 @@
 // The statistics screen.
 
-import { blockName, blockWords, nBlocks } from "./blocks.js";
+import { blockRange, blockWords, blocksOf, nBlocks } from "./blocks.js";
 import { LOCKED, PERSONS, SECS } from "./config.js";
 import { BYKEY, ITEMS, VERBS } from "./data.js";
 import { pageTop, secLabel } from "./home.js";
@@ -108,11 +108,9 @@ function statBlocks(sec, s) {
   /** @type {string | null} */
   let lvl = null;
   for (let b = 0; b < nBlocks(sec); b++) {
-    // "A1 · 11–20": the level once as a heading, the numbers on the row
-    const name = blockName(sec, b),
-      cut = name.indexOf(" · "),
-      l = cut > 0 ? name.slice(0, cut) : "";
-    if (l && l !== lvl) {
+    // the level once as a heading, the numbers of the words on the row: "11–20"
+    const l = blocksOf(sec)[b].level;
+    if (l !== lvl) {
       lvl = l;
       grid.append(el("div", { className: "blv", textContent: l }));
     }
@@ -120,7 +118,7 @@ function statBlocks(sec, s) {
     const row = el(
       "div",
       { className: "brow" },
-      el("span", { className: "bl", textContent: cut > 0 ? name.slice(cut + 3) : name }),
+      el("span", { className: "bl", textContent: blockRange(sec, b) }),
       ...words.map((v) => wordSquare(sec, v, s)),
     );
     const picked = words.find((v) => statPick === v.n);
