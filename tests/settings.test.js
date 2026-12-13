@@ -325,11 +325,12 @@ test("pronunciation of the example sentence: no recording means the device reads
   });
 });
 
-test("pronunciation: every verb has a recording and the file names agree with the page", async () => {
+test("pronunciation: every verb up to B1 has a recording and the file names agree with the page", async () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const { scope: s } = await loadApp();
-  const names = s.VERBS.map((v) => s.audioName(v.de));
+  // B2 has no recordings yet: the device's own voice reads it
+  const names = s.VERBS.filter((v) => v.level !== "B2").map((v) => s.audioName(v.de));
   assert.equal(new Set(names).size, names.length, "no two words share a file");
   const DIRS = ["audio", "audio/slow", "audio/ex", "audio/ex/slow"];
   for (const n of names)

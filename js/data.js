@@ -5,7 +5,7 @@ import { PERSONS, PREP_CASE } from "./config.js";
 // ---- word lists: data/*.json, loaded before anything else (a module may wait at the top level)
 // no-cache: always ask the server whether the file changed, so new words never meet an old page
 // every word must have its level: a list without them is an old copy, so it is fetched once more past every cache
-const LEVEL_OK = (l) => Array.isArray(l) && l.every((d) => ["A1", "A2", "B1"].includes(d.level));
+const LEVEL_OK = (l) => Array.isArray(l) && l.every((d) => ["A1", "A2", "B1", "B2"].includes(d.level));
 const getJson = (f, cache) =>
   fetch(f, { cache }).then((r) => {
     if (!r.ok) throw new Error(f + ": " + r.status);
