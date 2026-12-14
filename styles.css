@@ -169,6 +169,13 @@ button:disabled {
   opacity: 0.5;
   cursor: default;
 }
+/* no zoom on a quick second tap (ä twice, or two buttons in a row): it moved the round off the screen.
+   Zooming with two fingers still works */
+button,
+input,
+a {
+  touch-action: manipulation;
+}
 button:focus-visible,
 input:focus-visible {
   outline: 3px solid var(--accent);
@@ -1961,16 +1968,26 @@ body.inround #view {
 .card.q > .acts.slot {
   height: var(--h-btn-lg);
 }
+/* the field fits the word typed in it; its focus ring hugs it instead of a second frame around it */
 .card.q input {
-  height: 60px;
+  height: var(--h-btn);
   margin: 0;
 }
+.card.q input:focus-visible {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: 0;
+}
+/* the umlaut keys: small, side by side under the start of the field */
 .card.q .keys {
-  gap: var(--s-3);
-  margin: var(--s-3) 0 0;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 0;
 }
 .card.q .keys button {
-  height: var(--h-btn-lg);
+  flex: none;
+  width: 52px;
+  height: 40px;
+  font-size: var(--fs-lg);
 }
 .card.q > .acts.sub {
   margin-top: var(--s-3);
@@ -1982,6 +1999,18 @@ body.inround #view {
 /* typing: the picture gives its room to the keyboard */
 .card.q.kb .pic {
   display: none;
+}
+/* the keyboard up: the round takes only the part of the screen above it (--vvh, set from the visual
+   viewport), so iOS does not scroll the word and the cross out of sight to show the field */
+body.inround.kbup main {
+  min-height: var(--vvh, 100dvh);
+}
+body.inround.kbup .card.q > .qrow {
+  margin: var(--s-2) 0;
+  padding-top: var(--s-3);
+}
+body.inround.kbup .card.q > .acts {
+  margin-top: var(--s-3);
 }
 @media (max-height: 720px) {
   .card.q .pic {

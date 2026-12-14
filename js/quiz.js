@@ -1018,6 +1018,26 @@ function hintText(v) {
     v.part.length
   );
 }
+// iOS keeps the page as tall as the screen when the keyboard comes up, and scrolls all of it up to show
+// the field: the cross and the word went out of sight. While the field has the focus the round takes the
+// height of the part above the keyboard (the visual viewport) and stays scrolled to its top
+let kbUp = false;
+function fitAboveKeyboard() {
+  const vv = window.visualViewport;
+  if (!kbUp || !vv) return;
+  document.documentElement?.style?.setProperty("--vvh", Math.round(vv.height) + "px");
+  window.scrollTo?.(0, 0);
+}
+function keyboardUp(on) {
+  kbUp = on;
+  document.body?.classList?.toggle("kbup", on);
+  // once more after iOS has scrolled to the field (its keyboard may already be up: no resize then)
+  if (on) {
+    fitAboveKeyboard();
+    setTimeout(fitAboveKeyboard, 350);
+  } else document.documentElement?.style?.removeProperty("--vvh");
+}
+window.visualViewport?.addEventListener("resize", fitAboveKeyboard);
 // before the answer: the umlaut keys, the hint, "Не знаю", "Проверить"
 function spellTools(form, input, v, rd) {
   const keys = el("div", { className: "keys" });
@@ -1038,8 +1058,14 @@ function spellTools(form, input, v, rd) {
     note.textContent = hintText(v);
   }
   // on a short screen the picture hides while the keyboard is up
-  input.onfocus = () => form.classList?.add("kb");
-  input.onblur = () => form.classList?.remove("kb");
+  input.onfocus = () => {
+    form.classList?.add("kb");
+    keyboardUp(true);
+  };
+  input.onblur = () => {
+    form.classList?.remove("kb");
+    keyboardUp(false);
+  };
   form.append(
     keys,
     note,
