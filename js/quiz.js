@@ -33,26 +33,11 @@ import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, subText, updFavCard }
 import { favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
+import { lineIcon, withIcon } from "./icons.js";
 import { $, btn, el, field, focusLater, svgEl } from "./util.js";
 
-// line icons of the round: a cross (leave), a tick (right), a cross (wrong), an arrow (check); null in the
-// test DOM
-const ICON = { x: "M6 6l12 12M18 6 6 18", ok: "M5 12.5l4.5 4.5L19 7.5", go: "M5 12h14M13 6l6 6-6 6" };
-const icon = (name, size = 20) =>
-  svgEl(
-    {
-      viewBox: "0 0 24 24",
-      width: String(size),
-      height: String(size),
-      fill: "none",
-      stroke: "currentColor",
-      "stroke-width": "2.6",
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round",
-      "aria-hidden": "true",
-    },
-    [["path", { d: ICON[name] }]],
-  );
+// the line icons of the round (js/icons.js), a little bolder than elsewhere; null in the test DOM
+const icon = (name, size = 20) => lineIcon(name, size, 2.6);
 // a button with an icon before its label
 const iconBtn = (text, name, fn, cls) => {
   const b = btn(text, fn, cls);
@@ -324,6 +309,8 @@ function optBtn(v, rd, o) {
     mark,
   );
   if (note) b.append(el("small", { className: "onote", textContent: note[2] }));
+  // right or wrong: a tick or a cross in a circle at its corner
+  if (mark) b.append(el("span", { className: "obadge" }, icon(mark === "good" ? "ok" : "x", 15) || ""));
   b.disabled = !!res;
   return b;
 }
@@ -437,7 +424,7 @@ function renderLocked(view, sec) {
     el(
       "div",
       { className: "card lockcard" },
-      el("div", { className: "lockico", textContent: "🔒" }),
+      el("div", { className: "lockico" }, lineIcon("lock", 44, 1.8) || ""),
       el("h2", { textContent: SECS[sec] }),
       el("p", { className: "mute", textContent: "Раздел в разработке. Скоро откроется." }),
     ),
@@ -468,7 +455,7 @@ function blockTile(sec, i, b) {
   x.style.setProperty("--fill", Math.round(fill(sec, i) * 100) + "%");
   x.setAttribute("aria-label", "Блок " + blockName(sec, i) + ", прогонов " + t + " из " + all);
   x.title = "Слова " + blockRange(sec, i);
-  if (t === all) x.append(el("small", { textContent: "✓" }));
+  if (t === all) x.append(el("small", {}, icon("ok", 11) || "✓"));
   x.setAttribute("aria-pressed", String(i === b));
   return x;
 }
@@ -535,7 +522,12 @@ function blockGrid(sec, b) {
 function blockHead(sec, b) {
   const step = (d, text, name) => {
     const to = b + d,
-      x = btn(text, () => pick(sec, to), "bstep");
+      x = withIcon(
+        btn(text, () => pick(sec, to), "bstep"),
+        d < 0 ? "prev" : "next",
+        22,
+        2.2,
+      );
     const ok = to >= 0 && to < nBlocks(sec);
     x.disabled = !ok;
     x.setAttribute("aria-label", ok ? name + ": блок " + blockName(sec, to) : name);

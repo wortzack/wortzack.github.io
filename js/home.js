@@ -21,6 +21,7 @@ import { state, stats } from "./progress.js";
 import { start } from "./round.js";
 import { moveHint } from "./settings.js";
 import { loaded, rounds, setTab } from "./state.js";
+import { lineIcon, withIcon } from "./icons.js";
 import { btn, el, svgEl } from "./util.js";
 
 // ---- navigation: home (parts of speech) -> topics -> blocks
@@ -29,7 +30,7 @@ export const POS = [
   {
     id: "verb",
     name: "Глаголы",
-    pic: "🏃",
+    pic: "verbs",
     topics: ["inf", "per", "perf", "modal"],
     open: true,
     unit: "слов",
@@ -37,39 +38,39 @@ export const POS = [
   {
     id: "noun",
     name: "Существительные",
-    pic: "🏠",
+    pic: "nouns",
     topics: ["noun", "plur"],
     open: true,
     unit: "слов",
   },
-  { id: "prep", name: "Предлоги", pic: "🧭", topics: ["prep"], open: true, unit: "предлогов" },
-  { id: "adj", name: "Прилагательные", pic: "🎨", topics: ["adj", "comp"], open: true, unit: "слов" },
+  { id: "prep", name: "Предлоги", pic: "prep", topics: ["prep"], open: true, unit: "предлогов" },
+  { id: "adj", name: "Прилагательные", pic: "adj", topics: ["adj", "comp"], open: true, unit: "слов" },
   // in the works: shown on the home screen with a lock
   {
     id: "pron",
     name: "Местоимения",
-    pic: "👤",
+    pic: "person",
     topics: ["wfrag", "ppers", "pposs"],
     open: true,
     unit: "слов",
   },
-  { id: "num", name: "Числительные", pic: "🔢", topics: [] },
-  { id: "adv", name: "Наречия", pic: "⏱️", topics: [] },
-  { id: "conj", name: "Союзы", pic: "🔗", topics: [] },
+  { id: "num", name: "Числительные", pic: "num", topics: [] },
+  { id: "adv", name: "Наречия", pic: "clock", topics: [] },
+  { id: "conj", name: "Союзы", pic: "link", topics: [] },
 ];
 const TOPIC_PIC = {
-  inf: "🔤",
-  per: "👤",
-  perf: "⏪",
-  prep: "🧭",
-  noun: "🏷️",
-  plur: "👥",
-  adj: "🎨",
-  comp: "📈",
-  modal: "🔑",
-  ppers: "🙋",
-  pposs: "👜",
-  wfrag: "❓",
+  inf: "type",
+  per: "person",
+  perf: "history",
+  prep: "prep",
+  noun: "tag",
+  plur: "people",
+  adj: "adj",
+  comp: "trend",
+  modal: "key",
+  ppers: "hand",
+  pposs: "bag",
+  wfrag: "question",
 };
 // "1 слово", "2 слова", "5 слов"
 export const ruNum = (n, one, few, many) =>
@@ -140,7 +141,12 @@ const bar = (f) =>
 // page header for nested screens: back like in a round, a big title, where you are under it
 export function pageTop(title, sub, to, toName) {
   const back = Object.assign(
-    btn("←", () => go(to), "back"),
+    withIcon(
+      btn("←", () => go(to), "back"),
+      "back",
+      22,
+      2.2,
+    ),
     { title: "Назад: " + toName },
   );
   back.setAttribute("aria-label", "Назад: " + toName);
@@ -232,7 +238,7 @@ function posRow(p) {
   return el(
     "button",
     { type: "button", className: "row2 pos", onclick: () => go(k) },
-    el("div", { className: "ico", textContent: p.pic }),
+    el("div", { className: "ico" }, lineIcon(p.pic, 28)),
     el(
       "div",
       { className: "b" },
@@ -248,7 +254,7 @@ function posRow(p) {
       }),
       bar(learned / all),
     ),
-    el("span", { className: "chv", textContent: "›" }),
+    withIcon(el("span", { className: "chv", textContent: "›" }), "next", 20),
   );
 }
 // what is still in the works: one quiet card, the parts of speech as small tags; one with planned topics
@@ -337,7 +343,7 @@ export function renderTopics(view, id) {
         el(
           "div",
           { className: "row2 off" },
-          el("div", { className: "ico", textContent: TOPIC_PIC[k] }),
+          el("div", { className: "ico" }, lineIcon(TOPIC_PIC[k])),
           el(
             "div",
             { className: "b" },
@@ -355,7 +361,7 @@ export function renderTopics(view, id) {
       el(
         "button",
         { type: "button", className: "row2", onclick: () => go(k) },
-        el("div", { className: "ico", textContent: TOPIC_PIC[k] }),
+        el("div", { className: "ico" }, lineIcon(TOPIC_PIC[k])),
         el(
           "div",
           { className: "b" },
@@ -366,7 +372,7 @@ export function renderTopics(view, id) {
           }),
           bar(f),
         ),
-        el("span", { className: "chv", textContent: "›" }),
+        withIcon(el("span", { className: "chv", textContent: "›" }), "next", 20),
       ),
     );
   }

@@ -361,15 +361,21 @@ button.link {
 .more summary::-webkit-details-marker {
   display: none;
 }
+/* a chevron drawn with two borders, as thin as the line icons */
 .more summary::after {
-  content: "›";
-  color: var(--mute);
-  margin-left: var(--s-3);
-  font-size: 1.2rem;
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid var(--mute);
+  border-width: 2px 2px 0 0;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  margin: 0 4px 0 var(--s-3);
   transition: transform 0.15s;
 }
 .more[open] summary::after {
-  transform: rotate(90deg);
+  transform: rotate(135deg);
 }
 .more summary span + span {
   margin-left: auto;
@@ -1613,9 +1619,15 @@ a.lrow span:first-child {
   flex: 1;
 }
 a.lrow::after {
-  content: "›";
-  color: var(--mute);
-  font-size: 1.3em;
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid var(--mute);
+  border-width: 2px 2px 0 0;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  margin-right: 4px;
 }
 .favc {
   padding: var(--s-3) var(--s-4);
@@ -2354,24 +2366,22 @@ body.inround .card.q {
 .card.q .opts button.bad {
   font-weight: 600;
 }
-.card.q .opts button.good::after,
-.card.q .opts button.bad::after {
+.card.q .opts .obadge {
   position: absolute;
   top: -9px;
   right: -9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 26px;
   height: 26px;
   border-radius: 50%;
   color: var(--card);
-  font: 700 15px/26px var(--font);
-  text-align: center;
 }
-.card.q .opts button.good::after {
-  content: "✓";
+.card.q .opts button.good .obadge {
   background: var(--good);
 }
-.card.q .opts button.bad::after {
-  content: "✕";
+.card.q .opts button.bad .obadge {
   background: var(--bad);
 }
 /* the verdict panel: edge to edge at the bottom, the verdict over "Дальше". Its room is kept before the
@@ -2842,4 +2852,30 @@ button.exspeak .sb {
   margin: 4px 0 0 -2px;
   font: 700 12px/1 var(--font);
   font-style: normal;
+}
+
+/* the icons of the parts of speech and the topics: line icons in the colour of the actions on the grey
+   circle (they were emoji); a topic not open yet is grey */
+.ico svg {
+  color: var(--accent);
+}
+.row2.off .ico svg {
+  color: var(--mute);
+}
+.lockico {
+  display: flex;
+  justify-content: center;
+  color: var(--mute);
+}
+.wsprog.good {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+.chv,
+.bstep,
+.srcs > a i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }

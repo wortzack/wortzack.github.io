@@ -315,5 +315,5 @@ test("the card of a favourite word tells its progress in the typing mode", async
   app.within(app.ids.wsheet, "wsclose")[0].click();
   s.rounds.r2 = { section: "inf", mode: "type", at: 2, answers: [answer(true)] };
   app.byClass("fchip")[0].click();
-  assert.ok(app.textOf(app.ids.wsheet).includes("✓ Выучено"));
+  assert.ok(app.textOf(app.ids.wsheet).includes("Выучено"));
 });

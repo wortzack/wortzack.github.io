@@ -5,6 +5,7 @@ import { cardSpeak, exSpeak } from "./audio.js";
 import { ITEMS } from "./data.js";
 import { ipaOf } from "./prefs.js";
 import { favLevel, setFav, stats } from "./progress.js";
+import { lineIcon, withIcon } from "./icons.js";
 import { $, el } from "./util.js";
 
 // the sections made of verbs keep one list of favourites and their numbers in "inf"
@@ -43,7 +44,7 @@ export function closeWordSheet() {
 function progressLine(sec, key) {
   const x = stats(sec)[key];
   if (!x?.seen) return el("p", { className: "wsprog mute", textContent: "Ещё не тренировалось" });
-  if (x.streak >= 3) return el("p", { className: "wsprog good", textContent: "✓ Выучено" });
+  if (x.streak >= 3) return el("p", { className: "wsprog good" }, lineIcon("ok", 18, 2.6) || "", "Выучено");
   const dots = [0, 1, 2].map((i) => el("i", { className: i < x.streak ? "f" : "" }));
   const p = el(
     "p",
@@ -67,7 +68,12 @@ export function openWordSheet(w, sec, changed) {
   const statSec = verb ? "inf" : sec;
   back = /** @type {HTMLElement | null} */ (document.activeElement);
   backN = w.n;
-  const close = el("button", { type: "button", className: "wsclose", textContent: "✕" });
+  const close = withIcon(
+    el("button", { type: "button", className: "wsclose", textContent: "✕" }),
+    "x",
+    20,
+    2.4,
+  );
   close.setAttribute("aria-label", "Закрыть");
   close.onclick = closeWordSheet;
   const btns = STARS.map(([text, label], i) => {
