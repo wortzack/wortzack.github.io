@@ -10,11 +10,12 @@ const pictures = (app) => app.nodes().filter((e) => /(^| )pic( |$)/.test(e.class
 test("settings screen has all switches", async () => {
   const app = await loadApp();
   app.scope.go("set");
-  for (const id of ["auto", "en", "exbtn"]) assert.ok(checkbox(app, id), id);
+  for (const id of ["auto", "exbtn"]) assert.ok(checkbox(app, id), id);
   assert.ok(!checkbox(app, "ipa"), "no switch for the transcription: it is always shown");
+  assert.ok(!checkbox(app, "en"), "no switch for English: it is not shown at all");
   for (const id of ["pics", "num", "lvl", "coolOn"])
     assert.ok(!checkbox(app, id), id + ": always on or gone, no switch");
-  assert.ok(app.text().includes("Показывать английский перевод"));
+  assert.ok(!app.text().includes("английск"));
   assert.ok(!checkbox(app, "lvl"), "the level of a word is always shown, there is no switch for it");
 });
 
@@ -41,32 +42,34 @@ test("pictures made of two emoji get a smaller size", async () => {
 test("switches are read back from storage", async () => {
   const storage = new MemoryStorage();
   for (const [k, v] of Object.entries({
-    en: "1",
     exbtn: "1",
     autoNext: "0",
   }))
     storage.setItem(k, v);
   const { scope: s } = await loadApp({ storage });
-  assert.deepEqual([s.showEn, s.showExBtn, s.auto], [true, true, false]);
+  assert.deepEqual([s.showExBtn, s.auto], [true, false]);
 });
 
-test("English line only when switched on", async () => {
-  const app = await loadApp();
+test("English is never shown", async () => {
+  const storage = new MemoryStorage();
+  storage.setItem("en", "1"); // a switch saved by an older version is no longer read
+  const app = await loadApp({ storage });
   const s = app.scope;
   for (const [sec, i] of [
     ["inf", 10],
     ["per", 62],
     ["perf", 10],
+    ["comp", 5],
+    ["plur", 5],
   ]) {
     const item = s.ITEMS[sec][i];
-    s.go(sec);
-    s.showEn = false;
-    s.start(sec, [item], "choice", 0);
-    assert.ok(!s.subText(item).includes(item.en), `${sec} off`);
-    assert.ok(!app.text().includes(item.en), `${sec} off on screen`);
-    s.showEn = true;
-    s.render();
-    assert.ok(s.subText(item).includes(item.en), `${sec} on`);
+    assert.ok(item.en, `${sec}: the data keeps English`);
+    assert.ok(!item.sub.includes(item.en), `${sec}: no English in the line under the word`);
+    for (const mode of ["cards", "choice", "type"]) {
+      s.go(sec);
+      s.start(sec, [item], mode, 0);
+      assert.ok(!app.text().includes("(" + item.en + ")"), `${sec} ${mode}`);
+    }
   }
 });
 

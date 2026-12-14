@@ -60,7 +60,7 @@ export const ITEMS = {
     key: v.n,
     vn: v.n,
     q: v.ru,
-    sub: v.en,
+    sub: "",
     show: v.de,
     ex: "",
     sde: v.ex,
@@ -142,7 +142,7 @@ ADJ_DATA.forEach((d, i) => {
       show: d.comp,
       sup: d.sup,
       q: d.de,
-      sub: d.ru + " (" + d.en + ")",
+      sub: d.ru,
       ex: "превосходная: am " + d.sup,
       also: d.compAlso || [],
     });
@@ -181,7 +181,7 @@ NOUN_DATA.forEach((d, i) => {
     de: many,
     show: many,
     q: one,
-    sub: d.ru + " (" + d.en + ")",
+    sub: d.ru,
     ex: "ед. ч.: " + one,
     also: (d.plAlso || []).map((x) => "die " + x),
   });
@@ -204,7 +204,7 @@ for (const v of VERBS) {
       ru: v.ru,
       en: v.en,
       q: PERSONS[p][0] + " · " + v.de,
-      sub: PERSONS[p][1] + " · " + v.ru + " (" + v.en + ")",
+      sub: PERSONS[p][1] + " · " + v.ru,
       ex: line,
       sde: v.ex,
       sru: EXS[v.de].pru,
@@ -244,7 +244,7 @@ VERB_DATA.forEach((d, i) => {
     ru: v.ru,
     en: v.en,
     q: "Perfekt: " + v.de,
-    sub: v.ru + " (" + v.en + ") · er/sie/es",
+    sub: v.ru + " · er/sie/es",
     ex:
       "Hilfsverb: " +
       aux +

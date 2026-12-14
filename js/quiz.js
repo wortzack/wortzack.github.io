@@ -29,7 +29,7 @@ import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, ruNum, topicTabs } from 
 import { render } from "./main.js";
 import { options, recogOptions } from "./options.js";
 import { openWordSheet } from "./wordsheet.js";
-import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, subText, updFavCard } from "./prefs.js";
+import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, updFavCard } from "./prefs.js";
 import { favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
@@ -152,7 +152,7 @@ const wordCard = (v, rd) => {
         ? el("div", { className: "ru", lang: "de", textContent: v.show })
         : el("div", { className: "ru", textContent: onLines(v.q) }),
     ),
-    !recog && subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
+    !recog && v.sub ? el("div", { className: "mute", textContent: v.sub }) : null,
   );
   const pic = v.pic ? picEl(v) : null;
   if (pic && recog && !rd.result) pic.style.setProperty("visibility", "hidden");
