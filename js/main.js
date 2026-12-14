@@ -29,6 +29,7 @@ import {
 } from "./state.js";
 import { renderStats } from "./stats-view.js";
 import { closeWordSheet } from "./wordsheet.js";
+import { starify } from "./icons.js";
 import { $, focusLater, setStatus, takeFocus } from "./util.js";
 
 // iOS (Safari and Chrome alike) zooms in when a field gets the focus and stays zoomed, the page shifted
@@ -73,6 +74,7 @@ export function render() {
   else if (learnPage) renderTopics(view, tab.slice(4));
   else renderQuiz(view);
   if (inRound) dockActions(view);
+  starify(view);
   restoreScroll(inRound);
   takeFocus();
   renderConsent(inRound);

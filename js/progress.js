@@ -4,7 +4,7 @@ import { pool } from "./blocks.js";
 import { cloudUser } from "./cloud.js";
 import { ITEMS } from "./data.js";
 import { dirty, rounds } from "./state.js";
-import { starIcons } from "./icons.js";
+import { starIcons, starify } from "./icons.js";
 import { flush } from "./store.js";
 import { el } from "./util.js";
 
@@ -103,6 +103,7 @@ function sayStar(text) {
   const t = typeof document !== "undefined" ? document.getElementById("toast") : null;
   if (!t) return;
   t.textContent = text;
+  starify(t);
   t.className = "toast on";
   clearTimeout(sayTimer);
   sayTimer = setTimeout(() => {

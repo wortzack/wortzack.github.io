@@ -134,3 +134,31 @@ export function starIcons(level, size = 24) {
     b = lineIcon("star", Math.round(size * 0.68), 1.6, true);
   return a && b ? [a, b] : null;
 }
+
+// the stars written in text ("★ Все · 56", "★★ werden", "звёздочкой ☆"): each one becomes our star icon, as
+// big as the letters around it, so every star of the app is the same. Run on what was just drawn; the
+// test DOM (no SVG, no TreeWalker) keeps the characters
+const STAR_PART = /(★★|★|☆)/;
+/** @param {Node | null | undefined} root */
+export function starify(root) {
+  if (!root || typeof document.createTreeWalker !== "function" || !lineIcon("star")) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  /** @type {Text[]} */
+  const hits = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode())
+    if (/[★☆]/.test(n.nodeValue ?? "")) hits.push(/** @type {Text} */ (n));
+  for (const t of hits)
+    t.replaceWith(
+      ...(t.nodeValue ?? "")
+        .split(STAR_PART)
+        .filter(Boolean)
+        .map((part) => {
+          const level = ["☆", "★", "★★"].indexOf(part);
+          if (level < 0) return part;
+          const span = document.createElement("span");
+          span.className = "istar" + (level === 2 ? " two" : "");
+          span.append(...(starIcons(level, 16) ?? []));
+          return span;
+        }),
+    );
+}

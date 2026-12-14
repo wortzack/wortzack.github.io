@@ -2903,3 +2903,21 @@ button.star.two svg + svg {
   justify-content: center;
   gap: 2px;
 }
+
+/* a star in a line of text: our icon, as tall as the letters */
+.istar {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.12em;
+}
+.istar svg {
+  width: 1em;
+  height: 1em;
+}
+.istar.two svg {
+  width: 0.78em;
+  height: 0.78em;
+}
+.istar.two svg + svg {
+  margin-left: -0.08em;
+}

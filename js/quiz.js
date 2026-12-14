@@ -33,7 +33,7 @@ import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, subText, updFavCard }
 import { favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
-import { lineIcon, withIcon } from "./icons.js";
+import { lineIcon, starify, withIcon } from "./icons.js";
 import { $, btn, el, field, focusLater, svgEl } from "./util.js";
 
 // the line icons of the round (js/icons.js), a little bolder than elsewhere; null in the test DOM
@@ -806,6 +806,7 @@ function favSection(sec) {
         }),
       );
     else favCard.append(...filled(all, two));
+    starify(favCard);
   };
   return [favCard, fillFav];
 }
