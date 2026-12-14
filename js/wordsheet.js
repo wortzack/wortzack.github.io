@@ -78,7 +78,7 @@ export function openWordSheet(w, sec, changed) {
   close.onclick = closeWordSheet;
   const btns = STARS.map(([text, label], i) => {
     const b = el("button", { type: "button", textContent: text });
-    const ico = starIcons(i, 20);
+    const ico = starIcons(i, 17);
     if (ico) b.replaceChildren(...ico, ...(i === 0 ? [" нет"] : []));
     b.setAttribute("aria-label", label);
     b.onclick = () => {

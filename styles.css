@@ -2886,16 +2886,13 @@ button.star {
   align-items: center;
   justify-content: center;
 }
+/* ★★: the same stars as ★, a little overlapped to fit the room of one */
 button.star.two svg + svg {
-  margin-left: -3px;
+  margin-left: -2px;
 }
 .card.q .corner button.star svg {
-  width: 26px;
-  height: 26px;
-}
-.card.q .corner button.star.two svg {
-  width: 17px;
-  height: 17px;
+  width: 22px;
+  height: 22px;
 }
 .wsstars button {
   display: inline-flex;
@@ -2911,13 +2908,9 @@ button.star.two svg + svg {
   vertical-align: -0.12em;
 }
 .istar svg {
-  width: 1em;
-  height: 1em;
-}
-.istar.two svg {
-  width: 0.78em;
-  height: 0.78em;
+  width: 0.9em;
+  height: 0.9em;
 }
 .istar.two svg + svg {
-  margin-left: -0.08em;
+  margin-left: -0.05em;
 }

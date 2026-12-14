@@ -119,20 +119,15 @@ export function withIcon(node, name, size, width) {
   return node;
 }
 
-// the stars of the favourites: ☆ an outline, ★ filled, ★★ two smaller filled ones in the room of one;
-// null in the test DOM
+// the stars of the favourites: ☆ an outline, ★ filled, ★★ two filled ones side by side; every star the same
+// size, one or two; null in the test DOM
 /**
  * @param {number} level 0, 1 or 2
  * @param {number} [size] px of one star
  */
-export function starIcons(level, size = 24) {
-  if (level < 2) {
-    const one = lineIcon("star", size, 1.6, level === 1);
-    return one ? [one] : null;
-  }
-  const a = lineIcon("star", Math.round(size * 0.68), 1.6, true),
-    b = lineIcon("star", Math.round(size * 0.68), 1.6, true);
-  return a && b ? [a, b] : null;
+export function starIcons(level, size = 20) {
+  const stars = Array.from({ length: level === 2 ? 2 : 1 }, () => lineIcon("star", size, 1.6, level > 0));
+  return stars.every(Boolean) ? /** @type {SVGSVGElement[]} */ (stars) : null;
 }
 
 // the stars written in text ("★ Все · 56", "★★ werden", "звёздочкой ☆"): each one becomes our star icon, as
