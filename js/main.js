@@ -31,6 +31,18 @@ import { renderStats } from "./stats-view.js";
 import { closeWordSheet } from "./wordsheet.js";
 import { $, focusLater, setStatus, takeFocus } from "./util.js";
 
+// iOS (Safari and Chrome alike) zooms in when a field gets the focus and stays zoomed, the page shifted
+// sideways. maximum-scale=1 stops that zoom there, and iOS still lets people pinch to zoom. Only on iOS:
+// on Android the same tag would forbid pinching.
+const nav = globalThis.navigator;
+if (
+  /iPad|iPhone|iPod/.test(nav?.userAgent ?? "") ||
+  (nav?.platform === "MacIntel" && nav.maxTouchPoints > 1)
+) {
+  const vp = document.querySelector?.('meta[name="viewport"]');
+  vp?.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover");
+}
+
 // a round redrawn in place (an answer, the next question) stays where the page was scrolled: emptying the
 // view shrinks the page, and the browser would throw the scroll back to the top
 function scrollKeeper() {
