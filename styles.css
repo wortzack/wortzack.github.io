@@ -1357,30 +1357,6 @@ button.star.two {
   font-size: 1.05rem;
   letter-spacing: -2px;
 }
-/* what a tap on the star did, for a moment at the bottom of the screen */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: max(var(--s-6), env(safe-area-inset-bottom));
-  z-index: 50;
-  transform: translate(-50%, 8px);
-  padding: var(--s-2) var(--s-4);
-  border-radius: var(--r-pill);
-  background: var(--ink);
-  color: var(--card);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.15s,
-    transform 0.15s;
-}
-.toast.on {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
 /* a favourite word's card: a sheet from the bottom over a dimmed screen */
 .wsdim {
   position: fixed;

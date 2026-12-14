@@ -183,17 +183,15 @@ test("the star goes round: ☆ → ★ → ★★ → ☆, and ★★ words are 
   star().click();
   assert.equal(star().textContent, "★");
   assert.equal(s.favLevel(n), 1);
-  assert.equal(app.ids.toast.textContent, "★ В избранном", "the tap is said");
+  assert.equal(app.ids.toast, undefined, "no line pops up: the star itself shows it");
   star().click();
   assert.equal(star().textContent, "★★");
   assert.equal(star().className, "star two");
   assert.equal(s.favLevel(n), 2);
   assert.ok(s.favSet().has(n) && s.superSet().has(n), "in both lists");
-  assert.equal(app.ids.toast.textContent, "★★ В супер-избранном");
   star().click();
   assert.equal(star().textContent, "☆");
   assert.ok(!s.favSet().has(n) && !s.superSet().has(n), "out of both");
-  assert.equal(app.ids.toast.textContent, "Убрано из избранного");
   // a ★★ list synced without its favourite does not count
   s.rounds.favorites2 = { section: "fav", list: [n], u: 1 };
   assert.equal(s.favLevel(n), 0);

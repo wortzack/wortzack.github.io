@@ -4,7 +4,7 @@ import { pool } from "./blocks.js";
 import { cloudUser } from "./cloud.js";
 import { ITEMS } from "./data.js";
 import { dirty, rounds } from "./state.js";
-import { starIcons, starify } from "./icons.js";
+import { starIcons } from "./icons.js";
 import { flush } from "./store.js";
 import { el } from "./util.js";
 
@@ -96,20 +96,6 @@ function toggleFav(n, sec = "inf") {
 const cycleFav = (n, sec = "inf") => setFav(n, sec, (favLevel(n, sec) + 1) % 3);
 const STAR_TEXT = ["☆", "★", "★★"];
 const STAR_LABEL = ["Добавить в избранное", "Добавить в супер-избранное", "Убрать из избранного"];
-const STAR_SAID = ["Убрано из избранного", "★ В избранном", "★★ В супер-избранном"];
-// a short line at the bottom of the screen: what the tap did
-let sayTimer = 0;
-function sayStar(text) {
-  const t = typeof document !== "undefined" ? document.getElementById("toast") : null;
-  if (!t) return;
-  t.textContent = text;
-  starify(t);
-  t.className = "toast on";
-  clearTimeout(sayTimer);
-  sayTimer = setTimeout(() => {
-    t.className = "toast";
-  }, 1600);
-}
 export function starBtn(v, after) {
   const n = v.vn || v.n;
   const b = el("button", { type: "button", className: "star" });
@@ -127,7 +113,6 @@ export function starBtn(v, after) {
   b.onclick = () => {
     cycleFav(n, v.sec);
     upd();
-    sayStar(STAR_SAID[favLevel(n, v.sec)]);
     if (after) after();
   };
   return b;
