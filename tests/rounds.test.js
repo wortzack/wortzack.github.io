@@ -361,7 +361,12 @@ test("audio cards: heard, not seen; Знаю or Не знаю; nothing is kept",
     this.pause = () => {};
     this.play = async () => played.push(this.src);
   };
-  const settle = () => new Promise((r) => setTimeout(r, 20));
+  // a wait lets the sound come; it also lets the timers of the tests before this one fire ("Сразу дальше"),
+  // which draw their own app into the shared page: this app draws itself again after it
+  const settle = async () => {
+    await new Promise((r) => setTimeout(r, 20));
+    s.render();
+  };
   const file = (v, slow) => "blob:audio/" + (slow ? "slow/" : "") + s.audioName(v.de) + ".mp3";
   try {
     s.go("inf");
