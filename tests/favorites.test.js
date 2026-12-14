@@ -36,6 +36,11 @@ test("the block screen lists favourites and starts rounds from them", async () =
   s.toggleFav(11);
   s.render();
   assert.ok(app.text().includes("2 слова"));
+  // the training first, the words after it: a long list must not push the buttons out of sight
+  const card = app.nodes().find((e) => e.className === "card favc");
+  const kinds = card.kids.map((k) => k.className);
+  const [modes, chips] = [kinds.indexOf("acts fmodes"), kinds.indexOf("chips")];
+  assert.ok(modes >= 0 && chips > modes, kinds.join(" | "));
 
   for (const mode of Object.keys(MODES)) {
     s.render();

@@ -685,6 +685,7 @@ function moreCard(sec, b) {
 }
 
 // favourites: a section of their own, right under the block; the second value redraws it.
+// The training comes first, under the list switch: a long list of words would push it out of sight
 // With ★★ words there are two lists to train: all the favourites, or only the hardest
 const favPick = {};
 /** @returns {[HTMLElement, () => void]} */
@@ -725,6 +726,17 @@ function favSection(sec) {
           ),
       el(
         "div",
+        { className: "acts fmodes" },
+        ...modesOf(sec).map((m) =>
+          btn(
+            MODES[m],
+            () => start(sec, favList(sec, k === "fav2"), m, null, k),
+            m === "cards" ? "primary" : "",
+          ),
+        ),
+      ),
+      el(
+        "div",
         { className: "chips" },
         ...fw.map((w) =>
           el("span", { className: "fchip", lang: "de", textContent: (hard.has(w.n) ? "★★ " : "★ ") + w.de }),
@@ -738,17 +750,6 @@ function favSection(sec) {
             : "В раунде все эти слова вперемешку.") +
           (two.length ? "" : " Нажмите на ★ у слова ещё раз — оно станет ★★, самым трудным."),
       }),
-      el(
-        "div",
-        { className: "acts fmodes" },
-        ...modesOf(sec).map((m) =>
-          btn(
-            MODES[m],
-            () => start(sec, favList(sec, k === "fav2"), m, null, k),
-            m === "cards" ? "primary" : "",
-          ),
-        ),
-      ),
     ];
   };
   const fillFav = () => {
