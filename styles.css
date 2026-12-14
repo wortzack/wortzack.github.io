@@ -2809,3 +2809,37 @@ body.inround .card.q {
   width: 13px;
   height: 13px;
 }
+
+/* the speaker everywhere: a line icon in the colour of the actions, no plate and no frame; slow: a small ½
+   by it. The box stays 40-48px for the finger */
+.card.q button.cspeak,
+.card.q .fb.ans .dline button.cspeak,
+.wshead .cspeak,
+.wsex .exspeak,
+.exfoot .exspeak,
+.wrow .wspeak,
+.card.q.res .err .wspeak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--accent);
+}
+button.cspeak svg {
+  width: 28px;
+  height: 28px;
+}
+button.wspeak svg,
+button.exspeak svg {
+  width: 24px;
+  height: 24px;
+}
+button.cspeak .sb,
+button.wspeak .sb,
+button.exspeak .sb {
+  align-self: flex-start;
+  margin: 4px 0 0 -2px;
+  font: 700 12px/1 var(--font);
+  font-style: normal;
+}

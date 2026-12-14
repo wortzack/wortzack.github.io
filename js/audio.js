@@ -1,6 +1,6 @@
 // Speaking a word or an example: the recording, or the device's own voice as a fallback.
 
-import { el } from "./util.js";
+import { el, svgEl } from "./util.js";
 
 // the German word read aloud by the device's own voice, where there is one
 // the recording of a word: audio/<word>.mp3 (umlauts spelled out, spaces as _); the device's own voice if it fails
@@ -89,15 +89,39 @@ function speak(de, slow, ex, text, voice = 0) {
     })
     .catch(() => speakSynth(text || de, slow));
 }
+// the speaker: a line icon like the cross, the tick and the arrow of the round (an emoji looked different on
+// every phone); null in the test DOM, which gets 🔊 and 🐢 instead
+const speakerIcon = () =>
+  svgEl(
+    {
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": "2.2",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "aria-hidden": "true",
+    },
+    [
+      ["path", { d: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" }],
+      ["path", { d: "M15.5 9a4 4 0 0 1 0 6" }],
+      ["path", { d: "M18.5 6.5a7.5 7.5 0 0 1 0 11" }],
+    ],
+  );
 // one button for both speeds and every voice: Thorsten, Thorsten slow, Kerstin, Kerstin slow, and round again.
-// A tap plays what its icon shows (🔊 normal, 🐢 slow), then the icon turns to the next one
+// A tap plays what its icon shows (the speaker; with ½: slow), then the icon turns to the next one
 function speedBtn(className, label, play, text) {
   let step = 0;
   const b = el("button", { type: "button", className });
   const paint = () => {
     const slow = step % 2 === 1,
       voice = VOICES[step >> 1];
-    b.textContent = (slow ? "🐢" : "🔊") + (text ? " " + text : "");
+    const ico = speakerIcon();
+    if (ico) {
+      // slow: the same speaker with a small ½ by it
+      b.replaceChildren(ico, ...(slow ? [el("i", { className: "sb", textContent: "½" })] : []));
+      if (text) b.append(" " + text);
+    } else b.textContent = (slow ? "🐢" : "🔊") + (text ? " " + text : "");
     b.setAttribute("aria-label", label + (slow ? " медленно" : "") + ", голос " + voice.name);
   };
   b.onclick = () => {
