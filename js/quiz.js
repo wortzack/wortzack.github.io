@@ -378,8 +378,9 @@ function renderChoice(view, v, rd) {
       : el("div", { className: "acts slot" }),
   );
   if (res) animOnce(rd, card);
-  // recog shows its example with the answer; the button would give the meaning away before it
-  card.append(recog ? el("span") : exFoot(rd));
+  // no example button in choice (asked for: the screen is about the word); recog shows its example with the
+  // answer, the button would give the meaning away before it
+  card.append(el("span"));
   view.append(card);
   if (res) focusLater($("next"), { preventScroll: true });
 }
@@ -1182,7 +1183,8 @@ function renderSpelling(view, v, rd) {
     spellVerdict(form, v, res);
     animOnce(rd, form);
   } else spellTools(form, input, v, rd, groups.get(card));
-  form.append(exFoot(rd));
+  // no example sentence in typing, before the answer or after it: it would give the word away, and the
+  // round keeps its room for the field and the keyboard
   view.append(form);
   if (res) focusLater($("next"), { preventScroll: true });
   else focusLater(input);

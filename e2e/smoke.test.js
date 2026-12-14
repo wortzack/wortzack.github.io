@@ -196,10 +196,9 @@ test("the example button is as wide as the button above it", { timeout: 60000 },
     await page.addInitScript(() => localStorage.setItem("exbtn", "1"));
     await page.goto(base);
     await toBlocks(page);
-    await page.locator(".stage > button").nth(2).click();
-    await page.locator(".opts button").first().click();
-    await page.locator("#next").waitFor();
-    const next = await page.locator("#next").boundingBox();
+    // the example button is only in the cards (choice and typing have none)
+    await page.locator(".stage > button").nth(1).click();
+    const next = await page.getByRole("button", { name: "Показать ответ" }).boundingBox();
     const example = await page.locator(".exfoot button").boundingBox();
     assert.ok(next && example, "both buttons are on the screen");
     assert.equal(Math.round(example.x), Math.round(next.x), "the same left edge");
@@ -229,7 +228,7 @@ test(
         await page.evaluate(() => window.scrollTo(0, 40));
         const places = async () => {
           const out = [];
-          for (const sel of [".pic", ".ru", ".opts", ".card > .acts", ".exfoot"]) {
+          for (const sel of [".pic", ".ru", ".opts", ".card > .acts"]) {
             const box = await page.locator(sel).first().boundingBox();
             out.push([sel, box && [Math.round(box.x), Math.round(box.y), Math.round(box.height)]]);
           }

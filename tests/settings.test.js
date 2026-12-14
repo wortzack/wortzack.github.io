@@ -77,48 +77,43 @@ test("options are not numbered", async () => {
   assert.ok(app.byClass("opts")[0].kids.every((b) => !/^\d\. /.test(b.textContent)));
 });
 
-test("example sentence button in every section and mode", async () => {
+test("example sentence button: in the cards only, not in choice or typing", async () => {
   const app = await loadApp();
   const s = app.scope;
   const box = () => app.byClass("exbox");
+  const hasEx = () => app.buttons().some((b) => b.textContent === "Пример предложения");
   s.showExBtn = true;
   globalThis.Audio = () => {}; // a browser that can play: the speaker shows
-  for (const sec of ["inf", "per", "perf"])
-    for (const mode of ["cards", "choice", "type"]) {
-      const where = `${sec} ${mode}`;
-      s.go(sec);
-      s.start(sec, s.blockItems(sec, 0, mode).slice(0, 2), mode, 0);
-      assert.equal(box().length, 0, `${where}: hidden at first`);
-      app.button("Пример").click();
-      assert.equal(box().length, 1, `${where}: shown`);
-      assert.ok(app.byClass("exde")[0].textContent, `${where}: German text`);
-      assert.ok(app.byClass("exru")[0].textContent, `${where}: Russian text`);
-      assert.equal(
-        app.byClass("exspeak").length,
-        sec === "inf" ? 1 : 0,
-        `${where}: speaker only where there is audio`,
-      );
-      if (mode === "type") assert.equal(s.round.exSeen, true, `${where}: counts as a hint`);
-      app.button("Пример").click();
-      assert.equal(box().length, 0, `${where}: hidden again`);
+  for (const sec of ["inf", "per", "perf"]) {
+    const where = `${sec} cards`;
+    s.go(sec);
+    s.start(sec, s.blockItems(sec, 0, "cards").slice(0, 2), "cards", 0);
+    assert.equal(box().length, 0, `${where}: hidden at first`);
+    app.button("Пример").click();
+    assert.equal(box().length, 1, `${where}: shown`);
+    assert.ok(app.byClass("exde")[0].textContent, `${where}: German text`);
+    assert.ok(app.byClass("exru")[0].textContent, `${where}: Russian text`);
+    assert.equal(
+      app.byClass("exspeak").length,
+      sec === "inf" ? 1 : 0,
+      `${where}: speaker only where there is audio`,
+    );
+    app.button("Пример").click();
+    assert.equal(box().length, 0, `${where}: hidden again`);
+    app.button("Пример").click();
+    app.button("Показать").click();
+    assert.equal(box().length, 1, `${where}: kept after reveal`);
+    app.button("Знал").click();
+    assert.equal(box().length, 0, `${where}: closed on the next question`);
 
-      app.button("Пример").click();
-      if (mode === "cards") {
-        app.button("Показать").click();
-        assert.equal(box().length, 1, `${where}: kept after reveal`);
-        app.button("Знал").click();
-      } else if (mode === "choice") {
-        app.firstOption().click();
-        assert.equal(box().length, 1, `${where}: kept after answer`);
-        app.button("Дальше").click();
-      } else {
-        s.answer(s.round.list[s.round.i].de);
-        assert.ok(app.button("Пример"), `${where}: button after answer`);
-        s.next();
-        assert.equal(s.rounds[s.round.id].answers[0].hint, true, `${where}: hint saved`);
-      }
-      assert.equal(box().length, 0, `${where}: closed on the next question`);
+    for (const mode of ["choice", "type"]) {
+      s.start(sec, s.blockItems(sec, 0, mode).slice(0, 2), mode, 0);
+      assert.ok(!hasEx(), `${sec} ${mode}: no example button`);
+      if (mode === "choice") app.firstOption().click();
+      else s.answer(s.round.list[s.round.i].de);
+      assert.ok(!hasEx(), `${sec} ${mode}: none after the answer either`);
     }
+  }
   delete globalThis.Audio;
 });
 

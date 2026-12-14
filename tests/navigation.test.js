@@ -2,7 +2,7 @@
 // Home → part of speech → topic → blocks, with the sections still locked as in production.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, playRound } = require("./helpers/app.js");
+const { MemoryStorage, loadApp, playRound } = require("./helpers/app.js");
 
 test("from home to a round and back, with the shipped LOCKED flags", async () => {
   const app = await loadApp({ unlock: false });
@@ -636,7 +636,9 @@ test("choice round: the line of the transcription is there before the answer (hi
 });
 
 test("typing: Проверить is a round arrow inside the field, no big button under it", async () => {
-  const app = await loadApp();
+  const storage = new MemoryStorage();
+  storage.setItem("exbtn", "1");
+  const app = await loadApp({ storage });
   const s = app.scope;
   s.go("inf");
   s.start("inf", [s.ITEMS.inf[0]], "type", null, "err");
@@ -657,4 +659,8 @@ test("typing: Проверить is a round arrow inside the field, no big butto
   s.answer(s.ITEMS.inf[0].de);
   s.render();
   assert.equal(app.byClass("go").length, 0, "after the answer: Дальше instead");
+  assert.ok(
+    !app.buttons().some((b) => b.textContent === "Пример предложения"),
+    "no example, after the answer either",
+  );
 });
