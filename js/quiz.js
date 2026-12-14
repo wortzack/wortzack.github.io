@@ -384,15 +384,15 @@ function renderChoice(view, v, rd) {
   view.append(card);
   if (res) focusLater($("next"), { preventScroll: true });
 }
-// the verdict of a choice: a tick or a cross, "Верно!" or "Неверно", the word with its sound and meaning
+// the verdict of a choice: "Верно" or "Неверно", the word with its meaning
 function verdict(v, rd, res) {
   const ok = !!res?.ok,
     n = streak(rd);
+  // the option already says it, green with a tick or red with a cross: the panel only names it, quietly
   const head = el(
     "div",
     { className: "vhead" },
-    el("span", { className: "vic" }, icon(ok ? "ok" : "x", 18) || (ok ? "✓" : "✗")),
-    el("b", { textContent: ok ? "Верно!" : "Неверно" }),
+    el("b", { textContent: ok ? "Верно" : "Неверно" }),
     ok && n >= 3 ? el("span", { className: "vstreak", textContent: n + " подряд" }) : null,
   );
   const line = el(
