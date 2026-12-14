@@ -1978,6 +1978,33 @@ body.inround #view {
   outline: 1px solid var(--accent);
   outline-offset: 0;
 }
+/* "Проверить": a round arrow inside the field, at its end, as in a messenger */
+.card.q .ifield {
+  position: relative;
+}
+.card.q .ifield input {
+  padding-right: 52px;
+}
+.card.q .ifield .go {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-50%);
+}
+.card.q .ifield .go:focus-visible {
+  outline-offset: 1px;
+}
 /* the umlaut keys: small, side by side under the start of the field */
 .card.q .keys {
   gap: var(--s-2);
@@ -2008,6 +2035,16 @@ body.inround.kbup main {
 body.inround.kbup .card.q > .qrow {
   margin: var(--s-2) 0;
   padding-top: var(--s-3);
+}
+/* the level and the star leave the corner to the word: the word stands higher now and a long one ran under
+   them */
+body.inround.kbup .card.q .corner {
+  display: none;
+}
+body.inround.kbup .card.q .wgroup,
+body.inround.kbup .card.q .wline {
+  min-width: 0;
+  max-width: 100%;
 }
 body.inround.kbup .card.q > .acts {
   margin-top: var(--s-3);

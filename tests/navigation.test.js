@@ -634,3 +634,19 @@ test("choice round: the line of the transcription is there before the answer (hi
   assert.doesNotMatch(after[0].attrs.style ?? "", /visibility/, "visible once answered");
   assert.equal(after[0]._t, "[" + word.ipa + "]");
 });
+
+test("typing: Проверить is a round arrow inside the field, no big button under it", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", [s.ITEMS.inf[0]], "type", null, "err");
+  s.render();
+  const go = app.byClass("go");
+  assert.equal(go.length, 1, "one arrow");
+  assert.equal(go[0].type, "submit");
+  assert.equal(go[0].getAttribute("aria-label"), "Проверить");
+  assert.ok(!app.buttons().some((b) => b.textContent === "Проверить"), "no big Проверить button");
+  s.answer(s.ITEMS.inf[0].de);
+  s.render();
+  assert.equal(app.byClass("go").length, 0, "after the answer: Дальше instead");
+});

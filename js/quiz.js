@@ -35,8 +35,9 @@ import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
 import { $, btn, el, field, focusLater, svgEl } from "./util.js";
 
-// line icons of the round: a cross (leave), a tick (right), a cross (wrong); null in the test DOM
-const ICON = { x: "M6 6l12 12M18 6 6 18", ok: "M5 12.5l4.5 4.5L19 7.5" };
+// line icons of the round: a cross (leave), a tick (right), a cross (wrong), an arrow (check); null in the
+// test DOM
+const ICON = { x: "M6 6l12 12M18 6 6 18", ok: "M5 12.5l4.5 4.5L19 7.5", go: "M5 12h14M13 6l6 6-6 6" };
 const icon = (name, size = 20) =>
   svgEl(
     {
@@ -1041,7 +1042,18 @@ function keyboardUp(on) {
   } else document.documentElement?.style?.removeProperty("--vvh");
 }
 window.visualViewport?.addEventListener("resize", fitAboveKeyboard);
-// before the answer: the umlaut keys, the hint, "Не знаю", "Проверить"
+// "Проверить" sits in the field, at its end, as in a messenger: the room under the field stays free
+function spellField(input) {
+  input.setAttribute("enterkeyhint", "go");
+  const go = el("button", { type: "submit", className: "go", title: "Проверить" });
+  go.setAttribute("aria-label", "Проверить");
+  const i = icon("go", 22);
+  if (i) go.append(i);
+  // keep the keyboard up while the finger is down: the round does not jump under it before the click
+  go.onpointerdown = (e) => e.preventDefault();
+  return el("div", { className: "ifield" }, input, go);
+}
+// before the answer: the umlaut keys, the hint, "Не знаю" ("Проверить" is in the field, spellField)
 function spellTools(form, input, v, rd) {
   const keys = el("div", { className: "keys" });
   for (const c of ["ä", "ö", "ü", "ß"])
@@ -1087,11 +1099,6 @@ function spellTools(form, input, v, rd) {
         "link",
       ),
       btn("Не знаю", () => answer("", true), "link"),
-    ),
-    el(
-      "div",
-      { className: "acts" },
-      el("button", { type: "submit", className: "primary", textContent: "Проверить" }),
     ),
   );
 }
@@ -1168,7 +1175,7 @@ function renderSpelling(view, v, rd) {
       },
     },
     ...header(v, rd),
-    input,
+    res ? input : spellField(input),
   );
   if (res) {
     spellVerdict(form, v, res);
