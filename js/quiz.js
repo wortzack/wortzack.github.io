@@ -28,6 +28,7 @@ import { CORE, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS, mo
 import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, ruNum, topicTabs } from "./home.js";
 import { render } from "./main.js";
 import { options, recogOptions } from "./options.js";
+import { openWordSheet } from "./wordsheet.js";
 import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, subText, updFavCard } from "./prefs.js";
 import { favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
@@ -696,9 +697,20 @@ function favChips(sec, fw, hard, redraw) {
   const chips = el(
     "div",
     { className: "chips" },
-    ...shown.map((w) =>
-      el("span", { className: "fchip", lang: "de", textContent: (hard.has(w.n) ? "★★ " : "★ ") + w.de }),
-    ),
+    ...shown.map((w) => {
+      // a tap opens the word's card: its meaning, example, progress and stars
+      const c = el("button", {
+        type: "button",
+        className: "fchip",
+        lang: "de",
+        textContent: (hard.has(w.n) ? "★★ " : "★ ") + w.de,
+        // the card in view then, not this one: a sync may have drawn the screen anew meanwhile
+        onclick: () => openWordSheet(w, sec, () => updFavCard()),
+      });
+      c.setAttribute("aria-haspopup", "dialog");
+      c.setAttribute("data-n", String(w.n));
+      return c;
+    }),
   );
   if (!long) return [chips];
   const more = btn(

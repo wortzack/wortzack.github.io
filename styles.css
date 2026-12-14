@@ -1428,6 +1428,170 @@ button.star.two {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+/* a favourite word's card: a sheet from the bottom over a dimmed screen */
+.wsdim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(20 24 40 / 45%);
+}
+.wsheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  max-width: 560px;
+  max-height: 88vh;
+  margin: 0 auto;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: var(--s-4) var(--s-4) calc(var(--s-6) + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -8px 24px rgb(27 35 64 / 18%);
+  animation: wsup 0.2s ease-out;
+}
+@keyframes wsup {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.wshead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.wshead .pic {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--off-bg);
+  font-size: 30px;
+}
+.wsword {
+  flex: 1;
+  min-width: 0;
+}
+.wsword h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.wshead .cspeak,
+.wsclose {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
+.wshead .cspeak {
+  position: static;
+  border: 1.5px solid var(--accent);
+  background: var(--card);
+}
+.wsclose {
+  border: none;
+  background: var(--off-bg);
+  color: var(--ink);
+}
+.wsru {
+  margin: var(--s-3) 0 var(--s-2);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+.wsex {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: 12px;
+  background: var(--off-bg);
+}
+.wsex > div {
+  flex: 1;
+  min-width: 0;
+}
+.wsex .exspeak {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-top: var(--s-1);
+  padding: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--card);
+  font-size: 1.1rem;
+}
+.wsex p {
+  margin: var(--s-1) 0;
+}
+.wsex .mute {
+  font-size: var(--fs-sm);
+}
+.wsprog {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: var(--s-3) 0 0;
+  font-size: var(--fs-sm);
+}
+.wsprog.good {
+  color: var(--good);
+  font-weight: 600;
+}
+.wsdots {
+  display: flex;
+  gap: 4px;
+}
+.wsdots i {
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+}
+.wsdots i.f {
+  background: var(--accent);
+}
+/* ☆ none · ★ · ★★: which list the word is in */
+.wsstars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: var(--s-4);
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--off-bg);
+}
+.wsstars button {
+  min-height: 44px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--mute);
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wsstars button.on {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* a favourite word is a button now: it opens the word's card */
+button.fchip {
+  min-height: 36px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
 a.lrow {
   display: flex;
   align-items: center;

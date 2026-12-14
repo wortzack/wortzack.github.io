@@ -251,3 +251,69 @@ test("a long list of favourites: its first 12 words, the ★★ ones first, and 
   app.button("Карточки").click();
   assert.equal(s.round.list.length, 20, "the round takes every favourite, not only the ones shown");
 });
+
+test("a favourite word opens its card: meaning, example, progress, and its stars to change", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const [a, b] = s.blockWords("inf", 0).map((w) => w.n);
+  s.toggleFav(a);
+  s.setFav(b, "inf", 2);
+  s.go("inf");
+  const sheet = app.ids.wsheet;
+  assert.equal(sheet.hidden, true, "closed at first");
+  const chip = app.byClass("fchip").find((c) => c.textContent.endsWith(s.VERBS[b - 1].de));
+  assert.equal(chip.getAttribute("aria-haspopup"), "dialog");
+  chip.click();
+  assert.equal(sheet.hidden, false, "open");
+  const v = s.ITEMS.inf[b - 1];
+  const text = app.textOf(sheet);
+  for (const part of [v.de, v.ru, v.sde, v.sru, "Ещё не тренировалось"]) assert.ok(text.includes(part), part);
+  const dialog = app.within(sheet, "wsheet")[0];
+  assert.equal(dialog.getAttribute("role"), "dialog");
+  assert.equal(dialog.getAttribute("aria-modal"), "true");
+  // ★★ is the word's level now; one star moves it out of the hardest
+  const stars = () => app.within(sheet, "wsstars")[0].kids;
+  assert.deepEqual(
+    stars().map((x) => x.getAttribute("aria-pressed")),
+    ["false", "false", "true"],
+  );
+  stars()[1].click();
+  assert.equal(s.favLevel(b), 1);
+  assert.deepEqual(
+    stars().map((x) => x.getAttribute("aria-pressed")),
+    ["false", "true", "false"],
+  );
+  assert.ok(!app.text().includes("★★ Трудные"), "no ★★ words left: the list switch is gone");
+  // no star: the word leaves the favourites, the card stays open to take it back
+  stars()[0].click();
+  assert.equal(s.favLevel(b), 0);
+  assert.equal(sheet.hidden, false);
+  assert.ok(!app.byClass("fchip").some((c) => c.textContent.endsWith(s.VERBS[b - 1].de)));
+  stars()[1].click();
+  assert.equal(s.favLevel(b), 1, "taken back");
+  app.within(app.ids.wsheet, "wsclose")[0].click();
+  assert.equal(sheet.hidden, true, "closed by its button");
+  // a tap beside it closes it too, and so does leaving the screen
+  app.byClass("fchip")[0].click();
+  app.within(sheet, "wsdim")[0].click();
+  assert.equal(sheet.hidden, true, "closed by a tap on the dimmed screen");
+  app.byClass("fchip")[0].click();
+  s.go("home");
+  assert.equal(sheet.hidden, true, "closed on another screen");
+});
+
+test("the card of a favourite word tells its progress in the typing mode", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const n = s.blockWords("inf", 0)[0].n;
+  s.toggleFav(n);
+  const answer = (ok) => ({ n, a: ok ? s.VERBS[n - 1].de : "x", ok, m: "type", t: Date.now() });
+  s.rounds.r1 = { section: "inf", mode: "type", at: 1, answers: [answer(true), answer(true)] };
+  s.go("inf");
+  app.byClass("fchip")[0].click();
+  assert.ok(app.textOf(app.ids.wsheet).includes("Написание: 2 из 3 верно подряд"));
+  app.within(app.ids.wsheet, "wsclose")[0].click();
+  s.rounds.r2 = { section: "inf", mode: "type", at: 2, answers: [answer(true)] };
+  app.byClass("fchip")[0].click();
+  assert.ok(app.textOf(app.ids.wsheet).includes("✓ Выучено"));
+});

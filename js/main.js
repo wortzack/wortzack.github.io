@@ -28,6 +28,7 @@ import {
   uid,
 } from "./state.js";
 import { renderStats } from "./stats-view.js";
+import { closeWordSheet } from "./wordsheet.js";
 import { $, focusLater, setStatus, takeFocus } from "./util.js";
 
 // a round redrawn in place (an answer, the next question) stays where the page was scrolled: emptying the
@@ -75,6 +76,7 @@ function dockActions(view) {
 }
 export function go(t) {
   t = posTarget(t);
+  closeWordSheet();
   // one over the other, both lead back to where you came from, not to each other
   if (t === "set" && tab !== "set") setBackFromSet(tab === "stats" ? backFromStats : tab);
   if (t === "stats" && tab !== "stats") setBackFromStats(tab === "set" ? backFromSet : tab);

@@ -72,7 +72,7 @@ function writeList(id, set) {
   dirty.add(id);
 }
 // set a word's stars: 0, 1 or 2
-function setFav(n, sec, level) {
+export function setFav(n, sec, level) {
   const f = favSet(sec),
     two = superSet(sec);
   if (level ? !f.has(n) : f.has(n)) {

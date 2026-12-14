@@ -1,0 +1,139 @@
+// The card of one favourite word: a sheet from the bottom with its meaning, example and progress,
+// and its stars, to change or take away without opening its block.
+
+import { cardSpeak, exSpeak } from "./audio.js";
+import { ITEMS } from "./data.js";
+import { ipaOf } from "./prefs.js";
+import { favLevel, setFav, stats } from "./progress.js";
+import { $, el } from "./util.js";
+
+// the sections made of verbs keep one list of favourites and their numbers in "inf"
+const VERB_SECS = new Set(["inf", "per", "perf"]);
+const STARS = [
+  ["☆ нет", "Убрать из избранного"],
+  ["★", "В избранном"],
+  ["★★", "Самое трудное"],
+];
+/** @type {HTMLElement | null} */
+let back = null;
+let backN = 0;
+/** @type {((e: KeyboardEvent) => void) | null} */
+let onKey = null;
+
+export function closeWordSheet() {
+  const host = $("wsheet");
+  if (!host || host.hidden) return;
+  host.hidden = true;
+  host.textContent = "";
+  if (onKey) document.removeEventListener?.("keydown", onKey);
+  onKey = null;
+  // the word's button, or the one that took its place when the list was drawn anew with new stars
+  let b = back;
+  // (or, when it is no longer shown, the list itself)
+  if (b && b.isConnected === false)
+    b =
+      document.querySelector?.(`.fchip[data-n="${backN}"]`) ??
+      document.querySelector?.(".favc button") ??
+      null;
+  back = null;
+  b?.focus?.();
+}
+
+// learned: 3 correct answers in a row in "Написание"; until then how many of the 3
+function progressLine(sec, key) {
+  const x = stats(sec)[key];
+  if (!x?.seen) return el("p", { className: "wsprog mute", textContent: "Ещё не тренировалось" });
+  if (x.streak >= 3) return el("p", { className: "wsprog good", textContent: "✓ Выучено" });
+  const dots = [0, 1, 2].map((i) => el("i", { className: i < x.streak ? "f" : "" }));
+  const p = el(
+    "p",
+    { className: "wsprog mute" },
+    el("span", { className: "wsdots", ariaHidden: "true" }, ...dots),
+    "Написание: " + x.streak + " из 3 верно подряд",
+  );
+  return p;
+}
+
+/**
+ * @param {Item} w the word as its favourites list has it
+ * @param {string} sec the section the list belongs to
+ * @param {() => void} changed after the stars change: redraws the list
+ */
+export function openWordSheet(w, sec, changed) {
+  const host = $("wsheet");
+  if (!host) return;
+  const verb = VERB_SECS.has(sec);
+  const v = verb ? ITEMS.inf[w.n - 1] : w;
+  const statSec = verb ? "inf" : sec;
+  back = /** @type {HTMLElement | null} */ (document.activeElement);
+  backN = w.n;
+  const close = el("button", { type: "button", className: "wsclose", textContent: "✕" });
+  close.setAttribute("aria-label", "Закрыть");
+  close.onclick = closeWordSheet;
+  const btns = STARS.map(([text, label], i) => {
+    const b = el("button", { type: "button", textContent: text });
+    b.setAttribute("aria-label", label);
+    b.onclick = () => {
+      setFav(w.n, sec, i);
+      paint();
+      changed();
+    };
+    return b;
+  });
+  const paint = () => {
+    const k = favLevel(w.n, sec);
+    btns.forEach((b, i) => {
+      b.className = i === k ? "on" : "";
+      b.setAttribute("aria-pressed", String(i === k));
+    });
+  };
+  const stars = el("div", { className: "wsstars" }, ...btns);
+  paint();
+  const title = el("h2", { id: "wstitle", lang: "de", textContent: v.de });
+  const sheet = el(
+    "div",
+    { className: "wsheet" },
+    el(
+      "div",
+      { className: "wshead" },
+      el("div", { className: "pic", ariaHidden: "true", textContent: v.pic || "🙂" }),
+      el(
+        "div",
+        { className: "wsword" },
+        title,
+        ipaOf(v) ? el("small", { className: "ipa", textContent: ipaOf(v) }) : null,
+      ),
+      cardSpeak(v),
+      close,
+    ),
+    el("p", { className: "wsru", textContent: v.ru }),
+    v.sde
+      ? el(
+          "div",
+          { className: "wsex" },
+          el(
+            "div",
+            {},
+            el("p", { lang: "de", textContent: v.sde }),
+            el("p", { className: "mute", textContent: v.sru }),
+          ),
+          exSpeak(v),
+        )
+      : null,
+    progressLine(statSec, v.key),
+    stars,
+  );
+  sheet.setAttribute("role", "dialog");
+  sheet.setAttribute("aria-modal", "true");
+  sheet.setAttribute("aria-labelledby", "wstitle");
+  const dim = el("div", { className: "wsdim" });
+  dim.onclick = closeWordSheet;
+  host.textContent = "";
+  host.append(dim, sheet);
+  host.hidden = false;
+  onKey = (e) => {
+    if (e.key === "Escape") closeWordSheet();
+  };
+  document.addEventListener("keydown", onKey);
+  close.focus?.();
+}

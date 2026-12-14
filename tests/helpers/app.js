@@ -221,6 +221,12 @@ async function loadApp({
     /** first button whose own text, or the text of a child, starts with `prefix` */
     button: (prefix) => buttons().find((b) => walk(b).some((e) => e._t.startsWith(prefix))),
     byClass: (cls) => nodes().filter((e) => e.className === cls),
+    /** the text and the elements of a part of the page outside the view (a sheet over it) */
+    textOf: (node) =>
+      walk(node)
+        .map((e) => e._t)
+        .join(" | "),
+    within: (node, cls) => walk(node).filter((e) => e.className === cls || e.tag === cls),
     /** first option button in a choice/spelling round */
     firstOption: () => nodes().find((e) => /^opts\b/.test(e.className)).kids[0],
   };
