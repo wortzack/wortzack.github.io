@@ -2501,11 +2501,21 @@ body.inround .card.q {
   position: absolute;
   inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   margin: 0;
-  font-size: var(--fs-2xl);
+  line-height: 1.1;
+}
+.ring .score b {
+  font-size: 32px;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.ring .score small {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--mute);
 }
 .card.q.res .cap {
   margin-top: var(--s-3);
@@ -2577,8 +2587,7 @@ body.inround .card.q {
   flex: none;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--st-wash);
+  background: none;
 }
 .card.q.res > .acts.col {
   padding-bottom: max(var(--s-4), env(safe-area-inset-bottom));
@@ -2591,11 +2600,6 @@ body.inround .card.q {
   border: 0;
   background: var(--off-bg);
   color: var(--ink);
-}
-.card.q.res > .acts.col button.link {
-  min-height: var(--h-btn);
-  background: none;
-  color: var(--mute);
 }
 /* motion, once, on the screen drawn right after an answer: the right option pops, a wrong pick shakes,
    the panel fades in (no movement that would shift what the eye follows); the ring fills */

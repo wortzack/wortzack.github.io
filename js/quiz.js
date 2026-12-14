@@ -881,7 +881,14 @@ function scoreRing(good, all) {
     "div",
     { className: "ring" },
     ring,
-    el("div", { className: "score", textContent: good + " из " + all }),
+    // the right answers big, how many there were small under them: "50 из 56" in one line runs onto the ring
+    el(
+      "div",
+      { className: "score" },
+      el("b", { textContent: String(good) }),
+      " ",
+      el("small", { textContent: "из " + all }),
+    ),
   );
 }
 const praise = (good, all) =>
@@ -972,14 +979,10 @@ function renderResults(view, rd) {
       ),
     );
   row.append(
-    btn(
-      "К блокам",
-      () => {
-        setRound(null);
-        render();
-      },
-      "link",
-    ),
+    btn("К блокам", () => {
+      setRound(null);
+      render();
+    }),
   );
   card.append(row);
   view.append(card);
