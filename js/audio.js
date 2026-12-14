@@ -64,9 +64,24 @@ async function playWord(de, slow, ex, voice) {
     src = URL.createObjectURL(await r.blob());
     audioCache.set(url, src);
   }
-  if (playing) playing.pause();
-  playing = new Audio(src);
+  // one element for every word: once a tap has started it, iOS lets it play the next words by itself
+  if (!playing) playing = new Audio();
+  playing.pause();
+  playing.src = src;
   await playing.play();
+}
+// the first tap of the audio cards ("Слушать"): starts the player and the device's voice inside the tap, so the
+// words that follow may sound without one (iOS keeps both silent until a tap has started them)
+export function unlockAudio() {
+  try {
+    if (typeof Audio === "function") {
+      if (!playing) playing = new Audio();
+      playing.play()?.catch?.(() => {});
+    }
+    const synth = window.speechSynthesis;
+    if (synth && typeof SpeechSynthesisUtterance === "function")
+      synth.speak(new SpeechSynthesisUtterance(""));
+  } catch {}
 }
 function speakSynth(text, slow) {
   try {
@@ -136,3 +151,10 @@ export const exSpeak = (v) =>
   canSpeak() && v.sec === "inf"
     ? speedBtn("exspeak", "Произнести пример", (slow, voice) => speak(v.de, slow, true, v.sde, voice))
     : null;
+// the audio cards: the word said when it comes up, and again by the speaker (a second tap: slow). B2 has no
+// recordings yet: the device's own voice reads it straight away
+const noRecording = (v) => v.sec !== "inf" || v.level === "B2";
+export const sayAudio = (v, slow = false, voice = 0) =>
+  noRecording(v) ? speakSynth(v.de, slow) : speak(v.de, slow, false, undefined, voice);
+export const audioSpeak = (v) =>
+  canSpeak() ? speedBtn("cspeak", "Повторить слово", (slow, voice) => sayAudio(v, slow, voice)) : null;

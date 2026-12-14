@@ -2842,3 +2842,15 @@ button.star.two svg + svg {
 .istar.two svg + svg {
   margin-left: -0.05em;
 }
+/* the audio cards: before the answer only the number of the word, big and quiet; then the word, its sound and
+   its meaning under it */
+.card.q .ru.anum {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.card.q .amean {
+  margin-top: var(--s-2);
+  font-size: var(--fs-answer);
+  white-space: pre-line;
+  text-align: center;
+}

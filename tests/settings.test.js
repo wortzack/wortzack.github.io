@@ -166,7 +166,7 @@ async function withSound(run) {
   globalThis.Audio = function (src) {
     this.src = src;
     this.pause = () => {};
-    this.play = async () => played.push(src);
+    this.play = async () => played.push(this.src);
   };
   URL.createObjectURL = (b) => "blob:" + b.tag;
   try {

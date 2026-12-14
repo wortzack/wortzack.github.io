@@ -1,6 +1,6 @@
 // The round screen: card, choice and spelling.
 
-import { cardSpeak, sayWord, wordSpeak } from "./audio.js";
+import { audioSpeak, cardSpeak, sayAudio, sayWord, unlockAudio, wordSpeak } from "./audio.js";
 import {
   abandon,
   badItems,
@@ -355,6 +355,14 @@ function verdict(v, rd, res) {
 }
 document.addEventListener("keydown", (e) => {
   if (tab === "stats" || tab === "set" || !round || e.ctrlKey || e.metaKey || e.altKey) return;
+  // audio cards: the right arrow is "Знаю", the left one "Не знаю"
+  if (round.mode === "audio") {
+    if (audioOn && !round.result && round.i < round.list.length && /^Arrow(Right|Left)$/.test(e.key)) {
+      e.preventDefault();
+      audioAnswer(e.key === "ArrowRight");
+    }
+    return;
+  }
   // a shown card: the right arrow is "Знал", the left one "Не знал"
   if (round.mode === "cards" && round.open && round.i < round.list.length) {
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -369,6 +377,74 @@ document.addEventListener("keydown", (e) => {
   );
   if (b) b.click();
 });
+// ---- the audio cards: the German word is heard, only its number is seen ----
+
+// "Слушать" was tapped once: from then on the words sound by themselves (iOS needs a tap to start the sound)
+let audioOn = false;
+// "Знаю" or "Не знаю": kept for the summary of this round only, not saved (no passes, no "выучено", no mistakes)
+function audioAnswer(knew) {
+  const rd = round;
+  if (!rd || rd.result) return;
+  rd.result = { ok: knew, text: "" };
+  rd.results.push({ v: rd.list[rd.i], ok: knew, text: "" });
+  buzz(knew);
+  render();
+  advance();
+}
+function renderAudio(view, v, rd) {
+  const res = rd.result;
+  if (audioOn && !res && rd.said !== rd.i) {
+    rd.said = rd.i;
+    sayAudio(v);
+  }
+  const sp = audioSpeak(v);
+  if (sp && !audioOn) sp.style.setProperty("visibility", "hidden");
+  // before the answer only the number of the word; after it the word, its sound and its meaning, as in recog
+  const group = el("div", { className: "wgroup" });
+  if (res)
+    group.append(
+      el("div", { className: "wline" }, el("div", { className: "ru", lang: "de", textContent: v.show })),
+      ipaEl(v) || "",
+      el("div", { className: "amean", textContent: onLines(v.q) }),
+    );
+  else
+    group.append(
+      el("div", { className: "wline" }, el("div", { className: "ru anum", textContent: String(rd.i + 1) })),
+    );
+  // the picture would give the meaning away: it comes with the answer (its room is kept)
+  const pic = v.pic ? picEl(v) : null;
+  if (pic && !res) pic.style.setProperty("visibility", "hidden");
+  const word = el("div", { className: "qrow wcard" + (sp ? " spk" : "") }, corner(v), pic, sp, group);
+  const card = el("div", { className: "card q audio" }, roundTop(v, rd), word);
+  let focus;
+  if (!audioOn) {
+    focus = btn(
+      "Слушать",
+      () => {
+        unlockAudio();
+        audioOn = true;
+        render();
+      },
+      "primary",
+    );
+    card.append(el("div", { className: "acts" }, focus));
+  } else if (!res)
+    card.append(
+      el(
+        "div",
+        { className: "acts grade" },
+        iconBtn("Не знаю", "x", () => audioAnswer(false), "no"),
+        iconBtn("Знаю", "ok", () => audioAnswer(true), "yes"),
+      ),
+    );
+  else {
+    card.append(el("div", { className: "acts " + (res.ok ? "good" : "bad") }, nextBtn()));
+    animOnce(rd, card);
+    focus = $("next");
+  }
+  view.append(card);
+  if (focus) focusLater(focus, { preventScroll: true });
+}
 function renderLocked(view, sec) {
   view.append(
     el(
@@ -530,6 +606,9 @@ function stageRow(sec, b, m, i, lead, o) {
     i + 1 + ". " + MODES[m],
     el("small", { className: "hint", textContent: MODE_HINT[m] }),
   );
+  // audio: nothing is kept, so no passes and nothing unfinished; it starts afresh every time
+  if (m === "audio")
+    return el("div", { className: "stage" }, label, el("span", { className: "dots" }), btn("Начать", fresh));
   if (o) label.append(openNote(o, "Заново", fresh));
   const kind = m === lead ? "primary" : "";
   const go = o
@@ -731,13 +810,15 @@ function favSection(sec) {
       el(
         "div",
         { className: "acts fmodes" },
-        ...modesOf(sec).map((m) =>
-          btn(
-            MODES[m],
-            () => start(sec, favList(sec, k === "fav2"), m, null, k),
-            m === "cards" ? "primary" : "",
+        ...modesOf(sec)
+          .filter((m) => m !== "audio")
+          .map((m) =>
+            btn(
+              MODES[m],
+              () => start(sec, favList(sec, k === "fav2"), m, null, k),
+              m === "cards" ? "primary" : "",
+            ),
           ),
-        ),
       ),
       ...favChips(sec, fw, hard, fillFav),
       el("p", {
@@ -908,7 +989,7 @@ function renderResults(view, rd) {
     scoreRing(good, all),
     el("div", { className: "cap" + (miss.length ? "" : " good"), textContent: praise(good, all) }),
     el("div", { className: "mute sub", textContent: resultLabel(rs, rd) }),
-    passBars(rs, rd),
+    rd.mode === "audio" ? null : passBars(rs, rd),
   );
   const card = el("div", { className: "card q res" }, roundTop(null, rd), mid);
   animOnce({ anim: true }, card);
@@ -933,7 +1014,15 @@ function renderResults(view, rd) {
         "primary",
       ),
     );
-  if (rd.block !== null) nextRun(rs, rd.block, row, again.length ? "" : "primary");
+  if (rd.block !== null && mode === "audio")
+    row.append(
+      btn(
+        "Ещё раз",
+        () => start(rs, shuffle(blockItems(rs, rd.block, mode)), mode, rd.block),
+        again.length ? "" : "primary",
+      ),
+    );
+  else if (rd.block !== null) nextRun(rs, rd.block, row, again.length ? "" : "primary");
   if (FAV_NAME[kind])
     row.append(
       btn(
@@ -1159,6 +1248,7 @@ export function renderQuiz(view) {
   if (round.i >= round.list.length) return renderResults(view, round);
   const v = round.list[round.i];
   if (round.mode === "cards") return renderCard(view, v, round);
+  if (round.mode === "audio") return renderAudio(view, v, round);
   if (round.mode === "choice" || round.mode === "recog") return renderChoice(view, v, round);
   return renderSpelling(view, v, round);
 }

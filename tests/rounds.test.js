@@ -317,13 +317,15 @@ test("recog: the German word asks, four Russian meanings answer, none of them sh
 test("recog: first in the block of a translation topic, counted, but not needed for the block", async () => {
   const app = await loadApp();
   const s = app.scope;
-  assert.deepEqual(s.modesOf("inf"), ["recog", "cards", "choice", "type"]);
-  for (const sec of ["per", "perf", "prep", "plur", "comp"])
+  assert.deepEqual(s.modesOf("inf"), ["recog", "audio", "cards", "choice", "type"]);
+  for (const sec of ["per", "perf", "prep", "plur", "comp"]) {
     assert.ok(!s.modesOf(sec).includes("recog"), sec);
+    assert.ok(!s.modesOf(sec).includes("audio"), sec + ": the audio cards are for the verbs");
+  }
   s.go("inf");
   const stages = app.byClass("stage");
-  assert.equal(stages.length, 4);
-  assert.ok(app.text().includes("1. Узнавание") && app.text().includes("4. Написание"));
+  assert.equal(stages.length, 5);
+  assert.ok(app.text().includes("1. Узнавание") && app.text().includes("5. Написание"));
   s.go("perf");
   assert.equal(app.byClass("stage").length, 3, "Perfekt has no recog");
   // a pass of recog: the options are the Russian meanings, the word is German
@@ -345,4 +347,93 @@ test("recog: first in the block of a translation topic, counted, but not needed 
   // right answers in recog do not make a word learned: only typing does
   const st = s.stats("inf");
   assert.equal(s.state(st[v.key]), "mid");
+});
+
+test("audio cards: heard, not seen; Знаю or Не знаю; nothing is kept", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  // what is said: the recording asked for (the first voice, normal speed)
+  const fetched = [];
+  const saved = globalThis.fetch;
+  globalThis.fetch = (url) => {
+    fetched.push(String(url));
+    return new Promise(() => {});
+  };
+  globalThis.Audio = function () {
+    this.pause = () => {};
+    this.play = async () => {};
+  };
+  const words = () => fetched.filter((u) => /^audio\/[^/]+\.mp3$/.test(u));
+  s.go("inf");
+  assert.ok(app.text().includes("2. Аудиокарточки"));
+  const kept = JSON.stringify(s.rounds);
+  const stats = JSON.stringify(s.stats("inf"));
+  app.button("Начать").click();
+  assert.equal(s.round.mode, "audio");
+  const list = s.round.list;
+  // before the first word: one big "Слушать", so that iOS lets the sound play; nothing is said yet
+  assert.equal(words().length, 0);
+  assert.ok(!app.text().includes(list[0].de), "the word is not on the screen");
+  assert.ok(!app.text().includes(list[0].q.split(/[,;\n]/)[0]), "nor its meaning");
+  assert.equal(app.byClass("ru anum")[0].textContent, "1", "only its number");
+  app.button("Слушать").click();
+  assert.deepEqual(words(), ["audio/" + s.audioName(list[0].de) + ".mp3"], "the word is said");
+  assert.ok(!app.text().includes(list[0].de), "still not on the screen");
+  app.button("Знаю").click();
+  assert.ok(app.text().includes(list[0].show), "then the word");
+  assert.ok(app.text().includes("[" + list[0].ipa + "]"), "its sound");
+  assert.ok(app.byClass("amean")[0].textContent.length > 1, "and its meaning");
+  // "Сразу дальше" is on by default, but this round waits for "Дальше" in the test: the timer is not run
+  app.button("Дальше").click();
+  assert.equal(words()[1], "audio/" + s.audioName(list[1].de) + ".mp3", "the next word is said by itself");
+  assert.equal(app.byClass("ru anum")[0].textContent, "2");
+  app.button("Не знаю").click();
+  assert.ok(app.text().includes(list[1].show));
+  app.button("Дальше").click();
+  while (s.round.i < list.length) {
+    app.button("Знаю").click();
+    app.button("Дальше").click();
+  }
+  assert.equal(JSON.stringify(s.rounds), kept, "no round is kept");
+  assert.equal(JSON.stringify(s.stats("inf")), stats, "no answer counts");
+  assert.equal(s.passes("inf", 0, "audio"), 0);
+  assert.ok(app.button("Ещё раз"), "the summary offers it again");
+  assert.ok(app.button("Повторить 1 слово"), "and the unknown word");
+  // a new round of it starts with the word said: the sound is already allowed
+  app.button("Ещё раз").click();
+  assert.equal(words().length, list.length + 1);
+  assert.ok(app.button("Знаю"));
+  globalThis.fetch = saved;
+  delete globalThis.Audio;
+});
+
+test("audio cards: a B2 word is read by the device's voice, no recording is asked for", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const fetched = [],
+    spoken = [];
+  const saved = globalThis.fetch;
+  globalThis.fetch = (url) => {
+    fetched.push(String(url));
+    return new Promise(() => {});
+  };
+  globalThis.window.speechSynthesis = { getVoices: () => [], cancel: () => {}, speak: (u) => spoken.push(u) };
+  globalThis.SpeechSynthesisUtterance = function (text) {
+    this.text = text;
+  };
+  try {
+    const v = s.ITEMS.inf.find((x) => x.level === "B2");
+    s.sayAudio(v);
+    assert.deepEqual(
+      spoken.map((u) => u.text),
+      [v.de],
+    );
+    assert.equal(fetched.length, 0);
+    s.sayAudio(v, true);
+    assert.equal(spoken[1].rate, 0.6, "the second tap: slow");
+  } finally {
+    globalThis.fetch = saved;
+    delete globalThis.window.speechSynthesis;
+    delete globalThis.SpeechSynthesisUtterance;
+  }
 });

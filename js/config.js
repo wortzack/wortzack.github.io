@@ -41,10 +41,19 @@ export const LOCKED = {
 export const ROUND = 10;
 // recog goes the other way: the German word, Russian options. It comes first, as the easiest step, and is
 // not needed to finish a block (CORE): its passes count, the block is done by the other three
-export const MODES = { recog: "Узнавание", cards: "Карточки", choice: "Выбор", type: "Написание" };
+// audio: the German word is only heard; "Знаю" or "Не знаю", then the word, its sound and meaning. Like
+// recog it is not needed, and more: its answers are kept nowhere (no passes, no "выучено", no mistakes)
+export const MODES = {
+  recog: "Узнавание",
+  audio: "Аудиокарточки",
+  cards: "Карточки",
+  choice: "Выбор",
+  type: "Написание",
+};
 // what a mode asks of you: said under its name in a block's card
 export const MODE_HINT = {
   recog: "узнай слово · по желанию",
+  audio: "услышь и вспомни · по желанию",
   cards: "вспомни перевод",
   choice: "выбери из вариантов",
   type: "напечатай слово сам",
@@ -52,7 +61,12 @@ export const MODE_HINT = {
 export const CORE = ["cards", "choice", "type"];
 // recog asks for the meaning, so only the topics whose answer is a translation have it (not a form of the word)
 const RECOG = ["inf", "noun", "adj", "wfrag"];
-export const modesOf = (sec) => Object.keys(MODES).filter((m) => m !== "recog" || RECOG.includes(sec));
+// audio: the verbs, they have the recordings
+const AUDIO = ["inf"];
+export const modesOf = (sec) =>
+  Object.keys(MODES).filter(
+    (m) => (m !== "recog" || RECOG.includes(sec)) && (m !== "audio" || AUDIO.includes(sec)),
+  );
 export const PASSES = 3;
 export const PAIRS = [
   [0, 1],
