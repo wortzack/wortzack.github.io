@@ -1053,8 +1053,9 @@ function spellField(input) {
   go.onpointerdown = (e) => e.preventDefault();
   return el("div", { className: "ifield" }, input, go);
 }
-// before the answer: the umlaut keys, the hint, "Не знаю" ("Проверить" is in the field, spellField)
-function spellTools(form, input, v, rd) {
+// before the answer: the umlaut keys; under the word the hint and "Не знаю" ("Проверить" is in the field,
+// spellField)
+function spellTools(form, input, v, rd, group) {
   const keys = el("div", { className: "keys" });
   for (const c of ["ä", "ö", "ü", "ß"])
     keys.append(
@@ -1081,26 +1082,24 @@ function spellTools(form, input, v, rd) {
     form.classList?.remove("kb");
     keyboardUp(false);
   };
-  form.append(
-    keys,
-    note,
-    el(
-      "div",
-      { className: "acts sub" },
-      btn(
-        "Подсказка",
-        () => {
-          const t = input.value;
-          rd.hint = true;
-          render();
-          const a = field("answer");
-          if (a) a.value = t;
-        },
-        "link",
-      ),
-      btn("Не знаю", () => answer("", true), "link"),
-    ),
+  form.append(keys);
+  // the hint and "Не знаю": quiet links under the word, the hint itself under them. A tap keeps the focus in
+  // the field: else the keyboard went down on the finger, the round moved and the tap missed the link
+  const hint = btn(
+    "Подсказка",
+    () => {
+      const t = input.value;
+      rd.hint = true;
+      render();
+      const a = field("answer");
+      if (a) a.value = t;
+    },
+    "link",
   );
+  const skip = btn("Не знаю", () => answer("", true), "link");
+  for (const b of [hint, skip]) b.onpointerdown = (e) => e.preventDefault();
+  const links = el("div", { className: "hl" }, hint, skip);
+  group?.append(links, note);
 }
 // the right word with the letters the answer missed or got wrong marked (a longest common subsequence)
 function marked(right, typed) {
@@ -1163,6 +1162,7 @@ function spellVerdict(form, v, res) {
 }
 function renderSpelling(view, v, rd) {
   const res = rd.result;
+  const [top, card] = header(v, rd);
   const input = spellInput(v, res);
   const form = el(
     "form",
@@ -1174,13 +1174,14 @@ function renderSpelling(view, v, rd) {
         else answer(input.value);
       },
     },
-    ...header(v, rd),
+    top,
+    card,
     res ? input : spellField(input),
   );
   if (res) {
     spellVerdict(form, v, res);
     animOnce(rd, form);
-  } else spellTools(form, input, v, rd);
+  } else spellTools(form, input, v, rd, groups.get(card));
   form.append(exFoot(rd));
   view.append(form);
   if (res) focusLater($("next"), { preventScroll: true });

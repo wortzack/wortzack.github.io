@@ -646,6 +646,14 @@ test("typing: Проверить is a round arrow inside the field, no big butto
   assert.equal(go[0].type, "submit");
   assert.equal(go[0].getAttribute("aria-label"), "Проверить");
   assert.ok(!app.buttons().some((b) => b.textContent === "Проверить"), "no big Проверить button");
+  const inside = (box, node) => box === node || box.kids.some((k) => inside(k, node));
+  const group = app.byClass("wgroup")[0];
+  for (const t of ["Подсказка", "Не знаю"])
+    assert.ok(inside(group, app.button(t)), t + ": a link under the word");
+  app.button("Подсказка").click();
+  const note = app.nodes().find((e) => e.id === "note");
+  assert.equal(note?.className, "fb mid", "the hint is shown");
+  assert.ok(inside(app.byClass("wgroup")[0], note), "under the links");
   s.answer(s.ITEMS.inf[0].de);
   s.render();
   assert.equal(app.byClass("go").length, 0, "after the answer: Дальше instead");
