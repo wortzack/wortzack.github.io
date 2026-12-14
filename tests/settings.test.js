@@ -10,7 +10,8 @@ const pictures = (app) => app.nodes().filter((e) => /(^| )pic( |$)/.test(e.class
 test("settings screen has all switches", async () => {
   const app = await loadApp();
   app.scope.go("set");
-  for (const id of ["auto", "exbtn"]) assert.ok(checkbox(app, id), id);
+  assert.ok(checkbox(app, "auto"), "auto");
+  assert.ok(!checkbox(app, "exbtn"), "no switch for the example sentence button");
   assert.ok(!checkbox(app, "ipa"), "no switch for the transcription: it is always shown");
   assert.ok(!checkbox(app, "en"), "no switch for English: it is not shown at all");
   for (const id of ["pics", "num", "lvl", "coolOn"])
@@ -42,12 +43,11 @@ test("pictures made of two emoji get a smaller size", async () => {
 test("switches are read back from storage", async () => {
   const storage = new MemoryStorage();
   for (const [k, v] of Object.entries({
-    exbtn: "1",
     autoNext: "0",
   }))
     storage.setItem(k, v);
   const { scope: s } = await loadApp({ storage });
-  assert.deepEqual([s.showExBtn, s.auto], [true, false]);
+  assert.equal(s.auto, false);
 });
 
 test("English is never shown", async () => {
@@ -81,44 +81,22 @@ test("options are not numbered", async () => {
   assert.ok(app.byClass("opts")[0].kids.every((b) => !/^\d\. /.test(b.textContent)));
 });
 
-test("example sentence button: in the cards only, not in choice or typing", async () => {
-  const app = await loadApp();
+test("no example sentence button in any mode, also with the old switch saved", async () => {
+  const storage = new MemoryStorage();
+  storage.setItem("exbtn", "1");
+  const app = await loadApp({ storage });
   const s = app.scope;
-  const box = () => app.byClass("exbox");
-  const hasEx = () => app.buttons().some((b) => b.textContent === "Пример предложения");
-  s.showExBtn = true;
-  globalThis.Audio = () => {}; // a browser that can play: the speaker shows
-  for (const sec of ["inf", "per", "perf"]) {
-    const where = `${sec} cards`;
-    s.go(sec);
-    s.start(sec, s.blockItems(sec, 0, "cards").slice(0, 2), "cards", 0);
-    assert.equal(box().length, 0, `${where}: hidden at first`);
-    app.button("Пример").click();
-    assert.equal(box().length, 1, `${where}: shown`);
-    assert.ok(app.byClass("exde")[0].textContent, `${where}: German text`);
-    assert.ok(app.byClass("exru")[0].textContent, `${where}: Russian text`);
-    assert.equal(
-      app.byClass("exspeak").length,
-      sec === "inf" ? 1 : 0,
-      `${where}: speaker only where there is audio`,
-    );
-    app.button("Пример").click();
-    assert.equal(box().length, 0, `${where}: hidden again`);
-    app.button("Пример").click();
-    app.button("Показать").click();
-    assert.equal(box().length, 1, `${where}: kept after reveal`);
-    app.button("Знал").click();
-    assert.equal(box().length, 0, `${where}: closed on the next question`);
-
-    for (const mode of ["choice", "type"]) {
+  const hasEx = () => app.buttons().some((b) => b.textContent.startsWith("Пример"));
+  for (const sec of ["inf", "per", "perf"])
+    for (const mode of ["cards", "choice", "type"]) {
+      s.go(sec);
       s.start(sec, s.blockItems(sec, 0, mode).slice(0, 2), mode, 0);
-      assert.ok(!hasEx(), `${sec} ${mode}: no example button`);
-      if (mode === "choice") app.firstOption().click();
+      assert.ok(!hasEx(), `${sec} ${mode}: before the answer`);
+      if (mode === "cards") app.button("Показать").click();
+      else if (mode === "choice") app.firstOption().click();
       else s.answer(s.round.list[s.round.i].de);
-      assert.ok(!hasEx(), `${sec} ${mode}: none after the answer either`);
+      assert.ok(!hasEx(), `${sec} ${mode}: after the answer`);
     }
-  }
-  delete globalThis.Audio;
 });
 
 test("pronunciation (IPA): always shown, under the answer", async () => {
@@ -325,11 +303,8 @@ test("pronunciation of the example sentence: the speaker alternates, files are a
     };
     const s = app.scope;
     const v = s.ITEMS.inf.find((x) => x.de === "sich freuen");
-    s.showExBtn = true;
-    s.go("inf");
-    s.start("inf", [v], "cards", 0);
-    app.button("Пример").click();
-    const btn = app.byClass("exspeak")[0];
+    s.openWordSheet(v, "inf", () => {});
+    const btn = app.within(app.ids.wsheet, "exspeak")[0];
     assert.equal(btn.textContent, "");
     btn.click();
     await settle();
@@ -346,11 +321,8 @@ test("pronunciation of the example sentence: no recording means the device reads
     globalThis.fetch = async () => ({ ok: false, status: 404 });
     const s = app.scope;
     const v = s.ITEMS.inf.find((x) => x.de === "wollen");
-    s.showExBtn = true;
-    s.go("inf");
-    s.start("inf", [v], "cards", 0);
-    app.button("Пример").click();
-    app.byClass("exspeak")[0].click();
+    s.openWordSheet(v, "inf", () => {});
+    app.within(app.ids.wsheet, "exspeak")[0].click();
     await settle();
     assert.equal(spoken[0].text, v.sde);
     assert.ok(v.sde.length > 5);

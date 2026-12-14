@@ -190,24 +190,6 @@ test("tapping a block brings its modes into view", { timeout: 60000 }, async () 
   await context.close();
 });
 
-test("the example button is as wide as the button above it", { timeout: 60000 }, async () => {
-  const { context, page, problems } = await open();
-  await shot(page, "widths", async () => {
-    await page.addInitScript(() => localStorage.setItem("exbtn", "1"));
-    await page.goto(base);
-    await toBlocks(page);
-    // the example button is only in the cards (choice and typing have none)
-    await page.locator(".stage > button").nth(1).click();
-    const next = await page.getByRole("button", { name: "Показать ответ" }).boundingBox();
-    const example = await page.locator(".exfoot button").boundingBox();
-    assert.ok(next && example, "both buttons are on the screen");
-    assert.equal(Math.round(example.x), Math.round(next.x), "the same left edge");
-    assert.equal(Math.round(example.width), Math.round(next.width), "the same width");
-    assert.deepEqual(problems, []);
-  });
-  await context.close();
-});
-
 test(
   "answering a choice moves nothing: not the picture, the options or the buttons, not the scroll",
   { timeout: 90000 },
@@ -220,7 +202,6 @@ test(
     ]) {
       const { context, page, problems } = await open({ viewport });
       await shot(page, "jump-" + viewport.height, async () => {
-        await page.addInitScript(() => localStorage.setItem("exbtn", "1"));
         await page.goto(base);
         await toBlocks(page);
         await page.locator(".stage > button").nth(2).click();
@@ -254,14 +235,13 @@ test("showing the answer of a card moves nothing", { timeout: 90000 }, async () 
   ]) {
     const { context, page, problems } = await open({ viewport });
     await shot(page, "cards-jump-" + viewport.height, async () => {
-      await page.addInitScript(() => localStorage.setItem("exbtn", "1"));
       await page.goto(base);
       await toBlocks(page);
       await page.locator(".stage > button").nth(1).click();
       await page.getByRole("button", { name: "Показать ответ" }).waitFor();
       const places = async () => {
         const out = [];
-        for (const sel of [".pic", ".ru", ".card > .acts", ".exfoot"]) {
+        for (const sel of [".pic", ".ru", ".card > .acts"]) {
           const box = await page.locator(sel).first().boundingBox();
           out.push([sel, box && [Math.round(box.x), Math.round(box.y), Math.round(box.height)]]);
         }

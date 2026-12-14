@@ -1,6 +1,6 @@
 // The round screen: card, choice and spelling.
 
-import { cardSpeak, exSpeak, sayWord, wordSpeak } from "./audio.js";
+import { cardSpeak, sayWord, wordSpeak } from "./audio.js";
 import {
   abandon,
   badItems,
@@ -29,7 +29,7 @@ import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, ruNum, topicTabs } from 
 import { render } from "./main.js";
 import { options, recogOptions } from "./options.js";
 import { openWordSheet } from "./wordsheet.js";
-import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, updFavCard } from "./prefs.js";
+import { ipaEl, ipaOf, selected, setUpdFavCard, updFavCard } from "./prefs.js";
 import { favWords, starBtn } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
@@ -170,55 +170,6 @@ const wordCard = (v, rd) => {
 };
 /** @returns {[HTMLElement, HTMLElement]} the top (with the progress bar), the question (the answer is added to it) */
 const header = (v, rd) => [roundTop(v, rd), wordCard(v, rd)];
-const exBtn = (rd) => {
-  const b = btn("Пример предложения", toggleEx, rd.ex ? "open" : "");
-  b.setAttribute("aria-expanded", String(!!rd.ex));
-  const chevron = svgEl(
-    {
-      viewBox: "0 0 24 24",
-      width: "18",
-      height: "18",
-      fill: "none",
-      stroke: "currentColor",
-      "stroke-width": "2",
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round",
-    },
-    [["path", { d: "M6 9l6 6 6-6" }]],
-  );
-  if (chevron) b.append(chevron);
-  return b;
-};
-const exFoot = (rd) => {
-  if (!showExBtn) return el("span");
-  const f = el("div", { className: "exfoot" }, exBtn(rd));
-  const v = rd.list[rd.i];
-  if (rd.ex && v.sde)
-    f.append(
-      el(
-        "div",
-        { className: "exbox" },
-        el(
-          "div",
-          { className: "exline" },
-          el("div", { className: "exde", lang: "de", textContent: v.sde }),
-          exSpeak(v),
-        ),
-        el("div", { className: "exru", textContent: v.sru }),
-      ),
-    );
-  return f;
-};
-function toggleEx() {
-  if (!round) return;
-  const a = field("answer"),
-    t = a && !round.result ? a.value : "";
-  if (!round.ex && !round.result) round.exSeen = true;
-  round.ex = !round.ex;
-  render();
-  const b = field("answer");
-  if (b && t) b.value = t;
-}
 // the rounds of the favourites: all of them (★), or only the hardest (★★)
 const FAV_NAME = { fav: "Избранное", fav2: "Самые трудные" };
 const FAV_STAR = { fav: "★", fav2: "★★" };
@@ -250,7 +201,7 @@ function renderCard(view, v, rd) {
       },
       "primary",
     );
-    card.append(el("div", { className: "acts" }, show), exFoot(rd));
+    card.append(el("div", { className: "acts" }, show));
     view.append(card);
     focusLater(show, { preventScroll: true });
     return;
@@ -265,7 +216,6 @@ function renderCard(view, v, rd) {
       iconBtn("Не знал", "x", () => grade(false), "no"),
       iconBtn("Знал", "ok", () => grade(true), "yes"),
     ),
-    exFoot(rd),
   );
   swipe(parts[1]);
   view.append(card);

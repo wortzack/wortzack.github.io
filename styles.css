@@ -275,32 +275,6 @@ input {
   gap: var(--s-3);
   margin: var(--s-1) 0 var(--s-3);
 }
-.exfoot {
-  margin: var(--s-4) 0 0;
-  border-top: 1px solid var(--line);
-}
-.exfoot button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font-size: var(--fs-sm);
-  padding: var(--s-3) var(--s-1) var(--s-1);
-  border-radius: 0;
-}
-.exfoot svg {
-  transition: transform 0.15s;
-  color: var(--mute);
-}
-.exfoot .open svg {
-  transform: rotate(180deg);
-}
-.exfoot .exbox {
-  margin: var(--s-2) 0 var(--s-1);
-}
 button.link {
   border: none;
   background: transparent;
@@ -386,40 +360,6 @@ button.link {
 }
 .more .chips {
   margin: var(--s-2) 0;
-}
-.exbox {
-  margin: var(--s-3) 0;
-  padding: var(--s-3) var(--s-3);
-  border-radius: var(--r-sm);
-  background: var(--bg);
-  border-left: 3px solid var(--accent);
-}
-.exline {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s-2);
-}
-.exline .exde {
-  flex: 1;
-}
-.exfoot .exspeak {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin: calc(-1 * var(--s-2)) calc(-1 * var(--s-2)) 0 0;
-  padding: 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  background: var(--card);
-  font-size: 1.2rem;
-}
-.exde {
-  font: 600 var(--fs-lg)/1.35 var(--font);
-  color: var(--ink);
-}
-.exru {
-  margin-top: var(--s-1);
-  color: var(--mute);
 }
 .fb b {
   font: 700 var(--fs-xl) var(--font);
@@ -2148,8 +2088,7 @@ button.primary {
 button.link,
 .stage button:not(.primary),
 .card .row button:not(.primary),
-.acts button:not(.primary),
-.exfoot button {
+.acts button:not(.primary) {
   min-height: var(--h-btn);
   padding: 0 var(--s-4);
   background: var(--card);
@@ -2165,16 +2104,6 @@ button.link,
   background: var(--off-bg);
   border: 1.5px solid var(--off-bg);
   color: var(--mute);
-}
-.exfoot {
-  border-top: 0;
-}
-.exfoot button {
-  justify-content: center;
-  gap: var(--s-2);
-}
-.exfoot svg {
-  color: var(--accent);
 }
 /* whoever asked their system for less motion gets none: the few short transitions (the chevron, the
    switch) become instant */
@@ -2826,7 +2755,6 @@ body.inround .card.q {
 .card.q .fb.ans .dline button.cspeak,
 .wshead .cspeak,
 .wsex .exspeak,
-.exfoot .exspeak,
 .wrow .wspeak,
 .card.q.res .err .wspeak {
   display: inline-flex;

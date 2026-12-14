@@ -172,8 +172,6 @@ export function resume(id) {
     i: Math.min(done(r), list.length),
     result: null,
     hint: false,
-    ex: false,
-    exSeen: false,
     open: false,
     options: null,
     results: (r.answers ?? []).map((a) => ({ v: BYKEY[sec][a.n], ok: !!a.ok, text: a.a || "" })),

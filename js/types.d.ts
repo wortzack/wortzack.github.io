@@ -59,8 +59,6 @@ interface Round {
   i: number;
   result: RoundResult | null;
   hint: boolean;
-  ex: boolean;
-  exSeen: boolean;
   open: boolean;
   options: Item[] | null;
   results: { v: Item; ok: boolean; text: string }[];

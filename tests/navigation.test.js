@@ -641,9 +641,7 @@ test("choice: the transcription comes with the answer, in the verdict; no transl
 });
 
 test("typing: Проверить is a round arrow inside the field, no big button under it", async () => {
-  const storage = new MemoryStorage();
-  storage.setItem("exbtn", "1");
-  const app = await loadApp({ storage });
+  const app = await loadApp();
   const s = app.scope;
   s.go("inf");
   s.start("inf", [s.ITEMS.inf[0]], "type", null, "err");

@@ -41,8 +41,6 @@ export function start(sec, list, mode, block, kind) {
     i: 0,
     result: null,
     hint: false,
-    ex: false,
-    exSeen: false,
     open: false,
     options: null,
     results: [],
@@ -74,7 +72,7 @@ export function save(v, ok, text) {
     m: round.mode,
     a: text,
     ok,
-    hint: round.hint || round.exSeen,
+    hint: round.hint,
     t: Date.now(),
   });
   round.results.push({ v, ok, text });
@@ -119,8 +117,6 @@ export function next() {
   round.i++;
   round.result = null;
   round.hint = false;
-  round.ex = false;
-  round.exSeen = false;
   round.open = false;
   round.options = null;
   render();
