@@ -4,6 +4,7 @@ import { pool } from "./blocks.js";
 import { cloudUser } from "./cloud.js";
 import { ITEMS } from "./data.js";
 import { dirty, rounds } from "./state.js";
+import { starIcons } from "./icons.js";
 import { flush } from "./store.js";
 import { el } from "./util.js";
 
@@ -113,7 +114,9 @@ export function starBtn(v, after) {
   const b = el("button", { type: "button", className: "star" });
   const upd = () => {
     const k = favLevel(n, v.sec);
-    b.textContent = STAR_TEXT[k];
+    const ico = starIcons(k);
+    if (ico) b.replaceChildren(...ico);
+    else b.textContent = STAR_TEXT[k];
     b.className = k === 2 ? "star two" : "star";
     b.setAttribute("aria-pressed", String(k > 0));
     b.setAttribute("aria-label", STAR_LABEL[k]);

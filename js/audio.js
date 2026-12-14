@@ -92,7 +92,7 @@ function speak(de, slow, ex, text, voice = 0) {
 }
 // the speaker: a line icon like the cross, the tick and the arrow of the round (an emoji looked different on
 // every phone); null in the test DOM, which keeps only the ½ of slow
-const speakerIcon = () => lineIcon("speaker", 24, 2.2);
+const speakerIcon = () => lineIcon("speaker", 24, 1.5);
 // one button for both speeds and every voice: Thorsten, Thorsten slow, Kerstin, Kerstin slow, and round again.
 // A tap plays what its icon shows (the speaker; with ½: slow), then the icon turns to the next one
 function speedBtn(className, label, play, text) {

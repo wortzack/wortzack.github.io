@@ -27,6 +27,7 @@ const ICON_SHAPES = {
     iconPath("M14 4h6v6M20 4l-9 9"),
     iconPath("M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"),
   ],
+  star: [iconPath("M12 3.3l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17.1l-5.38 2.85 1.03-6L3.3 9.7l6-.9z")],
   lock: [
     ["rect", { x: "5", y: "11", width: "14", height: "9", rx: "2" }],
     iconPath("M8 11V8a4 4 0 0 1 8 0v3"),
@@ -85,14 +86,15 @@ const ICON_SHAPES = {
  * @param {string} name one of ICON_SHAPES
  * @param {number} [size] px
  * @param {number} [width] the stroke
+ * @param {boolean} [filled] the shape filled in the same colour (a star that is on)
  */
-export const lineIcon = (name, size = 24, width = 2) =>
+export const lineIcon = (name, size = 24, width = 2, filled = false) =>
   svgEl(
     {
       viewBox: "0 0 24 24",
       width: String(size),
       height: String(size),
-      fill: "none",
+      fill: filled ? "currentColor" : "none",
       stroke: "currentColor",
       "stroke-width": String(width),
       "stroke-linecap": "round",
@@ -115,4 +117,20 @@ export function withIcon(node, name, size, width) {
   const i = lineIcon(name, size, width);
   if (i) node.replaceChildren(i);
   return node;
+}
+
+// the stars of the favourites: ☆ an outline, ★ filled, ★★ two smaller filled ones in the room of one;
+// null in the test DOM
+/**
+ * @param {number} level 0, 1 or 2
+ * @param {number} [size] px of one star
+ */
+export function starIcons(level, size = 24) {
+  if (level < 2) {
+    const one = lineIcon("star", size, 1.6, level === 1);
+    return one ? [one] : null;
+  }
+  const a = lineIcon("star", Math.round(size * 0.68), 1.6, true),
+    b = lineIcon("star", Math.round(size * 0.68), 1.6, true);
+  return a && b ? [a, b] : null;
 }

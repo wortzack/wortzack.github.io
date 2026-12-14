@@ -5,7 +5,7 @@ import { cardSpeak, exSpeak } from "./audio.js";
 import { ITEMS } from "./data.js";
 import { ipaOf } from "./prefs.js";
 import { favLevel, setFav, stats } from "./progress.js";
-import { lineIcon, withIcon } from "./icons.js";
+import { lineIcon, starIcons, withIcon } from "./icons.js";
 import { $, el } from "./util.js";
 
 // the sections made of verbs keep one list of favourites and their numbers in "inf"
@@ -78,6 +78,8 @@ export function openWordSheet(w, sec, changed) {
   close.onclick = closeWordSheet;
   const btns = STARS.map(([text, label], i) => {
     const b = el("button", { type: "button", textContent: text });
+    const ico = starIcons(i, 20);
+    if (ico) b.replaceChildren(...ico, ...(i === 0 ? [" нет"] : []));
     b.setAttribute("aria-label", label);
     b.onclick = () => {
       setFav(w.n, sec, i);

@@ -2879,3 +2879,27 @@ button.exspeak .sb {
   align-items: center;
   justify-content: center;
 }
+
+/* the star: our outline (☆) or filled (★) star; ★★ two smaller ones side by side in the room of one */
+button.star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+button.star.two svg + svg {
+  margin-left: -3px;
+}
+.card.q .corner button.star svg {
+  width: 26px;
+  height: 26px;
+}
+.card.q .corner button.star.two svg {
+  width: 17px;
+  height: 17px;
+}
+.wsstars button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
