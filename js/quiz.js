@@ -45,12 +45,6 @@ const iconBtn = (text, name, fn, cls) => {
   if (i) b.prepend(i);
   return b;
 };
-// right answers in a row at the end of the round so far
-const streak = (rd) => {
-  let n = 0;
-  for (let i = rd.results.length - 1; i >= 0 && rd.results[i].ok; i--) n++;
-  return n;
-};
 // a short buzz on a phone: one tap for right, two for wrong (nothing where there is no vibration)
 const buzz = (ok) => {
   try {
@@ -136,7 +130,8 @@ const onLines = (q) =>
   q.replace(/([,;])\s+(?![^(]*\))/g, "$1\n").replace(/\([^()]{1,24}\)/g, (b) => b.replace(/ /g, "\u00a0"));
 const answerSpeakers = new WeakMap();
 const wordCard = (v, rd) => {
-  const sp = speaker(v, rd);
+  // choice: the speaker comes with the answer, in the corner of the verdict (see verdict)
+  const sp = rd.mode === "choice" ? null : speaker(v, rd);
   // cards: the speaker sits beside the German answer (wordCard leaves it out of the corner)
   const inCorner = rd.mode !== "cards";
   // recog asks with the German word; its picture would give the meaning away, so it comes with the answer
@@ -324,14 +319,14 @@ function renderChoice(view, v, rd) {
 }
 // the verdict of a choice: "Верно" or "Неверно", the right word with its sound (recog: with its meaning)
 function verdict(v, rd, res) {
-  const ok = !!res?.ok,
-    n = streak(rd);
-  // the option already says it, green with a tick or red with a cross: the panel only names it, quietly
+  const ok = !!res?.ok;
+  // the option already says it, green with a tick or red with a cross: the panel only names it, quietly.
+  // Choice: the speaker of the right German word in its top right corner, the same place for any word
   const head = el(
     "div",
     { className: "vhead" },
     el("b", { textContent: ok ? "Верно" : "Неверно" }),
-    ok && n >= 3 ? el("span", { className: "vstreak", textContent: n + " подряд" }) : null,
+    res && rd.mode === "choice" ? cardSpeak(v) : null,
   );
   // choice: the right word and how it sounds, no translation (it is the question, just above); a wrong
   // answer says which one was right. Recog asks with the German word: the line gives its meaning
