@@ -13,7 +13,7 @@ import {
   resume,
   shuffle,
 } from "./blocks.js";
-import { LOCKED, MODES, PASSES, SECS } from "./config.js";
+import { LEARN_RULE, LOCKED, MODES, PASSES, SECS } from "./config.js";
 import { ITEMS, VERBS } from "./data.js";
 import { go, render } from "./main.js";
 import { selected } from "./prefs.js";
@@ -292,7 +292,7 @@ export function renderHome(view) {
   view.append(
     el("p", {
       className: "foot mute",
-      textContent: "Выучено — 3 верных ответа подряд в режиме «Написание» без подсказки.",
+      textContent: "Выучено — " + LEARN_RULE + ".",
     }),
   );
 }

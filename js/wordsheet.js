@@ -2,6 +2,7 @@
 // and its stars, to change or take away without opening its block.
 
 import { cardSpeak, exSpeak } from "./audio.js";
+import { LEARN } from "./config.js";
 import { ITEMS } from "./data.js";
 import { ipaOf } from "./prefs.js";
 import { favLevel, setFav, stats } from "./progress.js";
@@ -40,17 +41,25 @@ export function closeWordSheet() {
   b?.focus?.();
 }
 
-// learned: 3 correct answers in a row in "Написание"; until then how many of the 3
+// learned: LEARN correct answers in a row in "Написание"; until then how many of them (one: what is needed)
 function progressLine(sec, key) {
   const x = stats(sec)[key];
   if (!x?.seen) return el("p", { className: "wsprog mute", textContent: "Ещё не тренировалось" });
-  if (x.streak >= 3) return el("p", { className: "wsprog good" }, lineIcon("ok", 18, 2.6) || "", "Выучено");
-  const dots = [0, 1, 2].map((i) => el("i", { className: i < x.streak ? "f" : "" }));
+  if (x.streak >= LEARN)
+    return el("p", { className: "wsprog good" }, lineIcon("ok", 18, 2.6) || "", "Выучено");
+  if (LEARN === 1)
+    return el("p", {
+      className: "wsprog mute",
+      textContent: "Ещё не выучено: нужен верный ответ в «Написании» без подсказки",
+    });
+  const dots = Array.from({ length: LEARN }, (_, i) => i).map((i) =>
+    el("i", { className: i < x.streak ? "f" : "" }),
+  );
   const p = el(
     "p",
     { className: "wsprog mute" },
     el("span", { className: "wsdots", ariaHidden: "true" }, ...dots),
-    "Написание: " + x.streak + " из 3 верно подряд",
+    "Написание: " + x.streak + " из " + LEARN + " верно подряд",
   );
   return p;
 }

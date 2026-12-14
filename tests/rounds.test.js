@@ -110,7 +110,7 @@ test("ß may be typed as ss", async () => {
   assert.deepEqual([s.round.result.ok, s.round.result.exact], [true, false]);
 });
 
-test("a word is learned after 3 typed answers in a row without a hint", async () => {
+test("a word is learned after a typed answer without a hint", async () => {
   const { scope: s } = await loadApp();
   const word = s.ITEMS.inf[0];
   const status = () => s.state(s.stats("inf")[word.key]);
@@ -120,14 +120,16 @@ test("a word is learned after 3 typed answers in a row without a hint", async ()
   s.answer("falsch");
   s.next();
   assert.equal(status(), "bad");
-  for (let i = 1; i <= 3; i++) {
-    s.answer(word.de);
-    s.next();
-    assert.equal(status(), i < 3 ? "mid" : "good", `after ${i} right answers`);
-  }
+  s.answer(word.de);
+  s.next();
+  assert.equal(status(), "good", "one right answer");
   s.round.hint = true;
   s.answer(word.de);
-  assert.equal(status(), "mid", "an answer with a hint resets the streak");
+  s.next();
+  assert.equal(status(), "mid", "an answer with a hint is not enough: not learned again");
+  s.answer("falsch");
+  s.next();
+  assert.equal(status(), "bad", "a wrong one: not learned");
 });
 
 test("a close synonym is not graded, the user may try again", async () => {

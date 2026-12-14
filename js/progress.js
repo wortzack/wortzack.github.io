@@ -2,6 +2,7 @@
 
 import { pool } from "./blocks.js";
 import { cloudUser } from "./cloud.js";
+import { LEARN } from "./config.js";
 import { ITEMS } from "./data.js";
 import { dirty, rounds } from "./state.js";
 import { starIcons } from "./icons.js";
@@ -34,10 +35,10 @@ export function stats(sec) {
     }
   return s;
 }
-// good: 3 correct in a row without hint; bad: last answer wrong
+// good: LEARN correct in a row in typing without hint; bad: last answer wrong
 export function state(x) {
   if (!x.seen) return "new";
-  if (x.streak >= 3) return "good";
+  if (x.streak >= LEARN) return "good";
   return x.lastOk ? "mid" : "bad";
 }
 // favourites: one list for the verbs (all their sections), one for the prepositions

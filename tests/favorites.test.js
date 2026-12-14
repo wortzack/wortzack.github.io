@@ -312,10 +312,12 @@ test("the card of a favourite word tells its progress in the typing mode", async
   const n = s.blockWords("inf", 0)[0].n;
   s.toggleFav(n);
   const answer = (ok) => ({ n, a: ok ? s.VERBS[n - 1].de : "x", ok, m: "type", t: Date.now() });
-  s.rounds.r1 = { section: "inf", mode: "type", at: 1, answers: [answer(true), answer(true)] };
+  s.rounds.r1 = { section: "inf", mode: "type", at: 1, answers: [answer(false)] };
   s.go("inf");
   app.byClass("fchip")[0].click();
-  assert.ok(app.textOf(app.ids.wsheet).includes("Написание: 2 из 3 верно подряд"));
+  assert.ok(
+    app.textOf(app.ids.wsheet).includes("Ещё не выучено: нужен верный ответ в «Написании» без подсказки"),
+  );
   app.within(app.ids.wsheet, "wsclose")[0].click();
   s.rounds.r2 = { section: "inf", mode: "type", at: 2, answers: [answer(true)] };
   app.byClass("fchip")[0].click();

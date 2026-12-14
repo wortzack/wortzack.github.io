@@ -603,7 +603,10 @@ test("home: the part of speech shows how many words are learned, and the share i
   s.go("home");
   assert.ok(app.text().includes("ещё не начато"), "nothing learned yet: said, no empty bar");
   assert.equal(app.byClass("pb").length, 0, "no empty progress bars");
-  assert.ok(app.text().includes("3 верных ответа подряд в режиме «Написание»"), "what learned means");
+  assert.ok(
+    app.text().includes("Выучено — верный ответ в режиме «Написание» без подсказки."),
+    "what learned means",
+  );
   // three right typed answers in a row make a word learned
   const word = s.ITEMS.inf[0];
   for (let i = 0; i < 3; i++) {

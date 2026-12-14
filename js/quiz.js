@@ -468,7 +468,7 @@ const pick = (sec, i) => {
   render();
   showModes();
 };
-// a block is learned when every word of it is (3 correct in a row in "Написание" without a hint), as in the
+// a block is learned when every word of it is (LEARN right answers in a row in "Написание" without a hint), as in the
 // statistics; the passes alone do not make it
 const blockLearned = (sec, i, st) =>
   blockItems(sec, i, "type").every((v) => st[v.key] && state(st[v.key]) === "good");
