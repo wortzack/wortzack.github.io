@@ -10,7 +10,8 @@ const pictures = (app) => app.nodes().filter((e) => /(^| )pic( |$)/.test(e.class
 test("settings screen has all switches", async () => {
   const app = await loadApp();
   app.scope.go("set");
-  for (const id of ["auto", "en", "ipa", "exbtn"]) assert.ok(checkbox(app, id), id);
+  for (const id of ["auto", "en", "exbtn"]) assert.ok(checkbox(app, id), id);
+  assert.ok(!checkbox(app, "ipa"), "no switch for the transcription: it is always shown");
   for (const id of ["pics", "num", "lvl", "coolOn"])
     assert.ok(!checkbox(app, id), id + ": always on or gone, no switch");
   assert.ok(app.text().includes("Показывать английский перевод"));
@@ -117,12 +118,11 @@ test("example sentence button: in the cards only, not in choice or typing", asyn
   delete globalThis.Audio;
 });
 
-test("pronunciation (IPA): on by default, under the answer, switch is saved", async () => {
+test("pronunciation (IPA): always shown, under the answer", async () => {
   const app = await loadApp();
   const s = app.scope;
   const v = s.ITEMS.inf.find((x) => x.de === "wollen");
   assert.equal(v.ipa, "ˈvɔlən");
-  assert.equal(s.showIpa, true);
   s.go("inf");
   s.start("inf", [v], "cards", 0);
   // before the answer its place is kept, but it cannot be seen
@@ -130,18 +130,19 @@ test("pronunciation (IPA): on by default, under the answer, switch is saved", as
   app.button("Показать ответ").click();
   assert.ok(app.text().includes("[ˈvɔlən]"), "under the answer");
   assert.doesNotMatch(app.byClass("fb ans")[0].attrs.style ?? "", /visibility/, "visible once shown");
-  s.showIpa = false;
-  s.render();
-  assert.ok(!app.text().includes("[ˈvɔlən]"), "switched off");
   const reflexive = s.ITEMS.inf.find((x) => x.de === "sich freuen");
   assert.ok(reflexive.ipa.startsWith("zɪç "), "the pronoun of a reflexive verb is part of it");
 });
 
-test("pronunciation (IPA): the switch is read back from storage", async () => {
+test("pronunciation (IPA): a switch saved off before is not read any more", async () => {
   const storage = new MemoryStorage();
   storage.setItem("ipa", "0");
-  const { scope: s } = await loadApp({ storage });
-  assert.equal(s.showIpa, false);
+  const app = await loadApp({ storage });
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", [s.ITEMS.inf.find((x) => x.de === "wollen")], "cards", 0);
+  app.button("Показать ответ").click();
+  assert.ok(app.text().includes("[ˈvɔlən]"));
 });
 
 test("pronunciation (IPA): after a choice answer and in the block word list", async () => {
