@@ -1915,7 +1915,12 @@ body.inround #view {
   width: 44px;
   height: 44px;
   padding: 0;
-  font-size: 1.6rem;
+  font-size: 1.35rem;
+}
+/* ★★ in the room of one star, no louder than the task */
+.card.q .corner button.star.two {
+  font-size: 0.95rem;
+  letter-spacing: -2px;
 }
 .card.q .pic {
   width: 96px;
@@ -2339,9 +2344,11 @@ body.inround .card.q {
   border-radius: 16px;
   overflow-wrap: anywhere;
 }
+/* after the answer the other options step back: the eye goes to the green one (and the red one) */
 .card.q .opts button:disabled:not(.good):not(.bad) {
   color: var(--mute);
   border-color: var(--off-bg);
+  opacity: 0.45;
 }
 .card.q .opts button.good,
 .card.q .opts button.bad {
@@ -2437,6 +2444,9 @@ body.inround .card.q {
   background: var(--card);
   font-size: var(--fs-xs);
   font-weight: 600;
+}
+.vipa {
+  color: var(--mute);
 }
 .vline {
   margin-top: 6px;

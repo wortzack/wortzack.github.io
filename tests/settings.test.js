@@ -150,14 +150,12 @@ test("pronunciation (IPA): after a choice answer and in the block word list", as
   const v = s.ITEMS.inf.find((x) => x.de === "wollen");
   s.go("inf");
   s.start("inf", [v], "choice", 0);
-  // before the answer its line is kept (so nothing jumps later), but it cannot be seen
-  assert.match(app.byClass("ipa")[0].attrs.style ?? "", /visibility:\s*hidden/);
+  assert.equal(app.byClass("verdict slot").length, 1, "before the answer the verdict (with it) is not shown");
   app
     .buttons()
     .find((b) => b.textContent === "wollen")
     .click();
-  assert.ok(app.text().includes("[ˈvɔlən]"));
-  assert.doesNotMatch(app.byClass("ipa")[0].attrs.style ?? "", /visibility/);
+  assert.ok(app.text().includes("[ˈvɔlən]"), "with the answer");
   s.round = null;
   s.render();
   assert.ok(app.text().includes("["), "the word list shows it");

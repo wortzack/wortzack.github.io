@@ -145,9 +145,10 @@ function speaker(v, rd) {
 }
 // the block of the word card that holds the word and what comes under it (the answer, the transcription)
 const groups = new WeakMap();
-// two words with a comma between them go on two lines ("прекращать," / "переставать"); a comma inside
-// the brackets stays where it is
-const onLines = (q) => q.replace(/,\s+(?![^(]*\))/g, ",\n");
+// the meanings go on lines of their own, after a comma or a semicolon ("снимать (одежду);" / "съезжать (с
+// квартиры)"); a comma inside the brackets stays where it is, and short brackets do not break
+const onLines = (q) =>
+  q.replace(/([,;])\s+(?![^(]*\))/g, "$1\n").replace(/\([^()]{1,24}\)/g, (b) => b.replace(/ /g, "\u00a0"));
 const answerSpeakers = new WeakMap();
 const wordCard = (v, rd) => {
   const sp = speaker(v, rd);
@@ -333,17 +334,17 @@ function optionsBox(v, rd) {
   const one = rd.mode === "recog" && rd.options.some((o) => longLabel(o.label));
   return el("div", { className: one ? "opts one" : "opts" }, ...rd.options.map((o) => optBtn(v, rd, o)));
 }
-// under the word: how it sounds, and in recog the example with its translation. What comes with the answer
+// under the word in recog: how it sounds, and the example with its translation. What comes with the answer
 // has its room from the start (invisible), so the picture and the word do not jump when it appears
 function underWord(v, rd, group) {
   const recog = rd.mode === "recog",
     hide = (x) => x.style.setProperty("visibility", "hidden");
+  // choice: the sound of the German answer goes with it, in the verdict; under the Russian word it read as
+  // the sound of the Russian
+  if (!recog) return;
   const chip = ipaEl(v);
-  if (chip) {
-    if (!rd.result && !recog) hide(chip);
-    group.append(chip);
-  }
-  if (!recog || !v.sde) return;
+  if (chip) group.append(chip);
+  if (!v.sde) return;
   const ex = el(
     "div",
     { className: "rex" },
@@ -384,7 +385,7 @@ function renderChoice(view, v, rd) {
   view.append(card);
   if (res) focusLater($("next"), { preventScroll: true });
 }
-// the verdict of a choice: "Верно" or "Неверно", the word with its meaning
+// the verdict of a choice: "Верно" or "Неверно", the right word with its sound (recog: with its meaning)
 function verdict(v, rd, res) {
   const ok = !!res?.ok,
     n = streak(rd);
@@ -395,12 +396,23 @@ function verdict(v, rd, res) {
     el("b", { textContent: ok ? "Верно" : "Неверно" }),
     ok && n >= 3 ? el("span", { className: "vstreak", textContent: n + " подряд" }) : null,
   );
-  const line = el(
-    "div",
-    { className: "vline" },
-    el("b", { lang: "de", textContent: v.show }),
-    " — " + v.q.replace(/\n/g, " "),
-  );
+  // choice: the right word and how it sounds, no translation (it is the question, just above); a wrong
+  // answer says which one was right. Recog asks with the German word: the line gives its meaning
+  const line =
+    rd.mode === "recog"
+      ? el(
+          "div",
+          { className: "vline" },
+          el("b", { lang: "de", textContent: v.show }),
+          " — " + v.q.replace(/\n/g, " "),
+        )
+      : el(
+          "div",
+          { className: "vline" },
+          ok ? "" : "Правильно: ",
+          el("b", { lang: "de", textContent: v.show }),
+          ipaOf(v) ? el("span", { className: "vipa", textContent: " " + ipaOf(v) }) : "",
+        );
   const p = el("div", { className: "verdict " + (res ? (ok ? "good" : "bad") : "slot") }, head, line);
   return p;
 }
