@@ -2,7 +2,7 @@
 // Home → part of speech → topic → blocks, with the sections still locked as in production.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { MemoryStorage, loadApp, playRound } = require("./helpers/app.js");
+const { loadApp, playRound } = require("./helpers/app.js");
 
 test("from home to a round and back, with the shipped LOCKED flags", async () => {
   const app = await loadApp({ unlock: false });

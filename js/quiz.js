@@ -30,7 +30,7 @@ import { render } from "./main.js";
 import { options, recogOptions } from "./options.js";
 import { openWordSheet } from "./wordsheet.js";
 import { ipaEl, ipaOf, selected, setUpdFavCard, updFavCard } from "./prefs.js";
-import { favWords, starBtn } from "./progress.js";
+import { favWords, starBtn, state, stats } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
 import { lineIcon, starify, withIcon } from "./icons.js";
@@ -397,15 +397,21 @@ const pick = (sec, i) => {
   render();
   showModes();
 };
-// one tile of the block grid: its number in the level, the fill, a tick once every pass is done
-function blockTile(sec, i, b) {
+// a block is learned when every word of it is (3 correct in a row in "Написание" without a hint), as in the
+// statistics; the passes alone do not make it
+const blockLearned = (sec, i, st) =>
+  blockItems(sec, i, "type").every((v) => st[v.key] && state(st[v.key]) === "good");
+// one tile of the block grid: its number in the level, the fill (the passes), a tick once every word is learned
+function blockTile(sec, i, b, st) {
   const t = total(sec, i),
     all = PASSES * CORE.length;
   const x = btn(String(blockNo(sec, i)), () => pick(sec, i), t === all ? "done" : "");
   x.style.setProperty("--fill", Math.round(fill(sec, i) * 100) + "%");
   x.setAttribute("aria-label", "Блок " + blockName(sec, i) + ", прогонов " + t + " из " + all);
   x.title = "Слова " + blockRange(sec, i);
-  if (t === all) x.append(el("small", {}, icon("ok", 11) || "✓"));
+  const learned = blockLearned(sec, i, st);
+  if (learned) x.setAttribute("aria-label", x.getAttribute("aria-label") + ", все слова выучены");
+  if (learned) x.append(el("small", {}, icon("ok", 11) || "✓"));
   x.setAttribute("aria-pressed", String(i === b));
   return x;
 }
@@ -417,7 +423,8 @@ const shownLevel = {};
 function blockGrid(sec, b) {
   const list = blocksOf(sec),
     cur = list[b]?.level ?? list[0].level,
-    lv = shownLevel[sec] && list.some((x) => x.level === shownLevel[sec]) ? shownLevel[sec] : cur;
+    lv = shownLevel[sec] && list.some((x) => x.level === shownLevel[sec]) ? shownLevel[sec] : cur,
+    st = stats(sec);
   const tabs = el("div", { className: "segc lvseg" });
   tabs.setAttribute("role", "group");
   tabs.setAttribute("aria-label", "Уровни");
@@ -437,7 +444,7 @@ function blockGrid(sec, b) {
       continue;
     }
     const f = ids.reduce((t, i) => t + fill(sec, i), 0) / ids.length,
-      fin = ids.filter((i) => total(sec, i) === PASSES * CORE.length).length;
+      fin = ids.filter((i) => blockLearned(sec, i, st)).length;
     const lvb = el(
       "button",
       {
@@ -457,14 +464,14 @@ function blockGrid(sec, b) {
     lvb.setAttribute("aria-pressed", String(l === lv));
     lvb.setAttribute(
       "aria-label",
-      l + ", " + ruNum(ids.length, "блок", "блока", "блоков") + ", пройдено " + fin,
+      l + ", " + ruNum(ids.length, "блок", "блока", "блоков") + ", выучено " + fin,
     );
     tabs.append(lvb);
   }
   const grid = el("div", { className: "blocks" });
   grid.setAttribute("aria-label", "Блоки " + lv);
   list.forEach((x, i) => {
-    if (x.level === lv) grid.append(blockTile(sec, i, b));
+    if (x.level === lv) grid.append(blockTile(sec, i, b, st));
   });
   return el("div", { className: "bpick" }, tabs, grid);
 }
