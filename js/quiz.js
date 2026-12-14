@@ -805,15 +805,13 @@ function favSection(sec) {
       el(
         "div",
         { className: "acts fmodes" },
-        ...modesOf(sec)
-          .filter((m) => m !== "audio")
-          .map((m) =>
-            btn(
-              MODES[m],
-              () => start(sec, favList(sec, k === "fav2"), m, null, k),
-              m === "cards" ? "primary" : "",
-            ),
+        ...modesOf(sec).map((m) =>
+          btn(
+            MODES[m],
+            () => start(sec, favList(sec, k === "fav2"), m, null, k),
+            m === "cards" ? "primary" : "",
           ),
+        ),
       ),
       ...favChips(sec, fw, hard, fillFav),
       el("p", {

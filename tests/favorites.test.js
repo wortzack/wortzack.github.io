@@ -50,6 +50,12 @@ test("the block screen lists favourites and starts rounds from them", async () =
     playRound(app);
     s.render();
     assert.ok(app.button("Ещё раз"), "result screen offers another round");
+    // the audio cards keep nothing
+    if (mode === "audio") {
+      assert.equal(s.rounds[s.round.id], undefined, "audio: not saved");
+      s.round = null;
+      continue;
+    }
     const saved = s.rounds[s.round.id];
     assert.equal(saved.kind, "fav");
     assert.equal(saved.block, null);

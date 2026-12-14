@@ -242,7 +242,14 @@ function playRound(app, { typed = (item) => item.de, limit = Infinity } = {}) {
   let count = 0;
   while (s.round.i < s.round.list.length && count < limit) {
     const mode = s.round.mode;
-    if (mode === "cards") {
+    if (mode === "audio") {
+      if (app.buttons().some((b) => b.textContent === "Слушать")) app.button("Слушать").click();
+      app
+        .buttons()
+        .find((b) => b.textContent === "Знаю")
+        .click();
+      app.button("Дальше").click();
+    } else if (mode === "cards") {
       app.button("Показать").click();
       app.button("Знал").click();
     } else if (mode === "choice" || mode === "recog") {

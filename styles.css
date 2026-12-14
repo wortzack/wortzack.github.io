@@ -1631,6 +1631,10 @@ a.lrow::after {
   padding: 0 var(--s-1);
   font-size: var(--fs-sm);
 }
+/* an odd number of modes: the last one takes the whole row */
+.fmodes button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .lockh {
   display: flex;
   align-items: center;
