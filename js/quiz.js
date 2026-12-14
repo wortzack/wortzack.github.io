@@ -684,6 +684,35 @@ function moreCard(sec, b) {
   return more;
 }
 
+// a long list of favourites shows its first FAV_SHOWN words, the ★★ ones first, and a button for the rest;
+// a list only a little longer is shown whole: a button for two more words is not worth it
+const FAV_SHOWN = 12;
+const favOpen = {};
+/** @param {Item[]} fw @param {Set<number>} hard @param {() => void} redraw */
+function favChips(sec, fw, hard, redraw) {
+  const words = [...fw.filter((w) => hard.has(w.n)), ...fw.filter((w) => !hard.has(w.n))];
+  const long = words.length > FAV_SHOWN + 3,
+    shown = long && !favOpen[sec] ? words.slice(0, FAV_SHOWN) : words;
+  const chips = el(
+    "div",
+    { className: "chips" },
+    ...shown.map((w) =>
+      el("span", { className: "fchip", lang: "de", textContent: (hard.has(w.n) ? "★★ " : "★ ") + w.de }),
+    ),
+  );
+  if (!long) return [chips];
+  const more = btn(
+    favOpen[sec] ? "Свернуть" : "Показать все " + words.length,
+    () => {
+      favOpen[sec] = !favOpen[sec];
+      redraw();
+    },
+    "link fall",
+  );
+  more.setAttribute("aria-expanded", String(!!favOpen[sec]));
+  return [chips, more];
+}
+
 // favourites: a section of their own, right under the block; the second value redraws it.
 // The training comes first, under the list switch: a long list of words would push it out of sight
 // With ★★ words there are two lists to train: all the favourites, or only the hardest
@@ -735,13 +764,7 @@ function favSection(sec) {
           ),
         ),
       ),
-      el(
-        "div",
-        { className: "chips" },
-        ...fw.map((w) =>
-          el("span", { className: "fchip", lang: "de", textContent: (hard.has(w.n) ? "★★ " : "★ ") + w.de }),
-        ),
-      ),
+      ...favChips(sec, fw, hard, fillFav),
       el("p", {
         className: "mute",
         textContent:

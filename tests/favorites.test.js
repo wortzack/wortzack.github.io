@@ -227,3 +227,27 @@ test("favourites with ★★ words: two lists to train, all of them or only the 
   s.go("stats");
   assert.ok(app.nodes().some((e) => e.className === "sq new fav two" && e._t === "★★"));
 });
+
+test("a long list of favourites: its first 12 words, the ★★ ones first, and a button for the rest", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const chips = () => app.byClass("fchip").map((c) => c.textContent);
+  // 15 words are shown whole: a button for three more is not worth it
+  for (let n = 1; n <= 15; n++) s.toggleFav(n);
+  s.go("inf");
+  assert.equal(chips().length, 15);
+  assert.ok(!app.buttons().some((b) => /^Показать все/.test(b.textContent)), "no button");
+  for (let n = 16; n <= 20; n++) s.toggleFav(n);
+  s.setFav(20, "inf", 2);
+  s.go("inf");
+  assert.equal(chips().length, 12, "the first 12");
+  assert.match(chips()[0], /^★★ /, "the ★★ word first");
+  const more = app.button("Показать все 20");
+  assert.equal(more.getAttribute("aria-expanded"), "false");
+  more.click();
+  assert.equal(chips().length, 20, "all of them");
+  app.button("Свернуть").click();
+  assert.equal(chips().length, 12, "folded again");
+  app.button("Карточки").click();
+  assert.equal(s.round.list.length, 20, "the round takes every favourite, not only the ones shown");
+});
