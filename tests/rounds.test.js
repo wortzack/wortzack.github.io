@@ -352,59 +352,72 @@ test("recog: first in the block of a translation topic, counted, but not needed 
 test("audio cards: heard, not seen; Знаю or Не знаю; nothing is kept", async () => {
   const app = await loadApp();
   const s = app.scope;
-  // what is said: the recording asked for (the first voice, normal speed)
-  const fetched = [];
-  const saved = globalThis.fetch;
-  globalThis.fetch = (url) => {
-    fetched.push(String(url));
-    return new Promise(() => {});
-  };
+  // what is played: the recordings, as blob URLs of what was fetched
+  const played = [];
+  const saved = { fetch: globalThis.fetch, url: URL.createObjectURL };
+  globalThis.fetch = async (url) => ({ ok: true, status: 200, blob: async () => ({ tag: String(url) }) });
+  URL.createObjectURL = (b) => "blob:" + b.tag;
   globalThis.Audio = function () {
     this.pause = () => {};
-    this.play = async () => {};
+    this.play = async () => played.push(this.src);
   };
-  const words = () => fetched.filter((u) => /^audio\/[^/]+\.mp3$/.test(u));
-  s.go("inf");
-  assert.ok(app.text().includes("2. Аудиокарточки"));
-  const kept = JSON.stringify(s.rounds);
-  const stats = JSON.stringify(s.stats("inf"));
-  app.button("Начать").click();
-  assert.equal(s.round.mode, "audio");
-  const list = s.round.list;
-  // before the first word: one big "Слушать", so that iOS lets the sound play; nothing is said yet
-  assert.equal(words().length, 0);
-  assert.ok(!app.text().includes(list[0].de), "the word is not on the screen");
-  assert.ok(!app.text().includes(list[0].q.split(/[,;\n]/)[0]), "nor its meaning");
-  assert.equal(app.byClass("ru anum")[0].textContent, "1", "only its number");
-  app.button("Слушать").click();
-  assert.deepEqual(words(), ["audio/" + s.audioName(list[0].de) + ".mp3"], "the word is said");
-  assert.ok(!app.text().includes(list[0].de), "still not on the screen");
-  app.button("Знаю").click();
-  assert.ok(app.text().includes(list[0].show), "then the word");
-  assert.ok(app.text().includes("[" + list[0].ipa + "]"), "its sound");
-  assert.ok(app.byClass("amean")[0].textContent.length > 1, "and its meaning");
-  // "Сразу дальше" is on by default, but this round waits for "Дальше" in the test: the timer is not run
-  app.button("Дальше").click();
-  assert.equal(words()[1], "audio/" + s.audioName(list[1].de) + ".mp3", "the next word is said by itself");
-  assert.equal(app.byClass("ru anum")[0].textContent, "2");
-  app.button("Не знаю").click();
-  assert.ok(app.text().includes(list[1].show));
-  app.button("Дальше").click();
-  while (s.round.i < list.length) {
+  const settle = () => new Promise((r) => setTimeout(r, 20));
+  const file = (v, slow) => "blob:audio/" + (slow ? "slow/" : "") + s.audioName(v.de) + ".mp3";
+  try {
+    s.go("inf");
+    assert.ok(app.text().includes("2. Аудиокарточки"));
+    const kept = JSON.stringify(s.rounds);
+    const stats = JSON.stringify(s.stats("inf"));
+    app.button("Начать").click();
+    assert.equal(s.round.mode, "audio");
+    const list = s.round.list;
+    // before the first word: one big "Слушать", so that iOS lets the sound play; nothing is said yet
+    await settle();
+    assert.equal(played.filter(Boolean).length, 0, "nothing played");
+    assert.ok(!app.text().includes(list[0].de), "the word is not on the screen");
+    assert.ok(!app.text().includes(list[0].q.split(/[,;\n]/)[0]), "nor its meaning");
+    assert.equal(app.byClass("ru anum")[0].textContent, "1", "only its number");
+    app.button("Слушать").click();
+    await settle();
+    assert.deepEqual(played.filter(Boolean), [file(list[0])], "the word is said");
+    assert.ok(!app.text().includes(list[0].de), "still not on the screen");
+    // the speaker: a tap repeats it, the second tap slow; both play at once, inside the tap (iOS)
+    const sp = app.byClass("cspeak")[0];
+    sp.click();
+    assert.equal(played.at(-1), file(list[0]), "first tap: again, at once");
+    sp.click();
+    assert.equal(played.at(-1), file(list[0], true), "second tap: slow, at once");
     app.button("Знаю").click();
+    assert.ok(app.text().includes(list[0].show), "then the word");
+    assert.ok(app.text().includes("[" + list[0].ipa + "]"), "its sound");
+    assert.ok(app.byClass("amean")[0].textContent.length > 1, "and its meaning");
+    // "Сразу дальше" is on by default, but this round waits for "Дальше" in the test: the timer is not run
     app.button("Дальше").click();
+    await settle();
+    assert.equal(played.at(-1), file(list[1]), "the next word is said by itself");
+    assert.equal(app.byClass("ru anum")[0].textContent, "2");
+    app.button("Не знаю").click();
+    assert.ok(app.text().includes(list[1].show));
+    app.button("Дальше").click();
+    while (s.round.i < list.length) {
+      app.button("Знаю").click();
+      app.button("Дальше").click();
+    }
+    assert.equal(JSON.stringify(s.rounds), kept, "no round is kept");
+    assert.equal(JSON.stringify(s.stats("inf")), stats, "no answer counts");
+    assert.equal(s.passes("inf", 0, "audio"), 0);
+    assert.ok(app.button("Ещё раз"), "the summary offers it again");
+    assert.ok(app.button("Повторить 1 слово"), "and the unknown word");
+    // a new round of it starts with the word said: the sound is already allowed
+    app.button("Ещё раз").click();
+    await settle();
+    assert.equal(played.at(-1), file(s.round.list[0]));
+    assert.ok(app.button("Знаю"));
+  } finally {
+    globalThis.fetch = saved.fetch;
+    URL.createObjectURL = saved.url;
+    delete globalThis.Audio;
   }
-  assert.equal(JSON.stringify(s.rounds), kept, "no round is kept");
-  assert.equal(JSON.stringify(s.stats("inf")), stats, "no answer counts");
-  assert.equal(s.passes("inf", 0, "audio"), 0);
-  assert.ok(app.button("Ещё раз"), "the summary offers it again");
-  assert.ok(app.button("Повторить 1 слово"), "and the unknown word");
-  // a new round of it starts with the word said: the sound is already allowed
-  app.button("Ещё раз").click();
-  assert.equal(words().length, list.length + 1);
-  assert.ok(app.button("Знаю"));
-  globalThis.fetch = saved;
-  delete globalThis.Audio;
 });
 
 test("audio cards: a B2 word is read by the device's voice, no recording is asked for", async () => {

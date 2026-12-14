@@ -54,16 +54,36 @@ export function warmAudio(items) {
           fetch(url).catch(() => warmed.delete(url));
         }
 }
-async function playWord(de, slow, ex, voice) {
-  const url = audioUrl(de, slow, ex, voice);
-  let src = audioCache.get(url);
-  if (!src) {
-    // fetched as a whole (not as a media stream): the service worker answers it offline too
-    const r = await fetch(url);
-    if (!r.ok) throw new Error(url + " " + r.status);
-    src = URL.createObjectURL(await r.blob());
-    audioCache.set(url, src);
+// a recording as a blob URL, fetched once: a tap and the fetch ahead (preloadWord) share one download.
+// Fetched as a whole (not as a media stream): the service worker answers it offline too
+/** @type {Map<string, Promise<string>>} */
+const loading = new Map();
+function load(url) {
+  let p = loading.get(url);
+  if (!p) {
+    try {
+      p = fetch(url).then(async (r) => {
+        if (!r.ok) throw new Error(url + " " + r.status);
+        const src = URL.createObjectURL(await r.blob());
+        audioCache.set(url, src);
+        return src;
+      });
+    } catch (e) {
+      p = Promise.reject(e); // no fetch at all
+    }
+    loading.set(url, p);
+    p.catch(() => {}).finally(() => loading.delete(url));
   }
+  return p;
+}
+// the latest word asked for: one that comes from the network after a newer one was asked is not played
+let playTurn = 0;
+async function playWord(de, slow, ex, voice) {
+  const url = audioUrl(de, slow, ex, voice),
+    turn = ++playTurn;
+  // already here: played at once, still inside the tap
+  const src = audioCache.get(url) ?? (await load(url));
+  if (turn !== playTurn) return;
   // one element for every word: once a tap has started it, iOS lets it play the next words by itself
   if (!playing) playing = new Audio();
   playing.pause();
@@ -132,15 +152,28 @@ function speedBtn(className, label, play, text) {
   paint();
   return b;
 }
+// The speaker's files of a word (both speeds, every voice) fetched ahead, when the word comes up: a tap then
+// plays at once, inside the tap. Fetched only on the tap, the sound started after the download, outside it,
+// and iOS kept it silent: the slow repeat (the second tap) was not heard
+function preloadWord(de) {
+  for (let voice = 0; voice < VOICES.length; voice++)
+    for (const slow of [false, true]) {
+      const url = audioUrl(de, slow, false, voice);
+      if (!audioCache.has(url)) load(url).catch(() => {});
+    }
+}
 // the word said once on its own, when it is the question (recog: verbs only, they have the recordings)
 export const sayWord = (v) => {
   if (canSpeak() && v.sec === "inf") speak(v.de, false, false);
 };
 // the speaker in the corner of the word card: a tap plays the German word (verbs only: they have the recordings)
-export const cardSpeak = (v) =>
-  canSpeak() && v.sec === "inf"
-    ? speedBtn("cspeak", "Произнести: " + v.de, (slow, voice) => speak(v.de, slow, false, undefined, voice))
-    : null;
+export function cardSpeak(v) {
+  if (!canSpeak() || v.sec !== "inf") return null;
+  preloadWord(v.de);
+  return speedBtn("cspeak", "Произнести: " + v.de, (slow, voice) =>
+    speak(v.de, slow, false, undefined, voice),
+  );
+}
 // the word read aloud in the list of a block (verbs only: they have the recordings)
 export const wordSpeak = (sec, v) =>
   canSpeak() && sec === "inf"
@@ -156,5 +189,8 @@ export const exSpeak = (v) =>
 const noRecording = (v) => v.sec !== "inf" || v.level === "B2";
 export const sayAudio = (v, slow = false, voice = 0) =>
   noRecording(v) ? speakSynth(v.de, slow) : speak(v.de, slow, false, undefined, voice);
-export const audioSpeak = (v) =>
-  canSpeak() ? speedBtn("cspeak", "Повторить слово", (slow, voice) => sayAudio(v, slow, voice)) : null;
+export function audioSpeak(v) {
+  if (!canSpeak()) return null;
+  if (!noRecording(v)) preloadWord(v.de);
+  return speedBtn("cspeak", "Повторить слово", (slow, voice) => sayAudio(v, slow, voice));
+}
