@@ -90,7 +90,7 @@ function speak(de, slow, ex, text, voice = 0) {
     .catch(() => speakSynth(text || de, slow));
 }
 // the speaker: a line icon like the cross, the tick and the arrow of the round (an emoji looked different on
-// every phone); null in the test DOM, which gets 🔊 and 🐢 instead
+// every phone); null in the test DOM, which keeps only the ½ of slow
 const speakerIcon = () =>
   svgEl(
     {
@@ -121,7 +121,7 @@ function speedBtn(className, label, play, text) {
       // slow: the same speaker with a small ½ by it
       b.replaceChildren(ico, ...(slow ? [el("i", { className: "sb", textContent: "½" })] : []));
       if (text) b.append(" " + text);
-    } else b.textContent = (slow ? "🐢" : "🔊") + (text ? " " + text : "");
+    } else b.textContent = (slow ? "½" : "") + (text ? " " + text : "");
     b.setAttribute("aria-label", label + (slow ? " медленно" : "") + ", голос " + voice.name);
   };
   b.onclick = () => {
