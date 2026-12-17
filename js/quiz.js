@@ -1,6 +1,6 @@
 // The round screen: card, choice and spelling.
 
-import { audioSpeak, cardSpeak, sayAudio, sayWord, unlockAudio, wordSpeak } from "./audio.js";
+import { audioSpeak, cardSpeak, exSpeak, sayAudio, sayWord, unlockAudio, wordSpeak } from "./audio.js";
 import {
   abandon,
   badItems,
@@ -188,6 +188,8 @@ function renderCard(view, v, rd) {
     const room = answerBox("fb ans");
     room.style.setProperty("visibility", "hidden");
     group.append(room);
+    // and the room of the "Пример" link that comes with it
+    if (v.sde) group.append(el("div", { className: "hl room" }));
     const show = btn(
       "Показать ответ",
       () => {
@@ -203,6 +205,28 @@ function renderCard(view, v, rd) {
   }
   // the answer appears under the word; the pair stays in the middle
   group.append(answerBox("fb ans"));
+  // with the answer: "Пример", a quiet link under it that opens the example sentence (and closes it again)
+  if (v.sde) {
+    const ex = btn(
+      rd.ex ? "Скрыть пример" : "Пример",
+      () => {
+        rd.ex = !rd.ex;
+        render();
+      },
+      "link",
+    );
+    ex.setAttribute("aria-expanded", String(!!rd.ex));
+    group.append(el("div", { className: "hl" }, ex));
+    if (rd.ex)
+      group.append(
+        el(
+          "div",
+          { className: "rex cex" },
+          el("div", { className: "exline" }, el("div", { lang: "de", textContent: v.sde }), exSpeak(v)),
+          el("div", { className: "mute", textContent: v.sru }),
+        ),
+      );
+  }
   // two equal buttons: "Не знал" on the left, "Знал" on the right, as the arrow keys and a swipe go
   card.append(
     el(

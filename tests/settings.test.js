@@ -81,7 +81,7 @@ test("options are not numbered", async () => {
   assert.ok(app.byClass("opts")[0].kids.every((b) => !/^\d\. /.test(b.textContent)));
 });
 
-test("no example sentence button in any mode, also with the old switch saved", async () => {
+test("the example sentence: only in the cards, with the answer; none in choice or typing", async () => {
   const storage = new MemoryStorage();
   storage.setItem("exbtn", "1");
   const app = await loadApp({ storage });
@@ -95,7 +95,8 @@ test("no example sentence button in any mode, also with the old switch saved", a
       if (mode === "cards") app.button("Показать").click();
       else if (mode === "choice") app.firstOption().click();
       else s.answer(s.round.list[s.round.i].de);
-      assert.ok(!hasEx(), `${sec} ${mode}: after the answer`);
+      const has = mode === "cards" && !!s.round.list[s.round.i].sde;
+      assert.equal(hasEx(), has, `${sec} ${mode}: after the answer`);
     }
 });
 

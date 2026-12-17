@@ -118,6 +118,7 @@ export function next() {
   round.result = null;
   round.hint = false;
   round.open = false;
+  round.ex = false;
   round.options = null;
   render();
 }

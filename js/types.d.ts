@@ -64,6 +64,8 @@ interface Round {
   results: { v: Item; ok: boolean; text: string }[];
   /** set by an answer: the next screen plays the answer's motion once */
   anim?: boolean;
+  /** cards: the example sentence is open */
+  ex?: boolean;
   /** the index of the word already said (recog, audio) */
   said?: number;
 }

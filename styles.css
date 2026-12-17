@@ -2727,6 +2727,7 @@ body.inround .card.q {
 .card.q .fb.ans .dline button.cspeak,
 .wshead .cspeak,
 .wsex .exspeak,
+.card.q .cex .exspeak,
 .wrow .wspeak,
 .card.q.res .err .wspeak {
   display: inline-flex;
@@ -2833,4 +2834,21 @@ button.star.two svg + svg {
   width: 44px;
   height: 44px;
   margin: -10px -10px -10px auto;
+}
+/* cards: the example under the answer, its speaker beside the German sentence */
+.card.q .cex .exline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+}
+.card.q .cex .exspeak {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+/* the room of the "Пример" link before the answer: as high as the link */
+.card.q .hl.room {
+  height: 44px;
 }

@@ -457,3 +457,33 @@ test("audio cards: a B2 word is read by the device's voice, no recording is aske
     delete globalThis.SpeechSynthesisUtterance;
   }
 });
+
+test("cards: with the answer a Пример link opens the example sentence; the next word starts closed", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  const words = s
+    .blockItems("inf", 0, "cards")
+    .filter((v) => v.sde)
+    .slice(0, 2);
+  s.start("inf", words, "cards", 0);
+  const link = () => app.buttons().find((b) => /^(Пример|Скрыть пример)$/.test(b.textContent));
+  assert.equal(link(), undefined, "not before the answer");
+  app.button("Показать ответ").click();
+  assert.equal(link().textContent, "Пример", "with the answer");
+  assert.ok(!app.text().includes(words[0].sde), "closed at first");
+  link().click();
+  assert.ok(
+    app.text().includes(words[0].sde) && app.text().includes(words[0].sru),
+    "the sentence and its translation",
+  );
+  assert.equal(link().textContent, "Скрыть пример");
+  assert.equal(link().getAttribute("aria-expanded"), "true");
+  link().click();
+  assert.ok(!app.text().includes(words[0].sde), "closed again");
+  link().click();
+  app.button("Знал").click();
+  app.button("Показать ответ").click();
+  assert.equal(link().textContent, "Пример", "the next word: closed");
+  assert.ok(!app.text().includes(words[1].sde));
+});
