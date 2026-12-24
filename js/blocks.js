@@ -13,7 +13,7 @@ const someVerbs = Object.fromEntries(
   Object.keys(OPEN_LEVELS).map((sec) => [sec, VERBS.filter((v) => BYKEY[sec]?.[v.n])]),
 );
 export const pool = (sec) =>
-  sec === "prep" || sec === "adj" || sec === "comp" || sec === "wfrag"
+  sec === "prep" || sec === "adj" || sec === "comp" || sec === "wfrag" || sec === "modal"
     ? ITEMS[sec]
     : sec === "noun" || sec === "plur"
       ? ITEMS.noun

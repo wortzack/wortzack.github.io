@@ -2852,3 +2852,15 @@ button.star.two svg + svg {
 .card.q .hl.room {
   height: 44px;
 }
+/* modal verbs: the question is a German sentence with a gap, smaller than a single word */
+.card.q .ru.sent {
+  font-size: var(--fs-answer);
+  font-weight: 600;
+  line-height: 1.35;
+}
+/* ...and its answer is the whole sentence: big, but not as big as a single word */
+.card.q .fb.ans .dline b.sent,
+.card.q > .fb > b.sent {
+  font-size: calc(var(--fs-answer) * 1.3);
+  line-height: 1.25;
+}

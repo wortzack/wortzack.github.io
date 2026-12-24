@@ -123,7 +123,21 @@ export function recogOptions(v) {
   }
   return shuffle([{ key: v.key, de: v.de, label: firstMeaning(v.ru) }, ...picks]);
 }
+// a modal verb in a sentence: another person's form of the same verb, and the same person of another modal
+// verb (kann for muss), then more of both
+const MODAL_VERBS = ["können", "müssen", "wollen", "sollen", "dürfen", "mögen", "möchten"];
+function modalOptions(v) {
+  const own = shuffle([...new Set(CONJ[v.word ?? ""])].filter((x) => x !== v.de));
+  const other = shuffle(MODAL_VERBS.filter((m) => m !== v.word).map((m) => CONJ[m][v.p ?? 0])).filter(
+    (x) => x !== v.de && !own.includes(x),
+  );
+  const picks = [...new Set([own[0], other[0], ...shuffle([...own.slice(1), ...other.slice(1)])])]
+    .filter(Boolean)
+    .slice(0, 3);
+  return shuffle([v, ...picks.map((x) => ({ key: "x" + x, de: x }))]);
+}
 export function options(v) {
+  if (v.sec === "modal") return modalOptions(v);
   if (v.sec === "perf") return perfOptions(v);
   if (v.sec === "plur") return plurOptions(v);
   if (v.sec === "noun") return nounOptions(v);

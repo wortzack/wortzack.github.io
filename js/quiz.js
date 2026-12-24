@@ -145,7 +145,10 @@ const wordCard = (v, rd) => {
       { className: "wline" },
       recog
         ? el("div", { className: "ru", lang: "de", textContent: v.show })
-        : el("div", { className: "ru", textContent: onLines(v.q) }),
+        : v.sec === "modal"
+          ? // a German sentence with a gap: smaller than a word, not broken at its comma
+            el("div", { className: "ru sent", lang: "de", textContent: v.q })
+          : el("div", { className: "ru", textContent: onLines(v.q) }),
     ),
     !recog && v.sub ? el("div", { className: "mute", textContent: v.sub }) : null,
   );
@@ -179,7 +182,12 @@ function renderCard(view, v, rd) {
     el(
       "div",
       { className: cls },
-      el("div", { className: "dline" }, el("b", { lang: "de", textContent: v.show }), sp || null),
+      el(
+        "div",
+        { className: "dline" },
+        el("b", { lang: "de", className: v.sec === "modal" ? "sent" : "", textContent: v.show }),
+        sp || null,
+      ),
       ipaEl(v),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
     );
@@ -602,6 +610,7 @@ const SEC_HINT = {
   noun: " · ответ с артиклем: der Tisch",
   plur: " · ответ: die Tische",
   comp: " · ответ: größer",
+  modal: " · ответ: форма глагола, например muss",
 };
 
 // what is unfinished, with a small action after it: start over, or drop it
@@ -725,7 +734,7 @@ function wordsDetails(sec, b) {
           el(
             "span",
             { className: "wde", lang: "de" },
-            w.de,
+            w.sec === "modal" ? w.show : w.de,
             ipaOf(w) ? el("small", { className: "ipa", textContent: ipaOf(w) }) : null,
           ),
           el("span", { className: "wru", textContent: w.ru }),
@@ -1060,8 +1069,12 @@ function renderResults(view, rd) {
 
 // ---- the spelling mode: type the German word ----
 
-const SPELL_HOLD = { inf: "Infinitiv", per: "Форма глагола" };
-const SPELL_LABEL = { inf: "Инфинитив по-немецки", per: "Форма глагола по-немецки" };
+const SPELL_HOLD = { inf: "Infinitiv", per: "Форма глагола", modal: "Форма глагола" };
+const SPELL_LABEL = {
+  inf: "Инфинитив по-немецки",
+  per: "Форма глагола по-немецки",
+  modal: "Форма модального глагола",
+};
 function spellInput(v, res) {
   const input = el("input", {
     id: "answer",
@@ -1216,7 +1229,7 @@ function spellVerdict(form, v, res) {
         el("span", { className: "vic" }, icon(res.ok ? "ok" : "x", 18) || ""),
         el("span", { textContent: head }),
       ),
-      el("b", { lang: "de" }, ...word),
+      el("b", { lang: "de", className: v.sec === "modal" ? "sent" : "" }, ...word),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
       !res.ok && res.text && word.length > 1
         ? el("small", { textContent: "Выделены буквы, которых не хватило или которые написаны иначе." })

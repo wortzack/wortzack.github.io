@@ -18,12 +18,17 @@ const loadJson = (f) =>
       if (!LEVEL_OK(l)) throw new Error(f + ": a word without a level");
       return l;
     });
-let VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA;
+let VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA, MODAL_DATA;
 try {
-  [VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA] = await Promise.all(
-    ["data/verbs.json", "data/preps.json", "data/nouns.json", "data/adjs.json", "data/questions.json"].map(
-      loadJson,
-    ),
+  [VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA, MODAL_DATA] = await Promise.all(
+    [
+      "data/verbs.json",
+      "data/preps.json",
+      "data/nouns.json",
+      "data/adjs.json",
+      "data/questions.json",
+      "data/modals.json",
+    ].map(loadJson),
   );
 } catch (e) {
   const view = document.getElementById("view");
@@ -93,8 +98,33 @@ export const ITEMS = {
   plur: [],
   adj: [],
   comp: [],
+  // modal verbs: a sentence with a gap, the form of the modal verb for its person goes in it ("Ich ___ heute
+  // lange arbeiten." → muss). In data/modals.json the sentences are in the order of the blocks: every verb in
+  // each row of seven, its person changing from row to row
+  modal: MODAL_DATA.map((d, i) => {
+    const form = d.de.startsWith("___") ? d.answer[0].toUpperCase() + d.answer.slice(1) : d.answer;
+    return {
+      sec: "modal",
+      n: i + 1,
+      key: i + 1,
+      level: d.level,
+      word: d.verb,
+      p: d.person,
+      de: d.answer,
+      show: d.de.replace("___", form),
+      ru: d.ru,
+      en: "",
+      q: d.de,
+      sub: d.verb + " · " + d.ru,
+      ex: PERSONS[d.person][0] + " → " + d.answer,
+      sde: "",
+      sru: "",
+      pic: PIC[d.verb] || "🙂",
+      alt: [],
+      also: [],
+    };
+  }),
   // planned topics, no words yet
-  modal: [],
   ppers: [],
   pposs: [],
   // question words: the Russian question asks for the German word; a note on its use comes with the answer

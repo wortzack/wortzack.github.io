@@ -88,6 +88,7 @@ export const TOPIC_SUB = {
   inf: nWords("inf"),
   per: ruNum(ITEMS.per.length, "форма", "формы", "форм") + ": " + nVerbs() + " × 6 лиц",
   perf: ruNum(ITEMS.perf.length, "глагол", "глагола", "глаголов") + " A1–A2",
+  modal: ruNum(ITEMS.modal.length, "предложение", "предложения", "предложений") + ": kann, muss, darf…",
   prep: ruNum(ITEMS.prep.length, "предлог", "предлога", "предлогов") + " A1–A2",
   noun: nWords("noun") + ": der, die, das",
   plur: nWords("plur"),

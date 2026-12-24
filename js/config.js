@@ -27,7 +27,6 @@ export const SECS = {
 // (Goethe/telc); nouns, prepositions, adjectives and pronouns wait until then. Saved progress stays.
 export const LOCKED = {
   per: true,
-  modal: true,
   ppers: true,
   pposs: true,
   noun: true,

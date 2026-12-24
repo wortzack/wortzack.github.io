@@ -51,7 +51,9 @@ const favDoc = (sec) =>
         ? "favadj"
         : sec === "wfrag"
           ? "favwfrag"
-          : "favorites";
+          : sec === "modal"
+            ? "favmodal"
+            : "favorites";
 export const favSet = (sec = "inf") => new Set((rounds[favDoc(sec)] && rounds[favDoc(sec)].list) || []);
 // ★★, the hardest of the favourites: a list of its own, beside the favourites; it counts only for words
 // that are favourites too, so the two lists, synced apart, can never disagree

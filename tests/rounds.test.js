@@ -515,3 +515,44 @@ test("Perfekt: open for A1 and A2 only; B1 is coming, a starred B1 verb is not a
   s.answer("er " + first.de);
   assert.equal(s.round.result.ok, true, "the pronoun may be typed too");
 });
+
+test("modal verbs: the form for the gap of a sentence; choice offers other persons and other verbs", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  assert.equal(s.ITEMS.modal.length, 42, "7 verbs × 6 persons");
+  const pairs = new Set(s.ITEMS.modal.map((x) => x.word + x.p));
+  assert.equal(pairs.size, 42, "each verb in each person once");
+  for (const x of s.ITEMS.modal) {
+    assert.equal(x.de, s.CONJ[x.word][x.p], x.q + ": the form of the data");
+    assert.equal((x.q.match(/___/g) || []).length, 1, x.q + ": one gap");
+    assert.equal(x.show.toLowerCase(), x.q.replace("___", x.de).toLowerCase());
+  }
+  // every block has several verbs
+  for (const b of s.blocksOf("modal")) assert.ok(new Set(b.words.map((w) => w.word)).size >= 5);
+  s.go("modal");
+  assert.deepEqual(s.modesOf("modal"), ["cards", "choice", "type"]);
+  const v = s.ITEMS.modal.find((x) => x.q === "Ich ___ heute lange arbeiten.");
+  s.start("modal", [v], "choice", 0);
+  assert.ok(app.text().includes("Ich ___ heute lange arbeiten."));
+  assert.ok(app.text().includes("müssen · Мне сегодня надо долго работать."));
+  const opts = s.round.options.map((o) => o.de);
+  assert.equal(new Set(opts).size, 4, opts.join(", "));
+  assert.ok(opts.includes("muss"));
+  assert.ok(
+    opts.some((o) => ["musst", "müssen", "müsst"].includes(o)),
+    "another person: " + opts,
+  );
+  assert.ok(
+    opts.some((o) => ["kann", "will", "soll", "darf", "mag", "möchte"].includes(o)),
+    "another verb",
+  );
+  // typing: capital letters do not matter; the whole sentence comes with the answer
+  const k = s.ITEMS.modal.find((x) => x.q === "___ du mir helfen?");
+  s.start("modal", [k], "type", 0);
+  s.answer("Kannst");
+  assert.equal(s.round.result.ok, true);
+  assert.ok(app.text().includes("Kannst du mir helfen?"));
+  // a star here is not a star on the verb
+  s.toggleFav(k.n, "modal");
+  assert.ok(!s.favSet("inf").has(k.n), "the favourites of the modal sentences are their own");
+});
