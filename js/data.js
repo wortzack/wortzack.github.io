@@ -76,6 +76,7 @@ export const ITEMS = {
     alt: ALT[v.de] || [],
   })),
   per: [],
+  prat: [],
   perf: [],
   // prepositions: the Russian meaning asks for the German word; the case comes with the answer
   prep: PREP_DATA.map((d, i) => ({
@@ -292,6 +293,62 @@ VERB_DATA.forEach((d, i) => {
     pic: PIC[v.de] || "🙂",
     alt: [],
     also: alsoAux ? [alsoAux + " " + mid + part] : [],
+  });
+});
+// Präteritum: the er form is asked ("Präteritum: gehen" → ging); the three forms come with the answer, and
+// what kind of verb it is: strong (the vowel changes), weak (stem + -te) or irregular (both)
+VERB_DATA.forEach((d, i) => {
+  const v = VERBS[i];
+  if (!levelOpen("prat", v.level)) return;
+  const er = d.praeteritum[2];
+  const pres = d.present[2];
+  const tail = er.split(" ").slice(1).join(" ");
+  const f = d.perfekt;
+  const mid = d.de.startsWith("sich ") ? "sich " : "";
+  // the verb itself, without sich and the particle: ankommen → kommen
+  let word = d.de.replace(/^sich /, "");
+  for (const t of pres.split(" ").slice(1))
+    if (t !== "sich") word = word.startsWith(t + " ") ? word.slice(t.length + 1) : word.replace(t, "");
+  const stem = er.split(" ")[0];
+  const kind = !stem.endsWith("te")
+    ? "сильный глагол: меняется основа"
+    : pres.split(" ")[0].replace(/t$/, "") + "te" === stem
+      ? "правильный: основа + -te"
+      : "неправильный: меняется основа, но окончание -te";
+  ITEMS.prat.push({
+    sec: "prat",
+    n: v.n,
+    vn: v.n,
+    level: v.level,
+    key: v.n,
+    word,
+    pres,
+    part: f.participle,
+    mid: tail,
+    de: er,
+    show: "er " + er,
+    ru: v.ru,
+    en: v.en,
+    q: "Präteritum: " + v.de,
+    sub: v.ru + " · er/sie/es",
+    ex:
+      v.de +
+      " – " +
+      er +
+      " – " +
+      f.aux +
+      " " +
+      mid +
+      f.participle +
+      ". " +
+      kind[0].toUpperCase() +
+      kind.slice(1) +
+      ".",
+    sde: "",
+    sru: "",
+    pic: PIC[v.de] || "🙂",
+    alt: [],
+    also: [],
   });
 });
 export const BYKEY = Object.fromEntries(Object.keys(ITEMS).map((k) => [k, {}]));

@@ -556,3 +556,36 @@ test("modal verbs: the form for the gap of a sentence; choice offers other perso
   s.toggleFav(k.n, "modal");
   assert.ok(!s.favSet("inf").has(k.n), "the favourites of the modal sentences are their own");
 });
+
+test("Präteritum: the er form of the A1 and A2 verbs, the three forms with the answer, wrong options", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  const a12 = s.VERBS.filter((v) => ["A1", "A2"].includes(v.level)).length;
+  assert.equal(s.ITEMS.prat.length, a12);
+  assert.ok(s.blocksOf("prat").every((b) => ["A1", "A2"].includes(b.level)));
+  assert.deepEqual(s.modesOf("prat"), ["cards", "choice", "type"]);
+  const prat = (de) => s.ITEMS.prat.find((x) => x.q === "Präteritum: " + de);
+  assert.equal(prat("gehen").de, "ging");
+  assert.equal(prat("ankommen").de, "kam an");
+  assert.ok(prat("gehen").ex.startsWith("gehen – ging – ist gegangen. Сильный"));
+  assert.ok(prat("machen").ex.includes("Правильный"));
+  assert.ok(prat("bringen").ex.includes("Неправильный"));
+  // the options: right one and three typical mistakes, all different
+  for (const [de, wrong] of [
+    ["gehen", ["gehte", "gegangen", "geht"]],
+    ["machen", ["machete", "gemacht", "macht"]],
+    ["bringen", ["bringte", "gebracht", "bringt"]],
+  ]) {
+    const opts = s.options(prat(de)).map((o) => o.de);
+    assert.deepEqual(new Set(opts), new Set([prat(de).de, ...wrong]), de);
+  }
+  // typing: with or without the pronoun
+  s.go("prat");
+  s.start("prat", [prat("gehen")], "type", 0);
+  s.answer("er ging");
+  assert.equal(s.round.result.ok, true);
+  assert.ok(app.text().includes("gehen – ging – ist gegangen"));
+  // the star is the verb's own: starred here, it is starred in the infinitive too
+  s.toggleFav(prat("gehen").vn, "prat");
+  assert.ok(s.favSet("inf").has(prat("gehen").vn));
+});

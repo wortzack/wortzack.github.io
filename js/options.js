@@ -136,7 +136,27 @@ function modalOptions(v) {
     .slice(0, 3);
   return shuffle([v, ...picks.map((x) => ({ key: "x" + x, de: x }))]);
 }
+// Präteritum: the mistakes one makes. A strong verb made weak (gehte), its participle (gegangen), its present
+// (geht); a weak one with -ete for -te or the other way round (machete, arbeitte)
+function pratOptions(v) {
+  const tail = v.mid ? " " + v.mid : "";
+  const stem = v.de.split(" ")[0];
+  // the verb made weak: gehen → gehte, werden → werdete, bringen → bringte (a strong or irregular one)
+  const base = (v.word ?? "").replace(/e?n$/, "");
+  const regular = base + (/[dt]$/.test(base) ? "ete" : "te");
+  // a weak one with the ending wrong: machte → machete, arbeitete → arbeitte
+  const wrongEnd = stem.endsWith("ete") ? stem.slice(0, -3) + "te" : stem.slice(0, -2) + "ete";
+  const cand = [...new Set([stem === regular ? wrongEnd + tail : regular + tail, v.pres, v.part])].filter(
+    (x) => x && x !== v.de,
+  );
+  const pad = shuffle(ITEMS.prat.filter((o) => o.key !== v.key).map((o) => o.de)).filter(
+    (x) => x !== v.de && !cand.includes(x),
+  );
+  const picks = [...shuffle(cand), ...pad].slice(0, 3);
+  return shuffle([v, ...picks.map((x) => ({ key: "x" + x, de: /** @type {string} */ (x) }))]);
+}
 export function options(v) {
+  if (v.sec === "prat") return pratOptions(v);
   if (v.sec === "modal") return modalOptions(v);
   if (v.sec === "perf") return perfOptions(v);
   if (v.sec === "plur") return plurOptions(v);

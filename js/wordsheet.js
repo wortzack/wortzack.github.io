@@ -10,7 +10,7 @@ import { lineIcon, starIcons, withIcon } from "./icons.js";
 import { $, el } from "./util.js";
 
 // the sections made of verbs keep one list of favourites and their numbers in "inf"
-const VERB_SECS = new Set(["inf", "per", "perf"]);
+const VERB_SECS = new Set(["inf", "per", "prat", "perf"]);
 const STARS = [
   ["☆ нет", "Убрать из избранного"],
   ["★", "В избранном"],

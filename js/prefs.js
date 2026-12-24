@@ -11,6 +11,7 @@ export function setUpdFavCard(v) {
 export const selected = {
   inf: null,
   per: null,
+  prat: null,
   perf: null,
   prep: null,
   noun: null,

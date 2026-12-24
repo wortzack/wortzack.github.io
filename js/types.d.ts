@@ -32,6 +32,8 @@ interface Item {
   aux?: string;
   part?: string;
   mid?: string;
+  /** Präteritum: the er form of the present, for the wrong options */
+  pres?: string;
   word?: string;
   ipa?: string;
   /** adjectives: the superlative */

@@ -605,6 +605,7 @@ function blockHead(sec, b) {
 
 const SEC_HINT = {
   per: " · в прогоне 20 вопросов",
+  prat: " · пример ответа: ging",
   perf: " · пример ответа: ist gegangen",
   prep: " · падеж покажется с ответом",
   noun: " · ответ с артиклем: der Tisch",
@@ -1069,11 +1070,17 @@ function renderResults(view, rd) {
 
 // ---- the spelling mode: type the German word ----
 
-const SPELL_HOLD = { inf: "Infinitiv", per: "Форма глагола", modal: "Форма глагола" };
+const SPELL_HOLD = {
+  inf: "Infinitiv",
+  per: "Форма глагола",
+  modal: "Форма глагола",
+  prat: "Präteritum, er/sie/es",
+};
 const SPELL_LABEL = {
   inf: "Инфинитив по-немецки",
   per: "Форма глагола по-немецки",
   modal: "Форма модального глагола",
+  prat: "Präteritum по-немецки",
 };
 function spellInput(v, res) {
   const input = el("input", {
