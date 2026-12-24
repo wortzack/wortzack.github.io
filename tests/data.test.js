@@ -16,7 +16,19 @@ test("verbs-data: every record has the expected shape", () => {
     const where = v.de;
     const extra = keysOf(v).filter(
       (k) =>
-        !["de", "level", "ru", "en", "ipa", "pic", "example", "present", "perfekt", "synonyms"].includes(k),
+        ![
+          "de",
+          "level",
+          "ru",
+          "en",
+          "ipa",
+          "pic",
+          "example",
+          "present",
+          "praeteritum",
+          "perfekt",
+          "synonyms",
+        ].includes(k),
     );
     assert.deepEqual(extra, [], `${where}: unknown fields`);
     for (const f of ["de", "ru", "en", "pic"]) assert.ok(nonEmpty(v[f]), `${where}: ${f}`);
@@ -33,6 +45,27 @@ test("verbs-data: every record has the expected shape", () => {
     assert.ok(nonEmpty(v.example.de) && nonEmpty(v.example.ru), `${where}: example text`);
     assert.equal(v.present.length, 6, `${where}: six present forms`);
     assert.ok(v.present.every(nonEmpty), `${where}: present forms`);
+    // Präteritum: six forms; what follows the verb (its particle, sich, a second word) is as in Präsens;
+    // ich and er the same form, wir and sie too
+    const pr = v.praeteritum;
+    assert.equal(pr?.length, 6, `${where}: six Präteritum forms`);
+    assert.ok(pr.every(nonEmpty), `${where}: Präteritum forms`);
+    const rest = (f) => f.split(" ").slice(1).join(" ");
+    assert.deepEqual(
+      pr.map(rest),
+      v.present.map(rest),
+      `${where}: Präteritum keeps the words after the verb`,
+    );
+    const verb = (f) => f.split(" ")[0];
+    assert.equal(verb(pr[0]), verb(pr[2]), `${where}: ich and er`);
+    assert.equal(verb(pr[3]), verb(pr[5]), `${where}: wir and sie`);
+    const stem = pr[2].split(" ")[0];
+    assert.ok(
+      pr[1].split(" ")[0].startsWith(stem) && pr[3].split(" ")[0].startsWith(stem),
+      `${where}: one stem`,
+    );
+    // a verb with a weak participle has a weak Präteritum (-te), but for the few irregular ones (brachte, hatte)
+    if (/t$/.test(v.perfekt.participle)) assert.ok(/te$/.test(stem), `${where}: weak, ${stem}`);
 
     const p = v.perfekt;
     const extraP = keysOf(p).filter(
@@ -226,4 +259,34 @@ test("words without a level are not shown at all", async () => {
     loadApp({ serve: (file, data) => (file.endsWith("preps.json") ? stripLevels(data) : data) }),
     /without a level/,
   );
+});
+
+test("verbs-data: Präteritum of some verbs everybody knows", () => {
+  const er = (de) => VERB_DATA.find((v) => v.de === de).praeteritum[2];
+  const want = {
+    sein: "war",
+    haben: "hatte",
+    werden: "wurde",
+    gehen: "ging",
+    kommen: "kam",
+    ankommen: "kam an",
+    "sich freuen": "freute sich",
+    arbeiten: "arbeitete",
+    öffnen: "öffnete",
+    denken: "dachte",
+    können: "konnte",
+    möchten: "wollte",
+    verstehen: "verstand",
+    tun: "tat",
+    "spazieren gehen": "ging spazieren",
+  };
+  for (const [de, f] of Object.entries(want)) assert.equal(er(de), f, de);
+  assert.deepEqual(VERB_DATA.find((v) => v.de === "finden").praeteritum, [
+    "fand",
+    "fandest",
+    "fand",
+    "fanden",
+    "fandet",
+    "fanden",
+  ]);
 });

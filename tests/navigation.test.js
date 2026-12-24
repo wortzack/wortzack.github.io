@@ -679,6 +679,9 @@ test("the dictionary: finds German and Russian, forms and words typed without um
   assert.equal(first("gehen").head, "gehen");
   assert.equal(first("geht").head, "gehen", "a form of the verb");
   assert.equal(first("gegangen").head, "gehen", "its participle");
+  assert.equal(first("ging").head, "gehen", "its Präteritum");
+  assert.equal(first("war").head, "sein");
+  assert.equal(first("kam").head, "kommen", "kommen before ankommen");
   assert.equal(first("идти").head, "gehen", "Russian");
   assert.equal(first("Vater").head, "der Vater");
   assert.equal(first("der Vater").head, "der Vater", "with its article");
@@ -702,7 +705,17 @@ test("the dictionary: finds German and Russian, forms and words typed without um
   input.value = "gehen";
   input.oninput();
   app.button("gehen").click();
-  for (const t of ["идти", "Präsens", "ich gehe", "er ist gegangen", "движение", "Ich gehe nach Hause."])
+  for (const t of [
+    "идти",
+    "gehen – ging – ist gegangen",
+    "Präsens",
+    "ich gehe",
+    "Präteritum",
+    "du gingst",
+    "er ist gegangen",
+    "движение",
+    "Ich gehe nach Hause.",
+  ])
     assert.ok(app.text().includes(t), t);
   assert.ok(app.text().includes("Викисловарь"));
   // back: to the list, the query kept; then to where the dictionary was opened

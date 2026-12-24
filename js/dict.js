@@ -36,7 +36,7 @@ const GENDER = { der: "мужской род", die: "женский род", das
 /**
  * @typedef {{ id: string, pos: string, sec: string, n: number, head: string, word: string, level: string,
  *   ru: string, ipa: string, pic: string, sde: string, sru: string, forms: string[],
- *   rows: [string, string][], note: string, key?: string, fforms?: string[], fru?: string }} Entry
+ *   rows: [string, string][], note: string, whole?: string[], key?: string, fforms?: string[], fru?: string }} Entry
  */
 /** @type {Entry[] | null} */
 let entries = null;
@@ -67,9 +67,15 @@ function allEntries() {
     const e = base("verb", "inf", d, i);
     const f = d.perfekt;
     const mid = d.de.startsWith("sich ") ? "sich " : "";
-    e.forms = [...d.present.map((x) => x.split(" ")[0]), f.participle];
+    const verbOf = (x) => x.split(" ")[0];
+    e.forms = [...d.present.map(verbOf), ...d.praeteritum.map(verbOf), f.participle];
+    // the forms as they are said, with their particle: "kam" is kommen before ankommen ("kam an")
+    e.whole = [...d.present, ...d.praeteritum];
     e.rows = [
+      // the three forms everybody learns: gehen – ging – ist gegangen
+      ["Три формы", d.de + " – " + d.praeteritum[2] + " – " + f.aux + " " + mid + f.participle],
       ["Präsens", d.present.map((x, p) => PERSONS[p][0] + " " + x).join("\n")],
+      ["Präteritum", d.praeteritum.map((x, p) => PERSONS[p][0] + " " + x).join("\n")],
       [
         "Perfekt",
         "er " +
@@ -117,6 +123,7 @@ function allEntries() {
   for (const e of out) {
     e.key = fold(bare(e.word));
     e.fforms = e.forms.map(fold);
+    e.whole = (e.whole ?? e.forms).map(fold);
     e.fru = fold(e.ru);
   }
   entries = out;
@@ -125,14 +132,15 @@ function allEntries() {
 // how well a word fits the query: lower is better, null for no match
 function rank(e, q) {
   if (e.key === q) return 0;
-  if (e.fforms.includes(q)) return 1;
-  if (e.key.startsWith(q)) return 2;
+  if (e.whole?.includes(q)) return 1;
+  if (e.fforms?.includes(q)) return 2;
+  if (e.key.startsWith(q)) return 3;
   const ru = e.fru.split(/[ ,-]+/);
-  if (ru.includes(q)) return 3;
-  if (ru.some((w) => w.startsWith(q))) return 4;
-  if (e.fforms.some((f) => f.startsWith(q))) return 5;
-  if (q.length > 2 && e.key.includes(q)) return 6;
-  if (q.length > 2 && e.fru.includes(q)) return 7;
+  if (ru.includes(q)) return 4;
+  if (ru.some((w) => w.startsWith(q))) return 5;
+  if (e.fforms?.some((f) => f.startsWith(q))) return 6;
+  if (q.length > 2 && e.key.includes(q)) return 7;
+  if (q.length > 2 && e.fru.includes(q)) return 8;
   return null;
 }
 const LEVEL_ORDER = ["A1", "A2", "B1", "B2"];
@@ -194,7 +202,7 @@ function results(box) {
         className: "dhint mute",
         textContent:
           "Ищите по-немецки или по-русски: gehen, Haus, идти. Умлауты можно не набирать: schon найдёт schön. " +
-          "Находятся и формы: geht, Väter, größer.",
+          "Находятся и формы: geht, ging, Väter, größer.",
       }),
     );
     return;
