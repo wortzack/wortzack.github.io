@@ -36,6 +36,8 @@ try {
     view.textContent = "Не удалось загрузить слова. Проверь подключение к интернету и обнови страницу.";
   throw e;
 }
+// the lists as they came, for the dictionary (dict.js): it shows all that is known of a word
+export const RAW = { verbs: VERB_DATA, nouns: NOUN_DATA, adjs: ADJ_DATA, preps: PREP_DATA, qs: Q_DATA };
 // a verb's number n is its position in the list (1-based); statistics are stored by it
 export const VERBS = VERB_DATA.map((d, i) => ({
   n: i + 1,
@@ -243,7 +245,7 @@ for (const v of VERBS) {
   });
 }
 // why the verb takes sein in Perfekt (perfekt.reason in the data)
-const SEIN_REASON = {
+export const SEIN_REASON = {
   motion: "движение, поэтому sein",
   change: "изменение состояния, поэтому sein",
   exception: "исключение: всегда sein",

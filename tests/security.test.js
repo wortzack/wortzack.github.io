@@ -65,6 +65,8 @@ test("CSP: every site the code loads from or connects to is allowed", () => {
     "firestore.googleapis.com": "connect-src",
     // links the user follows, not loads
     "de.wiktionary.org": null,
+    "ru.wiktionary.org": null,
+    "www.dwds.de": null,
     "www.goethe.de": null,
     "www.ids-mannheim.de": null,
     "creativecommons.org": null,

@@ -2864,3 +2864,130 @@ button.star.two svg + svg {
   font-size: calc(var(--fs-answer) * 1.3);
   line-height: 1.25;
 }
+/* the dictionary: the search field, the found words, a word's page */
+.dsearch input {
+  margin: 0 0 var(--s-3);
+  font-size: var(--fs-lg);
+  background: var(--card);
+}
+.dhint {
+  margin: var(--s-2) var(--s-1);
+  font-size: var(--fs-sm);
+}
+.dlist .drow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-2) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dlist .drow:first-child {
+  border-top: 0;
+}
+.drow .dde {
+  flex: 0 0 45%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.drow .dde b {
+  display: block;
+  font-weight: 600;
+}
+.drow .dde small {
+  font-size: var(--fs-xs);
+}
+.drow .dru {
+  flex: 1;
+  min-width: 0;
+  color: var(--mute);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.dhead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.dhead .pic {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 30px;
+}
+.dhead .dword {
+  flex: 1;
+  min-width: 0;
+}
+.dhead .dword b {
+  display: block;
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.dhead button.cspeak {
+  position: static;
+  flex: none;
+}
+.dmean {
+  margin: var(--s-3) 0 0;
+  font-size: var(--fs-lg);
+}
+.dgram .drow2 {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-top: 1px solid var(--line);
+}
+.dgram .drow2:first-child {
+  border-top: 0;
+}
+.dgram .drow2 span:first-child {
+  flex: 0 0 34%;
+  font-size: var(--fs-sm);
+}
+.dgram .drow2 span:last-child {
+  flex: 1;
+  white-space: pre-line;
+}
+.dex {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+.dex > div {
+  flex: 1;
+}
+.dex p {
+  margin: 0 0 var(--s-1);
+}
+a.dlink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  text-decoration: none;
+}
+a.dlink:first-child {
+  border-top: 0;
+}
+.card.dcard,
+.card.dgram,
+.card.dex {
+  margin-bottom: var(--s-3);
+}

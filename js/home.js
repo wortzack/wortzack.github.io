@@ -140,10 +140,10 @@ const bar = (f) =>
     ? el("div", { className: "pb" }, el("i", { style: "width:" + Math.max(1, Math.round(f * 100)) + "%" }))
     : null;
 // page header for nested screens: back like in a round, a big title, where you are under it
-export function pageTop(title, sub, to, toName) {
+export function pageTop(title, sub, to, toName = "назад") {
   const back = Object.assign(
     withIcon(
-      btn("←", () => go(to), "back"),
+      btn("←", () => (typeof to === "function" ? to() : go(to)), "back"),
       "back",
       22,
       2.2,

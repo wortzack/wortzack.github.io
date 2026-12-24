@@ -671,3 +671,44 @@ test("typing: Проверить is a round arrow inside the field, no big butto
     "no example, after the answer either",
   );
 });
+
+test("the dictionary: finds German and Russian, forms and words typed without umlauts; a word's page", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  const first = (q) => s.searchDict(q)[0];
+  assert.equal(first("gehen").head, "gehen");
+  assert.equal(first("geht").head, "gehen", "a form of the verb");
+  assert.equal(first("gegangen").head, "gehen", "its participle");
+  assert.equal(first("идти").head, "gehen", "Russian");
+  assert.equal(first("Vater").head, "der Vater");
+  assert.equal(first("der Vater").head, "der Vater", "with its article");
+  assert.equal(first("vater").head, "der Vater");
+  assert.equal(first("vater").pos, "noun");
+  assert.equal(first("Väter").head, "der Vater", "the plural");
+  assert.equal(first("schon").pos !== undefined, true);
+  assert.ok(
+    s.searchDict("schon").some((e) => e.head === "schön"),
+    "umlauts may be left out",
+  );
+  assert.equal(first("freuen").head, "sich freuen", "without sich");
+  assert.equal(first("mit").pos, "prep");
+  assert.deepEqual(s.searchDict("  "), []);
+  assert.deepEqual(s.searchDict("qqqq"), []);
+
+  s.go("dict");
+  assert.equal(s.tab, "dict");
+  assert.ok(app.text().includes("Словарик"));
+  const input = app.byClass("dq")[0];
+  input.value = "gehen";
+  input.oninput();
+  app.button("gehen").click();
+  for (const t of ["идти", "Präsens", "ich gehe", "er ist gegangen", "движение", "Ich gehe nach Hause."])
+    assert.ok(app.text().includes(t), t);
+  assert.ok(app.text().includes("Викисловарь"));
+  // back: to the list, the query kept; then to where the dictionary was opened
+  app.button("←").click();
+  assert.equal(s.tab, "dict");
+  assert.ok(app.text().includes("идти"), "the list again");
+  app.button("←").click();
+  assert.equal(s.tab, "home");
+});

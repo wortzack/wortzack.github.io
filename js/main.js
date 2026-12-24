@@ -29,6 +29,7 @@ import {
 } from "./state.js";
 import { renderStats } from "./stats-view.js";
 import { closeWordSheet } from "./wordsheet.js";
+import { renderDict, setDictBack } from "./dict.js";
 import { starify } from "./icons.js";
 import { $, focusLater, setStatus, takeFocus } from "./util.js";
 
@@ -60,15 +61,16 @@ export function render() {
   focusLater(null);
   view.textContent = "";
   const learnPage = tab === "home" || String(tab).startsWith("pos:");
-  const inRound = !!round && tab !== "stats" && tab !== "set" && !learnPage;
+  const inRound = !!round && tab !== "stats" && tab !== "set" && tab !== "dict" && !learnPage;
   document.body?.classList?.toggle("inround", inRound);
-  const cur = tab === "stats" ? "stats" : tab === "set" ? "set" : "learn";
-  for (const k of ["learn", "stats", "set"]) {
+  const cur = tab === "stats" || tab === "set" || tab === "dict" ? tab : "learn";
+  for (const k of ["learn", "dict", "stats", "set"]) {
     const b = $("tab-" + k);
     b.setAttribute("aria-current", k === cur ? "page" : "false");
     if (k !== "learn") b.className = k === cur ? "ib on" : "ib";
   }
   if (tab === "stats") renderStats(view);
+  else if (tab === "dict") renderDict(view);
   else if (tab === "set") renderSettings(view);
   else if (tab === "home") renderHome(view);
   else if (learnPage) renderTopics(view, tab.slice(4));
@@ -94,13 +96,16 @@ export function go(t) {
   // one over the other, both lead back to where you came from, not to each other
   if (t === "set" && tab !== "set") setBackFromSet(tab === "stats" ? backFromStats : tab);
   if (t === "stats" && tab !== "stats") setBackFromStats(tab === "set" ? backFromSet : tab);
-  // settings and statistics keep a round open, so you come back into it
-  if (round && round.sec !== t && t !== "set" && t !== "stats") setRound(null);
+  // the dictionary too: back from it is where it was opened (from settings or statistics: home)
+  if (t === "dict" && tab !== "dict") setDictBack(tab === "set" || tab === "stats" ? "home" : tab);
+  // settings, statistics and the dictionary keep a round open, so you come back into it
+  if (round && round.sec !== t && t !== "set" && t !== "stats" && t !== "dict") setRound(null);
   setTab(t);
   render();
   window.scrollTo?.(0, 0);
 }
 $("tab-learn").onclick = () => go("home");
+$("tab-dict").onclick = () => go("dict");
 // statistics is closed for now: the button stays, dimmed, with a lock
 const STATS_LOCKED = false;
 const statsTab = /** @type {HTMLButtonElement} */ ($("tab-stats"));
