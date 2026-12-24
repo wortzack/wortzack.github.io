@@ -487,3 +487,31 @@ test("cards: with the answer a Пример link opens the example sentence; the
   assert.equal(link().textContent, "Пример", "the next word: closed");
   assert.ok(!app.text().includes(words[1].sde));
 });
+
+test("Perfekt: open for A1 and A2 only; B1 is coming, a starred B1 verb is not asked there", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  assert.equal(s.LOCKED.perf, undefined, "open");
+  s.go("perf");
+  const tabs = app.byClass("segc lvseg")[0].kids;
+  assert.deepEqual(
+    tabs.map((x) => x.kids[0]._t),
+    ["A1", "A2", "B1"],
+  );
+  assert.equal(app.byClass("lockb")[0].getAttribute("aria-label"), "Уровень B1 в разработке");
+  assert.ok(s.blocksOf("perf").every((b) => ["A1", "A2"].includes(b.level)));
+  assert.deepEqual(s.modesOf("perf"), ["cards", "choice", "type"]);
+  const b1 = s.VERBS.find((v) => v.level === "B1");
+  const a1 = s.VERBS.find((v) => v.level === "A1");
+  s.toggleFav(b1.n);
+  s.toggleFav(a1.n);
+  assert.deepEqual(
+    s.favList("perf").map((v) => v.de),
+    [s.BYKEY.perf[a1.n].de],
+  );
+  // a pass: the answer is the auxiliary and the participle
+  s.start("perf", s.blockItems("perf", 0, "type"), "type", 0);
+  const v = s.round.list[0];
+  s.answer("er " + v.de);
+  assert.equal(s.round.result.ok, true, "the pronoun may be typed too");
+});

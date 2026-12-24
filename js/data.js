@@ -1,6 +1,6 @@
 // The word lists (data/*.json) and the items every section asks about.
 
-import { PERSONS, PREP_CASE } from "./config.js";
+import { PERSONS, PREP_CASE, levelOpen } from "./config.js";
 
 // ---- word lists: data/*.json, loaded before anything else (a module may wait at the top level)
 // no-cache: always ask the server whether the file changed, so new words never meet an old page
@@ -221,6 +221,7 @@ const SEIN_REASON = {
 };
 VERB_DATA.forEach((d, i) => {
   const v = VERBS[i];
+  if (!levelOpen("perf", v.level)) return;
   const { aux, participle: part, reason, alsoAux, note } = d.perfekt;
   const refl = d.de.startsWith("sich ");
   const mid = refl ? "sich " : "";

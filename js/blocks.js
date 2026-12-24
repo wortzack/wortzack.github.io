@@ -1,6 +1,6 @@
 // Blocks of words, passes, which rounds can be continued.
 
-import { CORE, MODES, PAIRS, PASSES, ROUND } from "./config.js";
+import { CORE, MODES, OPEN_LEVELS, PAIRS, PASSES, ROUND } from "./config.js";
 import { BYKEY, ITEMS, VERBS } from "./data.js";
 import { render } from "./main.js";
 import { favWords, state, stats } from "./progress.js";
@@ -8,12 +8,16 @@ import { dirty, rounds, setRound } from "./state.js";
 import { flush } from "./store.js";
 
 // the words a section's blocks are cut from: verbs, or the prepositions themselves
+// the verbs of a topic open only for some levels (Perfekt): those that have its items
+const someVerbs = Object.fromEntries(
+  Object.keys(OPEN_LEVELS).map((sec) => [sec, VERBS.filter((v) => BYKEY[sec]?.[v.n])]),
+);
 export const pool = (sec) =>
   sec === "prep" || sec === "adj" || sec === "comp" || sec === "wfrag"
     ? ITEMS[sec]
     : sec === "noun" || sec === "plur"
       ? ITEMS.noun
-      : VERBS;
+      : (someVerbs[sec] ?? VERBS);
 // blocks go by level: the A1 words first, then A2, B1, B2; ROUND words a block,
 // a tail of fewer than half a block joins the block before it, and so does a level that small
 // block rounds name their block by number, with the version of the numbering in lv:

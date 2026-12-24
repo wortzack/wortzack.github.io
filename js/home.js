@@ -87,7 +87,7 @@ const nVerbs = () => ruNum(VERBS.length, "глагол", "глагола", "гл
 export const TOPIC_SUB = {
   inf: nWords("inf"),
   per: ruNum(ITEMS.per.length, "форма", "формы", "форм") + ": " + nVerbs() + " × 6 лиц",
-  perf: nVerbs(),
+  perf: ruNum(ITEMS.perf.length, "глагол", "глагола", "глаголов") + " A1–A2",
   prep: ruNum(ITEMS.prep.length, "предлог", "предлога", "предлогов") + " A1–A2",
   noun: nWords("noun") + ": der, die, das",
   plur: nWords("plur"),

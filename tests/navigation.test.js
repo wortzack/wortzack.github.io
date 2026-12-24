@@ -91,8 +91,8 @@ test("locked sections cannot be opened from statistics", async () => {
     "locked topics are not offered",
   );
   assert.ok(
-    app.text().includes("Глаголы · Инфинитив"),
-    "with one open topic, its name instead of a switcher",
+    app.buttons().some((b) => b.textContent === "Perfekt"),
+    "the open ones are: Perfekt",
   );
 });
 

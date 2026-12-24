@@ -27,7 +27,6 @@ export const SECS = {
 // (Goethe/telc); nouns, prepositions, adjectives and pronouns wait until then. Saved progress stays.
 export const LOCKED = {
   per: true,
-  perf: true,
   modal: true,
   ppers: true,
   pposs: true,
@@ -38,6 +37,10 @@ export const LOCKED = {
   comp: true,
   wfrag: true,
 };
+// a topic open only for some levels (the others come later): Perfekt for A1 and A2 for now
+/** @type {Record<string, string[]>} */
+export const OPEN_LEVELS = { perf: ["A1", "A2"] };
+export const levelOpen = (sec, level) => !OPEN_LEVELS[sec] || OPEN_LEVELS[sec].includes(level);
 export const ROUND = 10;
 // recog goes the other way: the German word, Russian options. It comes first, as the easiest step, and is
 // not needed to finish a block (CORE): its passes count, the block is done by the other three
