@@ -511,7 +511,7 @@ test("Perfekt: open for A1 and A2 only; B1 is coming, a starred B1 verb is not a
   );
   // a pass: the answer is the auxiliary and the participle
   s.start("perf", s.blockItems("perf", 0, "type"), "type", 0);
-  const v = s.round.list[0];
-  s.answer("er " + v.de);
+  const first = s.round.list[0];
+  s.answer("er " + first.de);
   assert.equal(s.round.result.ok, true, "the pronoun may be typed too");
 });
