@@ -89,8 +89,8 @@ test("the favourites round asks all of them, not a part, in a random order", asy
   );
   assert.equal(
     s.favList("per").length,
-    60,
-    "conjugation (the same favourites): every verb twice, all of them",
+    2 * s.VERBS.filter((v) => v.n <= 30 && v.level === "A1").length,
+    "conjugation (the same favourites, the A1 ones open there): every verb twice, all of them",
   );
 });
 

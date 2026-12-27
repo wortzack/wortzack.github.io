@@ -83,20 +83,20 @@ export const ruNum = (n, one, few, many) =>
       ? few
       : many);
 const nWords = (sec) => ruNum(ITEMS[sec].length, "слово", "слова", "слов");
-const nVerbs = () => ruNum(VERBS.length, "глагол", "глагола", "глаголов");
+const nVerbs = () => ruNum(ITEMS.per.length / 6, "глагол", "глагола", "глаголов");
 // counted from the data, so they follow new words
 export const TOPIC_SUB = {
   inf: nWords("inf"),
-  per: ruNum(ITEMS.per.length, "форма", "формы", "форм") + ": " + nVerbs() + " × 6 лиц",
+  per: ruNum(ITEMS.per.length, "форма", "формы", "форм") + " A1: " + nVerbs() + " × 6 лиц",
   prat: ruNum(ITEMS.prat.length, "глагол", "глагола", "глаголов") + " A1–B1",
   perf: ruNum(ITEMS.perf.length, "глагол", "глагола", "глаголов") + " A1–B1",
   modal: ruNum(ITEMS.modal.length, "предложение", "предложения", "предложений") + ": kann, muss, darf…",
-  prep: ruNum(ITEMS.prep.length, "предлог", "предлога", "предлогов") + " A1–A2",
+  prep: ruNum(ITEMS.prep.length, "предлог", "предлога", "предлогов") + " A1",
   noun: nWords("noun") + " A1: der, die, das",
   plur: nWords("plur") + " A1: die Väter",
-  adj: nWords("adj"),
-  comp: nWords("comp") + ": größer, am größten",
-  wfrag: nWords("wfrag") + ": wer, wo, wann…",
+  adj: nWords("adj") + " A1",
+  comp: nWords("comp") + " A1: größer, am größten",
+  wfrag: nWords("wfrag") + " A1: wer, wo, wann…",
 };
 // a part of speech is open while at least one of its topics is
 const posOpen = (p) => !!p.open && !!p.topics && p.topics.some((t) => !LOCKED[t]);
@@ -249,9 +249,9 @@ function posRow(p) {
       el("div", {
         className: "m",
         textContent:
-          all +
-          " " +
-          p.unit +
+          (p.unit === "предлогов"
+            ? ruNum(all, "предлог", "предлога", "предлогов")
+            : ruNum(all, "слово", "слова", "слов")) +
           " · " +
           (learned ? "выучено " + learned + " (" + pct(learned / all) + ")" : "ещё не начато"),
       }),

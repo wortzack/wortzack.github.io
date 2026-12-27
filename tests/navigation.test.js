@@ -12,25 +12,21 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   assert.equal(s.tab, "home");
   for (const t of ["Части речи", "Глаголы", "Существительные", "Предлоги", "Прилагательные"])
     assert.ok(has(t), t);
-  // verbs and nouns are open for now: the other parts of speech are small tags in one "Скоро" card; those
-  // with planned topics open to show them, locked
-  assert.ok(app.button("Глаголы").className === "row2 pos", "verbs: open");
-  assert.ok(app.button("Существительные").className === "row2 pos", "nouns: open");
+  // the parts of speech with an open topic are rows; the others small tags in one "Скоро" card
+  for (const t of ["Глаголы", "Существительные", "Предлоги", "Прилагательные", "Местоимения"])
+    assert.equal(app.button(t).className, "row2 pos", t + ": open");
   assert.equal(app.byClass("row2 pos off").length, 0, "no dimmed rows any more");
   assert.equal(app.byClass("card soonc").length, 1, "one card for what is coming");
   assert.ok(has("Скоро") && has("в разработке"));
-  for (const t of ["Предлоги", "Прилагательные", "Местоимения"])
-    assert.equal(app.button(t).className, "chip soon", t + ": a tag in the card");
   app.button("Местоимения").click();
-  assert.equal(s.tab, "pos:pron");
-  for (const t of ["Вопросительные слова", "Личные местоимения", "Притяжательные"]) {
+  assert.equal(s.tab, "wfrag", "straight to its open topic");
+  for (const t of ["Личные местоимения", "Притяжательные"]) {
     assert.ok(has(t), t);
     assert.equal(app.button(t), undefined, t + ": locked");
   }
   s.go("home");
   app.button("Предлоги").click();
-  assert.equal(s.tab, "pos:prep", "a locked part of speech shows its topic, locked");
-  assert.equal(app.button("Предлоги"), undefined);
+  assert.equal(s.tab, "prep", "an open part of speech with one topic: straight to it");
   s.go("home");
   for (const t of ["Числительные", "Наречия", "Союзы"]) {
     assert.ok(has(t), t);
@@ -44,10 +40,8 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   app.button("Глаголы").click();
   assert.equal(s.tab, "inf");
   assert.equal(app.button("Инфинитив").className, "ttab on", "the open topic, chosen");
-  assert.ok(has("Лица"), "the planned topics are named");
-  assert.ok(app.button("Модальные глаголы"), "modal verbs: open");
-  assert.ok(app.button("Perfekt"), "Perfekt: open");
-  assert.equal(app.button("Лица"), undefined, "locked topic is not a button");
+  for (const t of ["Лица", "Präteritum", "Perfekt", "Модальные глаголы"])
+    assert.ok(app.button(t), t + ": open");
   assert.ok(
     app.buttons().some((b) => b.title === "Назад: Учить"),
     "back to home",
@@ -84,11 +78,11 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
 test("locked sections cannot be opened from statistics", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
-  s.statSec = "per";
+  s.statSec = "ppers";
   s.go("stats");
   assert.equal(s.statSec, "inf");
   assert.equal(
-    app.buttons().find((b) => b.textContent === "Лица"),
+    app.buttons().find((b) => b.textContent === "Личные местоимения"),
     undefined,
     "locked topics are not offered",
   );
@@ -191,7 +185,7 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   const s = app.scope;
   const has = (t) => app.text().includes(t);
 
-  assert.ok(has("30 предлогов"), "home card counts the prepositions");
+  assert.ok(has("21 предлог"), "home card counts the prepositions");
   app.button("Предлоги").click();
   assert.equal(s.tab, "prep", "one topic: no in-between screen");
   // the levels are tabs; under them the blocks of the level of the chosen block, by their number
@@ -199,8 +193,8 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   const tiles = () => app.byClass("blocks")[0].kids;
   assert.deepEqual(
     tabs().map((x) => x.kids[0]._t),
-    ["A1", "A2", "B1"],
-    "a tab for each level, B1 too",
+    ["A1", "A2"],
+    "A1 open, A2 coming",
   );
   assert.deepEqual(
     tiles().map((b) => [b.textContent, b.title]),
@@ -210,26 +204,13 @@ test("prepositions: straight from home to their blocks; the case comes with the 
     ],
     "21 A1 words in 2 blocks",
   );
-  tabs()[1].click();
-  assert.equal(tabs()[1].getAttribute("aria-pressed"), "true", "A2 is shown");
-  assert.deepEqual(
-    tiles().map((b) => [b.textContent, b.title]),
-    [["1", "Слова 1–9"]],
-    "then 9 A2 words",
-  );
-  assert.equal(s.selected.prep ?? 0, 0, "a tab only shows the blocks, the chosen one stays");
-  const b1 = app.byClass("lockb");
-  assert.equal(b1.length, 1, "B1: one closed tab");
-  assert.equal(b1[0].disabled, true, "it does not open");
-  assert.equal(b1[0].getAttribute("aria-label"), "Уровень B1 в разработке");
-  tiles()[0].click();
-  assert.equal(s.selected.prep, 2, "the A2 block is chosen");
-  assert.ok(has("Блок A2 · 1 (1–9)"), "its heading");
-  const prev = app.buttons().find((b) => b.className === "bstep");
-  assert.equal(prev.getAttribute("aria-label"), "Предыдущий: блок A1 · 2 (11–21)");
-  prev.click();
-  assert.equal(s.selected.prep, 1, "a step back goes to the A1 block before it");
-  assert.equal(tabs()[0].getAttribute("aria-pressed"), "true", "and its level is shown");
+  const a2 = app.byClass("lockb");
+  assert.equal(a2.length, 1, "A2: one closed tab");
+  assert.equal(a2[0].disabled, true, "it does not open");
+  assert.equal(a2[0].getAttribute("aria-label"), "Уровень A2 в разработке");
+  tiles()[1].click();
+  assert.equal(s.selected.prep, 1, "the second block is chosen");
+  assert.ok(has("Блок A1 · 2 (11–21)"), "its heading");
   const next = app.buttons().filter((b) => b.className === "bstep");
   next[0].click();
   assert.equal(s.selected.prep, 0);
@@ -255,10 +236,11 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   app.button("Показать ответ").click();
   assert.ok(has(v.de) && has(v.ex), "the word and its case");
   assert.match(v.ex, /Akkusativ|Dativ|Genitiv/);
-
-  s.start("prep", [s.ITEMS.prep.find((x) => x.de === "statt")], "type", null, "err");
-  s.answer("anstatt");
-  assert.equal(s.round.result.ok, true, "anstatt is accepted for statt");
+  // (anstatt for statt comes with B1: the prepositions are open for A1 for now)
+  assert.equal(
+    s.ITEMS.prep.find((x) => x.de === "statt"),
+    undefined,
+  );
 });
 
 test("nouns: two topics; the article is required, the plural may be typed without die", async () => {
@@ -318,11 +300,6 @@ test("adjectives: words and comparison; favourites shared by both topics", async
   s.answer("groesser");
   assert.equal(s.round.result.ok, true, "oe for ö");
 
-  const nass = s.ITEMS.comp.find((x) => x.word === "nass");
-  s.start("comp", [nass], "type", null, "err");
-  s.answer("nässer");
-  assert.equal(s.round.result.ok, true, "both comparatives of nass");
-
   s.toggleFav(gross.n, "comp");
   assert.deepEqual(
     s.favWords("adj").map((v) => v.de),
@@ -348,19 +325,17 @@ test("question words: open from Местоимения; synonyms and other forms
   const s = app.scope;
   const has = (t) => app.text().includes(t);
 
-  assert.ok(has("20 слов"), "the home card counts the open topic");
+  assert.ok(has("19 слов"), "the home card counts the open topic");
   app.button("Местоимения").click();
   assert.equal(s.tab, "wfrag", "straight to the open topic");
   assert.equal(app.button("Вопросительные слова").className, "ttab on");
   assert.ok(app.buttons().some((b) => b.title === "Назад: Учить"));
 
   const q = (de) => s.ITEMS.wfrag.find((x) => x.de === de);
-  s.start("wfrag", [q("warum"), q("welcher"), q("wie viel")], "type", null, "err");
+  // (welche for welcher comes with A2: the question words are open for A1 for now)
+  s.start("wfrag", [q("warum"), q("wie viel")], "type", null, "err");
   s.answer("Wieso");
   assert.equal(s.round.result.ok, true, "wieso for warum");
-  s.next();
-  s.answer("welche");
-  assert.equal(s.round.result.ok, true, "welche for welcher");
   s.next();
   s.answer("wie  viel");
   assert.equal(s.round.result.ok, true, "extra spaces do not matter");

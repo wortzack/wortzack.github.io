@@ -33,11 +33,15 @@ const audioUrl = (de, slow, ex, voice = 0) =>
   "audio/" + VOICES[voice].dir + (ex ? "ex/" : "") + (slow ? "slow/" : "") + audioName(de) + ".mp3";
 // The other topics say what their answer shows (er hat gemacht, er ging, der Vater, a whole sentence) and the
 // example: recorded in audio/say/, named by the text, slow and other voices as above. A1 and A2; the verb
-// topics up to B1, as the verbs themselves
-const SAY = new Set(["perf", "prat", "modal", "noun", "plur", "adj", "prep", "wfrag"]);
+// topics up to B1, as the verbs themselves (the persons: A1, "du gehst")
+const SAY = new Set(["per", "perf", "prat", "modal", "noun", "plur", "adj", "comp", "prep", "wfrag"]);
 const hasSay = (v) =>
   SAY.has(v.sec) &&
-  (v.level === "A1" || v.level === "A2" || (v.level === "B1" && (v.sec === "perf" || v.sec === "prat")));
+  (v.level === "A1" ||
+    (v.level === "A2" && v.sec !== "per") ||
+    (v.level === "B1" && (v.sec === "perf" || v.sec === "prat")));
+// what is said: "er/sie/es ist" as "er ist"
+const said = (v) => v.show.replace("er/sie/es ", "er ");
 const sayUrl = (text, slow, voice = 0) =>
   "audio/" + VOICES[voice].dir + "say/" + (slow ? "slow/" : "") + audioName(text) + ".mp3";
 const warmed = new Set();
@@ -48,7 +52,7 @@ const warmed = new Set();
 function urlsOf(v) {
   /** @type {((slow: boolean, voice: number) => string)[]} */
   const kinds = hasSay(v)
-    ? (v.sde ? [v.show, v.sde] : [v.show]).map((t) => (slow, voice) => sayUrl(t, slow, voice))
+    ? (v.sde ? [said(v), v.sde] : [said(v)]).map((t) => (slow, voice) => sayUrl(t, slow, voice))
     : v.sec === "inf"
       ? [false, true].map((ex) => (slow, voice) => audioUrl(v.de, slow, ex, voice))
       : [];
@@ -185,10 +189,10 @@ export function cardSpeak(v) {
   if (hasSay(v)) {
     for (let voice = 0; voice < VOICES.length; voice++)
       for (const slow of [false, true]) {
-        const url = sayUrl(v.show, slow, voice);
+        const url = sayUrl(said(v), slow, voice);
         if (!audioCache.has(url)) load(url).catch(() => {});
       }
-    return speedBtn("cspeak", "Произнести: " + v.show, (slow, voice) => speakSay(v.show, slow, voice));
+    return speedBtn("cspeak", "Произнести: " + v.show, (slow, voice) => speakSay(said(v), slow, voice));
   }
   if (v.sec !== "inf") return null;
   preloadWord(v.de);
@@ -201,7 +205,7 @@ export const wordSpeak = (sec, v) =>
   !canSpeak()
     ? null
     : hasSay(v)
-      ? speedBtn("wspeak", "Произнести: " + v.show, (slow, voice) => speakSay(v.show, slow, voice))
+      ? speedBtn("wspeak", "Произнести: " + v.show, (slow, voice) => speakSay(said(v), slow, voice))
       : sec === "inf"
         ? speedBtn("wspeak", "Произнести: " + v.de, (slow, voice) =>
             speak(v.de, slow, false, undefined, voice),

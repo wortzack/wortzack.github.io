@@ -53,6 +53,9 @@ def load(name):
         return json.load(f)
 
 
+PERSONS = ["ich", "du", "er", "wir", "ihr", "sie"]  # as said (js/audio.js: said)
+
+
 def say_texts():
     """the texts of the other topics, A1 and A2, as the app shows them (js/data.js)"""
     low = ("A1", "A2")
@@ -64,6 +67,9 @@ def say_texts():
         p = v["perfekt"]
         mid = "sich " if v["de"].startswith("sich ") else ""
         out += ["er " + p["aux"] + " " + mid + p["participle"], p["example"]["de"], "er " + v["praeteritum"][2]]
+        # the persons (A1): each form with its pronoun, and the verb's example
+        if v["level"] == "A1":
+            out += [pr + " " + f for pr, f in zip(PERSONS, v["present"])] + [v["example"]["de"]]
     for d in load("modals"):
         a = d["answer"]
         out.append(d["de"].replace("___", a[0].upper() + a[1:] if d["de"].startswith("___") else a))
@@ -73,6 +79,8 @@ def say_texts():
                 out += [(d["art"] + " " if name == "nouns" else "") + d["de"], d["example"]["de"]]
                 if name == "nouns":
                     out.append("die " + d["pl"])
+                if name == "adjs" and d.get("comp"):
+                    out.append(d["comp"])
     return list(dict.fromkeys(out))
 
 

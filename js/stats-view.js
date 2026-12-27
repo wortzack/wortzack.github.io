@@ -134,7 +134,7 @@ function statPersons(sec, s) {
     el("div", { className: "mute", textContent: "глагол" }),
     ...PERSONS.map((p) => el("div", { className: "mute", textContent: p[0] })),
   );
-  for (const v of VERBS) {
+  for (const v of VERBS.filter((x) => BYKEY.per[x.n * 10])) {
     g.append(
       el("div", {
         className: "cell",

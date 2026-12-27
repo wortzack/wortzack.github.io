@@ -96,7 +96,7 @@ export const ITEMS = {
     pic: d.pic,
     alt: [],
     also: d.also || [],
-  })),
+  })).filter((x) => levelOpen("prep", x.level)),
   noun: [],
   plur: [],
   adj: [],
@@ -148,25 +148,26 @@ export const ITEMS = {
     pic: d.pic,
     alt: [],
     also: d.also || [],
-  })),
+  })).filter((x) => levelOpen("wfrag", x.level)),
 };
 // adjectives: "Слова" asks for the German word, "Сравнение" for the comparative (not every adjective has one)
 ADJ_DATA.forEach((d, i) => {
   const base = { n: i + 1, key: i + 1, word: d.de, level: d.level, ru: d.ru, en: d.en, pic: d.pic };
   const ex = { sde: d.example.de, sru: d.example.ru, alt: [] };
   const forms = d.comp ? d.comp + " · am " + d.sup : "";
-  ITEMS.adj.push({
-    ...base,
-    ...ex,
-    sec: "adj",
-    de: d.de,
-    show: d.de,
-    q: d.ru,
-    sub: "",
-    ex: forms,
-    also: [],
-  });
-  if (d.comp)
+  if (levelOpen("adj", d.level))
+    ITEMS.adj.push({
+      ...base,
+      ...ex,
+      sec: "adj",
+      de: d.de,
+      show: d.de,
+      q: d.ru,
+      sub: "",
+      ex: forms,
+      also: [],
+    });
+  if (d.comp && levelOpen("comp", d.level))
     ITEMS.comp.push({
       ...base,
       ...ex,
@@ -224,6 +225,7 @@ for (const v of VERBS) {
   const f = CONJ[v.de];
   if (f?.length !== 6) throw new Error("no forms for " + v.de);
   const line = f.map((x, i) => PERSONS[i][0] + " " + x).join(" · ");
+  if (!levelOpen("per", v.level)) continue;
   f.forEach((x, p) => {
     ITEMS.per.push({
       sec: "per",

@@ -27,21 +27,21 @@ export const SECS = {
 // closed for now, shown with a lock. Verbs first: they are being completed to the whole A1 and A2 lists
 // (Goethe/telc); nouns, prepositions, adjectives and pronouns wait until then. Saved progress stays.
 export const LOCKED = {
-  per: true,
   ppers: true,
   pposs: true,
-  prep: true,
-  adj: true,
-  comp: true,
-  wfrag: true,
 };
-// a topic open only for some levels (the others come later): Perfekt and Präteritum up to B1, the nouns A1
+// a topic open only for some levels (the others come later): Perfekt and Präteritum up to B1, the others A1
 /** @type {Record<string, string[]>} */
 export const OPEN_LEVELS = {
   prat: ["A1", "A2", "B1"],
   perf: ["A1", "A2", "B1"],
+  per: ["A1"],
   noun: ["A1"],
   plur: ["A1"],
+  prep: ["A1"],
+  adj: ["A1"],
+  comp: ["A1"],
+  wfrag: ["A1"],
 };
 export const levelOpen = (sec, level) => !OPEN_LEVELS[sec] || OPEN_LEVELS[sec].includes(level);
 export const ROUND = 10;

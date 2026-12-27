@@ -106,7 +106,9 @@ test("item counts", async () => {
   const { scope: s } = await loadApp();
   assert.equal(s.VERBS.length, 865);
   assert.equal(s.ITEMS.inf.length, 865);
-  assert.equal(s.ITEMS.per.length, 5190);
+  // the persons: the A1 verbs for now, six forms each
+  assert.equal(s.ITEMS.per.length, 6 * s.VERBS.filter((v) => v.level === "A1").length);
+  assert.equal(s.ITEMS.per.length, 894);
   // Perfekt and Präteritum are open up to B1 for now
   assert.equal(s.ITEMS.perf.length, s.VERBS.filter((v) => v.level !== "B2").length);
   assert.equal(s.ITEMS.perf.length, 670);
@@ -167,19 +169,21 @@ test("item counts", async () => {
     ],
     "A1 blocks first, then A2, B1, B2; a short tail joins the block before it",
   );
-  assert.equal(s.ITEMS.prep.length, 30);
-  assert.equal(s.nBlocks("prep"), 3);
-  assert.equal(s.nBlocks("wfrag"), 2, "a lone A2 word joins the last A1 block");
+  // the other topics are open for A1 for now (the dictionary has all the words)
+  assert.equal(s.ITEMS.prep.length, 21);
+  assert.equal(s.RAW.preps.length, 30);
+  assert.equal(s.nBlocks("prep"), 2);
+  assert.equal(s.nBlocks("wfrag"), 2);
   // the nouns are open for A1 for now (the dictionary has them all)
   assert.equal(s.ITEMS.noun.length, 118);
   assert.equal(s.ITEMS.plur.length, 118);
   assert.equal(s.nBlocks("noun"), 12);
   assert.equal(s.RAW.nouns.length, 150);
-  assert.equal(s.nBlocks("adj"), 10);
-  assert.equal(s.ITEMS.adj.length, 100);
-  assert.equal(s.ITEMS.comp.length, 85, "colours and a few others have no comparative");
-  assert.equal(s.nBlocks("comp"), 9);
-  assert.equal(s.ITEMS.wfrag.length, 20);
+  assert.equal(s.nBlocks("adj"), 5);
+  assert.equal(s.ITEMS.adj.length, 48);
+  assert.equal(s.ITEMS.comp.length, 35, "colours and a few others have no comparative");
+  assert.equal(s.nBlocks("comp"), 4);
+  assert.equal(s.ITEMS.wfrag.length, 19);
   for (const v of s.ITEMS.noun) assert.match(v.de, /^(der|die|das) [A-ZÄÖÜ]/, v.de);
   for (const v of s.ITEMS.plur) assert.match(v.de, /^die [A-ZÄÖÜ]/, v.de);
 });
@@ -229,7 +233,9 @@ test("pronoun is optional in the persons section", async () => {
   assert.equal(s.strip(refl, "freue mich"), "freue mich");
   const geht = s.BYKEY.per[11 * 10 + 2];
   assert.equal(s.strip(geht, "Er geht"), "geht");
-  assert.equal(s.strip(s.BYKEY.per[100 * 10 + 5], "sie weinen"), "weinen");
+  const lachen =
+    s.VERBS.find((v) => v.de === "lachen" && v.level === "A1") ?? s.VERBS.find((v) => v.level === "A1");
+  assert.equal(s.strip(s.BYKEY.per[lachen.n * 10 + 5], "sie " + s.CONJ[lachen.de][5]), s.CONJ[lachen.de][5]);
 });
 
 test("every word has a level and every item carries it", async () => {
@@ -253,7 +259,8 @@ test("a word list without levels is an old copy: it is fetched again past the ca
   assert.ok(!asked.includes("data/verbs.json reload"), "complete lists are fetched once");
   assert.deepEqual(
     s.blocksOf("prep").map((b) => b.level),
-    ["A1", "A1", "A2"],
+    ["A1", "A1"],
+    "the prepositions are open for A1 for now",
   );
 });
 

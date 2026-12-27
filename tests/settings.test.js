@@ -390,17 +390,18 @@ test("pronunciation: every answer and example of the other topics, A1 and A2 (ve
   // the verb topics as their rounds ask; the words of the dictionary (and of their topics) from the data
   const recorded = (v) =>
     ["A1", "A2"].includes(v.level) || (v.level === "B1" && ["perf", "prat"].includes(v.sec));
-  const items = ["perf", "prat", "modal"].flatMap((sec) => s.ITEMS[sec]).filter(recorded);
-  const texts = new Set(items.flatMap((v) => [v.show, v.sde]).filter(Boolean));
+  // the persons (open for A1) are said as "er ist", not "er/sie/es ist"
+  const items = ["per", "perf", "prat", "modal"].flatMap((sec) => s.ITEMS[sec]).filter(recorded);
+  const texts = new Set(items.flatMap((v) => [s.said(v), v.sde]).filter(Boolean));
   for (const [list, word] of [
     [s.RAW.nouns, (d) => [d.art + " " + d.de, "die " + d.pl]],
-    [s.RAW.adjs, (d) => [d.de]],
+    [s.RAW.adjs, (d) => (d.comp ? [d.de, d.comp] : [d.de])],
     [s.RAW.preps, (d) => [d.de]],
     [s.RAW.qs, (d) => [d.de]],
   ])
     for (const d of list)
       if (["A1", "A2"].includes(d.level)) for (const x of [...word(d), d.example.de]) texts.add(x);
-  assert.ok(texts.size > 2700, String(texts.size));
+  assert.ok(texts.size > 3800, String(texts.size));
   const names = new Set([...texts].map((t) => s.audioName(t)));
   assert.equal(names.size, texts.size, "no two texts share a file");
   const DIRS = ["audio/say", "audio/say/slow", "audio/kerstin/say", "audio/kerstin/say/slow"];
@@ -436,6 +437,12 @@ test("pronunciation: the other topics' speakers play their own recordings, B1 ha
     const plur = s.ITEMS.plur.find((x) => x.de === "die Väter");
     assert.ok(s.cardSpeak(plur));
     assert.ok(urls.includes("audio/say/die_vaeter.mp3"), "the plural");
+    const geht = s.ITEMS.per.find((x) => x.show === "er/sie/es geht");
+    assert.ok(s.cardSpeak(geht));
+    assert.ok(urls.includes("audio/say/er_geht.mp3"), "the persons: er/sie/es said as er");
+    const comp = s.ITEMS.comp.find((x) => x.de === "größer");
+    assert.ok(s.cardSpeak(comp));
+    assert.ok(urls.includes("audio/say/groesser.mp3"), "the comparative");
     const b1 = s.ITEMS.inf.find((x) => x.level === "B1");
     assert.equal(s.cardSpeak({ ...b1, sec: "adj" }), null, "no recording, no speaker");
   } finally {

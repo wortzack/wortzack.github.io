@@ -12,7 +12,10 @@ import { flush } from "./store.js";
 const someVerbs = Object.fromEntries(
   Object.keys(OPEN_LEVELS)
     .filter((sec) => ITEMS[sec][0]?.vn)
-    .map((sec) => [sec, VERBS.filter((v) => BYKEY[sec]?.[v.n])]),
+    .map((sec) => {
+      const has = new Set(ITEMS[sec].map((x) => x.vn));
+      return [sec, VERBS.filter((v) => has.has(v.n))];
+    }),
 );
 export const pool = (sec) =>
   sec === "prep" || sec === "adj" || sec === "comp" || sec === "wfrag" || sec === "modal"
