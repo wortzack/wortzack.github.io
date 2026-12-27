@@ -1134,7 +1134,10 @@ function fitAboveKeyboard() {
   document.documentElement?.style?.setProperty("--vvh", Math.round(vv.height) + "px");
   window.scrollTo?.(0, 0);
 }
-function keyboardUp(on) {
+// Safari sends no blur when the field leaves the page with the focus in it (the answer redraws the round):
+// every screen starts with the keyboard down (render), and a new field that takes the focus raises it again.
+// Else the level and the star stayed hidden in the next round, choice too
+export function keyboardUp(on) {
   kbUp = on;
   document.body?.classList?.toggle("kbup", on);
   // once more after iOS has scrolled to the field (its keyboard may already be up: no resize then)

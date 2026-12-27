@@ -755,3 +755,27 @@ test("the dictionary: finds German and Russian, forms and words typed without um
   app.button("←").click();
   assert.equal(s.tab, "home");
 });
+
+test("the keyboard goes down with every screen: Safari sends no blur when the focused field is redrawn", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const cls = new Set();
+  const flip = (c, on) => (on ? cls.add(c) : cls.delete(c));
+  globalThis.document.body = {
+    classList: {
+      toggle: (c, on = !cls.has(c)) => flip(c, on),
+      add: (c) => cls.add(c),
+      remove: (c) => cls.delete(c),
+      contains: (c) => cls.has(c),
+    },
+  };
+  try {
+    s.start("conj", s.blockItems("conj", 0, "type"), "type", 0);
+    s.keyboardUp(true);
+    assert.ok(cls.has("kbup"), "the field has the focus");
+    s.answer("und");
+    assert.ok(!cls.has("kbup"), "the verdict: the level and the star are back in their corner");
+  } finally {
+    delete globalThis.document.body;
+  }
+});

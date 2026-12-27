@@ -4,7 +4,7 @@ import { renderConsent, trackScreen } from "./analytics.js";
 import { cloudWanted, startCloud } from "./cloud.js";
 import { lockIcon, posTarget, renderHome, renderTopics } from "./home.js";
 import { startOnline } from "./online.js";
-import { renderQuiz } from "./quiz.js";
+import { keyboardUp, renderQuiz } from "./quiz.js";
 import { renderSettings } from "./settings.js";
 import {
   LSKEY,
@@ -59,6 +59,7 @@ export function render() {
   const view = $("view");
   const restoreScroll = scrollKeeper();
   focusLater(null);
+  keyboardUp(false);
   view.textContent = "";
   const learnPage = tab === "home" || String(tab).startsWith("pos:");
   const inRound = !!round && tab !== "stats" && tab !== "set" && tab !== "dict" && !learnPage;
