@@ -2,7 +2,7 @@
 
 import { renderConsent, trackScreen } from "./analytics.js";
 import { cloudWanted, startCloud } from "./cloud.js";
-import { lockIcon, posTarget, renderHome, renderTopics } from "./home.js";
+import { POS, lockIcon, posTarget, renderHome, renderTopics } from "./home.js";
 import { startOnline } from "./online.js";
 import { keyboardUp, renderQuiz } from "./quiz.js";
 import { renderSettings } from "./settings.js";
@@ -82,7 +82,58 @@ export function render() {
   takeFocus();
   renderConsent(inRound);
   trackScreen();
+  syncHistory(inRound);
 }
+// ---- the browser's back (Safari's swipe from the left edge, Android's back button): one step back in the app.
+// The screens go into the history as entries of their own (the address stays the same): the topics of one
+// part of speech are one page (their tabs switch in place), a round is a page over its topic. A back in the
+// app to the page below goes back in the history too, so the two never disagree
+/** @type {{ k: string, tab: string }[]} */
+const hist = [];
+let ownPop = 0;
+function pageOf(inRound) {
+  if (inRound) return "round:" + tab;
+  const p = POS.find((x) => x.topics.length > 1 && x.topics.includes(tab));
+  return p ? "pos:" + p.id : tab;
+}
+function syncHistory(inRound) {
+  const h = window.history;
+  if (!h?.pushState) return;
+  const k = pageOf(inRound);
+  const top = hist[hist.length - 1];
+  if (!top) {
+    hist.push({ k, tab });
+    h.replaceState({ wz: 0 }, "");
+  } else if (top.k === k) top.tab = tab;
+  else if (hist[hist.length - 2]?.k === k) {
+    hist.pop();
+    hist[hist.length - 1].tab = tab;
+    ownPop++;
+    h.back();
+  } else {
+    hist.push({ k, tab });
+    h.pushState({ wz: hist.length - 1 }, "");
+  }
+}
+window.addEventListener?.("popstate", (e) => {
+  if (ownPop) {
+    ownPop--;
+    return;
+  }
+  const i = e.state?.wz;
+  if (typeof i !== "number" || i === hist.length - 1) return;
+  // forward (Safari's swipe from the right edge): the app has no way back up there, so the step is undone
+  if (i > hist.length - 1) {
+    ownPop++;
+    window.history.go(hist.length - 1 - i);
+    return;
+  }
+  hist.length = i + 1;
+  const to = hist[i];
+  // out of a round: as its cross (its progress is kept, the round can be continued from home)
+  if (round && !to.k.startsWith("round:")) setRound(null);
+  go(to.tab);
+});
 // round screens: the word in the middle of the free space, answers and buttons at the bottom (thumb zone).
 // The round cards come with the "q" class from the start (a frame painted between building the screen
 // and this call showed them squashed: that was the blink on every answer); this is for any other card

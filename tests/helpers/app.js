@@ -144,7 +144,14 @@ function installGlobals({ storage = new MemoryStorage(), serve = (_file, data) =
   const ids = {};
   const view = new FakeElement("div");
   ids.view = view;
-  globalThis.window = {};
+  // the listeners of the page: a test can fire them (popstate: the browser's back)
+  globalThis.window = {
+    _on: {},
+    addEventListener(t, f) {
+      if (!this._on[t]) this._on[t] = [];
+      this._on[t].push(f);
+    },
+  };
   globalThis.document = {
     createElement: (t) => new FakeElement(t),
     getElementById: (id) => {

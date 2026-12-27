@@ -779,3 +779,72 @@ test("the keyboard goes down with every screen: Safari sends no blur when the fo
     delete globalThis.document.body;
   }
 });
+
+// the browser's history as Safari keeps it: entries with their state, back and go fire popstate
+function fakeHistory() {
+  const h = {
+    list: [null],
+    at: 0,
+    pushState(st) {
+      h.list.length = h.at + 1;
+      h.list.push(st);
+      h.at++;
+    },
+    replaceState(st) {
+      h.list[h.at] = st;
+    },
+    go(n) {
+      h.at = Math.max(0, Math.min(h.list.length - 1, h.at + n));
+      for (const f of window._on.popstate ?? []) f({ state: h.list[h.at] });
+    },
+    back() {
+      h.go(-1);
+    },
+  };
+  return h;
+}
+
+test("the browser's back (Safari's swipe) goes one screen back in the app, not to another page", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const h = fakeHistory();
+  window.history = h;
+  try {
+    s.go("home");
+    assert.equal(h.list.length, 1, "home: the first entry, replaced");
+    app.button("Глаголы").click();
+    assert.equal(s.tab, "inf");
+    app.button("Präteritum").click();
+    assert.equal(h.list.length, 2, "the topics of the verbs are one page: their tabs switch in place");
+    s.start("prat", s.blockItems("prat", 0, "cards"), "cards", 0);
+    assert.equal(h.list.length, 3, "a round: a page over its topic");
+    s.go("set");
+    assert.equal(h.list.length, 4);
+    h.back();
+    assert.equal(s.tab, "prat");
+    assert.ok(s.round, "back from settings: into the open round");
+    h.back();
+    assert.equal(s.round, null, "back from the round: its topic");
+    assert.equal(s.tab, "prat", "the topic it was on, not the first one");
+    h.back();
+    assert.equal(s.tab, "home");
+    assert.equal(h.at, 0, "home is the first entry: the next back leaves the app, as it should");
+
+    // a back in the app to the page below goes back in the history too: the two agree
+    app.button("Предлоги").click();
+    s.start("prep", s.blockItems("prep", 0, "cards"), "cards", 0);
+    assert.equal(h.at, 2);
+    app
+      .buttons()
+      .find((b) => b.title === "К блокам")
+      .click();
+    assert.equal(h.at, 1, "the cross is a step back");
+    assert.equal(s.tab, "prep");
+    // forward (the swipe from the right) is undone: the app has no screen up there
+    h.go(1);
+    assert.equal(h.at, 1);
+    assert.equal(s.round, null);
+  } finally {
+    delete window.history;
+  }
+});
