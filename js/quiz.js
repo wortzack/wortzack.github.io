@@ -120,7 +120,7 @@ function roundTop(v, rd) {
     v ? el("span", { className: "mute cnt", textContent: rd.i + 1 + "/" + rd.list.length }) : null,
   );
 }
-// the level of the word and its star, in the top right corner of the word card
+// the level of the word and its star, in the bottom right corner of the word card, left of its speaker
 const corner = (v) => {
   const lvl = v.level ? el("span", { className: "lvl", textContent: v.level }) : null;
   const star = starBtn(v);
@@ -1088,8 +1088,27 @@ const SPELL_HOLD = {
   per: "Форма глагола",
   modal: "Форма глагола",
   prat: "Präteritum, er/sie/es",
+  perf: "hat/ist + Partizip II",
+  noun: "Артикль и слово",
+  plur: "die + множественное число",
+  prep: "Предлог",
+  adj: "Прилагательное",
+  comp: "Сравнительная степень",
+  wfrag: "Вопросительное слово",
+  num: "Числительное",
+  adv: "Наречие",
+  conj: "Союз",
 };
 const SPELL_LABEL = {
+  noun: "Слово с артиклем по-немецки",
+  plur: "Множественное число по-немецки",
+  prep: "Предлог по-немецки",
+  adj: "Прилагательное по-немецки",
+  comp: "Сравнительная степень по-немецки",
+  wfrag: "Вопросительное слово по-немецки",
+  num: "Числительное по-немецки",
+  adv: "Наречие по-немецки",
+  conj: "Союз по-немецки",
   inf: "Инфинитив по-немецки",
   per: "Форма глагола по-немецки",
   modal: "Форма модального глагола",
@@ -1102,7 +1121,7 @@ function spellInput(v, res) {
     lang: "de",
     autocomplete: "off",
     spellcheck: false,
-    placeholder: SPELL_HOLD[v.sec] ?? "hat/ist + Partizip II",
+    placeholder: SPELL_HOLD[v.sec] ?? "",
     value: res ? res.text : "",
     readOnly: !!res,
     className: res ? (res.ok ? "good" : "bad") : "",

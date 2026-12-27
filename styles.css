@@ -1803,11 +1803,13 @@ body.inround #view {
 .card.q > .qrow > div:not(.pic, .corner) {
   width: 100%;
 }
-/* the three things in the corners (level, star, speaker) sit on one grid: a 44px box 5px from the edges,
-   the glyph centred in it, so every glyph is about 16px from the card's edges, the level included */
+/* the level, the star and the speaker sit in one row in the bottom right corner of the word card, in that
+   order: each a 44px box, the glyph centred in it. Where the card has its speaker (typing: it comes with the
+   answer, its room is kept) the level and the star stand left of it; else (choice: the speaker is in the
+   verdict; cards: beside the German word) they take the corner themselves */
 .card.q .corner {
   position: absolute;
-  top: 5px;
+  bottom: 6px;
   right: 5px;
   display: flex;
   align-items: center;
@@ -1828,9 +1830,13 @@ body.inround #view {
 .card.q .corner .lvl:last-child {
   padding-right: 11px;
 }
-/* the room of the speaker is kept from the start (it comes with the answer), so the text never runs under it */
+.card.q > .qrow.spk .corner {
+  right: 44px;
+}
+/* the room of the row is kept, so the text never runs under it */
+.card.q > .qrow,
 .card.q > .qrow.spk {
-  padding-bottom: 40px;
+  padding-bottom: 48px;
 }
 .card.q button.cspeak {
   position: absolute;
@@ -1982,11 +1988,6 @@ body.inround.kbup .card.q > .qrow {
   margin: var(--s-2) 0;
   padding-top: var(--s-3);
 }
-/* the level and the star leave the corner to the word: the word stands higher now and a long one ran under
-   them */
-body.inround.kbup .card.q .corner {
-  display: none;
-}
 body.inround.kbup .card.q .wgroup,
 body.inround.kbup .card.q .wline {
   min-width: 0;
@@ -2031,8 +2032,9 @@ body.inround.kbup .card.q > .acts {
   .card.q .opts button {
     min-height: 46px;
   }
+  .card.q > .qrow,
   .card.q > .qrow.spk {
-    padding-bottom: 38px;
+    padding-bottom: 46px;
   }
   .card.q button.cspeak {
     font-size: 1.3rem;
