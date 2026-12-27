@@ -182,6 +182,7 @@ ADJ_DATA.forEach((d, i) => {
 });
 // nouns: "С артиклем" asks for der/die/das + the word, "Множественное число" for the plural
 NOUN_DATA.forEach((d, i) => {
+  if (!levelOpen("noun", d.level)) return;
   const one = d.art + " " + d.de,
     many = "die " + d.pl,
     base = {

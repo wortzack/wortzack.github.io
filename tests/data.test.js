@@ -170,9 +170,11 @@ test("item counts", async () => {
   assert.equal(s.ITEMS.prep.length, 30);
   assert.equal(s.nBlocks("prep"), 3);
   assert.equal(s.nBlocks("wfrag"), 2, "a lone A2 word joins the last A1 block");
-  assert.equal(s.ITEMS.noun.length, 150);
-  assert.equal(s.ITEMS.plur.length, 150);
-  assert.equal(s.nBlocks("noun"), 15);
+  // the nouns are open for A1 for now (the dictionary has them all)
+  assert.equal(s.ITEMS.noun.length, 118);
+  assert.equal(s.ITEMS.plur.length, 118);
+  assert.equal(s.nBlocks("noun"), 12);
+  assert.equal(s.RAW.nouns.length, 150);
   assert.equal(s.nBlocks("adj"), 10);
   assert.equal(s.ITEMS.adj.length, 100);
   assert.equal(s.ITEMS.comp.length, 85, "colours and a few others have no comparative");

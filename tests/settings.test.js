@@ -387,12 +387,20 @@ test("pronunciation: every answer and example of the other topics, A1 and A2 (ve
   const fs = require("node:fs");
   const path = require("node:path");
   const { scope: s } = await loadApp();
-  const secs = ["perf", "prat", "modal", "noun", "adj", "prep", "wfrag"];
+  // the verb topics as their rounds ask; the words of the dictionary (and of their topics) from the data
   const recorded = (v) =>
     ["A1", "A2"].includes(v.level) || (v.level === "B1" && ["perf", "prat"].includes(v.sec));
-  const items = secs.flatMap((sec) => s.ITEMS[sec]).filter(recorded);
+  const items = ["perf", "prat", "modal"].flatMap((sec) => s.ITEMS[sec]).filter(recorded);
   const texts = new Set(items.flatMap((v) => [v.show, v.sde]).filter(Boolean));
-  assert.ok(texts.size > 2500, String(texts.size));
+  for (const [list, word] of [
+    [s.RAW.nouns, (d) => [d.art + " " + d.de, "die " + d.pl]],
+    [s.RAW.adjs, (d) => [d.de]],
+    [s.RAW.preps, (d) => [d.de]],
+    [s.RAW.qs, (d) => [d.de]],
+  ])
+    for (const d of list)
+      if (["A1", "A2"].includes(d.level)) for (const x of [...word(d), d.example.de]) texts.add(x);
+  assert.ok(texts.size > 2700, String(texts.size));
   const names = new Set([...texts].map((t) => s.audioName(t)));
   assert.equal(names.size, texts.size, "no two texts share a file");
   const DIRS = ["audio/say", "audio/say/slow", "audio/kerstin/say", "audio/kerstin/say/slow"];
@@ -425,8 +433,11 @@ test("pronunciation: the other topics' speakers play their own recordings, B1 ha
     const noun = s.ITEMS.noun.find((x) => x.de === "der Vater");
     assert.ok(s.cardSpeak(noun));
     assert.ok(urls.includes("audio/say/der_vater.mp3"));
-    const b1 = s.ITEMS.noun.find((x) => x.level === "B1");
-    assert.equal(s.cardSpeak(b1), null, "no recording, no speaker");
+    const plur = s.ITEMS.plur.find((x) => x.de === "die Väter");
+    assert.ok(s.cardSpeak(plur));
+    assert.ok(urls.includes("audio/say/die_vaeter.mp3"), "the plural");
+    const b1 = s.ITEMS.inf.find((x) => x.level === "B1");
+    assert.equal(s.cardSpeak({ ...b1, sec: "adj" }), null, "no recording, no speaker");
   } finally {
     globalThis.fetch = saved;
     delete globalThis.Audio;

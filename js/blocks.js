@@ -10,7 +10,9 @@ import { flush } from "./store.js";
 // the words a section's blocks are cut from: verbs, or the prepositions themselves
 // the verbs of a topic open only for some levels (Perfekt): those that have its items
 const someVerbs = Object.fromEntries(
-  Object.keys(OPEN_LEVELS).map((sec) => [sec, VERBS.filter((v) => BYKEY[sec]?.[v.n])]),
+  Object.keys(OPEN_LEVELS)
+    .filter((sec) => ITEMS[sec][0]?.vn)
+    .map((sec) => [sec, VERBS.filter((v) => BYKEY[sec]?.[v.n])]),
 );
 export const pool = (sec) =>
   sec === "prep" || sec === "adj" || sec === "comp" || sec === "wfrag" || sec === "modal"

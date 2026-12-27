@@ -30,16 +30,19 @@ export const LOCKED = {
   per: true,
   ppers: true,
   pposs: true,
-  noun: true,
-  plur: true,
   prep: true,
   adj: true,
   comp: true,
   wfrag: true,
 };
-// a topic open only for some levels (the others come later): Perfekt and Präteritum up to B1 for now
+// a topic open only for some levels (the others come later): Perfekt and Präteritum up to B1, the nouns A1
 /** @type {Record<string, string[]>} */
-export const OPEN_LEVELS = { prat: ["A1", "A2", "B1"], perf: ["A1", "A2", "B1"] };
+export const OPEN_LEVELS = {
+  prat: ["A1", "A2", "B1"],
+  perf: ["A1", "A2", "B1"],
+  noun: ["A1"],
+  plur: ["A1"],
+};
 export const levelOpen = (sec, level) => !OPEN_LEVELS[sec] || OPEN_LEVELS[sec].includes(level);
 export const ROUND = 10;
 // recog goes the other way: the German word, Russian options. It comes first, as the easiest step, and is

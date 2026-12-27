@@ -256,7 +256,27 @@ function renderEntry(view, e) {
   });
   view.append(top);
   // the item a round would ask: its speaker and star
-  const it = e.sec === "inf" ? ITEMS.inf[e.n - 1] : ITEMS[e.sec]?.find((x) => x.n === e.n);
+  // (a word of a level its topic has not opened yet is not among them: the same, from the word itself)
+  const it =
+    (e.sec === "inf" ? ITEMS.inf[e.n - 1] : ITEMS[e.sec]?.find((x) => x.n === e.n)) ??
+    /** @type {Item} */ ({
+      sec: e.sec,
+      n: e.n,
+      key: e.n,
+      level: e.level,
+      de: e.word,
+      show: e.head,
+      sde: e.sde,
+      sru: e.sru,
+      ipa: e.ipa,
+      ru: e.ru,
+      en: "",
+      q: "",
+      sub: "",
+      ex: "",
+      pic: e.pic,
+      alt: [],
+    });
   const head = el(
     "div",
     { className: "dhead" },

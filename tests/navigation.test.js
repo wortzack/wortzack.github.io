@@ -12,13 +12,14 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   assert.equal(s.tab, "home");
   for (const t of ["Части речи", "Глаголы", "Существительные", "Предлоги", "Прилагательные"])
     assert.ok(has(t), t);
-  // only verbs are open for now: the other parts of speech are small tags in one "Скоро" card; those
+  // verbs and nouns are open for now: the other parts of speech are small tags in one "Скоро" card; those
   // with planned topics open to show them, locked
   assert.ok(app.button("Глаголы").className === "row2 pos", "verbs: open");
+  assert.ok(app.button("Существительные").className === "row2 pos", "nouns: open");
   assert.equal(app.byClass("row2 pos off").length, 0, "no dimmed rows any more");
   assert.equal(app.byClass("card soonc").length, 1, "one card for what is coming");
   assert.ok(has("Скоро") && has("в разработке"));
-  for (const t of ["Существительные", "Предлоги", "Прилагательные", "Местоимения"])
+  for (const t of ["Предлоги", "Прилагательные", "Местоимения"])
     assert.equal(app.button(t).className, "chip soon", t + ": a tag in the card");
   app.button("Местоимения").click();
   assert.equal(s.tab, "pos:pron");

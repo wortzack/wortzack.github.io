@@ -71,6 +71,8 @@ def say_texts():
         for d in load(name):
             if d["level"] in low:
                 out += [(d["art"] + " " if name == "nouns" else "") + d["de"], d["example"]["de"]]
+                if name == "nouns":
+                    out.append("die " + d["pl"])
     return list(dict.fromkeys(out))
 
 
