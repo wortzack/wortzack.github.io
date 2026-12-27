@@ -382,3 +382,53 @@ test("pronunciation: the word list of a block has a speaker for each word, alter
     assert.deepEqual(played, [`blob:audio/${name}.mp3`, `blob:audio/slow/${name}.mp3`]);
   });
 });
+
+test("pronunciation: every answer and example of the other topics, A1 and A2, has its recordings", async () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const { scope: s } = await loadApp();
+  const secs = ["perf", "prat", "modal", "noun", "adj", "prep", "wfrag"];
+  const texts = new Set();
+  for (const sec of secs)
+    for (const v of s.ITEMS[sec])
+      if (v.level === "A1" || v.level === "A2") for (const t of [v.show, v.sde]) if (t) texts.add(t);
+  assert.ok(texts.size > 1400, String(texts.size));
+  const names = new Set([...texts].map((t) => s.audioName(t)));
+  assert.equal(names.size, texts.size, "no two texts share a file");
+  const DIRS = ["audio/say", "audio/say/slow", "audio/kerstin/say", "audio/kerstin/say/slow"];
+  for (const dir of DIRS) {
+    for (const n of names) {
+      const file = path.join(__dirname, "..", dir, n + ".mp3");
+      assert.ok(fs.existsSync(file) && fs.statSync(file).size > 1000, dir + "/" + n);
+    }
+    const files = fs.readdirSync(path.join(__dirname, "..", dir)).filter((f) => f.endsWith(".mp3"));
+    assert.equal(files.length, names.size, dir + ": no stray files");
+  }
+});
+
+test("pronunciation: the other topics' speakers play their own recordings, B1 has none", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const urls = [];
+  const saved = globalThis.fetch;
+  globalThis.fetch = (u) => {
+    urls.push(String(u));
+    return Promise.reject(new Error("offline"));
+  };
+  globalThis.Audio = function () {};
+  try {
+    const perf = s.ITEMS.perf.find((x) => x.q === "Perfekt: machen");
+    assert.ok(s.cardSpeak(perf), "a speaker for the answer");
+    assert.ok(urls.includes("audio/say/er_hat_gemacht.mp3"), urls.join(" "));
+    assert.ok(urls.includes("audio/kerstin/say/slow/er_hat_gemacht.mp3"));
+    assert.ok(s.exSpeak(perf), "and for its example");
+    const noun = s.ITEMS.noun.find((x) => x.de === "der Vater");
+    assert.ok(s.cardSpeak(noun));
+    assert.ok(urls.includes("audio/say/der_vater.mp3"));
+    const b1 = s.ITEMS.noun.find((x) => x.level === "B1");
+    assert.equal(s.cardSpeak(b1), null, "no recording, no speaker");
+  } finally {
+    globalThis.fetch = saved;
+    delete globalThis.Audio;
+  }
+});

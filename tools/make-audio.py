@@ -16,6 +16,11 @@ Run from the repo root (needs ffmpeg):
   ./pv/bin/python tools/make-audio.py path/to/de_DE-thorsten-medium.onnx [--only-new]
   ./pv/bin/python tools/make-audio.py path/to/de_DE-kerstin-medium.onnx [--only-new]
 
+With --say: the other topics, A1 and A2 (see SAY in js/audio.js): what their answer shows and the example,
+in audio/say/<text>.mp3 and audio/say/slow/<text>.mp3 (audio/kerstin/say/… for Kerstin). The texts:
+  Perfekt "er hat gemacht" and its example, Präteritum "er ging", the modal sentences filled in,
+  nouns "der Vater", adjectives, prepositions and question words with their examples.
+
 The file name comes from the word: lower case, ä ö ü ß as ae oe ue ss, anything else as _ (see audioName in js/audio.js).
 """
 import json, os, re, subprocess, sys, tempfile, wave
@@ -43,8 +48,68 @@ def slug(de):
     return re.sub(r"[^a-z0-9]+", "_", s).strip("_")
 
 
+def load(name):
+    with open(os.path.join(ROOT, "data", name + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def say_texts():
+    """the texts of the other topics, A1 and A2, as the app shows them (js/data.js)"""
+    low = ("A1", "A2")
+    out = []
+    for v in load("verbs"):
+        if v["level"] not in low:
+            continue
+        p = v["perfekt"]
+        mid = "sich " if v["de"].startswith("sich ") else ""
+        out += ["er " + p["aux"] + " " + mid + p["participle"], p["example"]["de"], "er " + v["praeteritum"][2]]
+    for d in load("modals"):
+        a = d["answer"]
+        out.append(d["de"].replace("___", a[0].upper() + a[1:] if d["de"].startswith("___") else a))
+    for name in ("nouns", "adjs", "preps", "questions"):
+        for d in load(name):
+            if d["level"] in low:
+                out += [(d["art"] + " " if name == "nouns" else "") + d["de"], d["example"]["de"]]
+    return list(dict.fromkeys(out))
+
+
+def make(voice, text, target, scale, tmp):
+    wav = os.path.join(tmp, "x.wav")
+    with wave.open(wav, "wb") as f:
+        voice.synthesize_wav(text, f, SynthesisConfig(length_scale=scale))
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", wav, "-af",
+         f"{trim},areverse,{trim},areverse,loudnorm=I=-18:TP=-2",
+         "-ac", "1", "-ar", "22050", "-c:a", "libmp3lame", "-b:a", "48k", target],
+        check=True,
+    )
+    os.remove(wav)
+
+
+def main_say(model, only_new):
+    name = os.path.basename(model).split("-")[1]
+    out = os.path.join(ROOT, "audio", "say") if name == "thorsten" else os.path.join(ROOT, "audio", name, "say")
+    texts = say_texts()
+    names = {}
+    for t in texts:
+        n = slug(t)
+        assert names.setdefault(n, t) == t or slug(names[n]) == n, "two texts share a file name: " + t
+    voice = PiperVoice.load(model)
+    tmp = tempfile.mkdtemp()
+    for folder, scale in ((out, 1.0), (os.path.join(out, "slow"), 1.7)):
+        os.makedirs(folder, exist_ok=True)
+        for n, t in names.items():
+            target = os.path.join(folder, n + ".mp3")
+            if not (only_new and os.path.exists(target)):
+                make(voice, t, target, scale, tmp)
+    print("done", len(names))
+
+
 def main():
     model = sys.argv[1]
+    if "--say" in sys.argv:
+        return main_say(model, "--only-new" in sys.argv)
     only_new = "--only-new" in sys.argv
     name = os.path.basename(model).split("-")[1]
     out = os.path.join(ROOT, "audio") if name == "thorsten" else os.path.join(ROOT, "audio", name)

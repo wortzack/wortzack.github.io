@@ -305,7 +305,7 @@ function renderEntry(view, e) {
           el("p", { lang: "de", textContent: e.sde }),
           el("p", { className: "mute", textContent: e.sru }),
         ),
-        it && e.sec === "inf" ? exSpeak(it) : null,
+        it ? exSpeak(it) : null,
       ),
     );
   const w = encodeURIComponent(bare(e.word));
