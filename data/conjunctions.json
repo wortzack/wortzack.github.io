@@ -1,0 +1,255 @@
+[
+  {
+    "de": "und",
+    "level": "A1",
+    "ru": "и",
+    "en": "",
+    "pic": "➕",
+    "note": "порядок слов не меняется",
+    "example": {
+      "de": "Ich trinke Kaffee und esse ein Brot.",
+      "ru": "Я пью кофе и ем хлеб."
+    }
+  },
+  {
+    "de": "oder",
+    "level": "A1",
+    "ru": "или",
+    "en": "",
+    "pic": "🔀",
+    "note": "порядок слов не меняется",
+    "example": {
+      "de": "Möchtest du Tee oder Kaffee?",
+      "ru": "Хочешь чай или кофе?"
+    }
+  },
+  {
+    "de": "aber",
+    "level": "A1",
+    "ru": "но",
+    "en": "",
+    "pic": "⚖️",
+    "note": "порядок слов не меняется",
+    "example": {
+      "de": "Das Auto ist alt, aber gut.",
+      "ru": "Машина старая, но хорошая."
+    }
+  },
+  {
+    "de": "denn",
+    "level": "A1",
+    "ru": "так как",
+    "en": "",
+    "pic": "💡",
+    "note": "порядок слов не меняется: denn ich bin krank",
+    "example": {
+      "de": "Ich bleibe zu Hause, denn ich bin krank.",
+      "ru": "Я остаюсь дома, так как я болен."
+    }
+  },
+  {
+    "de": "weil",
+    "level": "A1",
+    "ru": "потому что",
+    "en": "",
+    "pic": "🔍",
+    "note": "глагол уходит в конец: weil ich krank bin",
+    "example": {
+      "de": "Ich bleibe zu Hause, weil ich krank bin.",
+      "ru": "Я остаюсь дома, потому что я болен."
+    }
+  },
+  {
+    "de": "wenn",
+    "level": "A1",
+    "ru": "если, когда",
+    "en": "",
+    "pic": "☔",
+    "note": "глагол в конец; дальше глагол первым: bleibe ich",
+    "example": {
+      "de": "Wenn es regnet, bleibe ich zu Hause.",
+      "ru": "Если идёт дождь, я остаюсь дома."
+    }
+  },
+  {
+    "de": "dass",
+    "level": "A1",
+    "ru": "что",
+    "en": "",
+    "pic": "💬",
+    "note": "глагол в конец: dass du müde bist",
+    "example": {
+      "de": "Ich weiß, dass du müde bist.",
+      "ru": "Я знаю, что ты устал."
+    }
+  },
+  {
+    "de": "sondern",
+    "level": "A1",
+    "ru": "а (наоборот)",
+    "en": "",
+    "pic": "🔁",
+    "note": "после отрицания: nicht …, sondern …",
+    "example": {
+      "de": "Das ist nicht rot, sondern blau.",
+      "ru": "Это не красное, а синее."
+    }
+  },
+  {
+    "de": "als",
+    "level": "A1",
+    "ru": "чем",
+    "en": "",
+    "pic": "📏",
+    "note": "после сравнительной степени: größer als",
+    "example": {
+      "de": "Er ist größer als ich.",
+      "ru": "Он выше, чем я."
+    }
+  },
+  {
+    "de": "so … wie",
+    "level": "A1",
+    "ru": "такой же … как",
+    "en": "",
+    "pic": "🟰",
+    "note": "равенство: so groß wie",
+    "also": ["so wie"],
+    "example": {
+      "de": "Sie ist so groß wie ihr Bruder.",
+      "ru": "Она такого же роста, как её брат."
+    }
+  },
+  {
+    "de": "ob",
+    "level": "A2",
+    "ru": "ли",
+    "en": "",
+    "pic": "🤷",
+    "note": "глагол в конец",
+    "example": {
+      "de": "Ich weiß nicht, ob er kommt.",
+      "ru": "Я не знаю, придёт ли он."
+    }
+  },
+  {
+    "de": "obwohl",
+    "level": "A2",
+    "ru": "хотя",
+    "en": "",
+    "pic": "🌧️",
+    "note": "глагол в конец",
+    "example": {
+      "de": "Ich gehe spazieren, obwohl es regnet.",
+      "ru": "Я иду гулять, хотя идёт дождь."
+    }
+  },
+  {
+    "de": "damit",
+    "level": "A2",
+    "ru": "чтобы",
+    "en": "",
+    "pic": "🎯",
+    "note": "глагол в конец",
+    "example": {
+      "de": "Ich lerne viel, damit ich die Prüfung schaffe.",
+      "ru": "Я много учусь, чтобы сдать экзамен."
+    }
+  },
+  {
+    "de": "bevor",
+    "level": "A2",
+    "ru": "прежде чем",
+    "en": "",
+    "pic": "⏮️",
+    "note": "глагол в конец",
+    "example": {
+      "de": "Ich frühstücke, bevor ich zur Arbeit gehe.",
+      "ru": "Я завтракаю, прежде чем пойти на работу."
+    }
+  },
+  {
+    "de": "nachdem",
+    "level": "A2",
+    "ru": "после того как",
+    "en": "",
+    "pic": "⏭️",
+    "note": "глагол в конец",
+    "example": {
+      "de": "Nachdem ich gegessen habe, gehe ich schlafen.",
+      "ru": "После того как я поел, я иду спать."
+    }
+  },
+  {
+    "de": "während",
+    "level": "A2",
+    "ru": "пока, в то время как",
+    "en": "",
+    "pic": "⏳",
+    "note": "глагол в конец",
+    "example": {
+      "de": "Ich höre Musik, während ich koche.",
+      "ru": "Я слушаю музыку, пока готовлю."
+    }
+  },
+  {
+    "de": "bis",
+    "level": "A2",
+    "ru": "пока не",
+    "en": "",
+    "pic": "⌛",
+    "note": "глагол в конец",
+    "example": {
+      "de": "Warte, bis ich komme.",
+      "ru": "Подожди, пока я не приду."
+    }
+  },
+  {
+    "de": "deshalb",
+    "level": "A2",
+    "ru": "поэтому",
+    "en": "",
+    "pic": "➡️",
+    "note": "после deshalb — сразу глагол",
+    "example": {
+      "de": "Ich bin krank, deshalb bleibe ich zu Hause.",
+      "ru": "Я болен, поэтому остаюсь дома."
+    }
+  },
+  {
+    "de": "trotzdem",
+    "level": "A2",
+    "ru": "всё равно",
+    "en": "",
+    "pic": "💪",
+    "note": "после trotzdem — сразу глагол",
+    "example": {
+      "de": "Es regnet, trotzdem gehe ich raus.",
+      "ru": "Идёт дождь, но я всё равно выхожу."
+    }
+  },
+  {
+    "de": "falls",
+    "level": "A2",
+    "ru": "в случае если",
+    "en": "",
+    "pic": "☂️",
+    "note": "глагол в конец",
+    "example": {
+      "de": "Falls es regnet, nehme ich einen Schirm.",
+      "ru": "Если пойдёт дождь, я возьму зонт."
+    }
+  },
+  {
+    "de": "sobald",
+    "level": "A2",
+    "ru": "как только",
+    "en": "",
+    "pic": "🚀",
+    "note": "глагол в конец",
+    "example": {
+      "de": "Ich rufe an, sobald ich ankomme.",
+      "ru": "Я позвоню, как только приеду."
+    }
+  }
+]

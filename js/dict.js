@@ -31,6 +31,9 @@ const POS_NAME = {
   adj: "прилагательное",
   prep: "предлог",
   wfrag: "вопросительное слово",
+  num: "числительное",
+  adv: "наречие",
+  conj: "союз",
 };
 const GENDER = { der: "мужской род", die: "женский род", das: "средний род" };
 /**
@@ -120,6 +123,14 @@ function allEntries() {
   RAW.qs.forEach((d, i) => {
     out.push(base("wfrag", "wfrag", d, i));
   });
+  for (const [list, sec] of [
+    [RAW.nums, "num"],
+    [RAW.advs, "adv"],
+    [RAW.conjs, "conj"],
+  ])
+    list.forEach((d, i) => {
+      out.push(base(sec, sec, d, i));
+    });
   for (const e of out) {
     e.key = fold(bare(e.word));
     e.fforms = e.forms.map(fold);

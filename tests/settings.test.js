@@ -398,6 +398,9 @@ test("pronunciation: every answer and example of the other topics, A1 and A2 (ve
     [s.RAW.adjs, (d) => (d.comp ? [d.de, d.comp] : [d.de])],
     [s.RAW.preps, (d) => [d.de]],
     [s.RAW.qs, (d) => [d.de]],
+    [s.RAW.nums, (d) => [d.de]],
+    [s.RAW.advs, (d) => [d.de]],
+    [s.RAW.conjs, (d) => [d.de]],
   ])
     for (const d of list)
       if (["A1", "A2"].includes(d.level)) for (const x of [...word(d), d.example.de]) texts.add(x);

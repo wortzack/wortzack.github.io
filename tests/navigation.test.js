@@ -13,11 +13,23 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   for (const t of ["Части речи", "Глаголы", "Существительные", "Предлоги", "Прилагательные"])
     assert.ok(has(t), t);
   // the parts of speech with an open topic are rows; the others small tags in one "Скоро" card
-  for (const t of ["Глаголы", "Существительные", "Предлоги", "Прилагательные", "Местоимения"])
+  for (const t of [
+    "Глаголы",
+    "Существительные",
+    "Предлоги",
+    "Прилагательные",
+    "Местоимения",
+    "Числительные",
+    "Наречия",
+    "Союзы",
+  ])
     assert.equal(app.button(t).className, "row2 pos", t + ": open");
   assert.equal(app.byClass("row2 pos off").length, 0, "no dimmed rows any more");
-  assert.equal(app.byClass("card soonc").length, 1, "one card for what is coming");
-  assert.ok(has("Скоро") && has("в разработке"));
+  assert.equal(
+    app.byClass("card soonc").length,
+    0,
+    "nothing is coming on its own: every part of speech is open",
+  );
   app.button("Местоимения").click();
   assert.equal(s.tab, "wfrag", "straight to its open topic");
   for (const t of ["Личные местоимения", "Притяжательные"]) {
@@ -28,10 +40,9 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   app.button("Предлоги").click();
   assert.equal(s.tab, "prep", "an open part of speech with one topic: straight to it");
   s.go("home");
-  for (const t of ["Числительные", "Наречия", "Союзы"]) {
-    assert.ok(has(t), t);
-    assert.equal(app.button(t), undefined, t + ": locked, not a button");
-  }
+  app.button("Числительные").click();
+  assert.equal(s.tab, "num", "one topic: straight to its blocks");
+  s.go("home");
   assert.ok(app.button("Начать"), "start button without history");
   assert.ok(app.ids["tab-learn"].onclick && app.ids["tab-set"].onclick, "logo and settings in the app bar");
   assert.notEqual(app.ids["tab-stats"].disabled, true, "statistics is open");
@@ -340,6 +351,45 @@ test("question words: open from Местоимения; synonyms and other forms
   s.answer("wie  viel");
   assert.equal(s.round.result.ok, true, "extra spaces do not matter");
   assert.match(q("wem").ex, /Dativ/);
+});
+
+test("numbers, adverbs and conjunctions: A1 open; other right answers are accepted, not offered", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  assert.equal(s.ITEMS.num.length, 40);
+  assert.equal(s.ITEMS.adv.length, 40);
+  assert.equal(s.ITEMS.conj.length, 10, "the A2 conjunctions come later");
+  assert.equal(s.RAW.conjs.length, 21);
+  for (const sec of ["num", "adv", "conj"]) {
+    s.go(sec);
+    assert.equal(app.byClass("lockb")[0].getAttribute("aria-label"), "Уровень A2 в разработке", sec);
+    assert.deepEqual(s.modesOf(sec), ["recog", "cards", "choice", "type"], sec);
+  }
+  const w = (sec, de) => s.ITEMS[sec].find((x) => x.de === de);
+  const da = w("adv", "da");
+  for (let i = 0; i < 20; i++)
+    assert.ok(!s.options(da).some((o) => o.de === "dort"), "dort is no wrong answer for da");
+  s.start("adv", [da, w("adv", "gern"), w("conj", "so … wie"), w("num", "hundert")], "type", null, "err");
+  s.answer("dort");
+  assert.equal(s.round.result.ok, true, "dort for da");
+  s.next();
+  s.answer("gerne");
+  assert.equal(s.round.result.ok, true, "gerne for gern");
+  s.next();
+  s.answer("so wie");
+  assert.equal(s.round.result.ok, true, "so wie for so … wie");
+  s.next();
+  s.answer("einhundert");
+  assert.equal(s.round.result.ok, true, "einhundert for hundert");
+  assert.match(w("conj", "weil").ex, /в конец/, "the word order comes with the answer");
+  // the favourites of each list are their own
+  s.toggleFav(w("num", "drei").n, "num");
+  assert.deepEqual(
+    s.favWords("num").map((v) => v.de),
+    ["drei"],
+  );
+  assert.deepEqual(s.favWords("adv"), []);
+  assert.deepEqual(s.favWords("inf"), []);
 });
 
 test("the modes of the block are one card, found by the page to scroll to it", async () => {

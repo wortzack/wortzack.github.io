@@ -34,7 +34,21 @@ const audioUrl = (de, slow, ex, voice = 0) =>
 // The other topics say what their answer shows (er hat gemacht, er ging, der Vater, a whole sentence) and the
 // example: recorded in audio/say/, named by the text, slow and other voices as above. A1 and A2; the verb
 // topics up to B1, as the verbs themselves (the persons: A1, "du gehst")
-const SAY = new Set(["per", "perf", "prat", "modal", "noun", "plur", "adj", "comp", "prep", "wfrag"]);
+const SAY = new Set([
+  "per",
+  "perf",
+  "prat",
+  "modal",
+  "noun",
+  "plur",
+  "adj",
+  "comp",
+  "prep",
+  "wfrag",
+  "num",
+  "adv",
+  "conj",
+]);
 const hasSay = (v) =>
   SAY.has(v.sec) &&
   (v.level === "A1" ||

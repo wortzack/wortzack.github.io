@@ -22,6 +22,9 @@ export const selected = {
   ppers: null,
   pposs: null,
   wfrag: null,
+  num: null,
+  adv: null,
+  conj: null,
 };
 export let auto = true;
 try {

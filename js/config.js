@@ -22,6 +22,9 @@ export const SECS = {
   ppers: "Личные местоимения",
   pposs: "Притяжательные",
   wfrag: "Вопросительные слова",
+  num: "Числительные",
+  adv: "Наречия",
+  conj: "Союзы",
 };
 // разделы в разработке: поставить false, чтобы открыть
 // closed for now, shown with a lock. Verbs first: they are being completed to the whole A1 and A2 lists
@@ -42,6 +45,9 @@ export const OPEN_LEVELS = {
   adj: ["A1"],
   comp: ["A1"],
   wfrag: ["A1"],
+  num: ["A1"],
+  adv: ["A1"],
+  conj: ["A1"],
 };
 export const levelOpen = (sec, level) => !OPEN_LEVELS[sec] || OPEN_LEVELS[sec].includes(level);
 export const ROUND = 10;
@@ -66,7 +72,7 @@ export const MODE_HINT = {
 };
 export const CORE = ["cards", "choice", "type"];
 // recog asks for the meaning, so only the topics whose answer is a translation have it (not a form of the word)
-const RECOG = ["inf", "noun", "adj", "wfrag"];
+const RECOG = ["inf", "noun", "adj", "wfrag", "num", "adv", "conj"];
 // audio: the verbs, they have the recordings
 const AUDIO = ["inf"];
 export const modesOf = (sec) =>

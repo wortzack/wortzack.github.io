@@ -49,8 +49,8 @@ const favDoc = (sec) =>
       ? "favnoun"
       : sec === "adj" || sec === "comp"
         ? "favadj"
-        : sec === "wfrag"
-          ? "favwfrag"
+        : ["wfrag", "num", "adv", "conj"].includes(sec)
+          ? "fav" + sec
           : sec === "modal"
             ? "favmodal"
             : "favorites";

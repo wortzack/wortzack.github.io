@@ -73,7 +73,7 @@ def say_texts():
     for d in load("modals"):
         a = d["answer"]
         out.append(d["de"].replace("___", a[0].upper() + a[1:] if d["de"].startswith("___") else a))
-    for name in ("nouns", "adjs", "preps", "questions"):
+    for name in ("nouns", "adjs", "preps", "questions", "numbers", "adverbs", "conjunctions"):
         for d in load(name):
             if d["level"] in low:
                 out += [(d["art"] + " " if name == "nouns" else "") + d["de"], d["example"]["de"]]

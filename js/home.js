@@ -54,9 +54,9 @@ export const POS = [
     open: true,
     unit: "слов",
   },
-  { id: "num", name: "Числительные", pic: "num", topics: [] },
-  { id: "adv", name: "Наречия", pic: "clock", topics: [] },
-  { id: "conj", name: "Союзы", pic: "link", topics: [] },
+  { id: "num", name: "Числительные", pic: "num", topics: ["num"], open: true, unit: "слов" },
+  { id: "adv", name: "Наречия", pic: "clock", topics: ["adv"], open: true, unit: "слов" },
+  { id: "conj", name: "Союзы", pic: "link", topics: ["conj"], open: true, unit: "слов" },
 ];
 const TOPIC_PIC = {
   inf: "type",
@@ -72,6 +72,9 @@ const TOPIC_PIC = {
   ppers: "hand",
   pposs: "bag",
   wfrag: "question",
+  num: "num",
+  adv: "clock",
+  conj: "link",
 };
 // "1 слово", "2 слова", "5 слов"
 export const ruNum = (n, one, few, many) =>
@@ -97,6 +100,9 @@ export const TOPIC_SUB = {
   adj: nWords("adj") + " A1",
   comp: nWords("comp") + " A1: größer, am größten",
   wfrag: nWords("wfrag") + " A1: wer, wo, wann…",
+  num: nWords("num") + " A1: drei, zwanzig, der erste",
+  adv: nWords("adv") + " A1: hier, heute, oft…",
+  conj: nWords("conj") + " A1: und, aber, weil…",
 };
 // a part of speech is open while at least one of its topics is
 const posOpen = (p) => !!p.open && !!p.topics && p.topics.some((t) => !LOCKED[t]);

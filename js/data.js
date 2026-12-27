@@ -18,18 +18,22 @@ const loadJson = (f) =>
       if (!LEVEL_OK(l)) throw new Error(f + ": a word without a level");
       return l;
     });
-let VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA, MODAL_DATA;
+let VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA, MODAL_DATA, NUM_DATA, ADV_DATA, CONJ_DATA;
 try {
-  [VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA, MODAL_DATA] = await Promise.all(
-    [
-      "data/verbs.json",
-      "data/preps.json",
-      "data/nouns.json",
-      "data/adjs.json",
-      "data/questions.json",
-      "data/modals.json",
-    ].map(loadJson),
-  );
+  [VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA, MODAL_DATA, NUM_DATA, ADV_DATA, CONJ_DATA] =
+    await Promise.all(
+      [
+        "data/verbs.json",
+        "data/preps.json",
+        "data/nouns.json",
+        "data/adjs.json",
+        "data/questions.json",
+        "data/modals.json",
+        "data/numbers.json",
+        "data/adverbs.json",
+        "data/conjunctions.json",
+      ].map(loadJson),
+    );
 } catch (e) {
   const view = document.getElementById("view");
   if (view)
@@ -37,7 +41,40 @@ try {
   throw e;
 }
 // the lists as they came, for the dictionary (dict.js): it shows all that is known of a word
-export const RAW = { verbs: VERB_DATA, nouns: NOUN_DATA, adjs: ADJ_DATA, preps: PREP_DATA, qs: Q_DATA };
+export const RAW = {
+  verbs: VERB_DATA,
+  nouns: NOUN_DATA,
+  adjs: ADJ_DATA,
+  preps: PREP_DATA,
+  qs: Q_DATA,
+  nums: NUM_DATA,
+  advs: ADV_DATA,
+  conjs: CONJ_DATA,
+};
+// a word of a simple list (question words, numbers, adverbs, conjunctions): the Russian asks for the German
+// word; a note on its use comes with the answer. Only the levels open for the topic
+const simpleItems = (sec, list) =>
+  list
+    .map((d, i) => ({
+      sec,
+      n: i + 1,
+      key: i + 1,
+      de: d.de,
+      level: d.level,
+      ru: d.ru,
+      en: d.en,
+      q: d.ru,
+      sub: "",
+      show: d.de,
+      ex: d.note || "",
+      sde: d.example.de,
+      sru: d.example.ru,
+      pic: d.pic,
+      alt: [],
+      // other right answers (dort for da): not offered as wrong ones either
+      also: d.also || [],
+    }))
+    .filter((x) => levelOpen(sec, x.level));
 // a verb's number n is its position in the list (1-based); statistics are stored by it
 export const VERBS = VERB_DATA.map((d, i) => ({
   n: i + 1,
@@ -131,24 +168,10 @@ export const ITEMS = {
   ppers: [],
   pposs: [],
   // question words: the Russian question asks for the German word; a note on its use comes with the answer
-  wfrag: Q_DATA.map((d, i) => ({
-    sec: "wfrag",
-    n: i + 1,
-    key: i + 1,
-    de: d.de,
-    level: d.level,
-    ru: d.ru,
-    en: d.en,
-    q: d.ru,
-    sub: "",
-    show: d.de,
-    ex: d.note || "",
-    sde: d.example.de,
-    sru: d.example.ru,
-    pic: d.pic,
-    alt: [],
-    also: d.also || [],
-  })).filter((x) => levelOpen("wfrag", x.level)),
+  wfrag: simpleItems("wfrag", Q_DATA),
+  num: simpleItems("num", NUM_DATA),
+  adv: simpleItems("adv", ADV_DATA),
+  conj: simpleItems("conj", CONJ_DATA),
 };
 // adjectives: "Слова" asks for the German word, "Сравнение" for the comparative (not every adjective has one)
 ADJ_DATA.forEach((d, i) => {

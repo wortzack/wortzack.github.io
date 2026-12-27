@@ -1,0 +1,455 @@
+[
+  {
+    "de": "hier",
+    "level": "A1",
+    "ru": "здесь",
+    "en": "",
+    "pic": "📍",
+    "example": {
+      "de": "Ich wohne hier.",
+      "ru": "Я живу здесь."
+    }
+  },
+  {
+    "de": "da",
+    "level": "A1",
+    "ru": "вот, тут",
+    "en": "",
+    "pic": "👉",
+    "note": "место, которое показывают или уже назвали",
+    "also": ["dort"],
+    "example": {
+      "de": "Da ist der Bahnhof.",
+      "ru": "Вот вокзал."
+    }
+  },
+  {
+    "de": "dort",
+    "level": "A1",
+    "ru": "там",
+    "en": "",
+    "pic": "🏔️",
+    "also": ["da"],
+    "example": {
+      "de": "Dort ist mein Haus.",
+      "ru": "Там мой дом."
+    }
+  },
+  {
+    "de": "heute",
+    "level": "A1",
+    "ru": "сегодня",
+    "en": "",
+    "pic": "📅",
+    "example": {
+      "de": "Heute ist Montag.",
+      "ru": "Сегодня понедельник."
+    }
+  },
+  {
+    "de": "morgen",
+    "level": "A1",
+    "ru": "завтра",
+    "en": "",
+    "pic": "⏭️",
+    "note": "morgen — завтра; der Morgen — утро",
+    "example": {
+      "de": "Morgen habe ich frei.",
+      "ru": "Завтра у меня выходной."
+    }
+  },
+  {
+    "de": "gestern",
+    "level": "A1",
+    "ru": "вчера",
+    "en": "",
+    "pic": "⏮️",
+    "example": {
+      "de": "Gestern war ich im Kino.",
+      "ru": "Вчера я был в кино."
+    }
+  },
+  {
+    "de": "jetzt",
+    "level": "A1",
+    "ru": "сейчас",
+    "en": "",
+    "pic": "⏰",
+    "also": ["nun"],
+    "example": {
+      "de": "Ich habe jetzt keine Zeit.",
+      "ru": "У меня сейчас нет времени."
+    }
+  },
+  {
+    "de": "immer",
+    "level": "A1",
+    "ru": "всегда",
+    "en": "",
+    "pic": "♾️",
+    "example": {
+      "de": "Er kommt immer zu spät.",
+      "ru": "Он всегда опаздывает."
+    }
+  },
+  {
+    "de": "oft",
+    "level": "A1",
+    "ru": "часто",
+    "en": "",
+    "pic": "🔁",
+    "example": {
+      "de": "Wir gehen oft ins Kino.",
+      "ru": "Мы часто ходим в кино."
+    }
+  },
+  {
+    "de": "manchmal",
+    "level": "A1",
+    "ru": "иногда",
+    "en": "",
+    "pic": "🌤️",
+    "example": {
+      "de": "Manchmal fahre ich mit dem Rad.",
+      "ru": "Иногда я езжу на велосипеде."
+    }
+  },
+  {
+    "de": "nie",
+    "level": "A1",
+    "ru": "никогда",
+    "en": "",
+    "pic": "🚫",
+    "note": "nie — уже отрицание: второе nicht не нужно",
+    "also": ["niemals"],
+    "example": {
+      "de": "Ich trinke nie Kaffee.",
+      "ru": "Я никогда не пью кофе."
+    }
+  },
+  {
+    "de": "schon",
+    "level": "A1",
+    "ru": "уже",
+    "en": "",
+    "pic": "✅",
+    "example": {
+      "de": "Ich bin schon fertig.",
+      "ru": "Я уже готов."
+    }
+  },
+  {
+    "de": "noch",
+    "level": "A1",
+    "ru": "ещё",
+    "en": "",
+    "pic": "➕",
+    "example": {
+      "de": "Ich habe noch eine Frage.",
+      "ru": "У меня ещё один вопрос."
+    }
+  },
+  {
+    "de": "bald",
+    "level": "A1",
+    "ru": "скоро",
+    "en": "",
+    "pic": "🔜",
+    "example": {
+      "de": "Bald ist Wochenende.",
+      "ru": "Скоро выходные."
+    }
+  },
+  {
+    "de": "gleich",
+    "level": "A1",
+    "ru": "сейчас, через минуту",
+    "en": "",
+    "pic": "⏱️",
+    "example": {
+      "de": "Ich komme gleich.",
+      "ru": "Я сейчас приду."
+    }
+  },
+  {
+    "de": "sofort",
+    "level": "A1",
+    "ru": "немедленно, сразу",
+    "en": "",
+    "pic": "⚡",
+    "example": {
+      "de": "Komm bitte sofort!",
+      "ru": "Приходи, пожалуйста, немедленно!"
+    }
+  },
+  {
+    "de": "später",
+    "level": "A1",
+    "ru": "позже",
+    "en": "",
+    "pic": "🕓",
+    "example": {
+      "de": "Ich rufe dich später an.",
+      "ru": "Я позвоню тебе позже."
+    }
+  },
+  {
+    "de": "zuerst",
+    "level": "A1",
+    "ru": "сначала",
+    "en": "",
+    "pic": "1️⃣",
+    "note": "в начале предложения: глагол сразу после (Zuerst trinke ich)",
+    "example": {
+      "de": "Zuerst trinke ich einen Kaffee.",
+      "ru": "Сначала я выпью кофе."
+    }
+  },
+  {
+    "de": "dann",
+    "level": "A1",
+    "ru": "потом, тогда",
+    "en": "",
+    "pic": "👣",
+    "example": {
+      "de": "Dann gehen wir nach Hause.",
+      "ru": "Потом мы идём домой."
+    }
+  },
+  {
+    "de": "danach",
+    "level": "A1",
+    "ru": "после этого",
+    "en": "",
+    "pic": "⏩",
+    "example": {
+      "de": "Danach habe ich frei.",
+      "ru": "После этого я свободен."
+    }
+  },
+  {
+    "de": "auch",
+    "level": "A1",
+    "ru": "тоже, также",
+    "en": "",
+    "pic": "🤝",
+    "example": {
+      "de": "Ich komme auch.",
+      "ru": "Я тоже приду."
+    }
+  },
+  {
+    "de": "sehr",
+    "level": "A1",
+    "ru": "очень",
+    "en": "",
+    "pic": "💪",
+    "example": {
+      "de": "Das Essen ist sehr gut.",
+      "ru": "Еда очень хорошая."
+    }
+  },
+  {
+    "de": "gern",
+    "level": "A1",
+    "ru": "охотно, с удовольствием",
+    "en": "",
+    "pic": "😊",
+    "note": "глагол + gern — любить что-то делать",
+    "also": ["gerne"],
+    "example": {
+      "de": "Ich lese gern.",
+      "ru": "Я люблю читать."
+    }
+  },
+  {
+    "de": "nur",
+    "level": "A1",
+    "ru": "только",
+    "en": "",
+    "pic": "🤏",
+    "example": {
+      "de": "Ich habe nur zehn Euro.",
+      "ru": "У меня только десять евро."
+    }
+  },
+  {
+    "de": "zusammen",
+    "level": "A1",
+    "ru": "вместе",
+    "en": "",
+    "pic": "👫",
+    "example": {
+      "de": "Wir kochen zusammen.",
+      "ru": "Мы готовим вместе."
+    }
+  },
+  {
+    "de": "allein",
+    "level": "A1",
+    "ru": "один, в одиночку",
+    "en": "",
+    "pic": "🧍",
+    "also": ["alleine"],
+    "example": {
+      "de": "Sie wohnt allein.",
+      "ru": "Она живёт одна."
+    }
+  },
+  {
+    "de": "links",
+    "level": "A1",
+    "ru": "налево, слева",
+    "en": "",
+    "pic": "⬅️",
+    "example": {
+      "de": "Gehen Sie hier links.",
+      "ru": "Идите здесь налево."
+    }
+  },
+  {
+    "de": "rechts",
+    "level": "A1",
+    "ru": "направо, справа",
+    "en": "",
+    "pic": "➡️",
+    "example": {
+      "de": "Die Bank ist rechts.",
+      "ru": "Банк справа."
+    }
+  },
+  {
+    "de": "geradeaus",
+    "level": "A1",
+    "ru": "прямо",
+    "en": "",
+    "pic": "⬆️",
+    "example": {
+      "de": "Fahren Sie immer geradeaus.",
+      "ru": "Езжайте всё время прямо."
+    }
+  },
+  {
+    "de": "oben",
+    "level": "A1",
+    "ru": "наверху",
+    "en": "",
+    "pic": "🔝",
+    "example": {
+      "de": "Das Bad ist oben.",
+      "ru": "Ванная наверху."
+    }
+  },
+  {
+    "de": "unten",
+    "level": "A1",
+    "ru": "внизу",
+    "en": "",
+    "pic": "⬇️",
+    "example": {
+      "de": "Die Küche ist unten.",
+      "ru": "Кухня внизу."
+    }
+  },
+  {
+    "de": "vielleicht",
+    "level": "A1",
+    "ru": "может быть",
+    "en": "",
+    "pic": "🤔",
+    "example": {
+      "de": "Vielleicht komme ich morgen.",
+      "ru": "Может быть, я приду завтра."
+    }
+  },
+  {
+    "de": "leider",
+    "level": "A1",
+    "ru": "к сожалению",
+    "en": "",
+    "pic": "😔",
+    "example": {
+      "de": "Ich habe leider keine Zeit.",
+      "ru": "У меня, к сожалению, нет времени."
+    }
+  },
+  {
+    "de": "wieder",
+    "level": "A1",
+    "ru": "снова",
+    "en": "",
+    "pic": "🔄",
+    "example": {
+      "de": "Er ist wieder krank.",
+      "ru": "Он снова болен."
+    }
+  },
+  {
+    "de": "genug",
+    "level": "A1",
+    "ru": "достаточно",
+    "en": "",
+    "pic": "👌",
+    "example": {
+      "de": "Ich habe genug Geld.",
+      "ru": "У меня достаточно денег."
+    }
+  },
+  {
+    "de": "fast",
+    "level": "A1",
+    "ru": "почти",
+    "en": "",
+    "pic": "🏁",
+    "example": {
+      "de": "Ich bin fast fertig.",
+      "ru": "Я почти готов."
+    }
+  },
+  {
+    "de": "wirklich",
+    "level": "A1",
+    "ru": "действительно, правда",
+    "en": "",
+    "pic": "❗",
+    "example": {
+      "de": "Das ist wirklich gut.",
+      "ru": "Это действительно хорошо."
+    }
+  },
+  {
+    "de": "morgens",
+    "level": "A1",
+    "ru": "утром, по утрам",
+    "en": "",
+    "pic": "🌅",
+    "note": "-s: каждый раз (по утрам)",
+    "example": {
+      "de": "Morgens trinke ich Tee.",
+      "ru": "По утрам я пью чай."
+    }
+  },
+  {
+    "de": "abends",
+    "level": "A1",
+    "ru": "вечером, по вечерам",
+    "en": "",
+    "pic": "🌙",
+    "note": "-s: каждый раз (по вечерам)",
+    "example": {
+      "de": "Abends sehe ich fern.",
+      "ru": "По вечерам я смотрю телевизор."
+    }
+  },
+  {
+    "de": "natürlich",
+    "level": "A1",
+    "ru": "конечно",
+    "en": "",
+    "pic": "👍",
+    "example": {
+      "de": "Natürlich helfe ich dir.",
+      "ru": "Конечно, я тебе помогу."
+    }
+  }
+]

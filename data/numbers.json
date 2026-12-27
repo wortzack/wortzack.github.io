@@ -1,0 +1,459 @@
+[
+  {
+    "de": "null",
+    "level": "A1",
+    "ru": "ноль (0)",
+    "en": "",
+    "pic": "0️⃣",
+    "example": {
+      "de": "Es steht null zu null.",
+      "ru": "Счёт ноль-ноль."
+    }
+  },
+  {
+    "de": "eins",
+    "level": "A1",
+    "ru": "один (1)",
+    "en": "",
+    "pic": "1️⃣",
+    "note": "при счёте eins; перед словом: ein Apfel",
+    "example": {
+      "de": "Der Bus Nummer eins fährt zum Bahnhof.",
+      "ru": "Автобус номер один едет к вокзалу."
+    }
+  },
+  {
+    "de": "zwei",
+    "level": "A1",
+    "ru": "два (2)",
+    "en": "",
+    "pic": "2️⃣",
+    "example": {
+      "de": "Ich habe zwei Kinder.",
+      "ru": "У меня двое детей."
+    }
+  },
+  {
+    "de": "drei",
+    "level": "A1",
+    "ru": "три (3)",
+    "en": "",
+    "pic": "3️⃣",
+    "example": {
+      "de": "Wir bleiben drei Tage in Berlin.",
+      "ru": "Мы остаёмся в Берлине на три дня."
+    }
+  },
+  {
+    "de": "vier",
+    "level": "A1",
+    "ru": "четыре (4)",
+    "en": "",
+    "pic": "4️⃣",
+    "example": {
+      "de": "Die Wohnung hat vier Zimmer.",
+      "ru": "В квартире четыре комнаты."
+    }
+  },
+  {
+    "de": "fünf",
+    "level": "A1",
+    "ru": "пять (5)",
+    "en": "",
+    "pic": "5️⃣",
+    "example": {
+      "de": "Es ist fünf Uhr.",
+      "ru": "Сейчас пять часов."
+    }
+  },
+  {
+    "de": "sechs",
+    "level": "A1",
+    "ru": "шесть (6)",
+    "en": "",
+    "pic": "6️⃣",
+    "example": {
+      "de": "Der Kurs beginnt um sechs.",
+      "ru": "Курс начинается в шесть."
+    }
+  },
+  {
+    "de": "sieben",
+    "level": "A1",
+    "ru": "семь (7)",
+    "en": "",
+    "pic": "7️⃣",
+    "example": {
+      "de": "Die Woche hat sieben Tage.",
+      "ru": "В неделе семь дней."
+    }
+  },
+  {
+    "de": "acht",
+    "level": "A1",
+    "ru": "восемь (8)",
+    "en": "",
+    "pic": "8️⃣",
+    "example": {
+      "de": "Ich arbeite acht Stunden am Tag.",
+      "ru": "Я работаю восемь часов в день."
+    }
+  },
+  {
+    "de": "neun",
+    "level": "A1",
+    "ru": "девять (9)",
+    "en": "",
+    "pic": "9️⃣",
+    "example": {
+      "de": "Das Kind ist neun Jahre alt.",
+      "ru": "Ребёнку девять лет."
+    }
+  },
+  {
+    "de": "zehn",
+    "level": "A1",
+    "ru": "десять (10)",
+    "en": "",
+    "pic": "🔟",
+    "example": {
+      "de": "Das kostet zehn Euro.",
+      "ru": "Это стоит десять евро."
+    }
+  },
+  {
+    "de": "elf",
+    "level": "A1",
+    "ru": "одиннадцать (11)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Der Zug kommt um elf Uhr.",
+      "ru": "Поезд приходит в одиннадцать часов."
+    }
+  },
+  {
+    "de": "zwölf",
+    "level": "A1",
+    "ru": "двенадцать (12)",
+    "en": "",
+    "pic": "🕛",
+    "example": {
+      "de": "Ein Jahr hat zwölf Monate.",
+      "ru": "В году двенадцать месяцев."
+    }
+  },
+  {
+    "de": "dreizehn",
+    "level": "A1",
+    "ru": "тринадцать (13)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Mein Sohn ist dreizehn.",
+      "ru": "Моему сыну тринадцать."
+    }
+  },
+  {
+    "de": "vierzehn",
+    "level": "A1",
+    "ru": "четырнадцать (14)",
+    "en": "",
+    "pic": "🔢",
+    "note": "vierzehn Tage — две недели",
+    "example": {
+      "de": "Ich habe vierzehn Tage Urlaub.",
+      "ru": "У меня две недели отпуска."
+    }
+  },
+  {
+    "de": "fünfzehn",
+    "level": "A1",
+    "ru": "пятнадцать (15)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Der Bus kommt in fünfzehn Minuten.",
+      "ru": "Автобус придёт через пятнадцать минут."
+    }
+  },
+  {
+    "de": "sechzehn",
+    "level": "A1",
+    "ru": "шестнадцать (16)",
+    "en": "",
+    "pic": "🔢",
+    "note": "sechs → sech-: без s",
+    "example": {
+      "de": "Sie ist sechzehn Jahre alt.",
+      "ru": "Ей шестнадцать лет."
+    }
+  },
+  {
+    "de": "siebzehn",
+    "level": "A1",
+    "ru": "семнадцать (17)",
+    "en": "",
+    "pic": "🔢",
+    "note": "sieben → sieb-",
+    "example": {
+      "de": "Wir wohnen in Haus Nummer siebzehn.",
+      "ru": "Мы живём в доме номер семнадцать."
+    }
+  },
+  {
+    "de": "achtzehn",
+    "level": "A1",
+    "ru": "восемнадцать (18)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Mit achtzehn darf man Auto fahren.",
+      "ru": "С восемнадцати можно водить машину."
+    }
+  },
+  {
+    "de": "neunzehn",
+    "level": "A1",
+    "ru": "девятнадцать (19)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Im Kurs sind neunzehn Leute.",
+      "ru": "На курсе девятнадцать человек."
+    }
+  },
+  {
+    "de": "zwanzig",
+    "level": "A1",
+    "ru": "двадцать (20)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Ich warte schon zwanzig Minuten.",
+      "ru": "Я жду уже двадцать минут."
+    }
+  },
+  {
+    "de": "einundzwanzig",
+    "level": "A1",
+    "ru": "двадцать один (21)",
+    "en": "",
+    "pic": "🔢",
+    "note": "единицы впереди: ein-und-zwanzig, так от 21 до 99",
+    "example": {
+      "de": "Er ist einundzwanzig Jahre alt.",
+      "ru": "Ему двадцать один год."
+    }
+  },
+  {
+    "de": "dreißig",
+    "level": "A1",
+    "ru": "тридцать (30)",
+    "en": "",
+    "pic": "🔢",
+    "note": "с ß, а не -zig",
+    "example": {
+      "de": "Der Monat hat dreißig Tage.",
+      "ru": "В месяце тридцать дней."
+    }
+  },
+  {
+    "de": "vierzig",
+    "level": "A1",
+    "ru": "сорок (40)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Mein Vater ist vierzig.",
+      "ru": "Моему отцу сорок."
+    }
+  },
+  {
+    "de": "fünfzig",
+    "level": "A1",
+    "ru": "пятьдесят (50)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Das Ticket kostet fünfzig Euro.",
+      "ru": "Билет стоит пятьдесят евро."
+    }
+  },
+  {
+    "de": "sechzig",
+    "level": "A1",
+    "ru": "шестьдесят (60)",
+    "en": "",
+    "pic": "🔢",
+    "note": "sechs → sech-: без s",
+    "example": {
+      "de": "Eine Stunde hat sechzig Minuten.",
+      "ru": "В часе шестьдесят минут."
+    }
+  },
+  {
+    "de": "siebzig",
+    "level": "A1",
+    "ru": "семьдесят (70)",
+    "en": "",
+    "pic": "🔢",
+    "note": "sieben → sieb-",
+    "example": {
+      "de": "Meine Oma ist siebzig.",
+      "ru": "Моей бабушке семьдесят."
+    }
+  },
+  {
+    "de": "achtzig",
+    "level": "A1",
+    "ru": "восемьдесят (80)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Hier darf man achtzig fahren.",
+      "ru": "Здесь можно ехать восемьдесят."
+    }
+  },
+  {
+    "de": "neunzig",
+    "level": "A1",
+    "ru": "девяносто (90)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Der Film dauert neunzig Minuten.",
+      "ru": "Фильм длится девяносто минут."
+    }
+  },
+  {
+    "de": "hundert",
+    "level": "A1",
+    "ru": "сто (100)",
+    "en": "",
+    "pic": "💯",
+    "also": ["einhundert"],
+    "example": {
+      "de": "Das Fahrrad kostet hundert Euro.",
+      "ru": "Велосипед стоит сто евро."
+    }
+  },
+  {
+    "de": "tausend",
+    "level": "A1",
+    "ru": "тысяча (1000)",
+    "en": "",
+    "pic": "🔢",
+    "also": ["eintausend"],
+    "example": {
+      "de": "Hier wohnen tausend Menschen.",
+      "ru": "Здесь живёт тысяча человек."
+    }
+  },
+  {
+    "de": "eine Million",
+    "level": "A1",
+    "ru": "миллион",
+    "en": "",
+    "pic": "🔢",
+    "note": "существительное: zwei Millionen",
+    "example": {
+      "de": "Die Stadt hat eine Million Einwohner.",
+      "ru": "В городе миллион жителей."
+    }
+  },
+  {
+    "de": "erste",
+    "level": "A1",
+    "ru": "первый (1-й)",
+    "en": "",
+    "pic": "🥇",
+    "note": "в дате — порядковое: der erste Mai",
+    "example": {
+      "de": "Heute ist der erste Mai.",
+      "ru": "Сегодня первое мая."
+    }
+  },
+  {
+    "de": "zweite",
+    "level": "A1",
+    "ru": "второй (2-й)",
+    "en": "",
+    "pic": "🥈",
+    "example": {
+      "de": "Die zweite Straße links.",
+      "ru": "Вторая улица налево."
+    }
+  },
+  {
+    "de": "dritte",
+    "level": "A1",
+    "ru": "третий (3-й)",
+    "en": "",
+    "pic": "🥉",
+    "note": "исключение: dritte",
+    "example": {
+      "de": "Sie wohnt im dritten Stock.",
+      "ru": "Она живёт на третьем этаже."
+    }
+  },
+  {
+    "de": "vierte",
+    "level": "A1",
+    "ru": "четвёртый (4-й)",
+    "en": "",
+    "pic": "🔢",
+    "note": "до 19: число + -te",
+    "example": {
+      "de": "Das ist die vierte Stunde heute.",
+      "ru": "Это сегодня четвёртый урок."
+    }
+  },
+  {
+    "de": "fünfte",
+    "level": "A1",
+    "ru": "пятый (5-й)",
+    "en": "",
+    "pic": "🔢",
+    "example": {
+      "de": "Am fünften Juli habe ich Geburtstag.",
+      "ru": "Пятого июля у меня день рождения."
+    }
+  },
+  {
+    "de": "siebte",
+    "level": "A1",
+    "ru": "седьмой (7-й)",
+    "en": "",
+    "pic": "🔢",
+    "note": "sieben → siebte",
+    "example": {
+      "de": "Die siebte Klasse ist schwer.",
+      "ru": "Седьмой класс трудный."
+    }
+  },
+  {
+    "de": "achte",
+    "level": "A1",
+    "ru": "восьмой (8-й)",
+    "en": "",
+    "pic": "🔢",
+    "note": "одна t: achte",
+    "example": {
+      "de": "Heute ist der achte Juni.",
+      "ru": "Сегодня восьмое июня."
+    }
+  },
+  {
+    "de": "zwanzigste",
+    "level": "A1",
+    "ru": "двадцатый (20-й)",
+    "en": "",
+    "pic": "🔢",
+    "note": "с 20: число + -ste",
+    "example": {
+      "de": "Am zwanzigsten Mai fahren wir weg.",
+      "ru": "Двадцатого мая мы уезжаем."
+    }
+  }
+]

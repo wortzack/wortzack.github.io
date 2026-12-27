@@ -18,7 +18,7 @@ const someVerbs = Object.fromEntries(
     }),
 );
 export const pool = (sec) =>
-  sec === "prep" || sec === "adj" || sec === "comp" || sec === "wfrag" || sec === "modal"
+  ["prep", "adj", "comp", "wfrag", "modal", "num", "adv", "conj"].includes(sec)
     ? ITEMS[sec]
     : sec === "noun" || sec === "plur"
       ? ITEMS.noun

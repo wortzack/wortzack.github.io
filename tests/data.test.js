@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { cmp, loadApp, readData } = require("./helpers/app.js");
 
-const SECTIONS = ["inf", "per", "perf", "prep", "noun", "plur", "adj", "comp", "wfrag"];
+const SECTIONS = ["inf", "per", "perf", "prep", "noun", "plur", "adj", "comp", "wfrag", "num", "adv", "conj"];
 
 // ---- the verbs-data block itself
 const VERB_DATA = readData("verbs.json");
