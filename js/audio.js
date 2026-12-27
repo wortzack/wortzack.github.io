@@ -32,9 +32,12 @@ const VOICES = [
 const audioUrl = (de, slow, ex, voice = 0) =>
   "audio/" + VOICES[voice].dir + (ex ? "ex/" : "") + (slow ? "slow/" : "") + audioName(de) + ".mp3";
 // The other topics say what their answer shows (er hat gemacht, er ging, der Vater, a whole sentence) and the
-// example: recorded for A1 and A2 in audio/say/, named by the text, slow and other voices as above
+// example: recorded in audio/say/, named by the text, slow and other voices as above. A1 and A2; the verb
+// topics up to B1, as the verbs themselves
 const SAY = new Set(["perf", "prat", "modal", "noun", "adj", "prep", "wfrag"]);
-const hasSay = (v) => SAY.has(v.sec) && (v.level === "A1" || v.level === "A2");
+const hasSay = (v) =>
+  SAY.has(v.sec) &&
+  (v.level === "A1" || v.level === "A2" || (v.level === "B1" && (v.sec === "perf" || v.sec === "prat")));
 const sayUrl = (text, slow, voice = 0) =>
   "audio/" + VOICES[voice].dir + "say/" + (slow ? "slow/" : "") + audioName(text) + ".mp3";
 const warmed = new Set();

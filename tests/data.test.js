@@ -107,9 +107,10 @@ test("item counts", async () => {
   assert.equal(s.VERBS.length, 865);
   assert.equal(s.ITEMS.inf.length, 865);
   assert.equal(s.ITEMS.per.length, 5190);
-  // Perfekt is open for A1 and A2 for now
-  assert.equal(s.ITEMS.perf.length, s.VERBS.filter((v) => ["A1", "A2"].includes(v.level)).length);
-  assert.equal(s.ITEMS.perf.length, 275);
+  // Perfekt and Präteritum are open up to B1 for now
+  assert.equal(s.ITEMS.perf.length, s.VERBS.filter((v) => v.level !== "B2").length);
+  assert.equal(s.ITEMS.perf.length, 670);
+  assert.equal(s.ITEMS.prat.length, 670);
   assert.equal(s.TOPIC_SUB.inf, "865 слов", "the topic card counts from the data");
   for (const sec of ["inf", "prep", "noun", "adj", "comp", "wfrag"]) {
     const words = s.blocksOf(sec).flatMap((b) => b.words);

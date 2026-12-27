@@ -16,7 +16,7 @@ Run from the repo root (needs ffmpeg):
   ./pv/bin/python tools/make-audio.py path/to/de_DE-thorsten-medium.onnx [--only-new]
   ./pv/bin/python tools/make-audio.py path/to/de_DE-kerstin-medium.onnx [--only-new]
 
-With --say: the other topics, A1 and A2 (see SAY in js/audio.js): what their answer shows and the example,
+With --say: the other topics, A1 and A2, Perfekt and Präteritum up to B1 (see SAY in js/audio.js): what their answer shows and the example,
 in audio/say/<text>.mp3 and audio/say/slow/<text>.mp3 (audio/kerstin/say/… for Kerstin). The texts:
   Perfekt "er hat gemacht" and its example, Präteritum "er ging", the modal sentences filled in,
   nouns "der Vater", adjectives, prepositions and question words with their examples.
@@ -58,7 +58,8 @@ def say_texts():
     low = ("A1", "A2")
     out = []
     for v in load("verbs"):
-        if v["level"] not in low:
+        # Perfekt and Präteritum up to B1, as the verbs' own recordings
+        if v["level"] not in low + ("B1",):
             continue
         p = v["perfekt"]
         mid = "sich " if v["de"].startswith("sich ") else ""

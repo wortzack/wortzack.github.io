@@ -24,7 +24,19 @@ import {
   shuffle,
   total,
 } from "./blocks.js";
-import { CORE, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS, modesOf } from "./config.js";
+import {
+  CORE,
+  LOCKED,
+  MODES,
+  MODE_HINT,
+  OPEN_LEVELS,
+  PAIRS,
+  PASSES,
+  PERSONS,
+  ROUND,
+  SECS,
+  modesOf,
+} from "./config.js";
 import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, ruNum, topicTabs } from "./home.js";
 import { render } from "./main.js";
 import { options, recogOptions } from "./options.js";
@@ -521,9 +533,10 @@ function blockTile(sec, i, b, st) {
 // the level whose blocks are shown, while it is not the one of the chosen block (a tab of the levels was tapped)
 /** @type {Record<string, string>} */
 const shownLevel = {};
-// the levels as tabs, each with its share done; under them the blocks of one level only. B1 is coming where a
-// topic has no B1 words yet: a closed tab
+// the levels as tabs, each with its share done; under them the blocks of one level only. The next level is
+// coming, a closed tab: the first one not open yet of a topic open for some levels (Perfekt: B2), else B1
 function blockGrid(sec, b) {
+  const soon = OPEN_LEVELS[sec] ? LEVELS.find((l) => !OPEN_LEVELS[sec].includes(l)) : "B1";
   const list = blocksOf(sec),
     cur = list[b]?.level ?? list[0].level,
     lv = shownLevel[sec] && list.some((x) => x.level === shownLevel[sec]) ? shownLevel[sec] : cur,
@@ -534,15 +547,15 @@ function blockGrid(sec, b) {
   for (const l of LEVELS) {
     const ids = list.flatMap((x, i) => (x.level === l ? [i] : []));
     if (!ids.length) {
-      if (l !== "B1") continue;
+      if (l !== soon) continue;
       const lock = el(
         "button",
-        { type: "button", className: "lockb", disabled: true, title: "B1 — в разработке" },
+        { type: "button", className: "lockb", disabled: true, title: l + " — в разработке" },
         lockIcon(),
-        "B1",
+        l,
         el("small", { textContent: "скоро" }),
       );
-      lock.setAttribute("aria-label", "Уровень B1 в разработке");
+      lock.setAttribute("aria-label", "Уровень " + l + " в разработке");
       tabs.append(lock);
       continue;
     }

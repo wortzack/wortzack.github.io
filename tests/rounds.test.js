@@ -488,7 +488,7 @@ test("cards: with the answer a Пример link opens the example sentence; the
   assert.ok(!app.text().includes(words[1].sde));
 });
 
-test("Perfekt: open for A1 and A2 only; B1 is coming, a starred B1 verb is not asked there", async () => {
+test("Perfekt: open up to B1; B2 is coming, a starred B2 verb is not asked there", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
   assert.equal(s.LOCKED.perf, undefined, "open");
@@ -496,12 +496,13 @@ test("Perfekt: open for A1 and A2 only; B1 is coming, a starred B1 verb is not a
   const tabs = app.byClass("segc lvseg")[0].kids;
   assert.deepEqual(
     tabs.map((x) => x.kids[0]._t),
-    ["A1", "A2", "B1"],
+    ["A1", "A2", "B1", "B2"],
   );
-  assert.equal(app.byClass("lockb")[0].getAttribute("aria-label"), "Уровень B1 в разработке");
-  assert.ok(s.blocksOf("perf").every((b) => ["A1", "A2"].includes(b.level)));
+  assert.equal(app.byClass("lockb")[0].getAttribute("aria-label"), "Уровень B2 в разработке");
+  assert.ok(s.blocksOf("perf").every((b) => ["A1", "A2", "B1"].includes(b.level)));
+  assert.ok(s.blocksOf("perf").some((b) => b.level === "B1"));
   assert.deepEqual(s.modesOf("perf"), ["cards", "choice", "type"]);
-  const b1 = s.VERBS.find((v) => v.level === "B1");
+  const b1 = s.VERBS.find((v) => v.level === "B2");
   const a1 = s.VERBS.find((v) => v.level === "A1");
   s.toggleFav(b1.n);
   s.toggleFav(a1.n);
@@ -557,12 +558,12 @@ test("modal verbs: the form for the gap of a sentence; choice offers other perso
   assert.ok(!s.favSet("inf").has(k.n), "the favourites of the modal sentences are their own");
 });
 
-test("Präteritum: the er form of the A1 and A2 verbs, the three forms with the answer, wrong options", async () => {
+test("Präteritum: the er form of the verbs up to B1, the three forms with the answer, wrong options", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
-  const a12 = s.VERBS.filter((v) => ["A1", "A2"].includes(v.level)).length;
+  const a12 = s.VERBS.filter((v) => ["A1", "A2", "B1"].includes(v.level)).length;
   assert.equal(s.ITEMS.prat.length, a12);
-  assert.ok(s.blocksOf("prat").every((b) => ["A1", "A2"].includes(b.level)));
+  assert.ok(s.blocksOf("prat").every((b) => ["A1", "A2", "B1"].includes(b.level)));
   assert.deepEqual(s.modesOf("prat"), ["cards", "choice", "type"]);
   const prat = (de) => s.ITEMS.prat.find((x) => x.q === "Präteritum: " + de);
   assert.equal(prat("gehen").de, "ging");

@@ -383,16 +383,16 @@ test("pronunciation: the word list of a block has a speaker for each word, alter
   });
 });
 
-test("pronunciation: every answer and example of the other topics, A1 and A2, has its recordings", async () => {
+test("pronunciation: every answer and example of the other topics, A1 and A2 (verbs to B1), has its recordings", async () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const { scope: s } = await loadApp();
   const secs = ["perf", "prat", "modal", "noun", "adj", "prep", "wfrag"];
-  const texts = new Set();
-  for (const sec of secs)
-    for (const v of s.ITEMS[sec])
-      if (v.level === "A1" || v.level === "A2") for (const t of [v.show, v.sde]) if (t) texts.add(t);
-  assert.ok(texts.size > 1400, String(texts.size));
+  const recorded = (v) =>
+    ["A1", "A2"].includes(v.level) || (v.level === "B1" && ["perf", "prat"].includes(v.sec));
+  const items = secs.flatMap((sec) => s.ITEMS[sec]).filter(recorded);
+  const texts = new Set(items.flatMap((v) => [v.show, v.sde]).filter(Boolean));
+  assert.ok(texts.size > 2500, String(texts.size));
   const names = new Set([...texts].map((t) => s.audioName(t)));
   assert.equal(names.size, texts.size, "no two texts share a file");
   const DIRS = ["audio/say", "audio/say/slow", "audio/kerstin/say", "audio/kerstin/say/slow"];

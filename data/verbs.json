@@ -9127,6 +9127,7 @@
       "aux": "ist",
       "participle": "eingebrochen",
       "reason": "motion",
+      "alsoAux": "hat",
       "example": {
         "de": "Bei unseren Nachbarn ist jemand eingebrochen.",
         "ru": "К нашим соседям кто-то вломился."
@@ -13389,6 +13390,7 @@
       "aux": "ist",
       "participle": "gestartet",
       "reason": "motion",
+      "alsoAux": "hat",
       "example": {
         "de": "Die Rakete ist heute Morgen gestartet.",
         "ru": "Ракета стартовала сегодня утром."

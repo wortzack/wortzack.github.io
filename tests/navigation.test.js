@@ -399,16 +399,20 @@ test("the level and the star sit in the corner of the word card", async () => {
   assert.ok(app.byClass("qrow wcard")[0].kids.includes(corner), "the corner is inside the card");
 });
 
-test("the levels of every open topic: its own up to B2, or a lock after them while it has no B1 words", async () => {
+test("the levels of every open topic: its own up to B2, or a lock for the one coming next", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
   for (const sec of Object.keys(s.SECS).filter((k) => !s.LOCKED[k])) {
     s.go(sec);
-    const hasB1 = s.blocksOf(sec).some((b) => b.level === "B1");
-    const last = s.blocksOf(sec).some((b) => b.level === "B2") ? "B2" : "B1";
+    const has = (l) => s.blocksOf(sec).some((b) => b.level === l);
+    // a topic open for some levels: the first one not open is coming (Perfekt: B2); the others: B1
+    const soon = s.OPEN_LEVELS[sec] ? s.LEVELS.find((l) => !s.OPEN_LEVELS[sec].includes(l)) : "B1";
     const tabs = app.byClass("segc lvseg")[0].kids;
-    assert.equal(tabs.at(-1).kids[0]._t, last, sec + ": the last level tab");
-    assert.equal(app.byClass("lockb").length, hasB1 ? 0 : 1, sec + ": a closed tab only without B1 words");
+    const locks = app.byClass("lockb");
+    assert.equal(locks.length, has(soon) ? 0 : 1, sec + ": a closed tab for " + soon);
+    if (!has(soon)) assert.equal(locks[0].getAttribute("aria-label"), "Уровень " + soon + " в разработке");
+    const last = has("B2") ? "B2" : has(soon) ? "B1" : soon;
+    assert.ok(JSON.stringify(tabs.at(-1).kids.map((k) => k._t)).includes(last), sec + ": the last level tab");
   }
   // the verbs have their B1 and B2 words now, B2 after B1
   const lv = [...new Set(s.blocksOf("inf").map((b) => b.level))];
