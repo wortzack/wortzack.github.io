@@ -39,6 +39,7 @@ import {
 } from "./config.js";
 import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, ruNum, topicTabs } from "./home.js";
 import { render } from "./main.js";
+import { dictIdOf, showInDict } from "./dict.js";
 import { options, recogOptions } from "./options.js";
 import { openWordSheet } from "./wordsheet.js";
 import { ipaEl, ipaOf, selected, setUpdFavCard, updFavCard } from "./prefs.js";
@@ -727,11 +728,26 @@ function badRow(sec, bad) {
   );
 }
 // the block's words, each with its star (for those who may keep favourites)
+// the list stays open, and the screen where it was, after a word's dictionary page (the back returns here)
+const wordsOpen = {};
+let wordsBack = { sec: "", y: 0 };
+// a word of the list opens its page in the dictionary (the sentences of the modal verbs have none)
+function openInDict(sec, w) {
+  wordsBack = { sec, y: window.scrollY ?? 0 };
+  showInDict(dictIdOf(sec, w.n));
+}
 function wordsDetails(sec, b) {
   const words = blockWords(sec, b);
-  return el(
+  const link = sec !== "modal";
+  if (wordsBack.sec === sec) {
+    const y = wordsBack.y;
+    wordsBack = { sec: "", y: 0 };
+    // after go() has scrolled to the top
+    setTimeout(() => window.scrollTo?.(0, y), 0);
+  }
+  const d = el(
     "details",
-    { className: "more" },
+    { className: "more", open: !!wordsOpen[sec] },
     el(
       "summary",
       {},
@@ -741,10 +757,8 @@ function wordsDetails(sec, b) {
     el(
       "div",
       { className: "wlist" },
-      ...words.map((w) =>
-        el(
-          "div",
-          { className: "wrow" },
+      ...words.map((w) => {
+        const text = [
           el(
             "span",
             { className: "wde", lang: "de" },
@@ -752,12 +766,34 @@ function wordsDetails(sec, b) {
             ipaOf(w) ? el("small", { className: "ipa", textContent: ipaOf(w) }) : null,
           ),
           el("span", { className: "wru", textContent: w.ru }),
+        ];
+        const open = link
+          ? el(
+              "button",
+              {
+                type: "button",
+                className: "wopen",
+                title: "В словарике: " + w.de,
+                onclick: () => openInDict(sec, w),
+              },
+              ...text,
+              withIcon(el("span", { className: "chv", textContent: "›" }), "next", 18),
+            )
+          : null;
+        return el(
+          "div",
+          { className: "wrow" },
+          ...(open ? [open] : text),
           wordSpeak(sec, w),
           starBtn({ sec, n: w.n }, () => updFavCard()),
-        ),
-      ),
+        );
+      }),
     ),
   );
+  d.ontoggle = () => {
+    wordsOpen[sec] = d.open;
+  };
+  return d;
 }
 function moreCard(sec, b) {
   const more = el("div", { className: "card lst" }),

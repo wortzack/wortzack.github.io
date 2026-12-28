@@ -5,7 +5,7 @@ import { cardSpeak, exSpeak } from "./audio.js";
 import { PERSONS, PREP_CASE } from "./config.js";
 import { ITEMS, RAW, SEIN_REASON } from "./data.js";
 import { pageTop, ruNum } from "./home.js";
-import { render } from "./main.js";
+import { go, render } from "./main.js";
 import { ipaOf } from "./prefs.js";
 import { starBtn } from "./progress.js";
 import { lineIcon } from "./icons.js";
@@ -185,6 +185,28 @@ export const setDictBack = (t) => {
 export const openDictWord = (id) => {
   picked = id;
 };
+// the dictionary page of a word of a topic (its words keep the numbers of their list): the verb of every
+// verb topic, the singular noun of the plural, the adjective of its comparative
+/** @param {string} sec @param {number} n */
+export const dictIdOf = (sec, n) =>
+  (["inf", "per", "prat", "perf"].includes(sec)
+    ? "verb"
+    : sec === "plur"
+      ? "noun"
+      : sec === "comp"
+        ? "adj"
+        : sec) +
+  ":" +
+  n;
+// a word's page, opened from elsewhere in the app: the back returns there
+/** @param {string} id */
+export function showInDict(id) {
+  picked = id;
+  outside = true;
+  go("dict");
+}
+// the word was opened from elsewhere (not from the search): its arrow returns there, not to the search
+let outside = false;
 // the screen as a page of the browser's history: the search, or a word opened from it (the back goes
 // from the word to its search: main.js)
 export const dictPage = () => (picked ? "dict:" + picked : "dict");
@@ -203,6 +225,7 @@ function resultRow(e) {
   );
   b.onclick = () => {
     picked = e.id;
+    outside = false;
     render();
     window.scrollTo?.(0, 0);
   };
@@ -267,7 +290,10 @@ export function renderDict(view) {
 function renderEntry(view, e) {
   const top = pageTop("Словарик", e.level + " · " + POS_NAME[e.pos], () => {
     picked = null;
-    render();
+    if (outside) {
+      outside = false;
+      go(backTo);
+    } else render();
   });
   view.append(top);
   // the item a round would ask: its speaker and star

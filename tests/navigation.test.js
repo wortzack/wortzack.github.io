@@ -871,3 +871,41 @@ test("the browser's back (Safari's swipe) goes one screen back in the app, not t
     delete window.history;
   }
 });
+
+test("Слова блока: a word opens its dictionary page; the back returns to the block, the list still open", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const h = fakeHistory();
+  window.history = h;
+  try {
+    s.go("home");
+    app.button("Глаголы").click();
+    app.button("Perfekt").click();
+    const list = () => app.byClass("more")[0];
+    list().open = true;
+    list().ontoggle();
+    const row = app.byClass("wopen")[0];
+    assert.ok(row.title.startsWith("В словарике: "), "a word of the list is a button");
+    row.click();
+    assert.equal(s.tab, "dict");
+    assert.ok(app.text().includes("Три формы"), "the verb's page, from Perfekt too");
+    h.back();
+    assert.equal(s.tab, "perf", "back: the block it was opened from");
+    assert.equal(list().open, true, "with its list open");
+    app.byClass("wopen")[1].click();
+    app
+      .buttons()
+      .find((b) => b.title?.startsWith("Назад"))
+      .click();
+    assert.equal(s.tab, "perf", "the arrow of the word page returns to the block too");
+    assert.equal(h.at, 1, "as a step back in the history");
+    // each topic leads to its own word: the singular noun of the plural
+    assert.equal(s.dictIdOf("plur", 3), "noun:3");
+    assert.equal(s.dictIdOf("comp", 2), "adj:2");
+    assert.equal(s.dictIdOf("conj", 1), "conj:1");
+    s.go("modal");
+    assert.equal(app.byClass("wopen").length, 0, "the sentences of the modal verbs have no page");
+  } finally {
+    delete window.history;
+  }
+});
