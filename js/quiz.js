@@ -1217,17 +1217,30 @@ function spellField(input) {
 // spellField)
 function spellTools(form, input, v, rd, group) {
   const keys = el("div", { className: "keys" });
-  for (const c of ["ä", "ö", "ü", "ß"])
-    keys.append(
-      Object.assign(
-        btn(c, () => {
-          input.setRangeText(c, input.selectionStart, input.selectionEnd, "end");
-          input.focus();
-        }),
-        // keep the keyboard up: the field does not lose focus on a tap
-        { onpointerdown: (e) => e.preventDefault() },
-      ),
+  const type = (c) => {
+    input.setRangeText(
+      c,
+      input.selectionStart ?? input.value.length,
+      input.selectionEnd ?? input.value.length,
+      "end",
     );
+    input.focus();
+  };
+  for (const c of ["ä", "ö", "ü", "ß"]) {
+    const b = btn(c, (e) => {
+      // a click from the keyboard (Enter, Space) or a screen reader; a finger or a mouse typed on the touch
+      if (e?.detail === 0) type(c);
+    });
+    // the letter goes in as the finger touches it, as on the keyboard. On a click iPhone lost taps: the
+    // keyboard and the round above it move a little while the finger is down (its suggestions bar, the
+    // resize of the page to the part above it), and a click whose finger moved off the button never comes.
+    // Preventing the default keeps the focus in the field: the keyboard stays up
+    b.onpointerdown = (e) => {
+      e.preventDefault();
+      type(c);
+    };
+    keys.append(b);
+  }
   const note = el("div", { id: "note" });
   if (rd.hint) {
     note.className = "fb mid";

@@ -590,3 +590,21 @@ test("Präteritum: the er form of the verbs up to B1, the three forms with the a
   s.toggleFav(prat("gehen").vn, "prat");
   assert.ok(s.favSet("inf").has(prat("gehen").vn));
 });
+
+test("umlaut keys: the letter goes in as the finger touches the key, once; Enter on the key types it too", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("noun");
+  s.start("noun", s.blockItems("noun", 0, "type"), "type", 0);
+  const field = app.within(app.view, "input")[0];
+  field.value = "M";
+  const key = (c) => app.button(c);
+  let prevented = 0;
+  key("ü").onpointerdown({ preventDefault: () => prevented++ });
+  assert.equal(field.value, "Mü", "on the touch, not on the click");
+  assert.equal(prevented, 1, "the field keeps the focus: the keyboard stays up");
+  key("ü").onclick({ detail: 1 });
+  assert.equal(field.value, "Mü", "the click after the touch types nothing more");
+  key("ß").onclick({ detail: 0 });
+  assert.equal(field.value, "Müß", "a click from the keyboard or a screen reader types the letter");
+});

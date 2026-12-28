@@ -92,7 +92,10 @@ class FakeElement {
   }
   focus() {}
   select() {}
-  setRangeText() {}
+  // the field's text: a letter goes in at the end (where the caret is after typing)
+  setRangeText(t) {
+    this.value = (this.value ?? "") + t;
+  }
   click() {
     if (!this.disabled && this.onclick) this.onclick();
   }
