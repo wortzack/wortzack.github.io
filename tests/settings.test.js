@@ -251,13 +251,12 @@ test("the speaker in the corner of the card comes with the answer, in every mode
     s.round.result = { ok: true, text: "wollen" };
     s.render();
     assert.ok(!hidden(), "type: visible after it");
-    // choice: no speaker on the card; it comes with the answer, in the top right corner of the verdict
+    // choice: in the corner of the word card like typing, invisible until the answer
     s.start("inf", [word], "choice", 0);
-    assert.equal(app.byClass("cspeak").length, 0, "choice: none before the answer");
-    assert.equal(app.byClass("qrow wcard").length, 1, "and no room kept for it over the options");
+    assert.ok(hidden(), "choice: invisible before the answer");
     app.firstOption().click();
-    const head = app.byClass("vhead")[0];
-    assert.equal(head.kids.at(-1).className, "cspeak", "choice: in the corner of the verdict");
+    assert.ok(!hidden(), "choice: visible after it");
+    assert.equal(app.byClass("cspeak").length, 1, "one speaker, on the card");
     assert.ok(!app.text().includes("подряд"), "no streak");
   } finally {
     delete globalThis.Audio;

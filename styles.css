@@ -1825,8 +1825,8 @@ body.inround #view {
 }
 /* the level, the star and the speaker sit in one row in the bottom right corner of the word card, in that
    order: each a 44px box, the glyph centred in it. Where the card has its speaker (typing: it comes with the
-   answer, its room is kept) the level and the star stand left of it; else (choice: the speaker is in the
-   verdict; cards: beside the German word) they take the corner themselves */
+   answer, its room is kept) the level and the star stand left of it; else (cards: the speaker is beside the
+   German word) they take the corner themselves */
 .card.q .corner {
   position: absolute;
   bottom: 6px;
@@ -2315,10 +2315,10 @@ body.inround .card.q {
 .card.q .opts button.bad .obadge {
   background: var(--bad);
 }
-/* the verdict panel: edge to edge at the bottom, the verdict over "Дальше". Its room is kept before the
-   answer (.slot, invisible); its height is fixed, its lines cut with an ellipsis */
+/* the verdict panel: edge to edge at the bottom, over "Дальше", only what the screen does not show yet (the
+   forms). Its room is kept before the answer (.slot, invisible); its height is fixed, its line cut short */
 .card.q > .verdict {
-  height: 80px;
+  height: 44px;
   margin: var(--s-4) -16px 0;
   padding: var(--s-4) var(--s-4) 0;
   border-radius: 24px 24px 0 0;
@@ -2353,36 +2353,8 @@ body.inround .card.q {
     display: none;
   }
 }
-.vhead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.vhead b,
-.vhead > span:not(.vic) {
-  font-size: var(--fs-xl);
-  font-weight: 800;
-}
-.vic {
-  width: 28px;
-  height: 28px;
-  flex: none;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--card);
-}
-/* choice: a short word, not a heading (the option is the verdict) */
-.verdict .vhead b {
-  font-size: var(--fs-lg);
-  font-weight: 700;
-}
-.vipa {
-  color: var(--mute);
-}
+/* the forms (and the transcription) under the options: one quiet line, cut with an ellipsis */
 .vline {
-  margin-top: 6px;
   font-size: 15px;
   color: var(--ink);
   white-space: nowrap;
@@ -2403,12 +2375,6 @@ body.inround .card.q {
   background: var(--bad-bg);
   color: var(--bad);
 }
-.good .vic {
-  background: var(--good);
-}
-.bad .vic {
-  background: var(--bad);
-}
 .card.q > .acts.good button.primary {
   background: var(--good);
   border-color: var(--good);
@@ -2419,8 +2385,8 @@ body.inround .card.q {
   border-color: var(--bad);
   color: var(--card);
 }
-/* typing: the field says right or wrong; the verdict is the same panel, the right word big, the letters
-   the answer missed marked */
+/* typing: the field says right or wrong; the verdict is the same panel: a wrong answer gets the right word
+   big, the letters it missed marked */
 .card.q input.good {
   border-color: var(--good);
   color: var(--good);
@@ -2461,8 +2427,9 @@ body.inround .card.q {
   font-size: 15px;
   color: var(--ink);
 }
-.card.q > .fb > small {
-  font-size: var(--fs-xs);
+/* typing, a right answer with a slip: what to look at, over the word with the letters marked */
+.card.q > .fb > .vnote {
+  font-weight: 700;
 }
 /* the end of a round: the ring, the praise, the passes; the words to go over; the buttons */
 .card.q.res > .ctr {
@@ -2848,14 +2815,6 @@ button.star.two svg + svg {
   font-size: var(--fs-answer);
   white-space: pre-line;
   text-align: center;
-}
-/* choice: the speaker of the right word in the top right corner of the verdict; the box stays 44px for the
-   finger, without making the panel taller */
-.card.q .vhead button.cspeak {
-  position: static;
-  width: 44px;
-  height: 44px;
-  margin: -10px -10px -10px auto;
 }
 /* cards: the example under the answer, its speaker beside the German sentence */
 .card.q .cex .exline {

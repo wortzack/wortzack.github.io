@@ -143,8 +143,7 @@ const onLines = (q) =>
   q.replace(/([,;])\s+(?![^(]*\))/g, "$1\n").replace(/\([^()]{1,24}\)/g, (b) => b.replace(/ /g, "\u00a0"));
 const answerSpeakers = new WeakMap();
 const wordCard = (v, rd) => {
-  // choice: the speaker comes with the answer, in the corner of the verdict (see verdict)
-  const sp = rd.mode === "choice" ? null : speaker(v, rd);
+  const sp = speaker(v, rd);
   // cards: the speaker sits beside the German answer (wordCard leaves it out of the corner)
   const inCorner = rd.mode !== "cards";
   // recog asks with the German word; its picture would give the meaning away, so it comes with the answer
@@ -362,36 +361,20 @@ function renderChoice(view, v, rd) {
   view.append(card);
   if (res) focusLater($("next"), { preventScroll: true });
 }
-// the verdict of a choice: "Верно" or "Неверно", the right word with its sound (recog: with its meaning)
+// the verdict of a choice: only what the screen does not show yet. Right or wrong is said by the options (a
+// green tick, a red cross) and the colour of "Дальше"; the right word is on its green option, its sound in
+// the corner of the word card. The panel adds the forms and the transcription; recog has none to add (its
+// word, example and meaning are all above), only "Дальше"
 function verdict(v, rd, res) {
   const ok = !!res?.ok;
-  // the option already says it, green with a tick or red with a cross: the panel only names it, quietly.
-  // Choice: the speaker of the right German word in its top right corner, the same place for any word
-  const head = el(
+  // a modal verb is asked in a sentence with a gap: the sentence whole is what the screen lacks
+  let info = rd.mode === "recog" ? "" : [ipaOf(v), v.ex].filter(Boolean).join(" · ");
+  if (v.sec === "modal") info = v.show;
+  return el(
     "div",
-    { className: "vhead" },
-    el("b", { textContent: ok ? "Верно" : "Неверно" }),
-    res && rd.mode === "choice" ? cardSpeak(v) : null,
+    { className: "verdict " + (res ? (ok ? "good" : "bad") : "slot") },
+    info ? el("div", { className: "vline", lang: "de", textContent: info }) : null,
   );
-  // choice: the right word and how it sounds, no translation (it is the question, just above); a wrong
-  // answer says which one was right. Recog asks with the German word: the line gives its meaning
-  const line =
-    rd.mode === "recog"
-      ? el(
-          "div",
-          { className: "vline" },
-          el("b", { lang: "de", textContent: v.show }),
-          " — " + v.q.replace(/\n/g, " "),
-        )
-      : el(
-          "div",
-          { className: "vline" },
-          ok ? "" : "Правильно: ",
-          el("b", { lang: "de", textContent: v.show }),
-          ipaOf(v) ? el("span", { className: "vipa", textContent: " " + ipaOf(v) }) : "",
-        );
-  const p = el("div", { className: "verdict " + (res ? (ok ? "good" : "bad") : "slot") }, head, line);
-  return p;
 }
 document.addEventListener("keydown", (e) => {
   if (tab === "stats" || tab === "set" || !round || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1305,26 +1288,22 @@ function marked(right, typed) {
   if (run) out.push(run);
   return out;
 }
-// after the answer: a panel at the bottom with right or wrong, the correct form, "Дальше"
+// after the answer: a panel at the bottom with only what the screen does not show yet. The field says right
+// or wrong (green, or red and struck through), "Дальше" in its colour too. A wrong answer, or a right one
+// with a slip ("ae" for "ä"), gets the right word with the letters it missed marked; the forms under it. A
+// modal verb always gets its sentence whole: the field holds only the verb
 function spellVerdict(form, v, res) {
-  let head = "Неверно. Правильно:";
-  if (res.ok) head = res.exact ? "Верно!" : "Верно, но обрати внимание на написание";
-  const word = !res.ok && res.text ? marked(v.show, res.text) : [v.show];
+  const exact = res.ok && res.exact;
+  const word = res.text ? marked(v.show, res.text) : [v.show];
   form.append(
     el(
       "div",
       { className: "fb " + (res.ok ? "good" : "bad") },
-      el(
-        "div",
-        { className: "vhead" },
-        el("span", { className: "vic" }, icon(res.ok ? "ok" : "x", 18) || ""),
-        el("span", { textContent: head }),
-      ),
-      el("b", { lang: "de", className: v.sec === "modal" ? "sent" : "" }, ...word),
+      res.ok && !exact ? el("div", { className: "vnote", textContent: "Проверь написание" }) : null,
+      exact && v.sec !== "modal"
+        ? null
+        : el("b", { lang: "de", className: v.sec === "modal" ? "sent" : "" }, ...word),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
-      !res.ok && res.text && word.length > 1
-        ? el("small", { textContent: "Выделены буквы, которых не хватило или которые написаны иначе." })
-        : null,
     ),
     el(
       "div",

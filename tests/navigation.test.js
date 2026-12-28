@@ -652,7 +652,7 @@ test("home: the part of speech shows how many words are learned, and the share i
   assert.equal(s.pct(35 / 275), "12,7%");
 });
 
-test("choice: the transcription comes with the answer, in the verdict; no translation repeated there", async () => {
+test("choice: the verdict holds only what is not on the screen yet: the transcription and the forms", async () => {
   const app = await loadApp();
   const s = app.scope;
   s.go("inf");
@@ -665,13 +665,11 @@ test("choice: the transcription comes with the answer, in the verdict; no transl
   const line = app.byClass("vline")[0];
   const text = (n) => n._t + n.kids.map(text).join("");
   assert.ok(text(line).includes("[" + word.ipa + "]"), "the sound in the verdict");
-  assert.ok(text(line).includes(word.show), "with the right word");
-  assert.ok(!text(line).includes(word.q.split("\n")[0]), "the translation is not repeated");
-  assert.equal(
-    text(line).startsWith("Правильно: "),
-    !s.round.result.ok,
-    "a wrong answer names the right one",
-  );
+  if (word.ex) assert.ok(text(line).includes(word.ex), "the forms");
+  const panel = text(app.byClass(s.round.result.ok ? "verdict good" : "verdict bad")[0]);
+  assert.ok(!panel.includes(word.q.split("\n")[0]), "the translation is not repeated");
+  for (const w of ["Верно", "Неверно", "Правильно"])
+    assert.ok(!panel.includes(w), "the options say it: " + w);
 });
 
 test("typing: Проверить is a round arrow inside the field, no big button under it", async () => {

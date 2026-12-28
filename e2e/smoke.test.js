@@ -163,7 +163,8 @@ test("the other two modes: a choice is graded, a typed answer is checked", { tim
     await page.locator(".stage > button").nth(4).click();
     await page.locator("#answer").fill("xx");
     await page.getByRole("button", { name: "Проверить" }).click();
-    assert.match((await page.locator(".fb.bad").textContent()) ?? "", /Неверно/);
+    assert.ok((await page.locator("input.bad").count()) === 1, "the field says it was wrong");
+    assert.ok((await page.locator(".fb.bad > b").count()) === 1, "the right word in the verdict");
     await page.locator("#next").click();
     await page.locator("#answer").waitFor();
     assert.deepEqual(problems, []);
