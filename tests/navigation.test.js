@@ -840,6 +840,29 @@ test("the browser's back (Safari's swipe) goes one screen back in the app, not t
       .click();
     assert.equal(h.at, 1, "the cross is a step back");
     assert.equal(s.tab, "prep");
+    // the dictionary: from a word back to its search, then to where it was opened
+    s.go("dict");
+    const q = app.byClass("dq")[0];
+    q.value = "gehen";
+    q.oninput();
+    app.byClass("drow")[0].click();
+    assert.ok(app.text().includes("Три формы"), "the word opened");
+    const at = h.at;
+    h.back();
+    assert.equal(h.at, at - 1);
+    assert.equal(s.tab, "dict");
+    assert.ok(app.byClass("drow").length > 0, "back from the word: the results of the search");
+    assert.equal(app.byClass("dq")[0].value, "gehen", "with the query");
+    app.byClass("drow")[0].click();
+    // the arrow of the word page is the same step back
+    app
+      .buttons()
+      .find((b) => b.title?.startsWith("Назад"))
+      .click();
+    assert.equal(h.at, at - 1, "the arrow: a step back in the history too");
+    assert.ok(app.byClass("drow").length > 0);
+    h.back();
+    assert.equal(s.tab, "prep", "back from the search: where the dictionary was opened");
     // forward (the swipe from the right) is undone: the app has no screen up there
     h.go(1);
     assert.equal(h.at, 1);

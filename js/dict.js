@@ -181,9 +181,13 @@ let backTo = "home";
 export const setDictBack = (t) => {
   backTo = t;
 };
+/** @param {string | null} id */
 export const openDictWord = (id) => {
   picked = id;
 };
+// the screen as a page of the browser's history: the search, or a word opened from it (the back goes
+// from the word to its search: main.js)
+export const dictPage = () => (picked ? "dict:" + picked : "dict");
 
 function resultRow(e) {
   const b = el(

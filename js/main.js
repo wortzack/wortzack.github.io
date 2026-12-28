@@ -29,7 +29,7 @@ import {
 } from "./state.js";
 import { renderStats } from "./stats-view.js";
 import { closeWordSheet } from "./wordsheet.js";
-import { renderDict, setDictBack } from "./dict.js";
+import { dictPage, openDictWord, renderDict, setDictBack } from "./dict.js";
 import { starify } from "./icons.js";
 import { $, focusLater, setStatus, takeFocus } from "./util.js";
 
@@ -93,6 +93,7 @@ const hist = [];
 let ownPop = 0;
 function pageOf(inRound) {
   if (inRound) return "round:" + tab;
+  if (tab === "dict") return dictPage();
   const p = POS.find((x) => x.topics.length > 1 && x.topics.includes(tab));
   return p ? "pos:" + p.id : tab;
 }
@@ -132,6 +133,8 @@ window.addEventListener?.("popstate", (e) => {
   const to = hist[i];
   // out of a round: as its cross (its progress is kept, the round can be continued from home)
   if (round && !to.k.startsWith("round:")) setRound(null);
+  // in the dictionary: the search, or the word opened from it
+  if (to.tab === "dict") openDictWord(to.k.startsWith("dict:") ? to.k.slice(5) : null);
   go(to.tab);
 });
 // round screens: the word in the middle of the free space, answers and buttons at the bottom (thumb zone).
