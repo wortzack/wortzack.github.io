@@ -185,7 +185,7 @@ test("item counts", async () => {
   assert.equal(s.nBlocks("comp"), 8);
   for (const sec of ["noun", "plur", "prep", "adj", "comp"])
     assert.ok(!s.ITEMS[sec].some((v) => v.level === "B1"), sec + ": B1 not open yet");
-  assert.equal(s.ITEMS.wfrag.length, 19);
+  assert.equal(s.ITEMS.wfrag.length, 20);
   for (const v of s.ITEMS.noun) assert.match(v.de, /^(der|die|das) [A-ZÄÖÜ]/, v.de);
   for (const v of s.ITEMS.plur) assert.match(v.de, /^die [A-ZÄÖÜ]/, v.de);
 });

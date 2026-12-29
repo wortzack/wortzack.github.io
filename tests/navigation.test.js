@@ -336,33 +336,49 @@ test("question words: open from Местоимения; synonyms and other forms
   const s = app.scope;
   const has = (t) => app.text().includes(t);
 
-  assert.ok(has("19 слов"), "the home card counts the open topic");
+  assert.ok(has("20 слов"), "the home card counts the open topic");
   app.button("Местоимения").click();
   assert.equal(s.tab, "wfrag", "straight to the open topic");
   assert.equal(app.button("Вопросительные слова").className, "ttab on");
   assert.ok(app.buttons().some((b) => b.title === "Назад: Учить"));
 
   const q = (de) => s.ITEMS.wfrag.find((x) => x.de === de);
-  // (welche for welcher comes with A2: the question words are open for A1 for now)
-  s.start("wfrag", [q("warum"), q("wie viel")], "type", null, "err");
+  s.start("wfrag", [q("warum"), q("wie viel"), q("welcher")], "type", null, "err");
   s.answer("Wieso");
   assert.equal(s.round.result.ok, true, "wieso for warum");
   s.next();
   s.answer("wie  viel");
   assert.equal(s.round.result.ok, true, "extra spaces do not matter");
+  s.next();
+  s.answer("welche");
+  assert.equal(s.round.result.ok, true, "welche for welcher (A2)");
   assert.match(q("wem").ex, /Dativ/);
+  // a level of one word joins the last block of the level before it: welcher is the 20th word of A1 · 2
+  assert.deepEqual(
+    s.blocksOf("wfrag").map((b) => b.level + " " + b.words.length),
+    ["A1 10", "A1 10"],
+  );
 });
 
-test("numbers, adverbs and conjunctions: A1 open; other right answers are accepted, not offered", async () => {
+test("numbers, adverbs: A1 open, conjunctions up to A2; other right answers are accepted, not offered", async () => {
   const app = await loadApp();
   const s = app.scope;
   assert.equal(s.ITEMS.num.length, 40);
   assert.equal(s.ITEMS.adv.length, 40);
-  assert.equal(s.ITEMS.conj.length, 10, "the A2 conjunctions come later");
+  assert.equal(s.ITEMS.conj.length, 21, "A1 and A2");
   assert.equal(s.RAW.conjs.length, 21);
+  assert.deepEqual(
+    s.blocksOf("conj").map((b) => b.level + " " + b.words.length),
+    ["A1 10", "A2 11"],
+  );
   for (const sec of ["num", "adv", "conj"]) {
     s.go(sec);
-    assert.equal(app.byClass("lockb")[0].getAttribute("aria-label"), "Уровень A2 в разработке", sec);
+    const next = sec === "conj" ? "B1" : "A2";
+    assert.equal(
+      app.byClass("lockb")[0].getAttribute("aria-label"),
+      "Уровень " + next + " в разработке",
+      sec,
+    );
     assert.deepEqual(s.modesOf(sec), ["recog", "cards", "choice", "type"], sec);
   }
   const w = (sec, de) => s.ITEMS[sec].find((x) => x.de === de);

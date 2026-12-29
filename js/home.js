@@ -99,10 +99,10 @@ export const TOPIC_SUB = {
   plur: nWords("plur") + " A1–A2: die Väter",
   adj: nWords("adj") + " A1–A2",
   comp: nWords("comp") + " A1–A2: größer, am größten",
-  wfrag: nWords("wfrag") + " A1: wer, wo, wann…",
+  wfrag: nWords("wfrag") + " A1–A2: wer, wo, wann…",
   num: nWords("num") + " A1: drei, zwanzig, der erste",
   adv: nWords("adv") + " A1: hier, heute, oft…",
-  conj: nWords("conj") + " A1: und, aber, weil…",
+  conj: nWords("conj") + " A1–A2: und, aber, weil…",
 };
 // a part of speech is open while at least one of its topics is
 const posOpen = (p) => !!p.open && !!p.topics && p.topics.some((t) => !LOCKED[t]);

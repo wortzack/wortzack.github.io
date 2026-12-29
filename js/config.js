@@ -44,10 +44,10 @@ export const OPEN_LEVELS = {
   prep: ["A1", "A2"],
   adj: ["A1", "A2"],
   comp: ["A1", "A2"],
-  wfrag: ["A1"],
+  wfrag: ["A1", "A2"],
   num: ["A1"],
   adv: ["A1"],
-  conj: ["A1"],
+  conj: ["A1", "A2"],
 };
 export const levelOpen = (sec, level) => !OPEN_LEVELS[sec] || OPEN_LEVELS[sec].includes(level);
 export const ROUND = 10;
