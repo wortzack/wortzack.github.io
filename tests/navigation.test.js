@@ -196,7 +196,7 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   const s = app.scope;
   const has = (t) => app.text().includes(t);
 
-  assert.ok(has("21 предлог"), "home card counts the prepositions");
+  assert.ok(has("27 предлогов"), "home card counts the prepositions");
   app.button("Предлоги").click();
   assert.equal(s.tab, "prep", "one topic: no in-between screen");
   // the levels are tabs; under them the blocks of the level of the chosen block, by their number
@@ -204,8 +204,8 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   const tiles = () => app.byClass("blocks")[0].kids;
   assert.deepEqual(
     tabs().map((x) => x.kids[0]._t),
-    ["A1", "A2"],
-    "A1 open, A2 coming",
+    ["A1", "A2", "B1"],
+    "A1 and A2 open, B1 coming",
   );
   assert.deepEqual(
     tiles().map((b) => [b.textContent, b.title]),
@@ -215,10 +215,10 @@ test("prepositions: straight from home to their blocks; the case comes with the 
     ],
     "21 A1 words in 2 blocks",
   );
-  const a2 = app.byClass("lockb");
-  assert.equal(a2.length, 1, "A2: one closed tab");
-  assert.equal(a2[0].disabled, true, "it does not open");
-  assert.equal(a2[0].getAttribute("aria-label"), "Уровень A2 в разработке");
+  const b1 = app.byClass("lockb");
+  assert.equal(b1.length, 1, "B1: one closed tab");
+  assert.equal(b1[0].disabled, true, "it does not open");
+  assert.equal(b1[0].getAttribute("aria-label"), "Уровень B1 в разработке");
   tiles()[1].click();
   assert.equal(s.selected.prep, 1, "the second block is chosen");
   assert.ok(has("Блок A1 · 2 (11–21)"), "its heading");

@@ -169,20 +169,22 @@ test("item counts", async () => {
     ],
     "A1 blocks first, then A2, B1, B2; a short tail joins the block before it",
   );
-  // the other topics are open for A1 for now (the dictionary has all the words)
-  assert.equal(s.ITEMS.prep.length, 21);
+  // the prepositions, the nouns and the adjectives are open up to A2, the other topics for A1 (the
+  // dictionary has all the words)
+  assert.equal(s.ITEMS.prep.length, 27);
   assert.equal(s.RAW.preps.length, 30);
-  assert.equal(s.nBlocks("prep"), 2);
+  assert.equal(s.nBlocks("prep"), 3);
   assert.equal(s.nBlocks("wfrag"), 2);
-  // the nouns are open for A1 for now (the dictionary has them all)
-  assert.equal(s.ITEMS.noun.length, 118);
-  assert.equal(s.ITEMS.plur.length, 118);
-  assert.equal(s.nBlocks("noun"), 12);
+  assert.equal(s.ITEMS.noun.length, 147);
+  assert.equal(s.ITEMS.plur.length, 147);
+  assert.equal(s.nBlocks("noun"), 15);
   assert.equal(s.RAW.nouns.length, 150);
-  assert.equal(s.nBlocks("adj"), 5);
-  assert.equal(s.ITEMS.adj.length, 48);
-  assert.equal(s.ITEMS.comp.length, 35, "colours and a few others have no comparative");
-  assert.equal(s.nBlocks("comp"), 4);
+  assert.equal(s.nBlocks("adj"), 9);
+  assert.equal(s.ITEMS.adj.length, 92);
+  assert.equal(s.ITEMS.comp.length, 77, "colours and a few others have no comparative");
+  assert.equal(s.nBlocks("comp"), 8);
+  for (const sec of ["noun", "plur", "prep", "adj", "comp"])
+    assert.ok(!s.ITEMS[sec].some((v) => v.level === "B1"), sec + ": B1 not open yet");
   assert.equal(s.ITEMS.wfrag.length, 19);
   for (const v of s.ITEMS.noun) assert.match(v.de, /^(der|die|das) [A-ZÄÖÜ]/, v.de);
   for (const v of s.ITEMS.plur) assert.match(v.de, /^die [A-ZÄÖÜ]/, v.de);
@@ -259,8 +261,8 @@ test("a word list without levels is an old copy: it is fetched again past the ca
   assert.ok(!asked.includes("data/verbs.json reload"), "complete lists are fetched once");
   assert.deepEqual(
     s.blocksOf("prep").map((b) => b.level),
-    ["A1", "A1"],
-    "the prepositions are open for A1 for now",
+    ["A1", "A1", "A2"],
+    "the prepositions are open up to A2 for now",
   );
 });
 
