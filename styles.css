@@ -555,7 +555,7 @@ button.sq[aria-pressed="true"] {
   color: var(--mid);
   font-size: var(--fs-xs);
 }
-/* the tick of a block with every pass done, in its corner */
+/* the tick of a block with every word learned (see blockLearned), in its corner; the passes are its fill */
 .blocks small {
   position: absolute;
   top: 1px;
