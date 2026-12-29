@@ -1,6 +1,6 @@
 // The round screen: card, choice and spelling.
 
-import { cardSpeak, exSpeak, sayWord, wordSpeak } from "./audio.js";
+import { audioSpeak, cardSpeak, exSpeak, sayAudio, sayWord, unlockAudio, wordSpeak } from "./audio.js";
 import {
   abandon,
   badItems,
@@ -24,47 +24,41 @@ import {
   shuffle,
   total,
 } from "./blocks.js";
-import { CORE, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS, modesOf } from "./config.js";
+import {
+  ARTICLES,
+  CORE,
+  LOCKED,
+  MODES,
+  MODE_HINT,
+  OPEN_LEVELS,
+  PAIRS,
+  PASSES,
+  PERSONS,
+  ROUND,
+  SECS,
+  modesOf,
+} from "./config.js";
 import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, topicTabs } from "./home.js";
 import { trn } from "./i18n.js";
 import { render } from "./main.js";
+import { dictIdOf, showInDict } from "./dict.js";
 import { options, recogOptions } from "./options.js";
 import { openWordSheet } from "./wordsheet.js";
-import { ipaEl, ipaOf, selected, setUpdFavCard, showExBtn, subText, updFavCard } from "./prefs.js";
-import { favWords, starBtn } from "./progress.js";
+import { ipaEl, ipaOf, selected, setUpdFavCard, updFavCard } from "./prefs.js";
+import { favWords, ownHint, starBtn, state, stats } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
+import { lineIcon, starify, withIcon } from "./icons.js";
 import { $, btn, el, field, focusLater, svgEl } from "./util.js";
 
-// line icons of the round: a cross (leave), a tick (right), a cross (wrong); null in the test DOM
-const ICON = { x: "M6 6l12 12M18 6 6 18", ok: "M5 12.5l4.5 4.5L19 7.5" };
-const icon = (name, size = 20) =>
-  svgEl(
-    {
-      viewBox: "0 0 24 24",
-      width: String(size),
-      height: String(size),
-      fill: "none",
-      stroke: "currentColor",
-      "stroke-width": "2.6",
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round",
-      "aria-hidden": "true",
-    },
-    [["path", { d: ICON[name] }]],
-  );
+// the line icons of the round (js/icons.js), a little bolder than elsewhere; null in the test DOM
+const icon = (name, size = 20) => lineIcon(name, size, 2.6);
 // a button with an icon before its label
 const iconBtn = (text, name, fn, cls) => {
   const b = btn(text, fn, cls);
   const i = icon(name);
   if (i) b.prepend(i);
   return b;
-};
-// right answers in a row at the end of the round so far
-const streak = (rd) => {
-  let n = 0;
-  for (let i = rd.results.length - 1; i >= 0 && rd.results[i].ok; i--) n++;
-  return n;
 };
 // a short buzz on a phone: one tap for right, two for wrong (nothing where there is no vibration)
 const buzz = (ok) => {
@@ -129,7 +123,7 @@ function roundTop(v, rd) {
     v ? el("span", { className: "mute cnt", textContent: rd.i + 1 + "/" + rd.list.length }) : null,
   );
 }
-// the level of the word and its star, in the top right corner of the word card
+// the level of the word and its star, in the bottom right corner of the word card, left of its speaker
 const corner = (v) => {
   const lvl = v.level ? el("span", { className: "lvl", textContent: v.level }) : null;
   const star = starBtn(v);
@@ -145,9 +139,10 @@ function speaker(v, rd) {
 }
 // the block of the word card that holds the word and what comes under it (the answer, the transcription)
 const groups = new WeakMap();
-// two words with a comma between them go on two lines ("прекращать," / "переставать"); a comma inside
-// the brackets stays where it is
-const onLines = (q) => q.replace(/,\s+(?![^(]*\))/g, ",\n");
+// the meanings go on lines of their own, after a comma or a semicolon ("снимать (одежду);" / "съезжать (с
+// квартиры)"); a comma inside the brackets stays where it is, and short brackets do not break
+const onLines = (q) =>
+  q.replace(/([,;])\s+(?![^(]*\))/g, "$1\n").replace(/\([^()]{1,24}\)/g, (b) => b.replace(/ /g, "\u00a0"));
 const answerSpeakers = new WeakMap();
 const wordCard = (v, rd) => {
   const sp = speaker(v, rd);
@@ -164,9 +159,18 @@ const wordCard = (v, rd) => {
       { className: "wline" },
       recog
         ? el("div", { className: "ru", lang: "de", textContent: v.show })
-        : el("div", { className: "ru", textContent: onLines(v.q) }),
+        : rd.mode === "art"
+          ? el("div", { className: "ru", lang: "de", textContent: v.word ?? v.show })
+          : v.sec === "modal"
+            ? // a German sentence with a gap: smaller than a word, not broken at its comma
+              el("div", { className: "ru sent", lang: "de", textContent: v.q })
+            : el("div", { className: "ru", textContent: onLines(v.q) }),
     ),
-    !recog && subText(v) ? el("div", { className: "mute", textContent: subText(v) }) : null,
+    rd.mode === "art"
+      ? el("div", { className: "mute", textContent: v.q })
+      : !recog && v.sub
+        ? el("div", { className: "mute", textContent: v.sub })
+        : null,
   );
   const pic = v.pic ? picEl(v) : null;
   if (pic && recog && !rd.result) pic.style.setProperty("visibility", "hidden");
@@ -182,57 +186,40 @@ const wordCard = (v, rd) => {
   if (!inCorner && sp) answerSpeakers.set(card, sp);
   return card;
 };
+// "Моя подсказка": the learner's own cue for the word, written in its card (from the favourites). Before the
+// answer a quiet link under the word opens it (in typing it counts as a hint); with the answer, in cards, and
+// after a wrong one it shows by itself. Not in recog and audio: they ask the meaning, which the cue gives away
+const ownCue = (v) => ownHint(v.vn || v.n, v.sec);
+const ownText = (t) =>
+  el(
+    "div",
+    { className: "fb mid own" },
+    el("small", { textContent: "Моя подсказка" }),
+    el("span", { textContent: t }),
+  );
+// typing: the letters typed so far stay in the field when the screen is drawn anew
+function ownLink(rd, input) {
+  const b = btn(
+    "Моя подсказка",
+    () => {
+      const t = input?.value;
+      rd.own = true;
+      render();
+      const a = input && field("answer");
+      if (a) a.value = t ?? "";
+    },
+    "link",
+  );
+  b.onpointerdown = (e) => e.preventDefault();
+  return b;
+}
+function ownLine(v, rd, show) {
+  const t = ownCue(v);
+  if (!t) return null;
+  return show || rd.own ? ownText(t) : el("div", { className: "hl" }, ownLink(rd));
+}
 /** @returns {[HTMLElement, HTMLElement]} the top (with the progress bar), the question (the answer is added to it) */
 const header = (v, rd) => [roundTop(v, rd), wordCard(v, rd)];
-const exBtn = (rd) => {
-  const b = btn("Пример предложения", toggleEx, rd.ex ? "open" : "");
-  b.setAttribute("aria-expanded", String(!!rd.ex));
-  const chevron = svgEl(
-    {
-      viewBox: "0 0 24 24",
-      width: "18",
-      height: "18",
-      fill: "none",
-      stroke: "currentColor",
-      "stroke-width": "2",
-      "stroke-linecap": "round",
-      "stroke-linejoin": "round",
-    },
-    [["path", { d: "M6 9l6 6 6-6" }]],
-  );
-  if (chevron) b.append(chevron);
-  return b;
-};
-const exFoot = (rd) => {
-  if (!showExBtn) return el("span");
-  const f = el("div", { className: "exfoot" }, exBtn(rd));
-  const v = rd.list[rd.i];
-  if (rd.ex && v.sde)
-    f.append(
-      el(
-        "div",
-        { className: "exbox" },
-        el(
-          "div",
-          { className: "exline" },
-          el("div", { className: "exde", lang: "de", textContent: v.sde }),
-          exSpeak(v),
-        ),
-        el("div", { className: "exru", textContent: v.sru }),
-      ),
-    );
-  return f;
-};
-function toggleEx() {
-  if (!round) return;
-  const a = field("answer"),
-    t = a && !round.result ? a.value : "";
-  if (!round.ex && !round.result) round.exSeen = true;
-  round.ex = !round.ex;
-  render();
-  const b = field("answer");
-  if (b && t) b.value = t;
-}
 // the rounds of the favourites: all of them (★), or only the hardest (★★)
 const FAV_NAME = { fav: "Избранное", fav2: "Самые трудные" };
 const FAV_STAR = { fav: "★", fav2: "★★" };
@@ -247,7 +234,12 @@ function renderCard(view, v, rd) {
     el(
       "div",
       { className: cls },
-      el("div", { className: "dline" }, el("b", { lang: "de", textContent: v.show }), sp || null),
+      el(
+        "div",
+        { className: "dline" },
+        el("b", { lang: "de", className: v.sec === "modal" ? "sent" : "", textContent: v.show }),
+        sp || null,
+      ),
       ipaEl(v),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
     );
@@ -256,6 +248,10 @@ function renderCard(view, v, rd) {
     const room = answerBox("fb ans");
     room.style.setProperty("visibility", "hidden");
     group.append(room);
+    // and the room of the "Пример" link that comes with it
+    if (v.sde) group.append(el("div", { className: "hl room" }));
+    const own = ownLine(v, rd, false);
+    if (own) group.append(own);
     const show = btn(
       "Показать ответ",
       () => {
@@ -264,13 +260,37 @@ function renderCard(view, v, rd) {
       },
       "primary",
     );
-    card.append(el("div", { className: "acts" }, show), exFoot(rd));
+    card.append(el("div", { className: "acts" }, show));
     view.append(card);
     focusLater(show, { preventScroll: true });
     return;
   }
   // the answer appears under the word; the pair stays in the middle
   group.append(answerBox("fb ans"));
+  // with the answer: "Пример", a quiet link under it that opens the example sentence (and closes it again)
+  if (v.sde) {
+    const ex = btn(
+      rd.ex ? "Скрыть пример" : "Пример",
+      () => {
+        rd.ex = !rd.ex;
+        render();
+      },
+      "link",
+    );
+    ex.setAttribute("aria-expanded", String(!!rd.ex));
+    group.append(el("div", { className: "hl" }, ex));
+    if (rd.ex)
+      group.append(
+        el(
+          "div",
+          { className: "rex cex" },
+          el("div", { className: "exline" }, el("div", { lang: "de", textContent: v.sde }), exSpeak(v)),
+          el("div", { className: "mute", textContent: v.sru }),
+        ),
+      );
+  }
+  const own = ownLine(v, rd, true);
+  if (own) group.append(own);
   // two equal buttons: "Не знал" on the left, "Знал" on the right, as the arrow keys and a swipe go
   card.append(
     el(
@@ -279,7 +299,6 @@ function renderCard(view, v, rd) {
       iconBtn("Не знал", "x", () => grade(false), "no"),
       iconBtn("Знал", "ok", () => grade(true), "yes"),
     ),
-    exFoot(rd),
   );
   swipe(parts[1]);
   view.append(card);
@@ -304,7 +323,11 @@ function swipe(node) {
 function optBtn(v, rd, o) {
   const res = rd.result,
     recog = rd.mode === "recog";
-  const right = recog ? o.key === v.key : o.key === v.key || o.de === v.de;
+  const right = recog
+    ? o.key === v.key
+    : rd.mode === "art"
+      ? o.de === v.art
+      : o.key === v.key || o.de === v.de;
   const text = recog ? o.label : o.de;
   const mark = !res ? "" : right ? "good" : text === res.text ? "bad" : "";
   // a note in brackets goes small, on a line of its own: "тратить" / "(деньги)"
@@ -323,27 +346,32 @@ function optBtn(v, rd, o) {
     mark,
   );
   if (note) b.append(el("small", { className: "onote", textContent: note[2] }));
+  // right or wrong: a tick or a cross in a circle at its corner
+  if (mark) b.append(el("span", { className: "obadge" }, icon(mark === "good" ? "ok" : "x", 15) || ""));
   b.disabled = !!res;
   return b;
 }
 // a long Russian word (сосредотачиваться) does not fit half the width: then the options go in one column
 const longLabel = (l) => /[^\s(]{11,}/.test(l) || l.replace(/\s*\(.*$/, "").length > 22;
 function optionsBox(v, rd) {
+  // art: always the three articles, in their usual order (the hand learns where each is)
+  if (rd.mode === "art")
+    return el("div", { className: "opts arts" }, ...ARTICLES.map((a) => optBtn(v, rd, { key: a, de: a })));
   rd.options = rd.options || (rd.mode === "recog" ? recogOptions(v) : options(v));
   const one = rd.mode === "recog" && rd.options.some((o) => longLabel(o.label));
   return el("div", { className: one ? "opts one" : "opts" }, ...rd.options.map((o) => optBtn(v, rd, o)));
 }
-// under the word: how it sounds, and in recog the example with its translation. What comes with the answer
+// under the word in recog: how it sounds, and the example with its translation. What comes with the answer
 // has its room from the start (invisible), so the picture and the word do not jump when it appears
 function underWord(v, rd, group) {
   const recog = rd.mode === "recog",
     hide = (x) => x.style.setProperty("visibility", "hidden");
+  // choice: the sound of the German answer goes with it, in the verdict; under the Russian word it read as
+  // the sound of the Russian
+  if (!recog) return;
   const chip = ipaEl(v);
-  if (chip) {
-    if (!rd.result && !recog) hide(chip);
-    group.append(chip);
-  }
-  if (!recog || !v.sde) return;
+  if (chip) group.append(chip);
+  if (!v.sde) return;
   const ex = el(
     "div",
     { className: "rex" },
@@ -364,6 +392,8 @@ function renderChoice(view, v, rd) {
   const box = optionsBox(v, rd);
   const parts = header(v, rd);
   underWord(v, rd, groups.get(parts[1]));
+  const own = recog ? null : ownLine(v, rd, !!res && !res.ok);
+  if (own) groups.get(parts[1]).append(own);
   // the verdict and "Дальше" make one panel at the bottom; their room is kept (invisible) before the
   // answer, so nothing moves when it comes
   const panel = verdict(v, rd, res);
@@ -378,33 +408,39 @@ function renderChoice(view, v, rd) {
       : el("div", { className: "acts slot" }),
   );
   if (res) animOnce(rd, card);
-  // recog shows its example with the answer; the button would give the meaning away before it
-  card.append(recog ? el("span") : exFoot(rd));
+  // no example button in choice (asked for: the screen is about the word); recog shows its example with the
+  // answer, the button would give the meaning away before it
+  card.append(el("span"));
   view.append(card);
   if (res) focusLater($("next"), { preventScroll: true });
 }
-// the verdict of a choice: a tick or a cross, "Верно!" or "Неверно", the word with its sound and meaning
+// the verdict of a choice: only what the screen does not show yet. Right or wrong is said by the options (a
+// green tick, a red cross) and the colour of "Дальше"; the right word is on its green option, its sound in
+// the corner of the word card. The panel adds the forms and the transcription; recog has none to add (its
+// word, example and meaning are all above), only "Дальше"
 function verdict(v, rd, res) {
-  const ok = !!res?.ok,
-    n = streak(rd);
-  const head = el(
+  const ok = !!res?.ok;
+  // a modal verb is asked in a sentence with a gap: the sentence whole is what the screen lacks
+  let info = rd.mode === "recog" ? "" : [ipaOf(v), v.ex].filter(Boolean).join(" · ");
+  if (v.sec === "modal") info = v.show;
+  // art: the noun whole, with its article and its plural; not even in the hidden room before the answer
+  if (rd.mode === "art") info = res ? [v.show, v.ex].filter(Boolean).join(" · ") : "";
+  return el(
     "div",
-    { className: "vhead" },
-    el("span", { className: "vic" }, icon(ok ? "ok" : "x", 18) || (ok ? "✓" : "✗")),
-    el("b", { textContent: ok ? "Верно!" : "Неверно" }),
-    ok && n >= 3 ? el("span", { className: "vstreak", textContent: n + " подряд" }) : null,
+    { className: "verdict " + (res ? (ok ? "good" : "bad") : "slot") },
+    info ? el("div", { className: "vline", lang: "de", textContent: info }) : null,
   );
-  const line = el(
-    "div",
-    { className: "vline" },
-    el("b", { lang: "de", textContent: v.show }),
-    " — " + v.q.replace(/\n/g, " "),
-  );
-  const p = el("div", { className: "verdict " + (res ? (ok ? "good" : "bad") : "slot") }, head, line);
-  return p;
 }
 document.addEventListener("keydown", (e) => {
   if (tab === "stats" || tab === "set" || !round || e.ctrlKey || e.metaKey || e.altKey) return;
+  // audio cards: the right arrow is "Знаю", the left one "Не знаю"
+  if (round.mode === "audio") {
+    if (audioOn && !round.result && round.i < round.list.length && /^Arrow(Right|Left)$/.test(e.key)) {
+      e.preventDefault();
+      audioAnswer(e.key === "ArrowRight");
+    }
+    return;
+  }
   // a shown card: the right arrow is "Знал", the left one "Не знал"
   if (round.mode === "cards" && round.open && round.i < round.list.length) {
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -413,18 +449,86 @@ document.addEventListener("keydown", (e) => {
     }
     return;
   }
-  if ((round.mode !== "choice" && round.mode !== "recog") || round.result) return;
+  if (!["choice", "recog", "art"].includes(round.mode) || round.result) return;
   const b = /** @type {HTMLButtonElement | undefined} */ (
     document.querySelectorAll(".opts button")[Number(e.key) - 1]
   );
   if (b) b.click();
 });
+// ---- the audio cards: the German word is heard, only its number is seen ----
+
+// "Слушать" was tapped once: from then on the words sound by themselves (iOS needs a tap to start the sound)
+let audioOn = false;
+// "Знаю" or "Не знаю": kept for the summary of this round only, not saved (no passes, no "выучено", no mistakes)
+function audioAnswer(knew) {
+  const rd = round;
+  if (!rd || rd.result) return;
+  rd.result = { ok: knew, text: "" };
+  rd.results.push({ v: rd.list[rd.i], ok: knew, text: "" });
+  buzz(knew);
+  render();
+  advance();
+}
+function renderAudio(view, v, rd) {
+  const res = rd.result;
+  if (audioOn && !res && rd.said !== rd.i) {
+    rd.said = rd.i;
+    sayAudio(v);
+  }
+  const sp = audioSpeak(v);
+  if (sp && !audioOn) sp.style.setProperty("visibility", "hidden");
+  // before the answer only the number of the word; after it the word, its sound and its meaning, as in recog
+  const group = el("div", { className: "wgroup" });
+  if (res)
+    group.append(
+      el("div", { className: "wline" }, el("div", { className: "ru", lang: "de", textContent: v.show })),
+      ipaEl(v) || "",
+      el("div", { className: "amean", textContent: onLines(v.q) }),
+    );
+  else
+    group.append(
+      el("div", { className: "wline" }, el("div", { className: "ru anum", textContent: String(rd.i + 1) })),
+    );
+  // the picture would give the meaning away: it comes with the answer (its room is kept)
+  const pic = v.pic ? picEl(v) : null;
+  if (pic && !res) pic.style.setProperty("visibility", "hidden");
+  const word = el("div", { className: "qrow wcard" + (sp ? " spk" : "") }, corner(v), pic, sp, group);
+  const card = el("div", { className: "card q audio" }, roundTop(v, rd), word);
+  let focus;
+  if (!audioOn) {
+    focus = btn(
+      "Слушать",
+      () => {
+        unlockAudio();
+        audioOn = true;
+        render();
+      },
+      "primary",
+    );
+    card.append(el("div", { className: "acts" }, focus));
+  } else if (!res)
+    card.append(
+      el(
+        "div",
+        { className: "acts grade" },
+        iconBtn("Не знаю", "x", () => audioAnswer(false), "no"),
+        iconBtn("Знаю", "ok", () => audioAnswer(true), "yes"),
+      ),
+    );
+  else {
+    card.append(el("div", { className: "acts " + (res.ok ? "good" : "bad") }, nextBtn()));
+    animOnce(rd, card);
+    focus = $("next");
+  }
+  view.append(card);
+  if (focus) focusLater(focus, { preventScroll: true });
+}
 function renderLocked(view, sec) {
   view.append(
     el(
       "div",
       { className: "card lockcard" },
-      el("div", { className: "lockico", textContent: "🔒" }),
+      el("div", { className: "lockico" }, lineIcon("lock", 44, 1.8) || ""),
       el("h2", { textContent: SECS[sec] }),
       el("p", { className: "mute", textContent: "Раздел в разработке. Скоро откроется." }),
     ),
@@ -447,47 +551,55 @@ const pick = (sec, i) => {
   render();
   showModes();
 };
-// one tile of the block grid: its number in the level, the fill, a tick once every pass is done
-function blockTile(sec, i, b) {
+// a block is learned when every word of it is (LEARN right answers in a row in "Написание" without a hint), as in the
+// statistics; the passes alone do not make it
+const blockLearned = (sec, i, st) =>
+  blockItems(sec, i, "type").every((v) => st[v.key] && state(st[v.key]) === "good");
+// one tile of the block grid: its number in the level, the fill (the passes), a tick once every word is learned
+function blockTile(sec, i, b, st) {
   const t = total(sec, i),
     all = PASSES * CORE.length;
   const x = btn(String(blockNo(sec, i)), () => pick(sec, i), t === all ? "done" : "");
   x.style.setProperty("--fill", Math.round(fill(sec, i) * 100) + "%");
   x.setAttribute("aria-label", "Блок " + blockName(sec, i) + ", прогонов " + t + " из " + all);
   x.title = "Слова " + blockRange(sec, i);
-  if (t === all) x.append(el("small", { textContent: "✓" }));
+  const learned = blockLearned(sec, i, st);
+  if (learned) x.setAttribute("aria-label", x.getAttribute("aria-label") + ", все слова выучены");
+  if (learned) x.append(el("small", {}, icon("ok", 11) || "✓"));
   x.setAttribute("aria-pressed", String(i === b));
   return x;
 }
 // the level whose blocks are shown, while it is not the one of the chosen block (a tab of the levels was tapped)
 /** @type {Record<string, string>} */
 const shownLevel = {};
-// the levels as tabs, each with its share done; under them the blocks of one level only. B1 is coming where a
-// topic has no B1 words yet: a closed tab
+// the levels as tabs, each with its share done; under them the blocks of one level only. The next level is
+// coming, a closed tab: the first one not open yet of a topic open for some levels (Perfekt: B2), else B1
 function blockGrid(sec, b) {
+  const soon = OPEN_LEVELS[sec] ? LEVELS.find((l) => !OPEN_LEVELS[sec].includes(l)) : "B1";
   const list = blocksOf(sec),
     cur = list[b]?.level ?? list[0].level,
-    lv = shownLevel[sec] && list.some((x) => x.level === shownLevel[sec]) ? shownLevel[sec] : cur;
+    lv = shownLevel[sec] && list.some((x) => x.level === shownLevel[sec]) ? shownLevel[sec] : cur,
+    st = stats(sec);
   const tabs = el("div", { className: "segc lvseg" });
   tabs.setAttribute("role", "group");
   tabs.setAttribute("aria-label", "Уровни");
   for (const l of LEVELS) {
     const ids = list.flatMap((x, i) => (x.level === l ? [i] : []));
     if (!ids.length) {
-      if (l !== "B1") continue;
+      if (l !== soon) continue;
       const lock = el(
         "button",
-        { type: "button", className: "lockb", disabled: true, title: "B1 — в разработке" },
+        { type: "button", className: "lockb", disabled: true, title: l + " — в разработке" },
         lockIcon(),
-        "B1",
+        l,
         el("small", { textContent: "скоро" }),
       );
-      lock.setAttribute("aria-label", "Уровень B1 в разработке");
+      lock.setAttribute("aria-label", "Уровень " + l + " в разработке");
       tabs.append(lock);
       continue;
     }
     const f = ids.reduce((t, i) => t + fill(sec, i), 0) / ids.length,
-      fin = ids.filter((i) => total(sec, i) === PASSES * CORE.length).length;
+      fin = ids.filter((i) => blockLearned(sec, i, st)).length;
     const lvb = el(
       "button",
       {
@@ -505,13 +617,13 @@ function blockGrid(sec, b) {
       el("i", { className: "lvbar" }, el("b", { style: "width:" + Math.round(f * 100) + "%" })),
     );
     lvb.setAttribute("aria-pressed", String(l === lv));
-    lvb.setAttribute("aria-label", l + ", " + trn("count.block", ids.length) + ", пройдено " + fin);
+    lvb.setAttribute("aria-label", l + ", " + trn("count.block", ids.length) + ", выучено " + fin);
     tabs.append(lvb);
   }
   const grid = el("div", { className: "blocks" });
   grid.setAttribute("aria-label", "Блоки " + lv);
   list.forEach((x, i) => {
-    if (x.level === lv) grid.append(blockTile(sec, i, b));
+    if (x.level === lv) grid.append(blockTile(sec, i, b, st));
   });
   return el("div", { className: "bpick" }, tabs, grid);
 }
@@ -519,7 +631,12 @@ function blockGrid(sec, b) {
 function blockHead(sec, b) {
   const step = (d, text, name) => {
     const to = b + d,
-      x = btn(text, () => pick(sec, to), "bstep");
+      x = withIcon(
+        btn(text, () => pick(sec, to), "bstep"),
+        d < 0 ? "prev" : "next",
+        22,
+        2.2,
+      );
     const ok = to >= 0 && to < nBlocks(sec);
     x.disabled = !ok;
     x.setAttribute("aria-label", ok ? name + ": блок " + blockName(sec, to) : name);
@@ -537,11 +654,13 @@ function blockHead(sec, b) {
 
 const SEC_HINT = {
   per: " · в прогоне 20 вопросов",
+  prat: " · пример ответа: ging",
   perf: " · пример ответа: ist gegangen",
   prep: " · падеж покажется с ответом",
   noun: " · ответ с артиклем: der Tisch",
   plur: " · ответ: die Tische",
   comp: " · ответ: größer",
+  modal: " · ответ: форма глагола, например muss",
 };
 
 // what is unfinished, with a small action after it: start over, or drop it
@@ -565,6 +684,9 @@ function stageRow(sec, b, m, i, lead, o) {
     i + 1 + ". " + MODES[m],
     el("small", { className: "hint", textContent: MODE_HINT[m] }),
   );
+  // audio: nothing is kept, so no passes and nothing unfinished; it starts afresh every time
+  if (m === "audio")
+    return el("div", { className: "stage" }, label, el("span", { className: "dots" }), btn("Начать", fresh));
   if (o) label.append(openNote(o, "Заново", fresh));
   const kind = m === lead ? "primary" : "";
   const go = o
@@ -641,11 +763,26 @@ function badRow(sec, bad) {
   );
 }
 // the block's words, each with its star (for those who may keep favourites)
+// the list stays open, and the screen where it was, after a word's dictionary page (the back returns here)
+const wordsOpen = {};
+let wordsBack = { sec: "", y: 0 };
+// a word of the list opens its page in the dictionary (the sentences of the modal verbs have none)
+function openInDict(sec, w) {
+  wordsBack = { sec, y: window.scrollY ?? 0 };
+  showInDict(dictIdOf(sec, w.n));
+}
 function wordsDetails(sec, b) {
   const words = blockWords(sec, b);
-  return el(
+  const link = sec !== "modal";
+  if (wordsBack.sec === sec) {
+    const y = wordsBack.y;
+    wordsBack = { sec: "", y: 0 };
+    // after go() has scrolled to the top
+    setTimeout(() => window.scrollTo?.(0, y), 0);
+  }
+  const d = el(
     "details",
-    { className: "more" },
+    { className: "more", open: !!wordsOpen[sec] },
     el(
       "summary",
       {},
@@ -655,23 +792,43 @@ function wordsDetails(sec, b) {
     el(
       "div",
       { className: "wlist" },
-      ...words.map((w) =>
-        el(
-          "div",
-          { className: "wrow" },
+      ...words.map((w) => {
+        const text = [
           el(
             "span",
             { className: "wde", lang: "de" },
-            w.de,
+            w.sec === "modal" ? w.show : w.de,
             ipaOf(w) ? el("small", { className: "ipa", textContent: ipaOf(w) }) : null,
           ),
           el("span", { className: "wru", textContent: w.ru }),
+        ];
+        const open = link
+          ? el(
+              "button",
+              {
+                type: "button",
+                className: "wopen",
+                title: "В словарике: " + w.de,
+                onclick: () => openInDict(sec, w),
+              },
+              ...text,
+              withIcon(el("span", { className: "chv", textContent: "›" }), "next", 18),
+            )
+          : null;
+        return el(
+          "div",
+          { className: "wrow" },
+          ...(open ? [open] : text),
           wordSpeak(sec, w),
           starBtn({ sec, n: w.n }, () => updFavCard()),
-        ),
-      ),
+        );
+      }),
     ),
   );
+  d.ontoggle = () => {
+    wordsOpen[sec] = d.open;
+  };
+  return d;
 }
 function moreCard(sec, b) {
   const more = el("div", { className: "card lst" }),
@@ -798,6 +955,7 @@ function favSection(sec) {
         }),
       );
     else favCard.append(...filled(all, two));
+    starify(favCard);
   };
   return [favCard, fillFav];
 }
@@ -942,7 +1100,7 @@ function renderResults(view, rd) {
     scoreRing(good, all),
     el("div", { className: "cap" + (miss.length ? "" : " good"), textContent: praise(good, all) }),
     el("div", { className: "mute sub", textContent: resultLabel(rs, rd) }),
-    passBars(rs, rd),
+    rd.mode === "audio" ? null : passBars(rs, rd),
   );
   const card = el("div", { className: "card q res" }, roundTop(null, rd), mid);
   animOnce({ anim: true }, card);
@@ -967,7 +1125,15 @@ function renderResults(view, rd) {
         "primary",
       ),
     );
-  if (rd.block !== null) nextRun(rs, rd.block, row, again.length ? "" : "primary");
+  if (rd.block !== null && mode === "audio")
+    row.append(
+      btn(
+        "Ещё раз",
+        () => start(rs, shuffle(blockItems(rs, rd.block, mode)), mode, rd.block),
+        again.length ? "" : "primary",
+      ),
+    );
+  else if (rd.block !== null) nextRun(rs, rd.block, row, again.length ? "" : "primary");
   if (FAV_NAME[kind])
     row.append(
       btn(
@@ -988,8 +1154,37 @@ function renderResults(view, rd) {
 
 // ---- the spelling mode: type the German word ----
 
-const SPELL_HOLD = { inf: "Infinitiv", per: "Форма глагола" };
-const SPELL_LABEL = { inf: "Инфинитив по-немецки", per: "Форма глагола по-немецки" };
+const SPELL_HOLD = {
+  inf: "Infinitiv",
+  per: "Форма глагола",
+  modal: "Форма глагола",
+  prat: "Präteritum, er/sie/es",
+  perf: "hat/ist + Partizip II",
+  noun: "Артикль и слово",
+  plur: "die + множественное число",
+  prep: "Предлог",
+  adj: "Прилагательное",
+  comp: "Сравнительная степень",
+  wfrag: "Вопросительное слово",
+  num: "Числительное",
+  adv: "Наречие",
+  conj: "Союз",
+};
+const SPELL_LABEL = {
+  noun: "Слово с артиклем по-немецки",
+  plur: "Множественное число по-немецки",
+  prep: "Предлог по-немецки",
+  adj: "Прилагательное по-немецки",
+  comp: "Сравнительная степень по-немецки",
+  wfrag: "Вопросительное слово по-немецки",
+  num: "Числительное по-немецки",
+  adv: "Наречие по-немецки",
+  conj: "Союз по-немецки",
+  inf: "Инфинитив по-немецки",
+  per: "Форма глагола по-немецки",
+  modal: "Форма модального глагола",
+  prat: "Präteritum по-немецки",
+};
 function spellInput(v, res) {
   const input = el("input", {
     id: "answer",
@@ -997,7 +1192,7 @@ function spellInput(v, res) {
     lang: "de",
     autocomplete: "off",
     spellcheck: false,
-    placeholder: SPELL_HOLD[v.sec] ?? "hat/ist + Partizip II",
+    placeholder: SPELL_HOLD[v.sec] ?? "",
     value: res ? res.text : "",
     readOnly: !!res,
     className: res ? (res.ok ? "good" : "bad") : "",
@@ -1029,7 +1224,10 @@ function fitAboveKeyboard() {
   document.documentElement?.style?.setProperty("--vvh", Math.round(vv.height) + "px");
   window.scrollTo?.(0, 0);
 }
-function keyboardUp(on) {
+// Safari sends no blur when the field leaves the page with the focus in it (the answer redraws the round):
+// every screen starts with the keyboard down (render), and a new field that takes the focus raises it again.
+// Else the level and the star stayed hidden in the next round, choice too
+export function keyboardUp(on) {
   kbUp = on;
   document.body?.classList?.toggle("kbup", on);
   // once more after iOS has scrolled to the field (its keyboard may already be up: no resize then)
@@ -1039,20 +1237,46 @@ function keyboardUp(on) {
   } else document.documentElement?.style?.removeProperty("--vvh");
 }
 window.visualViewport?.addEventListener("resize", fitAboveKeyboard);
-// before the answer: the umlaut keys, the hint, "Не знаю", "Проверить"
-function spellTools(form, input, v, rd) {
+// "Проверить" sits in the field, at its end, as in a messenger: the room under the field stays free
+function spellField(input) {
+  input.setAttribute("enterkeyhint", "go");
+  const go = el("button", { type: "submit", className: "go", title: "Проверить" });
+  go.setAttribute("aria-label", "Проверить");
+  const i = icon("go", 22);
+  if (i) go.append(i);
+  // keep the keyboard up while the finger is down: the round does not jump under it before the click
+  go.onpointerdown = (e) => e.preventDefault();
+  return el("div", { className: "ifield" }, input, go);
+}
+// before the answer: the umlaut keys; under the word the hint and "Не знаю" ("Проверить" is in the field,
+// spellField)
+function spellTools(form, input, v, rd, group) {
   const keys = el("div", { className: "keys" });
-  for (const c of ["ä", "ö", "ü", "ß"])
-    keys.append(
-      Object.assign(
-        btn(c, () => {
-          input.setRangeText(c, input.selectionStart, input.selectionEnd, "end");
-          input.focus();
-        }),
-        // keep the keyboard up: the field does not lose focus on a tap
-        { onpointerdown: (e) => e.preventDefault() },
-      ),
+  const type = (c) => {
+    input.setRangeText(
+      c,
+      input.selectionStart ?? input.value.length,
+      input.selectionEnd ?? input.value.length,
+      "end",
     );
+    input.focus();
+  };
+  for (const c of ["ä", "ö", "ü", "ß"]) {
+    const b = btn(c, (e) => {
+      // a click from the keyboard (Enter, Space) or a screen reader; a finger or a mouse typed on the touch
+      if (e?.detail === 0) type(c);
+    });
+    // the letter goes in as the finger touches it, as on the keyboard. On a click iPhone lost taps: the
+    // keyboard and the round above it move a little while the finger is down (its suggestions bar, the
+    // resize of the page to the part above it), and a click whose finger moved off the button never comes.
+    // Preventing the default keeps the focus in the field: the keyboard stays up
+    b.onpointerdown = (e) => {
+      e.preventDefault();
+      type(c);
+    };
+    keys.append(b);
+  }
+  const cue = ownCue(v);
   const note = el("div", { id: "note" });
   if (rd.hint) {
     note.className = "fb mid";
@@ -1067,31 +1291,27 @@ function spellTools(form, input, v, rd) {
     form.classList?.remove("kb");
     keyboardUp(false);
   };
-  form.append(
-    keys,
-    note,
-    el(
-      "div",
-      { className: "acts sub" },
-      btn(
-        "Подсказка",
-        () => {
-          const t = input.value;
-          rd.hint = true;
-          render();
-          const a = field("answer");
-          if (a) a.value = t;
-        },
-        "link",
-      ),
-      btn("Не знаю", () => answer("", true), "link"),
-    ),
-    el(
-      "div",
-      { className: "acts" },
-      el("button", { type: "submit", className: "primary", textContent: "Проверить" }),
-    ),
+  form.append(keys);
+  // the hint and "Не знаю": quiet links under the word, the hint itself under them. A tap keeps the focus in
+  // the field: else the keyboard went down on the finger, the round moved and the tap missed the link
+  const hint = btn(
+    "Подсказка",
+    () => {
+      const t = input.value;
+      rd.hint = true;
+      render();
+      const a = field("answer");
+      if (a) a.value = t;
+    },
+    "link",
   );
+  const skip = btn("Не знаю", () => answer("", true), "link");
+  for (const b of [hint, skip]) b.onpointerdown = (e) => e.preventDefault();
+  const own = cue && !rd.own ? ownLink(rd, input) : null;
+  const links = el("div", { className: "hl" }, own, hint, skip);
+  group?.append(links);
+  if (cue && rd.own) group?.append(ownText(cue));
+  group?.append(note);
 }
 // the right word with the letters the answer missed or got wrong marked (a longest common subsequence)
 function marked(right, typed) {
@@ -1124,27 +1344,24 @@ function marked(right, typed) {
   if (run) out.push(run);
   return out;
 }
-// after the answer: a panel at the bottom with right or wrong, the correct form, "Дальше"
+// after the answer: a panel at the bottom with only what the screen does not show yet. The field says right
+// or wrong (green, or red and struck through), "Дальше" in its colour too. A wrong answer, or a right one
+// with a slip ("ae" for "ä"), gets the right word with the letters it missed marked; the forms under it. A
+// modal verb always gets its sentence whole: the field holds only the verb
 function spellVerdict(form, v, res) {
-  let head = "Неверно. Правильно:";
-  if (res.ok) head = res.exact ? "Верно!" : "Верно, но обрати внимание на написание";
-  const word = !res.ok && res.text ? marked(v.show, res.text) : [v.show];
+  const exact = res.ok && res.exact;
+  const word = res.text ? marked(v.show, res.text) : [v.show];
   form.append(
     el(
       "div",
       { className: "fb " + (res.ok ? "good" : "bad") },
-      el(
-        "div",
-        { className: "vhead" },
-        el("span", { className: "vic" }, icon(res.ok ? "ok" : "x", 18) || ""),
-        el("span", { textContent: head }),
-      ),
-      el("b", { lang: "de" }, ...word),
+      res.ok && !exact ? el("div", { className: "vnote", textContent: "Проверь написание" }) : null,
+      exact && v.sec !== "modal"
+        ? null
+        : el("b", { lang: "de", className: v.sec === "modal" ? "sent" : "" }, ...word),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
-      !res.ok && res.text && word.length > 1
-        ? el("small", { textContent: "Выделены буквы, которых не хватило или которые написаны иначе." })
-        : null,
     ),
+    !res.ok && ownCue(v) ? ownText(ownCue(v)) : null,
     el(
       "div",
       { className: "acts " + (res.ok ? "good" : "bad") },
@@ -1154,6 +1371,7 @@ function spellVerdict(form, v, res) {
 }
 function renderSpelling(view, v, rd) {
   const res = rd.result;
+  const [top, card] = header(v, rd);
   const input = spellInput(v, res);
   const form = el(
     "form",
@@ -1165,14 +1383,16 @@ function renderSpelling(view, v, rd) {
         else answer(input.value);
       },
     },
-    ...header(v, rd),
-    input,
+    top,
+    card,
+    res ? input : spellField(input),
   );
   if (res) {
     spellVerdict(form, v, res);
     animOnce(rd, form);
-  } else spellTools(form, input, v, rd);
-  form.append(exFoot(rd));
+  } else spellTools(form, input, v, rd, groups.get(card));
+  // no example sentence in typing, before the answer or after it: it would give the word away, and the
+  // round keeps its room for the field and the keyboard
   view.append(form);
   if (res) focusLater($("next"), { preventScroll: true });
   else focusLater(input);
@@ -1185,6 +1405,8 @@ export function renderQuiz(view) {
   if (round.i >= round.list.length) return renderResults(view, round);
   const v = round.list[round.i];
   if (round.mode === "cards") return renderCard(view, v, round);
-  if (round.mode === "choice" || round.mode === "recog") return renderChoice(view, v, round);
+  if (round.mode === "audio") return renderAudio(view, v, round);
+  if (round.mode === "choice" || round.mode === "recog" || round.mode === "art")
+    return renderChoice(view, v, round);
   return renderSpelling(view, v, round);
 }

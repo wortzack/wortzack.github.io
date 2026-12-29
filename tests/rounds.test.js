@@ -110,7 +110,7 @@ test("ß may be typed as ss", async () => {
   assert.deepEqual([s.round.result.ok, s.round.result.exact], [true, false]);
 });
 
-test("a word is learned after 3 typed answers in a row without a hint", async () => {
+test("a word is learned after a typed answer without a hint", async () => {
   const { scope: s } = await loadApp();
   const word = s.ITEMS.inf[0];
   const status = () => s.state(s.stats("inf")[word.key]);
@@ -120,14 +120,16 @@ test("a word is learned after 3 typed answers in a row without a hint", async ()
   s.answer("falsch");
   s.next();
   assert.equal(status(), "bad");
-  for (let i = 1; i <= 3; i++) {
-    s.answer(word.de);
-    s.next();
-    assert.equal(status(), i < 3 ? "mid" : "good", `after ${i} right answers`);
-  }
+  s.answer(word.de);
+  s.next();
+  assert.equal(status(), "good", "one right answer");
   s.round.hint = true;
   s.answer(word.de);
-  assert.equal(status(), "mid", "an answer with a hint resets the streak");
+  s.next();
+  assert.equal(status(), "mid", "an answer with a hint is not enough: not learned again");
+  s.answer("falsch");
+  s.next();
+  assert.equal(status(), "bad", "a wrong one: not learned");
 });
 
 test("a close synonym is not graded, the user may try again", async () => {
@@ -317,13 +319,15 @@ test("recog: the German word asks, four Russian meanings answer, none of them sh
 test("recog: first in the block of a translation topic, counted, but not needed for the block", async () => {
   const app = await loadApp();
   const s = app.scope;
-  assert.deepEqual(s.modesOf("inf"), ["recog", "cards", "choice", "type"]);
-  for (const sec of ["per", "perf", "prep", "plur", "comp"])
+  assert.deepEqual(s.modesOf("inf"), ["recog", "audio", "cards", "choice", "type"]);
+  for (const sec of ["per", "perf", "prep", "plur", "comp"]) {
     assert.ok(!s.modesOf(sec).includes("recog"), sec);
+    assert.ok(!s.modesOf(sec).includes("audio"), sec + ": the audio cards are for the verbs");
+  }
   s.go("inf");
   const stages = app.byClass("stage");
-  assert.equal(stages.length, 4);
-  assert.ok(app.text().includes("1. Узнавание") && app.text().includes("4. Написание"));
+  assert.equal(stages.length, 5);
+  assert.ok(app.text().includes("1. Узнавание") && app.text().includes("5. Написание"));
   s.go("perf");
   assert.equal(app.byClass("stage").length, 3, "Perfekt has no recog");
   // a pass of recog: the options are the Russian meanings, the word is German
@@ -345,4 +349,262 @@ test("recog: first in the block of a translation topic, counted, but not needed 
   // right answers in recog do not make a word learned: only typing does
   const st = s.stats("inf");
   assert.equal(s.state(st[v.key]), "mid");
+});
+
+test("audio cards: heard, not seen; Знаю or Не знаю; nothing is kept", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  // what is played: the recordings, as blob URLs of what was fetched
+  const played = [];
+  const saved = { fetch: globalThis.fetch, url: URL.createObjectURL };
+  globalThis.fetch = async (url) => ({ ok: true, status: 200, blob: async () => ({ tag: String(url) }) });
+  URL.createObjectURL = (b) => "blob:" + b.tag;
+  globalThis.Audio = function () {
+    this.pause = () => {};
+    this.play = async () => played.push(this.src);
+  };
+  // a wait lets the sound come; it also lets the timers of the tests before this one fire ("Сразу дальше"),
+  // which draw their own app into the shared page: this app draws itself again after it
+  const settle = async () => {
+    await new Promise((r) => setTimeout(r, 20));
+    s.render();
+  };
+  const file = (v, slow) => "blob:audio/" + (slow ? "slow/" : "") + s.audioName(v.de) + ".mp3";
+  try {
+    s.go("inf");
+    assert.ok(app.text().includes("2. Аудиокарточки"));
+    const kept = JSON.stringify(s.rounds);
+    const stats = JSON.stringify(s.stats("inf"));
+    app.button("Начать").click();
+    assert.equal(s.round.mode, "audio");
+    const list = s.round.list;
+    // before the first word: one big "Слушать", so that iOS lets the sound play; nothing is said yet
+    await settle();
+    assert.equal(played.filter(Boolean).length, 0, "nothing played");
+    assert.ok(!app.text().includes(list[0].de), "the word is not on the screen");
+    assert.ok(!app.text().includes(list[0].q.split(/[,;\n]/)[0]), "nor its meaning");
+    assert.equal(app.byClass("ru anum")[0].textContent, "1", "only its number");
+    app.button("Слушать").click();
+    await settle();
+    assert.deepEqual(played.filter(Boolean), [file(list[0])], "the word is said");
+    assert.ok(!app.text().includes(list[0].de), "still not on the screen");
+    // the speaker: a tap repeats it, the second tap slow; both play at once, inside the tap (iOS)
+    const sp = app.byClass("cspeak")[0];
+    sp.click();
+    assert.equal(played.at(-1), file(list[0]), "first tap: again, at once");
+    sp.click();
+    assert.equal(played.at(-1), file(list[0], true), "second tap: slow, at once");
+    app.button("Знаю").click();
+    assert.ok(app.text().includes(list[0].show), "then the word");
+    assert.ok(app.text().includes("[" + list[0].ipa + "]"), "its sound");
+    assert.ok(app.byClass("amean")[0].textContent.length > 1, "and its meaning");
+    // "Сразу дальше" is on by default, but this round waits for "Дальше" in the test: the timer is not run
+    app.button("Дальше").click();
+    await settle();
+    assert.equal(played.at(-1), file(list[1]), "the next word is said by itself");
+    assert.equal(app.byClass("ru anum")[0].textContent, "2");
+    app.button("Не знаю").click();
+    assert.ok(app.text().includes(list[1].show));
+    app.button("Дальше").click();
+    while (s.round.i < list.length) {
+      app.button("Знаю").click();
+      app.button("Дальше").click();
+    }
+    assert.equal(JSON.stringify(s.rounds), kept, "no round is kept");
+    assert.equal(JSON.stringify(s.stats("inf")), stats, "no answer counts");
+    assert.equal(s.passes("inf", 0, "audio"), 0);
+    assert.ok(app.button("Ещё раз"), "the summary offers it again");
+    assert.ok(app.button("Повторить 1 слово"), "and the unknown word");
+    // a new round of it starts with the word said: the sound is already allowed
+    app.button("Ещё раз").click();
+    await settle();
+    assert.equal(played.at(-1), file(s.round.list[0]));
+    assert.ok(app.button("Знаю"));
+  } finally {
+    globalThis.fetch = saved.fetch;
+    URL.createObjectURL = saved.url;
+    delete globalThis.Audio;
+  }
+});
+
+test("audio cards: a B2 word is read by the device's voice, no recording is asked for", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const fetched = [],
+    spoken = [];
+  const saved = globalThis.fetch;
+  globalThis.fetch = (url) => {
+    fetched.push(String(url));
+    return new Promise(() => {});
+  };
+  globalThis.window.speechSynthesis = { getVoices: () => [], cancel: () => {}, speak: (u) => spoken.push(u) };
+  globalThis.SpeechSynthesisUtterance = function (text) {
+    this.text = text;
+  };
+  try {
+    const v = s.ITEMS.inf.find((x) => x.level === "B2");
+    s.sayAudio(v);
+    assert.deepEqual(
+      spoken.map((u) => u.text),
+      [v.de],
+    );
+    assert.equal(fetched.length, 0);
+    s.sayAudio(v, true);
+    assert.equal(spoken[1].rate, 0.6, "the second tap: slow");
+  } finally {
+    globalThis.fetch = saved;
+    delete globalThis.window.speechSynthesis;
+    delete globalThis.SpeechSynthesisUtterance;
+  }
+});
+
+test("cards: with the answer a Пример link opens the example sentence; the next word starts closed", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  const words = s
+    .blockItems("inf", 0, "cards")
+    .filter((v) => v.sde)
+    .slice(0, 2);
+  s.start("inf", words, "cards", 0);
+  const link = () => app.buttons().find((b) => /^(Пример|Скрыть пример)$/.test(b.textContent));
+  assert.equal(link(), undefined, "not before the answer");
+  app.button("Показать ответ").click();
+  assert.equal(link().textContent, "Пример", "with the answer");
+  assert.ok(!app.text().includes(words[0].sde), "closed at first");
+  link().click();
+  assert.ok(
+    app.text().includes(words[0].sde) && app.text().includes(words[0].sru),
+    "the sentence and its translation",
+  );
+  assert.equal(link().textContent, "Скрыть пример");
+  assert.equal(link().getAttribute("aria-expanded"), "true");
+  link().click();
+  assert.ok(!app.text().includes(words[0].sde), "closed again");
+  link().click();
+  app.button("Знал").click();
+  app.button("Показать ответ").click();
+  assert.equal(link().textContent, "Пример", "the next word: closed");
+  assert.ok(!app.text().includes(words[1].sde));
+});
+
+test("Perfekt: open up to B1; B2 is coming, a starred B2 verb is not asked there", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  assert.equal(s.LOCKED.perf, undefined, "open");
+  s.go("perf");
+  const tabs = app.byClass("segc lvseg")[0].kids;
+  assert.deepEqual(
+    tabs.map((x) => x.kids[0]._t),
+    ["A1", "A2", "B1", "B2"],
+  );
+  assert.equal(app.byClass("lockb")[0].getAttribute("aria-label"), "Уровень B2 в разработке");
+  assert.ok(s.blocksOf("perf").every((b) => ["A1", "A2", "B1"].includes(b.level)));
+  assert.ok(s.blocksOf("perf").some((b) => b.level === "B1"));
+  assert.deepEqual(s.modesOf("perf"), ["cards", "choice", "type"]);
+  const b1 = s.VERBS.find((v) => v.level === "B2");
+  const a1 = s.VERBS.find((v) => v.level === "A1");
+  s.toggleFav(b1.n);
+  s.toggleFav(a1.n);
+  assert.deepEqual(
+    s.favList("perf").map((v) => v.de),
+    [s.BYKEY.perf[a1.n].de],
+  );
+  // a pass: the answer is the auxiliary and the participle
+  s.start("perf", s.blockItems("perf", 0, "type"), "type", 0);
+  const first = s.round.list[0];
+  s.answer("er " + first.de);
+  assert.equal(s.round.result.ok, true, "the pronoun may be typed too");
+});
+
+test("modal verbs: the form for the gap of a sentence; choice offers other persons and other verbs", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  assert.equal(s.ITEMS.modal.length, 42, "7 verbs × 6 persons");
+  const pairs = new Set(s.ITEMS.modal.map((x) => x.word + x.p));
+  assert.equal(pairs.size, 42, "each verb in each person once");
+  for (const x of s.ITEMS.modal) {
+    assert.equal(x.de, s.CONJ[x.word][x.p], x.q + ": the form of the data");
+    assert.equal((x.q.match(/___/g) || []).length, 1, x.q + ": one gap");
+    assert.equal(x.show.toLowerCase(), x.q.replace("___", x.de).toLowerCase());
+  }
+  // every block has several verbs
+  for (const b of s.blocksOf("modal")) assert.ok(new Set(b.words.map((w) => w.word)).size >= 5);
+  s.go("modal");
+  assert.deepEqual(s.modesOf("modal"), ["cards", "choice", "type"]);
+  const v = s.ITEMS.modal.find((x) => x.q === "Ich ___ heute lange arbeiten.");
+  s.start("modal", [v], "choice", 0);
+  assert.ok(app.text().includes("Ich ___ heute lange arbeiten."));
+  assert.ok(app.text().includes("müssen · Мне сегодня надо долго работать."));
+  const opts = s.round.options.map((o) => o.de);
+  assert.equal(new Set(opts).size, 4, opts.join(", "));
+  assert.ok(opts.includes("muss"));
+  assert.ok(
+    opts.some((o) => ["musst", "müssen", "müsst"].includes(o)),
+    "another person: " + opts,
+  );
+  assert.ok(
+    opts.some((o) => ["kann", "will", "soll", "darf", "mag", "möchte"].includes(o)),
+    "another verb",
+  );
+  // typing: capital letters do not matter; the whole sentence comes with the answer
+  const k = s.ITEMS.modal.find((x) => x.q === "___ du mir helfen?");
+  s.start("modal", [k], "type", 0);
+  s.answer("Kannst");
+  assert.equal(s.round.result.ok, true);
+  assert.ok(app.text().includes("Kannst du mir helfen?"));
+  // a star here is not a star on the verb
+  s.toggleFav(k.n, "modal");
+  assert.ok(!s.favSet("inf").has(k.n), "the favourites of the modal sentences are their own");
+});
+
+test("Präteritum: the er form of the verbs up to B1, the three forms with the answer, wrong options", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  const a12 = s.VERBS.filter((v) => ["A1", "A2", "B1"].includes(v.level)).length;
+  assert.equal(s.ITEMS.prat.length, a12);
+  assert.ok(s.blocksOf("prat").every((b) => ["A1", "A2", "B1"].includes(b.level)));
+  assert.deepEqual(s.modesOf("prat"), ["cards", "choice", "type"]);
+  const prat = (de) => s.ITEMS.prat.find((x) => x.q === "Präteritum: " + de);
+  assert.equal(prat("gehen").de, "ging");
+  assert.equal(prat("ankommen").de, "kam an");
+  assert.ok(prat("gehen").ex.startsWith("gehen – ging – ist gegangen. Сильный"));
+  assert.ok(prat("machen").ex.includes("Правильный"));
+  assert.ok(prat("bringen").ex.includes("Неправильный"));
+  // the options: right one and three typical mistakes, all different
+  for (const [de, wrong] of [
+    ["gehen", ["gehte", "gegangen", "geht"]],
+    ["machen", ["machete", "gemacht", "macht"]],
+    ["bringen", ["bringte", "gebracht", "bringt"]],
+  ]) {
+    const opts = s.options(prat(de)).map((o) => o.de);
+    assert.deepEqual(new Set(opts), new Set([prat(de).de, ...wrong]), de);
+  }
+  // typing: with or without the pronoun
+  s.go("prat");
+  s.start("prat", [prat("gehen")], "type", 0);
+  s.answer("er ging");
+  assert.equal(s.round.result.ok, true);
+  assert.ok(app.text().includes("gehen – ging – ist gegangen"));
+  // the star is the verb's own: starred here, it is starred in the infinitive too
+  s.toggleFav(prat("gehen").vn, "prat");
+  assert.ok(s.favSet("inf").has(prat("gehen").vn));
+});
+
+test("umlaut keys: the letter goes in as the finger touches the key, once; Enter on the key types it too", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("noun");
+  s.start("noun", s.blockItems("noun", 0, "type"), "type", 0);
+  const field = app.within(app.view, "input")[0];
+  field.value = "M";
+  const key = (c) => app.button(c);
+  let prevented = 0;
+  key("ü").onpointerdown({ preventDefault: () => prevented++ });
+  assert.equal(field.value, "Mü", "on the touch, not on the click");
+  assert.equal(prevented, 1, "the field keeps the focus: the keyboard stays up");
+  key("ü").onclick({ detail: 1 });
+  assert.equal(field.value, "Mü", "the click after the touch types nothing more");
+  key("ß").onclick({ detail: 0 });
+  assert.equal(field.value, "Müß", "a click from the keyboard or a screen reader types the letter");
 });

@@ -47,7 +47,7 @@ export const plain = (s) =>
 export const strip = (v, t) =>
   v.sec === "plur"
     ? norm(t).replace(/^(die\s+)?/, "die ")
-    : v.sec === "per" || v.sec === "perf"
+    : v.sec === "per" || v.sec === "perf" || v.sec === "prat"
       ? norm(t).replace(/^(ich|du|er\/sie\/es|er|sie|es|wir|ihr)\s+/, "")
       : norm(t);
 export function setStatus(t) {

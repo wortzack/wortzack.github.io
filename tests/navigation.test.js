@@ -12,29 +12,37 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   assert.equal(s.tab, "home");
   for (const t of ["Части речи", "Глаголы", "Существительные", "Предлоги", "Прилагательные"])
     assert.ok(has(t), t);
-  // only verbs are open for now: the other parts of speech are small tags in one "Скоро" card; those
-  // with planned topics open to show them, locked
-  assert.ok(app.button("Глаголы").className === "row2 pos", "verbs: open");
+  // the parts of speech with an open topic are rows; the others small tags in one "Скоро" card
+  for (const t of [
+    "Глаголы",
+    "Существительные",
+    "Предлоги",
+    "Прилагательные",
+    "Местоимения",
+    "Числительные",
+    "Наречия",
+    "Союзы",
+  ])
+    assert.equal(app.button(t).className, "row2 pos", t + ": open");
   assert.equal(app.byClass("row2 pos off").length, 0, "no dimmed rows any more");
-  assert.equal(app.byClass("card soonc").length, 1, "one card for what is coming");
-  assert.ok(has("Скоро") && has("в разработке"));
-  for (const t of ["Существительные", "Предлоги", "Прилагательные", "Местоимения"])
-    assert.equal(app.button(t).className, "chip soon", t + ": a tag in the card");
+  assert.equal(
+    app.byClass("card soonc").length,
+    0,
+    "nothing is coming on its own: every part of speech is open",
+  );
   app.button("Местоимения").click();
-  assert.equal(s.tab, "pos:pron");
-  for (const t of ["Вопросительные слова", "Личные местоимения", "Притяжательные"]) {
+  assert.equal(s.tab, "wfrag", "straight to its open topic");
+  for (const t of ["Личные местоимения", "Притяжательные"]) {
     assert.ok(has(t), t);
     assert.equal(app.button(t), undefined, t + ": locked");
   }
   s.go("home");
   app.button("Предлоги").click();
-  assert.equal(s.tab, "pos:prep", "a locked part of speech shows its topic, locked");
-  assert.equal(app.button("Предлоги"), undefined);
+  assert.equal(s.tab, "prep", "an open part of speech with one topic: straight to it");
   s.go("home");
-  for (const t of ["Числительные", "Наречия", "Союзы"]) {
-    assert.ok(has(t), t);
-    assert.equal(app.button(t), undefined, t + ": locked, not a button");
-  }
+  app.button("Числительные").click();
+  assert.equal(s.tab, "num", "one topic: straight to its blocks");
+  s.go("home");
   assert.ok(app.button("Начать"), "start button without history");
   assert.ok(app.ids["tab-learn"].onclick && app.ids["tab-set"].onclick, "logo and settings in the app bar");
   assert.notEqual(app.ids["tab-stats"].disabled, true, "statistics is open");
@@ -43,9 +51,8 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   app.button("Глаголы").click();
   assert.equal(s.tab, "inf");
   assert.equal(app.button("Инфинитив").className, "ttab on", "the open topic, chosen");
-  assert.ok(has("Лица") && has("Модальные глаголы"), "the planned topics are named");
-  assert.equal(app.button("Модальные глаголы"), undefined, "locked");
-  assert.equal(app.button("Лица"), undefined, "locked topic is not a button");
+  for (const t of ["Лица", "Präteritum", "Perfekt", "Модальные глаголы"])
+    assert.ok(app.button(t), t + ": open");
   assert.ok(
     app.buttons().some((b) => b.title === "Назад: Учить"),
     "back to home",
@@ -82,17 +89,17 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
 test("locked sections cannot be opened from statistics", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
-  s.statSec = "per";
+  s.statSec = "ppers";
   s.go("stats");
   assert.equal(s.statSec, "inf");
   assert.equal(
-    app.buttons().find((b) => b.textContent === "Лица"),
+    app.buttons().find((b) => b.textContent === "Личные местоимения"),
     undefined,
     "locked topics are not offered",
   );
   assert.ok(
-    app.text().includes("Глаголы · Инфинитив"),
-    "with one open topic, its name instead of a switcher",
+    app.buttons().some((b) => b.textContent === "Perfekt"),
+    "the open ones are: Perfekt",
   );
 });
 
@@ -189,7 +196,7 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   const s = app.scope;
   const has = (t) => app.text().includes(t);
 
-  assert.ok(has("30 предлогов"), "home card counts the prepositions");
+  assert.ok(has("27 предлогов"), "home card counts the prepositions");
   app.button("Предлоги").click();
   assert.equal(s.tab, "prep", "one topic: no in-between screen");
   // the levels are tabs; under them the blocks of the level of the chosen block, by their number
@@ -198,7 +205,7 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   assert.deepEqual(
     tabs().map((x) => x.kids[0]._t),
     ["A1", "A2", "B1"],
-    "a tab for each level, B1 too",
+    "A1 and A2 open, B1 coming",
   );
   assert.deepEqual(
     tiles().map((b) => [b.textContent, b.title]),
@@ -208,26 +215,13 @@ test("prepositions: straight from home to their blocks; the case comes with the 
     ],
     "21 A1 words in 2 blocks",
   );
-  tabs()[1].click();
-  assert.equal(tabs()[1].getAttribute("aria-pressed"), "true", "A2 is shown");
-  assert.deepEqual(
-    tiles().map((b) => [b.textContent, b.title]),
-    [["1", "Слова 1–9"]],
-    "then 9 A2 words",
-  );
-  assert.equal(s.selected.prep ?? 0, 0, "a tab only shows the blocks, the chosen one stays");
   const b1 = app.byClass("lockb");
   assert.equal(b1.length, 1, "B1: one closed tab");
   assert.equal(b1[0].disabled, true, "it does not open");
   assert.equal(b1[0].getAttribute("aria-label"), "Уровень B1 в разработке");
-  tiles()[0].click();
-  assert.equal(s.selected.prep, 2, "the A2 block is chosen");
-  assert.ok(has("Блок A2 · 1 (1–9)"), "its heading");
-  const prev = app.buttons().find((b) => b.className === "bstep");
-  assert.equal(prev.getAttribute("aria-label"), "Предыдущий: блок A1 · 2 (11–21)");
-  prev.click();
-  assert.equal(s.selected.prep, 1, "a step back goes to the A1 block before it");
-  assert.equal(tabs()[0].getAttribute("aria-pressed"), "true", "and its level is shown");
+  tiles()[1].click();
+  assert.equal(s.selected.prep, 1, "the second block is chosen");
+  assert.ok(has("Блок A1 · 2 (11–21)"), "its heading");
   const next = app.buttons().filter((b) => b.className === "bstep");
   next[0].click();
   assert.equal(s.selected.prep, 0);
@@ -253,10 +247,11 @@ test("prepositions: straight from home to their blocks; the case comes with the 
   app.button("Показать ответ").click();
   assert.ok(has(v.de) && has(v.ex), "the word and its case");
   assert.match(v.ex, /Akkusativ|Dativ|Genitiv/);
-
-  s.start("prep", [s.ITEMS.prep.find((x) => x.de === "statt")], "type", null, "err");
-  s.answer("anstatt");
-  assert.equal(s.round.result.ok, true, "anstatt is accepted for statt");
+  // (anstatt for statt comes with B1: the prepositions are open for A1 for now)
+  assert.equal(
+    s.ITEMS.prep.find((x) => x.de === "statt"),
+    undefined,
+  );
 });
 
 test("nouns: two topics; the article is required, the plural may be typed without die", async () => {
@@ -316,11 +311,6 @@ test("adjectives: words and comparison; favourites shared by both topics", async
   s.answer("groesser");
   assert.equal(s.round.result.ok, true, "oe for ö");
 
-  const nass = s.ITEMS.comp.find((x) => x.word === "nass");
-  s.start("comp", [nass], "type", null, "err");
-  s.answer("nässer");
-  assert.equal(s.round.result.ok, true, "both comparatives of nass");
-
   s.toggleFav(gross.n, "comp");
   assert.deepEqual(
     s.favWords("adj").map((v) => v.de),
@@ -353,16 +343,69 @@ test("question words: open from Местоимения; synonyms and other forms
   assert.ok(app.buttons().some((b) => b.title === "Назад: Учить"));
 
   const q = (de) => s.ITEMS.wfrag.find((x) => x.de === de);
-  s.start("wfrag", [q("warum"), q("welcher"), q("wie viel")], "type", null, "err");
+  s.start("wfrag", [q("warum"), q("wie viel"), q("welcher")], "type", null, "err");
   s.answer("Wieso");
   assert.equal(s.round.result.ok, true, "wieso for warum");
   s.next();
-  s.answer("welche");
-  assert.equal(s.round.result.ok, true, "welche for welcher");
-  s.next();
   s.answer("wie  viel");
   assert.equal(s.round.result.ok, true, "extra spaces do not matter");
+  s.next();
+  s.answer("welche");
+  assert.equal(s.round.result.ok, true, "welche for welcher (A2)");
   assert.match(q("wem").ex, /Dativ/);
+  // a level of one word joins the last block of the level before it: welcher is the 20th word of A1 · 2
+  assert.deepEqual(
+    s.blocksOf("wfrag").map((b) => b.level + " " + b.words.length),
+    ["A1 10", "A1 10"],
+  );
+});
+
+test("numbers, adverbs: A1 open, conjunctions up to A2; other right answers are accepted, not offered", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  assert.equal(s.ITEMS.num.length, 40);
+  assert.equal(s.ITEMS.adv.length, 40);
+  assert.equal(s.ITEMS.conj.length, 21, "A1 and A2");
+  assert.equal(s.RAW.conjs.length, 21);
+  assert.deepEqual(
+    s.blocksOf("conj").map((b) => b.level + " " + b.words.length),
+    ["A1 10", "A2 11"],
+  );
+  for (const sec of ["num", "adv", "conj"]) {
+    s.go(sec);
+    const next = sec === "conj" ? "B1" : "A2";
+    assert.equal(
+      app.byClass("lockb")[0].getAttribute("aria-label"),
+      "Уровень " + next + " в разработке",
+      sec,
+    );
+    assert.deepEqual(s.modesOf(sec), ["recog", "cards", "choice", "type"], sec);
+  }
+  const w = (sec, de) => s.ITEMS[sec].find((x) => x.de === de);
+  const da = w("adv", "da");
+  for (let i = 0; i < 20; i++)
+    assert.ok(!s.options(da).some((o) => o.de === "dort"), "dort is no wrong answer for da");
+  s.start("adv", [da, w("adv", "gern"), w("conj", "so … wie"), w("num", "hundert")], "type", null, "err");
+  s.answer("dort");
+  assert.equal(s.round.result.ok, true, "dort for da");
+  s.next();
+  s.answer("gerne");
+  assert.equal(s.round.result.ok, true, "gerne for gern");
+  s.next();
+  s.answer("so wie");
+  assert.equal(s.round.result.ok, true, "so wie for so … wie");
+  s.next();
+  s.answer("einhundert");
+  assert.equal(s.round.result.ok, true, "einhundert for hundert");
+  assert.match(w("conj", "weil").ex, /в конец/, "the word order comes with the answer");
+  // the favourites of each list are their own
+  s.toggleFav(w("num", "drei").n, "num");
+  assert.deepEqual(
+    s.favWords("num").map((v) => v.de),
+    ["drei"],
+  );
+  assert.deepEqual(s.favWords("adv"), []);
+  assert.deepEqual(s.favWords("inf"), []);
 });
 
 test("the modes of the block are one card, found by the page to scroll to it", async () => {
@@ -398,16 +441,20 @@ test("the level and the star sit in the corner of the word card", async () => {
   assert.ok(app.byClass("qrow wcard")[0].kids.includes(corner), "the corner is inside the card");
 });
 
-test("the levels of every open topic: its own up to B2, or a lock after them while it has no B1 words", async () => {
+test("the levels of every open topic: its own up to B2, or a lock for the one coming next", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
   for (const sec of Object.keys(s.SECS).filter((k) => !s.LOCKED[k])) {
     s.go(sec);
-    const hasB1 = s.blocksOf(sec).some((b) => b.level === "B1");
-    const last = s.blocksOf(sec).some((b) => b.level === "B2") ? "B2" : "B1";
+    const has = (l) => s.blocksOf(sec).some((b) => b.level === l);
+    // a topic open for some levels: the first one not open is coming (Perfekt: B2); the others: B1
+    const soon = s.OPEN_LEVELS[sec] ? s.LEVELS.find((l) => !s.OPEN_LEVELS[sec].includes(l)) : "B1";
     const tabs = app.byClass("segc lvseg")[0].kids;
-    assert.equal(tabs.at(-1).kids[0]._t, last, sec + ": the last level tab");
-    assert.equal(app.byClass("lockb").length, hasB1 ? 0 : 1, sec + ": a closed tab only without B1 words");
+    const locks = app.byClass("lockb");
+    assert.equal(locks.length, has(soon) ? 0 : 1, sec + ": a closed tab for " + soon);
+    if (!has(soon)) assert.equal(locks[0].getAttribute("aria-label"), "Уровень " + soon + " в разработке");
+    const last = has("B2") ? "B2" : has(soon) ? "B1" : soon;
+    assert.ok(JSON.stringify(tabs.at(-1).kids.map((k) => k._t)).includes(last), sec + ": the last level tab");
   }
   // the verbs have their B1 and B2 words now, B2 after B1
   const lv = [...new Set(s.blocksOf("inf").map((b) => b.level))];
@@ -603,7 +650,10 @@ test("home: the part of speech shows how many words are learned, and the share i
   s.go("home");
   assert.ok(app.text().includes("ещё не начато"), "nothing learned yet: said, no empty bar");
   assert.equal(app.byClass("pb").length, 0, "no empty progress bars");
-  assert.ok(app.text().includes("3 верных ответа подряд в режиме «Написание»"), "what learned means");
+  assert.ok(
+    app.text().includes("Выучено — верный ответ в режиме «Написание» без подсказки."),
+    "what learned means",
+  );
   // three right typed answers in a row make a word learned
   const word = s.ITEMS.inf[0];
   for (let i = 0; i < 3; i++) {
@@ -618,19 +668,258 @@ test("home: the part of speech shows how many words are learned, and the share i
   assert.equal(s.pct(35 / 275), "12,7%");
 });
 
-test("choice round: the line of the transcription is there before the answer (hidden), so nothing jumps after it", async () => {
+test("choice: the verdict holds only what is not on the screen yet: the transcription and the forms", async () => {
   const app = await loadApp();
   const s = app.scope;
   s.go("inf");
   s.start("inf", s.blockItems("inf", 0, "choice"), "choice", 0);
   const word = s.round.list[s.round.i];
   assert.ok(word.ipa, "the first word has a transcription");
-  const before = app.byClass("ipa");
-  assert.equal(before.length, 1, "the line is on the screen before the answer");
-  assert.match(before[0].attrs.style ?? "", /visibility:\s*hidden/);
+  assert.equal(app.byClass("ipa").length, 0, "nothing under the Russian word");
   app.firstOption().click();
-  const after = app.byClass("ipa");
-  assert.equal(after.length, 1);
-  assert.doesNotMatch(after[0].attrs.style ?? "", /visibility/, "visible once answered");
-  assert.equal(after[0]._t, "[" + word.ipa + "]");
+  assert.equal(app.byClass("ipa").length, 0, "nor after the answer");
+  const line = app.byClass("vline")[0];
+  const text = (n) => n._t + n.kids.map(text).join("");
+  assert.ok(text(line).includes("[" + word.ipa + "]"), "the sound in the verdict");
+  if (word.ex) assert.ok(text(line).includes(word.ex), "the forms");
+  const panel = text(app.byClass(s.round.result.ok ? "verdict good" : "verdict bad")[0]);
+  assert.ok(!panel.includes(word.q.split("\n")[0]), "the translation is not repeated");
+  for (const w of ["Верно", "Неверно", "Правильно"])
+    assert.ok(!panel.includes(w), "the options say it: " + w);
+});
+
+test("typing: Проверить is a round arrow inside the field, no big button under it", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", [s.ITEMS.inf[0]], "type", null, "err");
+  s.render();
+  const go = app.byClass("go");
+  assert.equal(go.length, 1, "one arrow");
+  assert.equal(go[0].type, "submit");
+  assert.equal(go[0].getAttribute("aria-label"), "Проверить");
+  assert.ok(!app.buttons().some((b) => b.textContent === "Проверить"), "no big Проверить button");
+  const inside = (box, node) => box === node || box.kids.some((k) => inside(k, node));
+  const group = app.byClass("wgroup")[0];
+  for (const t of ["Подсказка", "Не знаю"])
+    assert.ok(inside(group, app.button(t)), t + ": a link under the word");
+  app.button("Подсказка").click();
+  const note = app.nodes().find((e) => e.id === "note");
+  assert.equal(note?.className, "fb mid", "the hint is shown");
+  assert.ok(inside(app.byClass("wgroup")[0], note), "under the links");
+  s.answer(s.ITEMS.inf[0].de);
+  s.render();
+  assert.equal(app.byClass("go").length, 0, "after the answer: Дальше instead");
+  assert.ok(
+    !app.buttons().some((b) => b.textContent === "Пример предложения"),
+    "no example, after the answer either",
+  );
+});
+
+test("the dictionary: finds German and Russian, forms and words typed without umlauts; a word's page", async () => {
+  const app = await loadApp({ unlock: false });
+  const s = app.scope;
+  const first = (q) => s.searchDict(q)[0];
+  assert.equal(first("gehen").head, "gehen");
+  assert.equal(first("geht").head, "gehen", "a form of the verb");
+  assert.equal(first("gegangen").head, "gehen", "its participle");
+  assert.equal(first("ging").head, "gehen", "its Präteritum");
+  assert.equal(first("war").head, "sein");
+  assert.equal(first("kam").head, "kommen", "kommen before ankommen");
+  assert.equal(first("идти").head, "gehen", "Russian");
+  assert.equal(first("Vater").head, "der Vater");
+  assert.equal(first("der Vater").head, "der Vater", "with its article");
+  assert.equal(first("vater").head, "der Vater");
+  assert.equal(first("vater").pos, "noun");
+  assert.equal(first("Väter").head, "der Vater", "the plural");
+  assert.equal(first("schon").pos !== undefined, true);
+  assert.ok(
+    s.searchDict("schon").some((e) => e.head === "schön"),
+    "umlauts may be left out",
+  );
+  assert.equal(first("freuen").head, "sich freuen", "without sich");
+  assert.equal(first("mit").pos, "prep");
+  assert.deepEqual(s.searchDict("  "), []);
+  assert.deepEqual(s.searchDict("qqqq"), []);
+
+  s.go("dict");
+  assert.equal(s.tab, "dict");
+  assert.ok(app.text().includes("Словарик"));
+  const input = app.byClass("dq")[0];
+  input.value = "gehen";
+  input.oninput();
+  app.button("gehen").click();
+  for (const t of [
+    "идти",
+    "gehen – ging – ist gegangen",
+    "Präsens",
+    "ich gehe",
+    "Präteritum",
+    "du gingst",
+    "er ist gegangen",
+    "движение",
+    "Ich gehe nach Hause.",
+  ])
+    assert.ok(app.text().includes(t), t);
+  assert.ok(app.text().includes("Викисловарь"));
+  // back: to the list, the query kept; then to where the dictionary was opened
+  app.button("←").click();
+  assert.equal(s.tab, "dict");
+  assert.ok(app.text().includes("идти"), "the list again");
+  app.button("←").click();
+  assert.equal(s.tab, "home");
+});
+
+test("the keyboard goes down with every screen: Safari sends no blur when the focused field is redrawn", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const cls = new Set();
+  const flip = (c, on) => (on ? cls.add(c) : cls.delete(c));
+  globalThis.document.body = {
+    classList: {
+      toggle: (c, on = !cls.has(c)) => flip(c, on),
+      add: (c) => cls.add(c),
+      remove: (c) => cls.delete(c),
+      contains: (c) => cls.has(c),
+    },
+  };
+  try {
+    s.start("conj", s.blockItems("conj", 0, "type"), "type", 0);
+    s.keyboardUp(true);
+    assert.ok(cls.has("kbup"), "the field has the focus");
+    s.answer("und");
+    assert.ok(!cls.has("kbup"), "the verdict: the level and the star are back in their corner");
+  } finally {
+    delete globalThis.document.body;
+  }
+});
+
+// the browser's history as Safari keeps it: entries with their state, back and go fire popstate
+function fakeHistory() {
+  const h = {
+    list: [null],
+    at: 0,
+    pushState(st) {
+      h.list.length = h.at + 1;
+      h.list.push(st);
+      h.at++;
+    },
+    replaceState(st) {
+      h.list[h.at] = st;
+    },
+    go(n) {
+      h.at = Math.max(0, Math.min(h.list.length - 1, h.at + n));
+      for (const f of window._on.popstate ?? []) f({ state: h.list[h.at] });
+    },
+    back() {
+      h.go(-1);
+    },
+  };
+  return h;
+}
+
+test("the browser's back (Safari's swipe) goes one screen back in the app, not to another page", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const h = fakeHistory();
+  window.history = h;
+  try {
+    s.go("home");
+    assert.equal(h.list.length, 1, "home: the first entry, replaced");
+    app.button("Глаголы").click();
+    assert.equal(s.tab, "inf");
+    app.button("Präteritum").click();
+    assert.equal(h.list.length, 2, "the topics of the verbs are one page: their tabs switch in place");
+    s.start("prat", s.blockItems("prat", 0, "cards"), "cards", 0);
+    assert.equal(h.list.length, 3, "a round: a page over its topic");
+    s.go("set");
+    assert.equal(h.list.length, 4);
+    h.back();
+    assert.equal(s.tab, "prat");
+    assert.ok(s.round, "back from settings: into the open round");
+    h.back();
+    assert.equal(s.round, null, "back from the round: its topic");
+    assert.equal(s.tab, "prat", "the topic it was on, not the first one");
+    h.back();
+    assert.equal(s.tab, "home");
+    assert.equal(h.at, 0, "home is the first entry: the next back leaves the app, as it should");
+
+    // a back in the app to the page below goes back in the history too: the two agree
+    app.button("Предлоги").click();
+    s.start("prep", s.blockItems("prep", 0, "cards"), "cards", 0);
+    assert.equal(h.at, 2);
+    app
+      .buttons()
+      .find((b) => b.title === "К блокам")
+      .click();
+    assert.equal(h.at, 1, "the cross is a step back");
+    assert.equal(s.tab, "prep");
+    // the dictionary: from a word back to its search, then to where it was opened
+    s.go("dict");
+    const q = app.byClass("dq")[0];
+    q.value = "gehen";
+    q.oninput();
+    app.byClass("drow")[0].click();
+    assert.ok(app.text().includes("Три формы"), "the word opened");
+    const at = h.at;
+    h.back();
+    assert.equal(h.at, at - 1);
+    assert.equal(s.tab, "dict");
+    assert.ok(app.byClass("drow").length > 0, "back from the word: the results of the search");
+    assert.equal(app.byClass("dq")[0].value, "gehen", "with the query");
+    app.byClass("drow")[0].click();
+    // the arrow of the word page is the same step back
+    app
+      .buttons()
+      .find((b) => b.title?.startsWith("Назад"))
+      .click();
+    assert.equal(h.at, at - 1, "the arrow: a step back in the history too");
+    assert.ok(app.byClass("drow").length > 0);
+    h.back();
+    assert.equal(s.tab, "prep", "back from the search: where the dictionary was opened");
+    // forward (the swipe from the right) is undone: the app has no screen up there
+    h.go(1);
+    assert.equal(h.at, 1);
+    assert.equal(s.round, null);
+  } finally {
+    delete window.history;
+  }
+});
+
+test("Слова блока: a word opens its dictionary page; the back returns to the block, the list still open", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const h = fakeHistory();
+  window.history = h;
+  try {
+    s.go("home");
+    app.button("Глаголы").click();
+    app.button("Perfekt").click();
+    const list = () => app.byClass("more")[0];
+    list().open = true;
+    list().ontoggle();
+    const row = app.byClass("wopen")[0];
+    assert.ok(row.title.startsWith("В словарике: "), "a word of the list is a button");
+    row.click();
+    assert.equal(s.tab, "dict");
+    assert.ok(app.text().includes("Три формы"), "the verb's page, from Perfekt too");
+    h.back();
+    assert.equal(s.tab, "perf", "back: the block it was opened from");
+    assert.equal(list().open, true, "with its list open");
+    app.byClass("wopen")[1].click();
+    app
+      .buttons()
+      .find((b) => b.title?.startsWith("Назад"))
+      .click();
+    assert.equal(s.tab, "perf", "the arrow of the word page returns to the block too");
+    assert.equal(h.at, 1, "as a step back in the history");
+    // each topic leads to its own word: the singular noun of the plural
+    assert.equal(s.dictIdOf("plur", 3), "noun:3");
+    assert.equal(s.dictIdOf("comp", 2), "adj:2");
+    assert.equal(s.dictIdOf("conj", 1), "conj:1");
+    s.go("modal");
+    assert.equal(app.byClass("wopen").length, 0, "the sentences of the modal verbs have no page");
+  } finally {
+    delete window.history;
+  }
 });

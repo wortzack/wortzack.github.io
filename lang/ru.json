@@ -5,9 +5,9 @@
   "person.wir": "мы",
   "person.ihr": "вы",
   "person.sie": "они",
-
   "sec.inf": "Инфинитив",
   "sec.per": "Лица",
+  "sec.prat": "Präteritum",
   "sec.perf": "Perfekt",
   "sec.modal": "Модальные глаголы",
   "sec.prep": "Предлоги",
@@ -18,29 +18,61 @@
   "sec.ppers": "Личные местоимения",
   "sec.pposs": "Притяжательные",
   "sec.wfrag": "Вопросительные слова",
-
+  "sec.num": "Числительные",
+  "sec.adv": "Наречия",
+  "sec.conj": "Союзы",
   "mode.recog": "Узнавание",
+  "mode.audio": "Аудиокарточки",
+  "mode.art": "Артикль",
   "mode.cards": "Карточки",
   "mode.choice": "Выбор",
   "mode.type": "Написание",
   "mode.recog.hint": "узнай слово · по желанию",
+  "mode.audio.hint": "услышь и вспомни · по желанию",
+  "mode.art.hint": "der, die или das · по желанию",
   "mode.cards.hint": "вспомни перевод",
   "mode.choice.hint": "выбери из вариантов",
   "mode.type.hint": "напечатай слово сам",
-
   "prep.case.A": "+ Akkusativ, всегда",
   "prep.case.D": "+ Dativ, всегда",
   "prep.case.W": "где? + Dativ · куда? + Akkusativ",
   "prep.case.G": "+ Genitiv (в разговоре часто Dativ)",
-
-  "count.word": { "one": "{n} слово", "few": "{n} слова", "many": "{n} слов", "other": "{n} слова" },
-  "count.verb": { "one": "{n} глагол", "few": "{n} глагола", "many": "{n} глаголов", "other": "{n} глагола" },
-  "count.form": { "one": "{n} форма", "few": "{n} формы", "many": "{n} форм", "other": "{n} формы" },
+  "learn.rule.one": "верный ответ в режиме «Написание» без подсказки",
+  "learn.rule.more": "{n} верных ответа подряд в режиме «Написание» без подсказки",
+  "count.word": {
+    "one": "{n} слово",
+    "few": "{n} слова",
+    "many": "{n} слов",
+    "other": "{n} слова"
+  },
+  "count.verb": {
+    "one": "{n} глагол",
+    "few": "{n} глагола",
+    "many": "{n} глаголов",
+    "other": "{n} глагола"
+  },
+  "count.form": {
+    "one": "{n} форма",
+    "few": "{n} формы",
+    "many": "{n} форм",
+    "other": "{n} формы"
+  },
   "count.prep": {
     "one": "{n} предлог",
     "few": "{n} предлога",
     "many": "{n} предлогов",
     "other": "{n} предлога"
   },
-  "count.block": { "one": "{n} блок", "few": "{n} блока", "many": "{n} блоков", "other": "{n} блока" }
+  "count.block": {
+    "one": "{n} блок",
+    "few": "{n} блока",
+    "many": "{n} блоков",
+    "other": "{n} блока"
+  },
+  "count.sentence": {
+    "one": "{n} предложение",
+    "few": "{n} предложения",
+    "many": "{n} предложений",
+    "other": "{n} предложения"
+  }
 }

@@ -1,0 +1,338 @@
+[
+  {
+    "verb": "können",
+    "person": 0,
+    "level": "A1",
+    "de": "Ich ___ gut schwimmen.",
+    "ru": "Я хорошо умею плавать.",
+    "answer": "kann"
+  },
+  {
+    "verb": "müssen",
+    "person": 1,
+    "level": "A1",
+    "de": "Du ___ jetzt aufstehen.",
+    "ru": "Тебе надо сейчас вставать.",
+    "answer": "musst"
+  },
+  {
+    "verb": "wollen",
+    "person": 2,
+    "level": "A1",
+    "de": "Mein Bruder ___ Arzt werden.",
+    "ru": "Мой брат хочет стать врачом.",
+    "answer": "will"
+  },
+  {
+    "verb": "sollen",
+    "person": 3,
+    "level": "A1",
+    "de": "___ wir die Schuhe ausziehen?",
+    "ru": "Нам снять обувь?",
+    "answer": "sollen"
+  },
+  {
+    "verb": "dürfen",
+    "person": 4,
+    "level": "A1",
+    "de": "Ihr ___ jetzt nach Hause gehen.",
+    "ru": "Вам уже можно идти домой.",
+    "answer": "dürft"
+  },
+  {
+    "verb": "mögen",
+    "person": 5,
+    "level": "A1",
+    "de": "Viele Kinder ___ Schokolade.",
+    "ru": "Многие дети любят шоколад.",
+    "answer": "mögen"
+  },
+  {
+    "verb": "möchten",
+    "person": 0,
+    "level": "A1",
+    "de": "Ich ___ einen Tee, bitte.",
+    "ru": "Я бы хотел чаю, пожалуйста.",
+    "answer": "möchte"
+  },
+  {
+    "verb": "können",
+    "person": 1,
+    "level": "A1",
+    "de": "___ du mir helfen?",
+    "ru": "Ты можешь мне помочь?",
+    "answer": "kannst"
+  },
+  {
+    "verb": "müssen",
+    "person": 2,
+    "level": "A1",
+    "de": "Anna ___ zum Arzt gehen.",
+    "ru": "Анне надо идти к врачу.",
+    "answer": "muss"
+  },
+  {
+    "verb": "wollen",
+    "person": 3,
+    "level": "A1",
+    "de": "Wir ___ nach Italien fahren.",
+    "ru": "Мы хотим поехать в Италию.",
+    "answer": "wollen"
+  },
+  {
+    "verb": "sollen",
+    "person": 4,
+    "level": "A1",
+    "de": "Ihr ___ die Hausaufgaben machen.",
+    "ru": "Вам велели сделать домашнее задание.",
+    "answer": "sollt"
+  },
+  {
+    "verb": "dürfen",
+    "person": 5,
+    "level": "A1",
+    "de": "Die Schüler ___ heute früher gehen.",
+    "ru": "Ученикам сегодня можно уйти раньше.",
+    "answer": "dürfen"
+  },
+  {
+    "verb": "mögen",
+    "person": 0,
+    "level": "A1",
+    "de": "Ich ___ Kaffee.",
+    "ru": "Я люблю кофе.",
+    "answer": "mag"
+  },
+  {
+    "verb": "möchten",
+    "person": 1,
+    "level": "A1",
+    "de": "___ du etwas trinken?",
+    "ru": "Хочешь что-нибудь выпить?",
+    "answer": "möchtest"
+  },
+  {
+    "verb": "können",
+    "person": 2,
+    "level": "A1",
+    "de": "Er ___ heute nicht kommen.",
+    "ru": "Он сегодня не может прийти.",
+    "answer": "kann"
+  },
+  {
+    "verb": "müssen",
+    "person": 3,
+    "level": "A1",
+    "de": "Wir ___ noch einkaufen.",
+    "ru": "Нам ещё надо сходить за покупками.",
+    "answer": "müssen"
+  },
+  {
+    "verb": "wollen",
+    "person": 4,
+    "level": "A1",
+    "de": "___ ihr mitkommen?",
+    "ru": "Вы хотите пойти с нами?",
+    "answer": "wollt"
+  },
+  {
+    "verb": "sollen",
+    "person": 5,
+    "level": "A1",
+    "de": "Die Gäste ___ um sieben kommen.",
+    "ru": "Гостям сказали прийти к семи.",
+    "answer": "sollen"
+  },
+  {
+    "verb": "dürfen",
+    "person": 0,
+    "level": "A1",
+    "de": "___ ich hier parken?",
+    "ru": "Можно мне здесь припарковаться?",
+    "answer": "darf"
+  },
+  {
+    "verb": "mögen",
+    "person": 1,
+    "level": "A1",
+    "de": "___ du Fisch?",
+    "ru": "Ты любишь рыбу?",
+    "answer": "magst"
+  },
+  {
+    "verb": "möchten",
+    "person": 2,
+    "level": "A1",
+    "de": "Lena ___ ein Zimmer reservieren.",
+    "ru": "Лена хотела бы забронировать номер.",
+    "answer": "möchte"
+  },
+  {
+    "verb": "können",
+    "person": 3,
+    "level": "A1",
+    "de": "Wir ___ morgen ins Kino gehen.",
+    "ru": "Мы можем завтра пойти в кино.",
+    "answer": "können"
+  },
+  {
+    "verb": "müssen",
+    "person": 4,
+    "level": "A1",
+    "de": "Ihr ___ leise sein.",
+    "ru": "Вам надо вести себя тихо.",
+    "answer": "müsst"
+  },
+  {
+    "verb": "wollen",
+    "person": 5,
+    "level": "A1",
+    "de": "Die Kinder ___ draußen spielen.",
+    "ru": "Дети хотят играть на улице.",
+    "answer": "wollen"
+  },
+  {
+    "verb": "sollen",
+    "person": 0,
+    "level": "A1",
+    "de": "Ich ___ mehr Wasser trinken, sagt der Arzt.",
+    "ru": "Врач говорит, что мне надо пить больше воды.",
+    "answer": "soll"
+  },
+  {
+    "verb": "dürfen",
+    "person": 1,
+    "level": "A1",
+    "de": "Du ___ hier nicht rauchen.",
+    "ru": "Тебе здесь нельзя курить.",
+    "answer": "darfst"
+  },
+  {
+    "verb": "mögen",
+    "person": 2,
+    "level": "A1",
+    "de": "Meine Schwester ___ keine Katzen.",
+    "ru": "Моя сестра не любит кошек.",
+    "answer": "mag"
+  },
+  {
+    "verb": "möchten",
+    "person": 3,
+    "level": "A1",
+    "de": "Wir ___ bitte zahlen.",
+    "ru": "Мы бы хотели расплатиться.",
+    "answer": "möchten"
+  },
+  {
+    "verb": "können",
+    "person": 4,
+    "level": "A1",
+    "de": "___ ihr Deutsch sprechen?",
+    "ru": "Вы умеете говорить по-немецки?",
+    "answer": "könnt"
+  },
+  {
+    "verb": "müssen",
+    "person": 5,
+    "level": "A1",
+    "de": "Meine Eltern ___ morgen früh aufstehen.",
+    "ru": "Моим родителям завтра надо рано вставать.",
+    "answer": "müssen"
+  },
+  {
+    "verb": "wollen",
+    "person": 0,
+    "level": "A1",
+    "de": "Ich ___ Deutsch lernen.",
+    "ru": "Я хочу учить немецкий.",
+    "answer": "will"
+  },
+  {
+    "verb": "sollen",
+    "person": 1,
+    "level": "A1",
+    "de": "Du ___ deine Mutter anrufen.",
+    "ru": "Тебе надо позвонить маме (она просила).",
+    "answer": "sollst"
+  },
+  {
+    "verb": "dürfen",
+    "person": 2,
+    "level": "A1",
+    "de": "Das Kind ___ heute fernsehen.",
+    "ru": "Ребёнку сегодня можно смотреть телевизор.",
+    "answer": "darf"
+  },
+  {
+    "verb": "mögen",
+    "person": 3,
+    "level": "A1",
+    "de": "Wir ___ unsere Nachbarn.",
+    "ru": "Нам нравятся наши соседи.",
+    "answer": "mögen"
+  },
+  {
+    "verb": "möchten",
+    "person": 4,
+    "level": "A1",
+    "de": "Was ___ ihr essen?",
+    "ru": "Что вы хотели бы поесть?",
+    "answer": "möchtet"
+  },
+  {
+    "verb": "können",
+    "person": 5,
+    "level": "A1",
+    "de": "Die Kinder ___ schon lesen.",
+    "ru": "Дети уже умеют читать.",
+    "answer": "können"
+  },
+  {
+    "verb": "müssen",
+    "person": 0,
+    "level": "A1",
+    "de": "Ich ___ heute lange arbeiten.",
+    "ru": "Мне сегодня надо долго работать.",
+    "answer": "muss"
+  },
+  {
+    "verb": "wollen",
+    "person": 1,
+    "level": "A1",
+    "de": "Was ___ du heute machen?",
+    "ru": "Что ты хочешь сегодня делать?",
+    "answer": "willst"
+  },
+  {
+    "verb": "sollen",
+    "person": 2,
+    "level": "A1",
+    "de": "Er ___ um neun im Büro sein.",
+    "ru": "Ему велели быть в офисе в девять.",
+    "answer": "soll"
+  },
+  {
+    "verb": "dürfen",
+    "person": 3,
+    "level": "A1",
+    "de": "Wir ___ im Unterricht nicht telefonieren.",
+    "ru": "Нам нельзя на уроке говорить по телефону.",
+    "answer": "dürfen"
+  },
+  {
+    "verb": "mögen",
+    "person": 4,
+    "level": "A1",
+    "de": "___ ihr Pizza?",
+    "ru": "Вы любите пиццу?",
+    "answer": "mögt"
+  },
+  {
+    "verb": "möchten",
+    "person": 5,
+    "level": "A1",
+    "de": "Meine Freunde ___ am Wochenende wandern.",
+    "ru": "Мои друзья хотели бы в выходные пойти в поход.",
+    "answer": "möchten"
+  }
+]

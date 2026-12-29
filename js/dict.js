@@ -1,0 +1,391 @@
+// The dictionary: a search over all the words of the lists, German or Russian, and a page for each word
+// with all that is known of it: translation, forms, example, links to the big dictionaries.
+
+import { cardSpeak, exSpeak } from "./audio.js";
+import { PERSONS, PREP_CASE } from "./config.js";
+import { ITEMS, RAW, SEIN_REASON } from "./data.js";
+import { pageTop } from "./home.js";
+import { trn } from "./i18n.js";
+import { go, render } from "./main.js";
+import { ipaOf } from "./prefs.js";
+import { starBtn } from "./progress.js";
+import { lineIcon } from "./icons.js";
+import { el } from "./util.js";
+
+// what is typed and what is found: umlauts and ß may be typed plainly (schon finds schön), ё as е
+export const fold = (s) =>
+  String(s)
+    .toLowerCase()
+    .replace(/ä/g, "a")
+    .replace(/ö/g, "o")
+    .replace(/ü/g, "u")
+    .replace(/ß/g, "ss")
+    .replace(/ё/g, "е")
+    .replace(/[^\p{L}\p{N} -]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+// the word without its article or sich: what the search and the links go by
+const bare = (de) => de.replace(/^(der|die|das|sich) /, "");
+const POS_NAME = {
+  verb: "глагол",
+  noun: "существительное",
+  adj: "прилагательное",
+  prep: "предлог",
+  wfrag: "вопросительное слово",
+  num: "числительное",
+  adv: "наречие",
+  conj: "союз",
+};
+const GENDER = { der: "мужской род", die: "женский род", das: "средний род" };
+/**
+ * @typedef {{ id: string, pos: string, sec: string, n: number, head: string, word: string, level: string,
+ *   ru: string, ipa: string, pic: string, sde: string, sru: string, forms: string[],
+ *   rows: [string, string][], note: string, whole?: string[], key?: string, fforms?: string[], fru?: string }} Entry
+ */
+/** @type {Entry[] | null} */
+let entries = null;
+// built on the first visit: nobody who never searches pays for it
+function allEntries() {
+  if (entries) return entries;
+  /** @type {Entry[]} */
+  const out = [];
+  /** @returns {Entry} */
+  const base = (pos, sec, d, i) => ({
+    id: pos + ":" + (i + 1),
+    pos,
+    sec,
+    n: i + 1,
+    head: d.de,
+    word: d.de,
+    level: d.level,
+    ru: d.ru,
+    ipa: d.ipa || "",
+    pic: d.pic || "🙂",
+    sde: d.example?.de ?? "",
+    sru: d.example?.ru ?? "",
+    forms: [],
+    rows: [],
+    note: d.note || "",
+  });
+  RAW.verbs.forEach((d, i) => {
+    const e = base("verb", "inf", d, i);
+    const f = d.perfekt;
+    const mid = d.de.startsWith("sich ") ? "sich " : "";
+    const verbOf = (x) => x.split(" ")[0];
+    e.forms = [...d.present.map(verbOf), ...d.praeteritum.map(verbOf), f.participle];
+    // the forms as they are said, with their particle: "kam" is kommen before ankommen ("kam an")
+    e.whole = [...d.present, ...d.praeteritum];
+    e.rows = [
+      // the three forms everybody learns: gehen – ging – ist gegangen
+      ["Три формы", d.de + " – " + d.praeteritum[2] + " – " + f.aux + " " + mid + f.participle],
+      ["Präsens", d.present.map((x, p) => PERSONS[p][0] + " " + x).join("\n")],
+      ["Präteritum", d.praeteritum.map((x, p) => PERSONS[p][0] + " " + x).join("\n")],
+      [
+        "Perfekt",
+        "er " +
+          f.aux +
+          " " +
+          mid +
+          f.participle +
+          (f.aux === "ist" ? " — " + (SEIN_REASON[f.reason] ?? "sein") : "") +
+          (f.alsoAux ? "\nтакже: er " + f.alsoAux + " " + mid + f.participle : "") +
+          (f.note ? "\n" + f.note : ""),
+      ],
+    ];
+    if (d.synonyms?.length) e.rows.push(["Похожие", d.synonyms.join(", ")]);
+    out.push(e);
+  });
+  RAW.nouns.forEach((d, i) => {
+    const e = base("noun", "noun", d, i);
+    e.head = d.art + " " + d.de;
+    e.forms = [d.pl, ...(d.plAlso || [])];
+    e.rows = [
+      ["Род", d.art + " — " + GENDER[d.art]],
+      ["Мн. число", "die " + [d.pl, ...(d.plAlso || [])].join(" / die ")],
+    ];
+    out.push(e);
+  });
+  RAW.adjs.forEach((d, i) => {
+    const e = base("adj", "adj", d, i);
+    if (d.comp) {
+      e.forms = [d.comp, d.sup];
+      e.rows = [
+        ["Сравнительная", d.comp],
+        ["Превосходная", "am " + d.sup],
+      ];
+    }
+    out.push(e);
+  });
+  RAW.preps.forEach((d, i) => {
+    const e = base("prep", "prep", d, i);
+    e.rows = [["Падеж", PREP_CASE[d.case]]];
+    out.push(e);
+  });
+  RAW.qs.forEach((d, i) => {
+    out.push(base("wfrag", "wfrag", d, i));
+  });
+  for (const [list, sec] of [
+    [RAW.nums, "num"],
+    [RAW.advs, "adv"],
+    [RAW.conjs, "conj"],
+  ])
+    list.forEach((d, i) => {
+      out.push(base(sec, sec, d, i));
+    });
+  for (const e of out) {
+    e.key = fold(bare(e.word));
+    e.fforms = e.forms.map(fold);
+    e.whole = (e.whole ?? e.forms).map(fold);
+    e.fru = fold(e.ru);
+  }
+  entries = out;
+  return out;
+}
+// how well a word fits the query: lower is better, null for no match
+function rank(e, q) {
+  if (e.key === q) return 0;
+  if (e.whole?.includes(q)) return 1;
+  if (e.fforms?.includes(q)) return 2;
+  if (e.key.startsWith(q)) return 3;
+  const ru = e.fru.split(/[ ,-]+/);
+  if (ru.includes(q)) return 4;
+  if (ru.some((w) => w.startsWith(q))) return 5;
+  if (e.fforms?.some((f) => f.startsWith(q))) return 6;
+  if (q.length > 2 && e.key.includes(q)) return 7;
+  if (q.length > 2 && e.fru.includes(q)) return 8;
+  return null;
+}
+const LEVEL_ORDER = ["A1", "A2", "B1", "B2"];
+const SHOWN = 50;
+/** @param {string} typed */
+export function searchDict(typed) {
+  const q = fold(typed).replace(/^(der|die|das|sich) /, "");
+  if (!q) return [];
+  return allEntries()
+    .map((e) => ({ e, r: rank(e, q) }))
+    .filter((x) => x.r !== null)
+    .sort(
+      (a, b) =>
+        (a.r ?? 9) - (b.r ?? 9) ||
+        LEVEL_ORDER.indexOf(a.e.level) - LEVEL_ORDER.indexOf(b.e.level) ||
+        (a.e.key ?? "").localeCompare(b.e.key ?? "", "de"),
+    )
+    .map((x) => x.e);
+}
+
+// what the screen keeps between draws: the query, and the word opened from it
+let query = "";
+/** @type {string | null} */
+let picked = null;
+// the dictionary opens over where you are; back returns there
+let backTo = "home";
+export const setDictBack = (t) => {
+  backTo = t;
+};
+/** @param {string | null} id */
+export const openDictWord = (id) => {
+  picked = id;
+};
+// the dictionary page of a word of a topic (its words keep the numbers of their list): the verb of every
+// verb topic, the singular noun of the plural, the adjective of its comparative
+/** @param {string} sec @param {number} n */
+export const dictIdOf = (sec, n) =>
+  (["inf", "per", "prat", "perf"].includes(sec)
+    ? "verb"
+    : sec === "plur"
+      ? "noun"
+      : sec === "comp"
+        ? "adj"
+        : sec) +
+  ":" +
+  n;
+// a word's page, opened from elsewhere in the app: the back returns there
+/** @param {string} id */
+export function showInDict(id) {
+  picked = id;
+  outside = true;
+  go("dict");
+}
+// the word was opened from elsewhere (not from the search): its arrow returns there, not to the search
+let outside = false;
+// the screen as a page of the browser's history: the search, or a word opened from it (the back goes
+// from the word to its search: main.js)
+export const dictPage = () => (picked ? "dict:" + picked : "dict");
+
+function resultRow(e) {
+  const b = el(
+    "button",
+    { type: "button", className: "drow" },
+    el(
+      "span",
+      { className: "dde" },
+      el("b", { lang: "de", textContent: e.head }),
+      el("small", { className: "mute", textContent: e.level + " · " + POS_NAME[e.pos] }),
+    ),
+    el("span", { className: "dru", textContent: e.ru }),
+  );
+  b.onclick = () => {
+    picked = e.id;
+    outside = false;
+    render();
+    window.scrollTo?.(0, 0);
+  };
+  return b;
+}
+function results(box) {
+  box.textContent = "";
+  const found = searchDict(query);
+  if (!query.trim()) {
+    box.append(
+      el("p", {
+        className: "dhint mute",
+        textContent:
+          "Ищите по-немецки или по-русски: gehen, Haus, идти. Умлауты можно не набирать: schon найдёт schön. " +
+          "Находятся и формы: geht, ging, Väter, größer.",
+      }),
+    );
+    return;
+  }
+  if (!found.length) {
+    box.append(
+      el("p", { className: "dhint mute", textContent: "Ничего не нашлось. Попробуйте начало слова." }),
+    );
+    return;
+  }
+  const list = el("div", { className: "card lst dlist" }, ...found.slice(0, SHOWN).map(resultRow));
+  box.append(list);
+  if (found.length > SHOWN)
+    box.append(
+      el("p", {
+        className: "dhint mute",
+        textContent: "Показаны первые " + SHOWN + " из " + found.length + ". Уточните запрос.",
+      }),
+    );
+}
+export function renderDict(view) {
+  const e = picked ? allEntries().find((x) => x.id === picked) : null;
+  if (e) return renderEntry(view, e);
+  picked = null;
+  const all = allEntries();
+  view.append(pageTop("Словарик", trn("count.word", all.length) + " A1–B2", backTo, "назад"));
+  const input = el("input", {
+    type: "search",
+    id: "dq",
+    className: "dq",
+    value: query,
+    placeholder: "Слово по-немецки или по-русски",
+    autocomplete: "off",
+    spellcheck: false,
+  });
+  input.setAttribute("aria-label", "Поиск слова");
+  input.setAttribute("enterkeyhint", "search");
+  const box = el("div", { className: "dres" });
+  box.setAttribute("aria-live", "polite");
+  input.oninput = () => {
+    query = input.value;
+    results(box);
+  };
+  view.append(el("div", { className: "dsearch" }, input), box);
+  results(box);
+}
+function renderEntry(view, e) {
+  const top = pageTop("Словарик", e.level + " · " + POS_NAME[e.pos], () => {
+    picked = null;
+    if (outside) {
+      outside = false;
+      go(backTo);
+    } else render();
+  });
+  view.append(top);
+  // the item a round would ask: its speaker and star
+  // (a word of a level its topic has not opened yet is not among them: the same, from the word itself)
+  const it =
+    (e.sec === "inf" ? ITEMS.inf[e.n - 1] : ITEMS[e.sec]?.find((x) => x.n === e.n)) ??
+    /** @type {Item} */ ({
+      sec: e.sec,
+      n: e.n,
+      key: e.n,
+      level: e.level,
+      de: e.word,
+      show: e.head,
+      sde: e.sde,
+      sru: e.sru,
+      ipa: e.ipa,
+      ru: e.ru,
+      en: "",
+      q: "",
+      sub: "",
+      ex: "",
+      pic: e.pic,
+      alt: [],
+    });
+  const head = el(
+    "div",
+    { className: "dhead" },
+    el("div", { className: "pic", ariaHidden: "true", textContent: e.pic }),
+    el(
+      "div",
+      { className: "dword" },
+      el("b", { lang: "de", textContent: e.head }),
+      it && ipaOf(it) ? el("small", { className: "ipa", textContent: ipaOf(it) }) : null,
+    ),
+    it ? cardSpeak(it) : null,
+    starBtn({ sec: e.sec, n: e.n }),
+  );
+  view.append(
+    el(
+      "div",
+      { className: "card dcard" },
+      head,
+      el("p", { className: "dmean", textContent: e.ru }),
+      e.note ? el("p", { className: "mute", textContent: e.note }) : null,
+    ),
+  );
+  if (e.rows.length)
+    view.append(
+      el(
+        "div",
+        { className: "card dgram" },
+        ...e.rows.map(([k, v]) =>
+          el(
+            "div",
+            { className: "drow2" },
+            el("span", { className: "mute", textContent: k }),
+            el("span", { lang: "de", textContent: v }),
+          ),
+        ),
+      ),
+    );
+  if (e.sde)
+    view.append(
+      el(
+        "div",
+        { className: "card dex" },
+        el(
+          "div",
+          {},
+          el("p", { lang: "de", textContent: e.sde }),
+          el("p", { className: "mute", textContent: e.sru }),
+        ),
+        it ? exSpeak(it) : null,
+      ),
+    );
+  const w = encodeURIComponent(bare(e.word));
+  const link = (name, href) =>
+    el(
+      "a",
+      { className: "dlink", href, target: "_blank", rel: "noopener" },
+      el("span", { textContent: name }),
+      lineIcon("external", 18),
+    );
+  view.append(
+    el("h2", { className: "hsec", textContent: "Подробнее" }),
+    el(
+      "div",
+      { className: "card lst" },
+      link("Викисловарь, по-немецки", "https://de.wiktionary.org/wiki/" + w),
+      link("Викисловарь, по-русски", "https://ru.wiktionary.org/wiki/" + w),
+      link("DWDS, толковый словарь", "https://www.dwds.de/wb/" + w),
+    ),
+  );
+}

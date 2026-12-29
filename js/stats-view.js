@@ -1,7 +1,7 @@
 // The statistics screen.
 
 import { blockRange, blockWords, blocksOf, nBlocks } from "./blocks.js";
-import { LOCKED, PERSONS, SECS } from "./config.js";
+import { LEARN_RULE, LOCKED, PERSONS, SECS } from "./config.js";
 import { BYKEY, ITEMS, VERBS } from "./data.js";
 import { pageTop, secLabel } from "./home.js";
 import { render } from "./main.js";
@@ -134,7 +134,7 @@ function statPersons(sec, s) {
     el("div", { className: "mute", textContent: "глагол" }),
     ...PERSONS.map((p) => el("div", { className: "mute", textContent: p[0] })),
   );
-  for (const v of VERBS) {
+  for (const v of VERBS.filter((x) => BYKEY.per[x.n * 10])) {
     g.append(
       el("div", {
         className: "cell",
@@ -192,7 +192,9 @@ export function renderStats(view) {
     el("p", {
       className: "mute foot",
       textContent:
-        "Синий: 3 верных подряд в режиме «Написание» без подсказки. Светло-синий: в процессе. Красная рамка: последний ответ неверный. Пустые: ещё не было.",
+        "Синий: " +
+        LEARN_RULE +
+        ". Светло-синий: в процессе. Красная рамка: последний ответ неверный. Пустые: ещё не было.",
     }),
     el("div", { className: "sec", textContent: "Ошибки" }),
   );

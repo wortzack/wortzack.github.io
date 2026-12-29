@@ -123,7 +123,41 @@ export function recogOptions(v) {
   }
   return shuffle([{ key: v.key, de: v.de, label: firstMeaning(v.ru) }, ...picks]);
 }
+// a modal verb in a sentence: another person's form of the same verb, and the same person of another modal
+// verb (kann for muss), then more of both
+const MODAL_VERBS = ["können", "müssen", "wollen", "sollen", "dürfen", "mögen", "möchten"];
+function modalOptions(v) {
+  const own = shuffle([...new Set(CONJ[v.word ?? ""])].filter((x) => x !== v.de));
+  const other = shuffle(MODAL_VERBS.filter((m) => m !== v.word).map((m) => CONJ[m][v.p ?? 0])).filter(
+    (x) => x !== v.de && !own.includes(x),
+  );
+  const picks = [...new Set([own[0], other[0], ...shuffle([...own.slice(1), ...other.slice(1)])])]
+    .filter(Boolean)
+    .slice(0, 3);
+  return shuffle([v, ...picks.map((x) => ({ key: "x" + x, de: x }))]);
+}
+// Präteritum: the mistakes one makes. A strong verb made weak (gehte), its participle (gegangen), its present
+// (geht); a weak one with -ete for -te or the other way round (machete, arbeitte)
+function pratOptions(v) {
+  const tail = v.mid ? " " + v.mid : "";
+  const stem = v.de.split(" ")[0];
+  // the verb made weak: gehen → gehte, werden → werdete, bringen → bringte (a strong or irregular one)
+  const base = (v.word ?? "").replace(/e?n$/, "");
+  const regular = base + (/[dt]$/.test(base) ? "ete" : "te");
+  // a weak one with the ending wrong: machte → machete, arbeitete → arbeitte
+  const wrongEnd = stem.endsWith("ete") ? stem.slice(0, -3) + "te" : stem.slice(0, -2) + "ete";
+  const cand = [...new Set([stem === regular ? wrongEnd + tail : regular + tail, v.pres, v.part])].filter(
+    (x) => x && x !== v.de,
+  );
+  const pad = shuffle(ITEMS.prat.filter((o) => o.key !== v.key).map((o) => o.de)).filter(
+    (x) => x !== v.de && !cand.includes(x),
+  );
+  const picks = [...shuffle(cand), ...pad].slice(0, 3);
+  return shuffle([v, ...picks.map((x) => ({ key: "x" + x, de: /** @type {string} */ (x) }))]);
+}
 export function options(v) {
+  if (v.sec === "prat") return pratOptions(v);
+  if (v.sec === "modal") return modalOptions(v);
   if (v.sec === "perf") return perfOptions(v);
   if (v.sec === "plur") return plurOptions(v);
   if (v.sec === "noun") return nounOptions(v);
@@ -136,7 +170,9 @@ export function options(v) {
     const picks = [...shuffle(forms), ...more].slice(0, 3);
     return shuffle([v, ...picks.map((x) => ({ key: "x" + x, de: x }))]);
   }
-  const rest = shuffle(ITEMS[v.sec].filter((o) => o.key !== v.key && !v.alt.includes(o.de)));
+  const rest = shuffle(
+    ITEMS[v.sec].filter((o) => o.key !== v.key && !v.alt.includes(o.de) && !(v.also || []).includes(o.de)),
+  );
   if (v.sec !== "inf") return shuffle([v, ...rest.slice(0, 3)]);
   // a verb: words of its own level first, and none that shares a word of the meaning
   // ("называть, обозначать" is bezeichnen, so nennen "называть" is no wrong answer)

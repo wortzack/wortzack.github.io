@@ -275,32 +275,6 @@ input {
   gap: var(--s-3);
   margin: var(--s-1) 0 var(--s-3);
 }
-.exfoot {
-  margin: var(--s-4) 0 0;
-  border-top: 1px solid var(--line);
-}
-.exfoot button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font-size: var(--fs-sm);
-  padding: var(--s-3) var(--s-1) var(--s-1);
-  border-radius: 0;
-}
-.exfoot svg {
-  transition: transform 0.15s;
-  color: var(--mute);
-}
-.exfoot .open svg {
-  transform: rotate(180deg);
-}
-.exfoot .exbox {
-  margin: var(--s-2) 0 var(--s-1);
-}
 button.link {
   border: none;
   background: transparent;
@@ -361,15 +335,21 @@ button.link {
 .more summary::-webkit-details-marker {
   display: none;
 }
+/* a chevron drawn with two borders, as thin as the line icons */
 .more summary::after {
-  content: "›";
-  color: var(--mute);
-  margin-left: var(--s-3);
-  font-size: 1.2rem;
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid var(--mute);
+  border-width: 2px 2px 0 0;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  margin: 0 4px 0 var(--s-3);
   transition: transform 0.15s;
 }
 .more[open] summary::after {
-  transform: rotate(90deg);
+  transform: rotate(135deg);
 }
 .more summary span + span {
   margin-left: auto;
@@ -380,40 +360,6 @@ button.link {
 }
 .more .chips {
   margin: var(--s-2) 0;
-}
-.exbox {
-  margin: var(--s-3) 0;
-  padding: var(--s-3) var(--s-3);
-  border-radius: var(--r-sm);
-  background: var(--bg);
-  border-left: 3px solid var(--accent);
-}
-.exline {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s-2);
-}
-.exline .exde {
-  flex: 1;
-}
-.exfoot .exspeak {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin: calc(-1 * var(--s-2)) calc(-1 * var(--s-2)) 0 0;
-  padding: 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  background: var(--card);
-  font-size: 1.2rem;
-}
-.exde {
-  font: 600 var(--fs-lg)/1.35 var(--font);
-  color: var(--ink);
-}
-.exru {
-  margin-top: var(--s-1);
-  color: var(--mute);
 }
 .fb b {
   font: 700 var(--fs-xl) var(--font);
@@ -609,7 +555,7 @@ button.sq[aria-pressed="true"] {
   color: var(--mid);
   font-size: var(--fs-xs);
 }
-/* the tick of a block with every pass done, in its corner */
+/* the tick of a block with every word learned (see blockLearned), in its corner; the passes are its fill */
 .blocks small {
   position: absolute;
   top: 1px;
@@ -1411,30 +1357,6 @@ button.star.two {
   font-size: 1.05rem;
   letter-spacing: -2px;
 }
-/* what a tap on the star did, for a moment at the bottom of the screen */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: max(var(--s-6), env(safe-area-inset-bottom));
-  z-index: 50;
-  transform: translate(-50%, 8px);
-  padding: var(--s-2) var(--s-4);
-  border-radius: var(--r-pill);
-  background: var(--ink);
-  color: var(--card);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.15s,
-    transform 0.15s;
-}
-.toast.on {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
 /* a favourite word's card: a sheet from the bottom over a dimmed screen */
 .wsdim {
   position: fixed;
@@ -1568,6 +1490,52 @@ button.star.two {
 .wsdots i.f {
   background: var(--accent);
 }
+/* "Моя подсказка": the learner's own cue for the word */
+.wshintbox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin-top: var(--s-4);
+}
+.wshintbox label {
+  font-weight: 600;
+}
+.wshint {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  padding: var(--s-2) var(--s-3);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: 400 var(--fs-md) var(--font);
+  resize: vertical;
+}
+.wshint:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.wshintbox small {
+  font-size: var(--fs-sm);
+}
+/* in a round: the cue under the word */
+.fb.own {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--s-2) 0 0;
+  padding: var(--s-2) var(--s-3);
+  text-align: left;
+}
+.fb.own small {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.fb.own span {
+  font-size: var(--fs-md);
+  overflow-wrap: anywhere;
+}
 /* ☆ none · ★ · ★★: which list the word is in */
 .wsstars {
   display: grid;
@@ -1613,9 +1581,15 @@ a.lrow span:first-child {
   flex: 1;
 }
 a.lrow::after {
-  content: "›";
-  color: var(--mute);
-  font-size: 1.3em;
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid var(--mute);
+  border-width: 2px 2px 0 0;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  margin-right: 4px;
 }
 .favc {
   padding: var(--s-3) var(--s-4);
@@ -1679,6 +1653,10 @@ a.lrow::after {
   padding: 0 var(--s-1);
   font-size: var(--fs-sm);
 }
+/* an odd number of modes: the last one takes the whole row */
+.fmodes button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .lockh {
   display: flex;
   align-items: center;
@@ -1694,6 +1672,26 @@ a.lrow::after {
 }
 .wrow:first-child {
   border-top: 0;
+}
+/* a word of the list: a tap opens its page in the dictionary */
+.wrow .wopen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wrow .wopen .chv {
+  flex: none;
+  color: var(--mute);
 }
 .wrow .wde {
   flex: 0 0 38%;
@@ -1871,11 +1869,13 @@ body.inround #view {
 .card.q > .qrow > div:not(.pic, .corner) {
   width: 100%;
 }
-/* the three things in the corners (level, star, speaker) sit on one grid: a 44px box 5px from the edges,
-   the glyph centred in it, so every glyph is about 16px from the card's edges, the level included */
+/* the level, the star and the speaker sit in one row in the bottom right corner of the word card, in that
+   order: each a 44px box, the glyph centred in it. Where the card has its speaker (typing: it comes with the
+   answer, its room is kept) the level and the star stand left of it; else (cards: the speaker is beside the
+   German word) they take the corner themselves */
 .card.q .corner {
   position: absolute;
-  top: 5px;
+  bottom: 6px;
   right: 5px;
   display: flex;
   align-items: center;
@@ -1896,9 +1896,13 @@ body.inround #view {
 .card.q .corner .lvl:last-child {
   padding-right: 11px;
 }
-/* the room of the speaker is kept from the start (it comes with the answer), so the text never runs under it */
+.card.q > .qrow.spk .corner {
+  right: 44px;
+}
+/* the room of the row is kept, so the text never runs under it */
+.card.q > .qrow,
 .card.q > .qrow.spk {
-  padding-bottom: 40px;
+  padding-bottom: 48px;
 }
 .card.q button.cspeak {
   position: absolute;
@@ -1915,7 +1919,12 @@ body.inround #view {
   width: 44px;
   height: 44px;
   padding: 0;
-  font-size: 1.6rem;
+  font-size: 1.35rem;
+}
+/* ★★ in the room of one star, no louder than the task */
+.card.q .corner button.star.two {
+  font-size: 0.95rem;
+  letter-spacing: -2px;
 }
 .card.q .pic {
   width: 96px;
@@ -1959,6 +1968,15 @@ body.inround #view {
   min-height: 60px;
   padding: 10px var(--s-4);
 }
+/* "Артикль": der, die, das in one row, always in this order */
+.card.q .opts.arts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.card.q .opts.arts button {
+  padding: 10px var(--s-2);
+  text-align: center;
+  font-weight: 600;
+}
 .card.q > .acts {
   margin-top: var(--s-6);
 }
@@ -1978,6 +1996,33 @@ body.inround #view {
   outline: 1px solid var(--accent);
   outline-offset: 0;
 }
+/* "Проверить": a round arrow inside the field, at its end, as in a messenger */
+.card.q .ifield {
+  position: relative;
+}
+.card.q .ifield input {
+  padding-right: 52px;
+}
+.card.q .ifield .go {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-50%);
+}
+.card.q .ifield .go:focus-visible {
+  outline-offset: 1px;
+}
 /* the umlaut keys: small, side by side under the start of the field */
 .card.q .keys {
   gap: var(--s-2);
@@ -1989,12 +2034,21 @@ body.inround #view {
   height: 40px;
   font-size: var(--fs-lg);
 }
-.card.q > .acts.sub {
-  margin-top: var(--s-3);
+/* typing: the hint and "Не знаю" are quiet links under the word (the one place with bare links: they are
+   asked for rarely, and the word and the field come first) */
+.card.q .hl {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-6);
+  margin-top: var(--s-2);
 }
-.card.q > .acts.sub button {
-  min-height: var(--h-btn);
-  font-size: var(--fs-md);
+.card.q .hl button.link {
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 var(--fs-md) var(--font);
 }
 /* typing: the picture gives its room to the keyboard */
 .card.q.kb .pic {
@@ -2008,6 +2062,11 @@ body.inround.kbup main {
 body.inround.kbup .card.q > .qrow {
   margin: var(--s-2) 0;
   padding-top: var(--s-3);
+}
+body.inround.kbup .card.q .wgroup,
+body.inround.kbup .card.q .wline {
+  min-width: 0;
+  max-width: 100%;
 }
 body.inround.kbup .card.q > .acts {
   margin-top: var(--s-3);
@@ -2048,8 +2107,9 @@ body.inround.kbup .card.q > .acts {
   .card.q .opts button {
     min-height: 46px;
   }
+  .card.q > .qrow,
   .card.q > .qrow.spk {
-    padding-bottom: 38px;
+    padding-bottom: 46px;
   }
   .card.q button.cspeak {
     font-size: 1.3rem;
@@ -2085,8 +2145,7 @@ button.primary {
 button.link,
 .stage button:not(.primary),
 .card .row button:not(.primary),
-.acts button:not(.primary),
-.exfoot button {
+.acts button:not(.primary) {
   min-height: var(--h-btn);
   padding: 0 var(--s-4);
   background: var(--card);
@@ -2102,16 +2161,6 @@ button.link,
   background: var(--off-bg);
   border: 1.5px solid var(--off-bg);
   color: var(--mute);
-}
-.exfoot {
-  border-top: 0;
-}
-.exfoot button {
-  justify-content: center;
-  gap: var(--s-2);
-}
-.exfoot svg {
-  color: var(--accent);
 }
 /* whoever asked their system for less motion gets none: the few short transitions (the chevron, the
    switch) become instant */
@@ -2293,38 +2342,38 @@ body.inround .card.q {
   border-radius: 16px;
   overflow-wrap: anywhere;
 }
+/* after the answer the other options step back: the eye goes to the green one (and the red one) */
 .card.q .opts button:disabled:not(.good):not(.bad) {
   color: var(--mute);
   border-color: var(--off-bg);
+  opacity: 0.45;
 }
 .card.q .opts button.good,
 .card.q .opts button.bad {
   font-weight: 600;
 }
-.card.q .opts button.good::after,
-.card.q .opts button.bad::after {
+.card.q .opts .obadge {
   position: absolute;
   top: -9px;
   right: -9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 26px;
   height: 26px;
   border-radius: 50%;
   color: var(--card);
-  font: 700 15px/26px var(--font);
-  text-align: center;
 }
-.card.q .opts button.good::after {
-  content: "✓";
+.card.q .opts button.good .obadge {
   background: var(--good);
 }
-.card.q .opts button.bad::after {
-  content: "✕";
+.card.q .opts button.bad .obadge {
   background: var(--bad);
 }
-/* the verdict panel: edge to edge at the bottom, the verdict over "Дальше". Its room is kept before the
-   answer (.slot, invisible); its height is fixed, its lines cut with an ellipsis */
+/* the verdict panel: edge to edge at the bottom, over "Дальше", only what the screen does not show yet (the
+   forms). Its room is kept before the answer (.slot, invisible); its height is fixed, its line cut short */
 .card.q > .verdict {
-  height: 80px;
+  height: 44px;
   margin: var(--s-4) -16px 0;
   padding: var(--s-4) var(--s-4) 0;
   border-radius: 24px 24px 0 0;
@@ -2359,36 +2408,8 @@ body.inround .card.q {
     display: none;
   }
 }
-.vhead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.vhead b,
-.vhead > span:not(.vic) {
-  font-size: var(--fs-xl);
-  font-weight: 800;
-}
-.vic {
-  width: 28px;
-  height: 28px;
-  flex: none;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--card);
-}
-.vstreak {
-  margin-left: auto;
-  padding: 2px 10px;
-  border-radius: var(--r-pill);
-  background: var(--card);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-}
+/* the forms (and the transcription) under the options: one quiet line, cut with an ellipsis */
 .vline {
-  margin-top: 6px;
   font-size: 15px;
   color: var(--ink);
   white-space: nowrap;
@@ -2409,12 +2430,6 @@ body.inround .card.q {
   background: var(--bad-bg);
   color: var(--bad);
 }
-.good .vic {
-  background: var(--good);
-}
-.bad .vic {
-  background: var(--bad);
-}
 .card.q > .acts.good button.primary {
   background: var(--good);
   border-color: var(--good);
@@ -2425,8 +2440,8 @@ body.inround .card.q {
   border-color: var(--bad);
   color: var(--card);
 }
-/* typing: the field says right or wrong; the verdict is the same panel, the right word big, the letters
-   the answer missed marked */
+/* typing: the field says right or wrong; the verdict is the same panel: a wrong answer gets the right word
+   big, the letters it missed marked */
 .card.q input.good {
   border-color: var(--good);
   color: var(--good);
@@ -2467,8 +2482,9 @@ body.inround .card.q {
   font-size: 15px;
   color: var(--ink);
 }
-.card.q > .fb > small {
-  font-size: var(--fs-xs);
+/* typing, a right answer with a slip: what to look at, over the word with the letters marked */
+.card.q > .fb > .vnote {
+  font-weight: 700;
 }
 /* the end of a round: the ring, the praise, the passes; the words to go over; the buttons */
 .card.q.res > .ctr {
@@ -2747,4 +2763,267 @@ body.inround .card.q {
 .ttab .lk {
   width: 13px;
   height: 13px;
+}
+
+/* the speaker everywhere: a line icon in the colour of the actions, no plate and no frame; slow: a small ½
+   by it. The box stays 40-48px for the finger */
+.card.q button.cspeak,
+.card.q .fb.ans .dline button.cspeak,
+.wshead .cspeak,
+.wsex .exspeak,
+.card.q .cex .exspeak,
+.wrow .wspeak,
+.card.q.res .err .wspeak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--accent);
+}
+button.cspeak svg {
+  width: 28px;
+  height: 28px;
+}
+button.wspeak svg,
+button.exspeak svg {
+  width: 24px;
+  height: 24px;
+}
+button.cspeak .sb,
+button.wspeak .sb,
+button.exspeak .sb {
+  align-self: flex-start;
+  margin: 4px 0 0 -2px;
+  font: 700 12px/1 var(--font);
+  font-style: normal;
+}
+
+/* the icons of the parts of speech and the topics: line icons in the colour of the actions on the grey
+   circle (they were emoji); a topic not open yet is grey */
+.ico svg {
+  color: var(--accent);
+}
+.row2.off .ico svg {
+  color: var(--mute);
+}
+.lockico {
+  display: flex;
+  justify-content: center;
+  color: var(--mute);
+}
+.wsprog.good {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+.chv,
+.bstep,
+.srcs > a i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* the star: our outline (☆) or filled (★) star; ★★ two smaller ones side by side in the room of one */
+button.star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* ★★: the same stars as ★, a little overlapped to fit the room of one */
+button.star.two svg + svg {
+  margin-left: -2px;
+}
+.card.q .corner button.star svg {
+  width: 22px;
+  height: 22px;
+}
+.wsstars button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* a star in a line of text: our icon, as tall as the letters */
+.istar {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.12em;
+}
+.istar svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+.istar.two svg + svg {
+  margin-left: -0.05em;
+}
+/* the audio cards: before the answer only the number of the word, big and quiet; then the word, its sound and
+   its meaning under it */
+.card.q .ru.anum {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.card.q .amean {
+  margin-top: var(--s-2);
+  font-size: var(--fs-answer);
+  white-space: pre-line;
+  text-align: center;
+}
+/* cards: the example under the answer, its speaker beside the German sentence */
+.card.q .cex .exline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+}
+.card.q .cex .exspeak {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+/* the room of the "Пример" link before the answer: as high as the link */
+.card.q .hl.room {
+  height: 44px;
+}
+/* modal verbs: the question is a German sentence with a gap, smaller than a single word */
+.card.q .ru.sent {
+  font-size: var(--fs-answer);
+  font-weight: 600;
+  line-height: 1.35;
+}
+/* ...and its answer is the whole sentence: big, but not as big as a single word */
+.card.q .fb.ans .dline b.sent,
+.card.q > .fb > b.sent {
+  font-size: calc(var(--fs-answer) * 1.3);
+  line-height: 1.25;
+}
+/* the dictionary: the search field, the found words, a word's page */
+.dsearch input {
+  margin: 0 0 var(--s-3);
+  font-size: var(--fs-lg);
+  background: var(--card);
+}
+.dhint {
+  margin: var(--s-2) var(--s-1);
+  font-size: var(--fs-sm);
+}
+.dlist .drow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-2) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dlist .drow:first-child {
+  border-top: 0;
+}
+.drow .dde {
+  flex: 0 0 45%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.drow .dde b {
+  display: block;
+  font-weight: 600;
+}
+.drow .dde small {
+  font-size: var(--fs-xs);
+}
+.drow .dru {
+  flex: 1;
+  min-width: 0;
+  color: var(--mute);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.dhead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.dhead .pic {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 30px;
+}
+.dhead .dword {
+  flex: 1;
+  min-width: 0;
+}
+.dhead .dword b {
+  display: block;
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.dhead button.cspeak {
+  position: static;
+  flex: none;
+}
+.dmean {
+  margin: var(--s-3) 0 0;
+  font-size: var(--fs-lg);
+}
+.dgram .drow2 {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-top: 1px solid var(--line);
+}
+.dgram .drow2:first-child {
+  border-top: 0;
+}
+.dgram .drow2 span:first-child {
+  flex: 0 0 34%;
+  font-size: var(--fs-sm);
+}
+.dgram .drow2 span:last-child {
+  flex: 1;
+  white-space: pre-line;
+}
+.dex {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+.dex > div {
+  flex: 1;
+}
+.dex p {
+  margin: 0 0 var(--s-1);
+}
+a.dlink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  text-decoration: none;
+}
+a.dlink:first-child {
+  border-top: 0;
+}
+.card.dcard,
+.card.dgram,
+.card.dex {
+  margin-bottom: var(--s-3);
 }

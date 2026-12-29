@@ -95,7 +95,7 @@ async function toBlocks(page) {
 }
 /** the card mode of the first block, answered "Знал" to the end */
 async function playCards(page) {
-  await page.locator(".stage > button").nth(1).click();
+  await page.locator(".stage > button").nth(2).click();
   for (let i = 0; i < 40; i++) {
     if (!(await page.getByRole("button", { name: "Показать ответ" }).count())) break;
     await page.getByRole("button", { name: "Показать ответ" }).click();
@@ -135,11 +135,11 @@ test(
       assert.match(score, /^(\d+) из \1$/, "all answered 'Знал': " + score);
       assert.equal(await page.locator(".cap.good").textContent(), "Без ошибок");
       await page.locator(".acts button", { hasText: "К блокам" }).click();
-      assert.equal(await page.locator(".dots").nth(1).textContent(), "●○○", "one pass of the cards");
+      assert.equal(await page.locator(".dots").nth(2).textContent(), "●○○", "one pass of the cards");
       // the progress is in the browser: it is still there after a reload
       await page.reload();
       await toBlocks(page);
-      assert.equal(await page.locator(".dots").nth(1).textContent(), "●○○", "after a reload");
+      assert.equal(await page.locator(".dots").nth(2).textContent(), "●○○", "after a reload");
       assert.deepEqual(problems, []);
     });
     await context.close();
@@ -152,7 +152,7 @@ test("the other two modes: a choice is graded, a typed answer is checked", { tim
     await page.goto(base);
     await toBlocks(page);
     // choice: any option is answered, the result shows, "Дальше" goes on
-    await page.locator(".stage > button").nth(2).click();
+    await page.locator(".stage > button").nth(3).click();
     await page.locator(".opts button").first().click();
     await page.locator("#next").waitFor();
     assert.ok((await page.locator(".opts button:disabled").count()) > 0, "the options are locked");
@@ -160,10 +160,11 @@ test("the other two modes: a choice is graded, a typed answer is checked", { tim
     await page.locator(".opts button").first().waitFor();
     await page.locator(".top .back").click();
     // spelling: "Не знаю" shows the right answer, then "Дальше"
-    await page.locator(".stage > button").nth(3).click();
+    await page.locator(".stage > button").nth(4).click();
     await page.locator("#answer").fill("xx");
     await page.getByRole("button", { name: "Проверить" }).click();
-    assert.match((await page.locator(".fb.bad").textContent()) ?? "", /Неверно/);
+    assert.ok((await page.locator("input.bad").count()) === 1, "the field says it was wrong");
+    assert.ok((await page.locator(".fb.bad > b").count()) === 1, "the right word in the verdict");
     await page.locator("#next").click();
     await page.locator("#answer").waitFor();
     assert.deepEqual(problems, []);
@@ -190,25 +191,6 @@ test("tapping a block brings its modes into view", { timeout: 60000 }, async () 
   await context.close();
 });
 
-test("the example button is as wide as the button above it", { timeout: 60000 }, async () => {
-  const { context, page, problems } = await open();
-  await shot(page, "widths", async () => {
-    await page.addInitScript(() => localStorage.setItem("exbtn", "1"));
-    await page.goto(base);
-    await toBlocks(page);
-    await page.locator(".stage > button").nth(2).click();
-    await page.locator(".opts button").first().click();
-    await page.locator("#next").waitFor();
-    const next = await page.locator("#next").boundingBox();
-    const example = await page.locator(".exfoot button").boundingBox();
-    assert.ok(next && example, "both buttons are on the screen");
-    assert.equal(Math.round(example.x), Math.round(next.x), "the same left edge");
-    assert.equal(Math.round(example.width), Math.round(next.width), "the same width");
-    assert.deepEqual(problems, []);
-  });
-  await context.close();
-});
-
 test(
   "answering a choice moves nothing: not the picture, the options or the buttons, not the scroll",
   { timeout: 90000 },
@@ -221,15 +203,14 @@ test(
     ]) {
       const { context, page, problems } = await open({ viewport });
       await shot(page, "jump-" + viewport.height, async () => {
-        await page.addInitScript(() => localStorage.setItem("exbtn", "1"));
         await page.goto(base);
         await toBlocks(page);
-        await page.locator(".stage > button").nth(2).click();
+        await page.locator(".stage > button").nth(3).click();
         await page.locator(".opts button").first().waitFor();
         await page.evaluate(() => window.scrollTo(0, 40));
         const places = async () => {
           const out = [];
-          for (const sel of [".pic", ".ru", ".opts", ".card > .acts", ".exfoot"]) {
+          for (const sel of [".pic", ".ru", ".opts", ".card > .acts"]) {
             const box = await page.locator(sel).first().boundingBox();
             out.push([sel, box && [Math.round(box.x), Math.round(box.y), Math.round(box.height)]]);
           }
@@ -255,14 +236,13 @@ test("showing the answer of a card moves nothing", { timeout: 90000 }, async () 
   ]) {
     const { context, page, problems } = await open({ viewport });
     await shot(page, "cards-jump-" + viewport.height, async () => {
-      await page.addInitScript(() => localStorage.setItem("exbtn", "1"));
       await page.goto(base);
       await toBlocks(page);
-      await page.locator(".stage > button").nth(1).click();
+      await page.locator(".stage > button").nth(2).click();
       await page.getByRole("button", { name: "Показать ответ" }).waitFor();
       const places = async () => {
         const out = [];
-        for (const sel of [".pic", ".ru", ".card > .acts", ".exfoot"]) {
+        for (const sel of [".pic", ".ru", ".card > .acts"]) {
           const box = await page.locator(sel).first().boundingBox();
           out.push([sel, box && [Math.round(box.x), Math.round(box.y), Math.round(box.height)]]);
         }
@@ -306,7 +286,7 @@ test(
           await toBlocks(page);
           await page
             .locator(".stage > button")
-            .nth(mode + 1)
+            .nth(mode + 2)
             .click();
           const offsets = [];
           const heights = new Set();
@@ -364,7 +344,7 @@ test("after one visit the app works offline", { timeout: 120000 }, async () => {
     );
     // a round in progress, so the recordings of its words are fetched and kept
     await toBlocks(page);
-    await page.locator(".stage > button").nth(1).click();
+    await page.locator(".stage > button").nth(2).click();
     await page.getByRole("button", { name: "Показать ответ" }).waitFor();
     await page.waitForFunction(
       async () => (await (await caches.open("wortzack-audio-v1")).keys()).length > 0,

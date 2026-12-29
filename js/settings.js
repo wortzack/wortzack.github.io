@@ -7,6 +7,7 @@ import { go, render } from "./main.js";
 import { toggles } from "./prefs.js";
 import { backFromSet, local, round, rounds } from "./state.js";
 import { exportData, importData } from "./store.js";
+import { withIcon } from "./icons.js";
 import { btn, el } from "./util.js";
 
 // ---- moving progress: clipboard (two taps), a file, or text by hand
@@ -224,7 +225,7 @@ function sourcesCard() {
         "a",
         { href, target: "_blank", rel: "noopener" },
         el("span", {}, name, el("small", { className: "hint" }, hint)),
-        el("i", { ariaHidden: "true", textContent: "↗" }),
+        withIcon(el("i", { ariaHidden: "true", textContent: "↗" }), "external", 18),
       ),
     ),
     el(

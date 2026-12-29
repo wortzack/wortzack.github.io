@@ -10,10 +10,13 @@ const pictures = (app) => app.nodes().filter((e) => /(^| )pic( |$)/.test(e.class
 test("settings screen has all switches", async () => {
   const app = await loadApp();
   app.scope.go("set");
-  for (const id of ["auto", "en", "ipa", "exbtn"]) assert.ok(checkbox(app, id), id);
+  assert.ok(checkbox(app, "auto"), "auto");
+  assert.ok(!checkbox(app, "exbtn"), "no switch for the example sentence button");
+  assert.ok(!checkbox(app, "ipa"), "no switch for the transcription: it is always shown");
+  assert.ok(!checkbox(app, "en"), "no switch for English: it is not shown at all");
   for (const id of ["pics", "num", "lvl", "coolOn"])
     assert.ok(!checkbox(app, id), id + ": always on or gone, no switch");
-  assert.ok(app.text().includes("Показывать английский перевод"));
+  assert.ok(!app.text().includes("английск"));
   assert.ok(!checkbox(app, "lvl"), "the level of a word is always shown, there is no switch for it");
 });
 
@@ -40,32 +43,33 @@ test("pictures made of two emoji get a smaller size", async () => {
 test("switches are read back from storage", async () => {
   const storage = new MemoryStorage();
   for (const [k, v] of Object.entries({
-    en: "1",
-    exbtn: "1",
     autoNext: "0",
   }))
     storage.setItem(k, v);
   const { scope: s } = await loadApp({ storage });
-  assert.deepEqual([s.showEn, s.showExBtn, s.auto], [true, true, false]);
+  assert.equal(s.auto, false);
 });
 
-test("English line only when switched on", async () => {
-  const app = await loadApp();
+test("English is never shown", async () => {
+  const storage = new MemoryStorage();
+  storage.setItem("en", "1"); // a switch saved by an older version is no longer read
+  const app = await loadApp({ storage });
   const s = app.scope;
   for (const [sec, i] of [
     ["inf", 10],
     ["per", 62],
     ["perf", 10],
+    ["comp", 5],
+    ["plur", 5],
   ]) {
     const item = s.ITEMS[sec][i];
-    s.go(sec);
-    s.showEn = false;
-    s.start(sec, [item], "choice", 0);
-    assert.ok(!s.subText(item).includes(item.en), `${sec} off`);
-    assert.ok(!app.text().includes(item.en), `${sec} off on screen`);
-    s.showEn = true;
-    s.render();
-    assert.ok(s.subText(item).includes(item.en), `${sec} on`);
+    assert.ok(item.en, `${sec}: the data keeps English`);
+    assert.ok(!item.sub.includes(item.en), `${sec}: no English in the line under the word`);
+    for (const mode of ["cards", "choice", "type"]) {
+      s.go(sec);
+      s.start(sec, [item], mode, 0);
+      assert.ok(!app.text().includes("(" + item.en + ")"), `${sec} ${mode}`);
+    }
   }
 });
 
@@ -77,57 +81,30 @@ test("options are not numbered", async () => {
   assert.ok(app.byClass("opts")[0].kids.every((b) => !/^\d\. /.test(b.textContent)));
 });
 
-test("example sentence button in every section and mode", async () => {
-  const app = await loadApp();
+test("the example sentence: only in the cards, with the answer; none in choice or typing", async () => {
+  const storage = new MemoryStorage();
+  storage.setItem("exbtn", "1");
+  const app = await loadApp({ storage });
   const s = app.scope;
-  const box = () => app.byClass("exbox");
-  s.showExBtn = true;
-  globalThis.Audio = () => {}; // a browser that can play: the speaker shows
+  const hasEx = () => app.buttons().some((b) => b.textContent.startsWith("Пример"));
   for (const sec of ["inf", "per", "perf"])
     for (const mode of ["cards", "choice", "type"]) {
-      const where = `${sec} ${mode}`;
       s.go(sec);
       s.start(sec, s.blockItems(sec, 0, mode).slice(0, 2), mode, 0);
-      assert.equal(box().length, 0, `${where}: hidden at first`);
-      app.button("Пример").click();
-      assert.equal(box().length, 1, `${where}: shown`);
-      assert.ok(app.byClass("exde")[0].textContent, `${where}: German text`);
-      assert.ok(app.byClass("exru")[0].textContent, `${where}: Russian text`);
-      assert.equal(
-        app.byClass("exspeak").length,
-        sec === "inf" ? 1 : 0,
-        `${where}: speaker only where there is audio`,
-      );
-      if (mode === "type") assert.equal(s.round.exSeen, true, `${where}: counts as a hint`);
-      app.button("Пример").click();
-      assert.equal(box().length, 0, `${where}: hidden again`);
-
-      app.button("Пример").click();
-      if (mode === "cards") {
-        app.button("Показать").click();
-        assert.equal(box().length, 1, `${where}: kept after reveal`);
-        app.button("Знал").click();
-      } else if (mode === "choice") {
-        app.firstOption().click();
-        assert.equal(box().length, 1, `${where}: kept after answer`);
-        app.button("Дальше").click();
-      } else {
-        s.answer(s.round.list[s.round.i].de);
-        assert.ok(app.button("Пример"), `${where}: button after answer`);
-        s.next();
-        assert.equal(s.rounds[s.round.id].answers[0].hint, true, `${where}: hint saved`);
-      }
-      assert.equal(box().length, 0, `${where}: closed on the next question`);
+      assert.ok(!hasEx(), `${sec} ${mode}: before the answer`);
+      if (mode === "cards") app.button("Показать").click();
+      else if (mode === "choice") app.firstOption().click();
+      else s.answer(s.round.list[s.round.i].de);
+      const has = mode === "cards" && !!s.round.list[s.round.i].sde;
+      assert.equal(hasEx(), has, `${sec} ${mode}: after the answer`);
     }
-  delete globalThis.Audio;
 });
 
-test("pronunciation (IPA): on by default, under the answer, switch is saved", async () => {
+test("pronunciation (IPA): always shown, under the answer", async () => {
   const app = await loadApp();
   const s = app.scope;
   const v = s.ITEMS.inf.find((x) => x.de === "wollen");
   assert.equal(v.ipa, "ˈvɔlən");
-  assert.equal(s.showIpa, true);
   s.go("inf");
   s.start("inf", [v], "cards", 0);
   // before the answer its place is kept, but it cannot be seen
@@ -135,18 +112,19 @@ test("pronunciation (IPA): on by default, under the answer, switch is saved", as
   app.button("Показать ответ").click();
   assert.ok(app.text().includes("[ˈvɔlən]"), "under the answer");
   assert.doesNotMatch(app.byClass("fb ans")[0].attrs.style ?? "", /visibility/, "visible once shown");
-  s.showIpa = false;
-  s.render();
-  assert.ok(!app.text().includes("[ˈvɔlən]"), "switched off");
   const reflexive = s.ITEMS.inf.find((x) => x.de === "sich freuen");
   assert.ok(reflexive.ipa.startsWith("zɪç "), "the pronoun of a reflexive verb is part of it");
 });
 
-test("pronunciation (IPA): the switch is read back from storage", async () => {
+test("pronunciation (IPA): a switch saved off before is not read any more", async () => {
   const storage = new MemoryStorage();
   storage.setItem("ipa", "0");
-  const { scope: s } = await loadApp({ storage });
-  assert.equal(s.showIpa, false);
+  const app = await loadApp({ storage });
+  const s = app.scope;
+  s.go("inf");
+  s.start("inf", [s.ITEMS.inf.find((x) => x.de === "wollen")], "cards", 0);
+  app.button("Показать ответ").click();
+  assert.ok(app.text().includes("[ˈvɔlən]"));
 });
 
 test("pronunciation (IPA): after a choice answer and in the block word list", async () => {
@@ -155,14 +133,12 @@ test("pronunciation (IPA): after a choice answer and in the block word list", as
   const v = s.ITEMS.inf.find((x) => x.de === "wollen");
   s.go("inf");
   s.start("inf", [v], "choice", 0);
-  // before the answer its line is kept (so nothing jumps later), but it cannot be seen
-  assert.match(app.byClass("ipa")[0].attrs.style ?? "", /visibility:\s*hidden/);
+  assert.equal(app.byClass("verdict slot").length, 1, "before the answer the verdict (with it) is not shown");
   app
     .buttons()
     .find((b) => b.textContent === "wollen")
     .click();
-  assert.ok(app.text().includes("[ˈvɔlən]"));
-  assert.doesNotMatch(app.byClass("ipa")[0].attrs.style ?? "", /visibility/);
+  assert.ok(app.text().includes("[ˈvɔlən]"), "with the answer");
   s.round = null;
   s.render();
   assert.ok(app.text().includes("["), "the word list shows it");
@@ -191,7 +167,7 @@ async function withSound(run) {
   globalThis.Audio = function (src) {
     this.src = src;
     this.pause = () => {};
-    this.play = async () => played.push(src);
+    this.play = async () => played.push(this.src);
   };
   URL.createObjectURL = (b) => "blob:" + b.tag;
   try {
@@ -222,20 +198,20 @@ test("pronunciation: taps go Thorsten, Thorsten slow, Kerstin, Kerstin slow, and
     openAnswer(app, "wollen");
     const pill = pillOf(app);
     assert.ok(pill, "the speaker in the corner of the card is a button");
-    assert.equal(pill.textContent, "🔊");
+    assert.equal(pill.textContent, "");
     pill.click();
     await settle();
     assert.deepEqual(played, ["blob:audio/wollen.mp3"], "first tap: normal");
-    assert.equal(pill.textContent, "🐢", "next tap: slow");
+    assert.equal(pill.textContent, "½", "next tap: slow");
     pill.click();
     await settle();
     assert.deepEqual(played.slice(1), ["blob:audio/slow/wollen.mp3"], "second tap: slow");
-    assert.equal(pill.textContent, "🔊");
+    assert.equal(pill.textContent, "");
     assert.match(pill.getAttribute("aria-label"), /Керстин/, "next tap: Kerstin");
     pill.click();
     await settle();
     assert.equal(played[2], "blob:audio/kerstin/wollen.mp3", "third tap: Kerstin");
-    assert.equal(pill.textContent, "🐢");
+    assert.equal(pill.textContent, "½");
     pill.click();
     await settle();
     assert.equal(played[3], "blob:audio/kerstin/slow/wollen.mp3", "fourth tap: Kerstin slow");
@@ -270,13 +246,18 @@ test("the speaker in the corner of the card comes with the answer, in every mode
     assert.ok(hidden(), "cards: invisible before the answer is shown");
     app.button("Показать ответ").click();
     assert.ok(!hidden(), "cards: visible after it");
-    for (const mode of ["choice", "type"]) {
-      s.start("inf", [word], mode, 0);
-      assert.ok(hidden(), mode + ": invisible before the answer");
-      s.round.result = { ok: true, text: "wollen" };
-      s.render();
-      assert.ok(!hidden(), mode + ": visible after it");
-    }
+    s.start("inf", [word], "type", 0);
+    assert.ok(hidden(), "type: invisible before the answer");
+    s.round.result = { ok: true, text: "wollen" };
+    s.render();
+    assert.ok(!hidden(), "type: visible after it");
+    // choice: in the corner of the word card like typing, invisible until the answer
+    s.start("inf", [word], "choice", 0);
+    assert.ok(hidden(), "choice: invisible before the answer");
+    app.firstOption().click();
+    assert.ok(!hidden(), "choice: visible after it");
+    assert.equal(app.byClass("cspeak").length, 1, "one speaker, on the card");
+    assert.ok(!app.text().includes("подряд"), "no streak");
   } finally {
     delete globalThis.Audio;
   }
@@ -328,15 +309,12 @@ test("pronunciation of the example sentence: the speaker alternates, files are a
     };
     const s = app.scope;
     const v = s.ITEMS.inf.find((x) => x.de === "sich freuen");
-    s.showExBtn = true;
-    s.go("inf");
-    s.start("inf", [v], "cards", 0);
-    app.button("Пример").click();
-    const btn = app.byClass("exspeak")[0];
-    assert.equal(btn.textContent, "🔊");
+    s.openWordSheet(v, "inf", () => {});
+    const btn = app.within(app.ids.wsheet, "exspeak")[0];
+    assert.equal(btn.textContent, "");
     btn.click();
     await settle();
-    assert.equal(btn.textContent, "🐢");
+    assert.equal(btn.textContent, "½");
     btn.click();
     await settle();
     assert.deepEqual(played, ["blob:audio/ex/sich_freuen.mp3", "blob:audio/ex/slow/sich_freuen.mp3"]);
@@ -349,11 +327,8 @@ test("pronunciation of the example sentence: no recording means the device reads
     globalThis.fetch = async () => ({ ok: false, status: 404 });
     const s = app.scope;
     const v = s.ITEMS.inf.find((x) => x.de === "wollen");
-    s.showExBtn = true;
-    s.go("inf");
-    s.start("inf", [v], "cards", 0);
-    app.button("Пример").click();
-    app.byClass("exspeak")[0].click();
+    s.openWordSheet(v, "inf", () => {});
+    app.within(app.ids.wsheet, "exspeak")[0].click();
     await settle();
     assert.equal(spoken[0].text, v.sde);
     assert.ok(v.sde.length > 5);
@@ -399,10 +374,81 @@ test("pronunciation: the word list of a block has a speaker for each word, alter
     const first = s.blockWords("inf", s.selected.inf ?? s.firstOpen("inf"))[0];
     speakers[0].click();
     await settle();
-    assert.equal(speakers[0].textContent, "🐢");
+    assert.equal(speakers[0].textContent, "½");
     speakers[0].click();
     await settle();
     const name = s.audioName(first.de);
     assert.deepEqual(played, [`blob:audio/${name}.mp3`, `blob:audio/slow/${name}.mp3`]);
   });
+});
+
+test("pronunciation: every answer and example of the other topics, A1 and A2 (verbs to B1), has its recordings", async () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const { scope: s } = await loadApp();
+  // the verb topics as their rounds ask; the words of the dictionary (and of their topics) from the data
+  const recorded = (v) =>
+    ["A1", "A2"].includes(v.level) || (v.level === "B1" && ["perf", "prat"].includes(v.sec));
+  // the persons (open for A1) are said as "er ist", not "er/sie/es ist"
+  const items = ["per", "perf", "prat", "modal"].flatMap((sec) => s.ITEMS[sec]).filter(recorded);
+  const texts = new Set(items.flatMap((v) => [s.said(v), v.sde]).filter(Boolean));
+  for (const [list, word] of [
+    [s.RAW.nouns, (d) => [d.art + " " + d.de, "die " + d.pl]],
+    [s.RAW.adjs, (d) => (d.comp ? [d.de, d.comp] : [d.de])],
+    [s.RAW.preps, (d) => [d.de]],
+    [s.RAW.qs, (d) => [d.de]],
+    [s.RAW.nums, (d) => [d.de]],
+    [s.RAW.advs, (d) => [d.de]],
+    [s.RAW.conjs, (d) => [d.de]],
+  ])
+    for (const d of list)
+      if (["A1", "A2"].includes(d.level)) for (const x of [...word(d), d.example.de]) texts.add(x);
+  assert.ok(texts.size > 3800, String(texts.size));
+  const names = new Set([...texts].map((t) => s.audioName(t)));
+  assert.equal(names.size, texts.size, "no two texts share a file");
+  const DIRS = ["audio/say", "audio/say/slow", "audio/kerstin/say", "audio/kerstin/say/slow"];
+  for (const dir of DIRS) {
+    for (const n of names) {
+      const file = path.join(__dirname, "..", dir, n + ".mp3");
+      assert.ok(fs.existsSync(file) && fs.statSync(file).size > 1000, dir + "/" + n);
+    }
+    const files = fs.readdirSync(path.join(__dirname, "..", dir)).filter((f) => f.endsWith(".mp3"));
+    assert.equal(files.length, names.size, dir + ": no stray files");
+  }
+});
+
+test("pronunciation: the other topics' speakers play their own recordings, B1 has none", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  const urls = [];
+  const saved = globalThis.fetch;
+  globalThis.fetch = (u) => {
+    urls.push(String(u));
+    return Promise.reject(new Error("offline"));
+  };
+  globalThis.Audio = function () {};
+  try {
+    const perf = s.ITEMS.perf.find((x) => x.q === "Perfekt: machen");
+    assert.ok(s.cardSpeak(perf), "a speaker for the answer");
+    assert.ok(urls.includes("audio/say/er_hat_gemacht.mp3"), urls.join(" "));
+    assert.ok(urls.includes("audio/kerstin/say/slow/er_hat_gemacht.mp3"));
+    assert.ok(s.exSpeak(perf), "and for its example");
+    const noun = s.ITEMS.noun.find((x) => x.de === "der Vater");
+    assert.ok(s.cardSpeak(noun));
+    assert.ok(urls.includes("audio/say/der_vater.mp3"));
+    const plur = s.ITEMS.plur.find((x) => x.de === "die Väter");
+    assert.ok(s.cardSpeak(plur));
+    assert.ok(urls.includes("audio/say/die_vaeter.mp3"), "the plural");
+    const geht = s.ITEMS.per.find((x) => x.show === "er/sie/es geht");
+    assert.ok(s.cardSpeak(geht));
+    assert.ok(urls.includes("audio/say/er_geht.mp3"), "the persons: er/sie/es said as er");
+    const comp = s.ITEMS.comp.find((x) => x.de === "größer");
+    assert.ok(s.cardSpeak(comp));
+    assert.ok(urls.includes("audio/say/groesser.mp3"), "the comparative");
+    const b1 = s.ITEMS.inf.find((x) => x.level === "B1");
+    assert.equal(s.cardSpeak({ ...b1, sec: "adj" }), null, "no recording, no speaker");
+  } finally {
+    globalThis.fetch = saved;
+    delete globalThis.Audio;
+  }
 });

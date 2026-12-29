@@ -92,7 +92,10 @@ class FakeElement {
   }
   focus() {}
   select() {}
-  setRangeText() {}
+  // the field's text: a letter goes in at the end (where the caret is after typing)
+  setRangeText(t) {
+    this.value = (this.value ?? "") + t;
+  }
   click() {
     if (!this.disabled && this.onclick) this.onclick();
   }
@@ -144,7 +147,14 @@ function installGlobals({ storage = new MemoryStorage(), serve = (_file, data) =
   const ids = {};
   const view = new FakeElement("div");
   ids.view = view;
-  globalThis.window = {};
+  // the listeners of the page: a test can fire them (popstate: the browser's back)
+  globalThis.window = {
+    _on: {},
+    addEventListener(t, f) {
+      if (!this._on[t]) this._on[t] = [];
+      this._on[t].push(f);
+    },
+  };
   globalThis.document = {
     createElement: (t) => new FakeElement(t),
     getElementById: (id) => {
@@ -242,7 +252,14 @@ function playRound(app, { typed = (item) => item.de, limit = Infinity } = {}) {
   let count = 0;
   while (s.round.i < s.round.list.length && count < limit) {
     const mode = s.round.mode;
-    if (mode === "cards") {
+    if (mode === "audio") {
+      if (app.buttons().some((b) => b.textContent === "Слушать")) app.button("Слушать").click();
+      app
+        .buttons()
+        .find((b) => b.textContent === "Знаю")
+        .click();
+      app.button("Дальше").click();
+    } else if (mode === "cards") {
       app.button("Показать").click();
       app.button("Знал").click();
     } else if (mode === "choice" || mode === "recog") {

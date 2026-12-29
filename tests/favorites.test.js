@@ -50,6 +50,12 @@ test("the block screen lists favourites and starts rounds from them", async () =
     playRound(app);
     s.render();
     assert.ok(app.button("Ещё раз"), "result screen offers another round");
+    // the audio cards keep nothing
+    if (mode === "audio") {
+      assert.equal(s.rounds[s.round.id], undefined, "audio: not saved");
+      s.round = null;
+      continue;
+    }
     const saved = s.rounds[s.round.id];
     assert.equal(saved.kind, "fav");
     assert.equal(saved.block, null);
@@ -83,8 +89,8 @@ test("the favourites round asks all of them, not a part, in a random order", asy
   );
   assert.equal(
     s.favList("per").length,
-    60,
-    "conjugation (the same favourites): every verb twice, all of them",
+    2 * s.VERBS.filter((v) => v.n <= 30 && v.level === "A1").length,
+    "conjugation (the same favourites, the A1 ones open there): every verb twice, all of them",
   );
 });
 
@@ -177,17 +183,15 @@ test("the star goes round: ☆ → ★ → ★★ → ☆, and ★★ words are 
   star().click();
   assert.equal(star().textContent, "★");
   assert.equal(s.favLevel(n), 1);
-  assert.equal(app.ids.toast.textContent, "★ В избранном", "the tap is said");
+  assert.equal(app.ids.toast, undefined, "no line pops up: the star itself shows it");
   star().click();
   assert.equal(star().textContent, "★★");
   assert.equal(star().className, "star two");
   assert.equal(s.favLevel(n), 2);
   assert.ok(s.favSet().has(n) && s.superSet().has(n), "in both lists");
-  assert.equal(app.ids.toast.textContent, "★★ В супер-избранном");
   star().click();
   assert.equal(star().textContent, "☆");
   assert.ok(!s.favSet().has(n) && !s.superSet().has(n), "out of both");
-  assert.equal(app.ids.toast.textContent, "Убрано из избранного");
   // a ★★ list synced without its favourite does not count
   s.rounds.favorites2 = { section: "fav", list: [n], u: 1 };
   assert.equal(s.favLevel(n), 0);
@@ -308,12 +312,14 @@ test("the card of a favourite word tells its progress in the typing mode", async
   const n = s.blockWords("inf", 0)[0].n;
   s.toggleFav(n);
   const answer = (ok) => ({ n, a: ok ? s.VERBS[n - 1].de : "x", ok, m: "type", t: Date.now() });
-  s.rounds.r1 = { section: "inf", mode: "type", at: 1, answers: [answer(true), answer(true)] };
+  s.rounds.r1 = { section: "inf", mode: "type", at: 1, answers: [answer(false)] };
   s.go("inf");
   app.byClass("fchip")[0].click();
-  assert.ok(app.textOf(app.ids.wsheet).includes("Написание: 2 из 3 верно подряд"));
+  assert.ok(
+    app.textOf(app.ids.wsheet).includes("Ещё не выучено: нужен верный ответ в «Написании» без подсказки"),
+  );
   app.within(app.ids.wsheet, "wsclose")[0].click();
   s.rounds.r2 = { section: "inf", mode: "type", at: 2, answers: [answer(true)] };
   app.byClass("fchip")[0].click();
-  assert.ok(app.textOf(app.ids.wsheet).includes("✓ Выучено"));
+  assert.ok(app.textOf(app.ids.wsheet).includes("Выучено"));
 });

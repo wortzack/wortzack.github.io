@@ -2,13 +2,15 @@
 // and its stars, to change or take away without opening its block.
 
 import { cardSpeak, exSpeak } from "./audio.js";
+import { HINT_MAX, LEARN } from "./config.js";
 import { ITEMS } from "./data.js";
 import { ipaOf } from "./prefs.js";
-import { favLevel, setFav, stats } from "./progress.js";
+import { favLevel, ownHint, setFav, setOwnHint, stats } from "./progress.js";
+import { lineIcon, starIcons, withIcon } from "./icons.js";
 import { $, el } from "./util.js";
 
 // the sections made of verbs keep one list of favourites and their numbers in "inf"
-const VERB_SECS = new Set(["inf", "per", "perf"]);
+const VERB_SECS = new Set(["inf", "per", "prat", "perf"]);
 const STARS = [
   ["☆ нет", "Убрать из избранного"],
   ["★", "В избранном"],
@@ -19,10 +21,14 @@ let back = null;
 let backN = 0;
 /** @type {((e: KeyboardEvent) => void) | null} */
 let onKey = null;
+/** @type {(() => void) | null} saves the cue being typed, if it has not been saved yet */
+let hintPending = null;
 
 export function closeWordSheet() {
   const host = $("wsheet");
   if (!host || host.hidden) return;
+  hintPending?.();
+  hintPending = null;
   host.hidden = true;
   host.textContent = "";
   if (onKey) document.removeEventListener?.("keydown", onKey);
@@ -39,19 +45,64 @@ export function closeWordSheet() {
   b?.focus?.();
 }
 
-// learned: 3 correct answers in a row in "Написание"; until then how many of the 3
+// learned: LEARN correct answers in a row in "Написание"; until then how many of them (one: what is needed)
 function progressLine(sec, key) {
   const x = stats(sec)[key];
   if (!x?.seen) return el("p", { className: "wsprog mute", textContent: "Ещё не тренировалось" });
-  if (x.streak >= 3) return el("p", { className: "wsprog good", textContent: "✓ Выучено" });
-  const dots = [0, 1, 2].map((i) => el("i", { className: i < x.streak ? "f" : "" }));
+  if (x.streak >= LEARN)
+    return el("p", { className: "wsprog good" }, lineIcon("ok", 18, 2.6) || "", "Выучено");
+  if (LEARN === 1)
+    return el("p", {
+      className: "wsprog mute",
+      textContent: "Ещё не выучено: нужен верный ответ в «Написании» без подсказки",
+    });
+  const dots = Array.from({ length: LEARN }, (_, i) => i).map((i) =>
+    el("i", { className: i < x.streak ? "f" : "" }),
+  );
   const p = el(
     "p",
     { className: "wsprog mute" },
     el("span", { className: "wsdots", ariaHidden: "true" }, ...dots),
-    "Написание: " + x.streak + " из 3 верно подряд",
+    "Написание: " + x.streak + " из " + LEARN + " верно подряд",
   );
   return p;
+}
+
+// "Моя подсказка": the learner's own cue for the word; saved a moment after the typing stops, when the field
+// is left and when the card closes. In a round it opens under the word, on "Моя подсказка"
+function hintBox(n, sec) {
+  const area = el("textarea", {
+    id: "wshint",
+    className: "wshint",
+    rows: 2,
+    maxLength: HINT_MAX,
+    placeholder: "Созвучие, картинка, своё предложение",
+    value: ownHint(n, sec),
+  });
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let timer;
+  const keep = () => {
+    clearTimeout(timer);
+    hintPending = null;
+    setOwnHint(n, sec, area.value);
+  };
+  area.oninput = () => {
+    clearTimeout(timer);
+    hintPending = keep;
+    timer = setTimeout(keep, 800);
+  };
+  area.onchange = keep;
+  return el(
+    "div",
+    { className: "wshintbox" },
+    el("label", { htmlFor: "wshint", textContent: "Моя подсказка" }),
+    area,
+    el("small", {
+      className: "mute",
+      textContent:
+        "Своя ассоциация запоминается лучше чужой. В тренировке она под словом, по ссылке «Моя подсказка».",
+    }),
+  );
 }
 
 /**
@@ -62,16 +113,25 @@ function progressLine(sec, key) {
 export function openWordSheet(w, sec, changed) {
   const host = $("wsheet");
   if (!host) return;
+  hintPending?.();
+  hintPending = null;
   const verb = VERB_SECS.has(sec);
   const v = verb ? ITEMS.inf[w.n - 1] : w;
   const statSec = verb ? "inf" : sec;
   back = /** @type {HTMLElement | null} */ (document.activeElement);
   backN = w.n;
-  const close = el("button", { type: "button", className: "wsclose", textContent: "✕" });
+  const close = withIcon(
+    el("button", { type: "button", className: "wsclose", textContent: "✕" }),
+    "x",
+    20,
+    2.4,
+  );
   close.setAttribute("aria-label", "Закрыть");
   close.onclick = closeWordSheet;
   const btns = STARS.map(([text, label], i) => {
     const b = el("button", { type: "button", textContent: text });
+    const ico = starIcons(i, 17);
+    if (ico) b.replaceChildren(...ico, ...(i === 0 ? [" нет"] : []));
     b.setAttribute("aria-label", label);
     b.onclick = () => {
       setFav(w.n, sec, i);
@@ -121,6 +181,7 @@ export function openWordSheet(w, sec, changed) {
         )
       : null,
     progressLine(statSec, v.key),
+    hintBox(w.n, sec),
     stars,
   );
   sheet.setAttribute("role", "dialog");

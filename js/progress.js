@@ -2,8 +2,10 @@
 
 import { pool } from "./blocks.js";
 import { cloudUser } from "./cloud.js";
+import { HINT_MAX, LEARN } from "./config.js";
 import { ITEMS } from "./data.js";
 import { dirty, rounds } from "./state.js";
+import { starIcons } from "./icons.js";
 import { flush } from "./store.js";
 import { el } from "./util.js";
 
@@ -33,10 +35,10 @@ export function stats(sec) {
     }
   return s;
 }
-// good: 3 correct in a row without hint; bad: last answer wrong
+// good: LEARN correct in a row in typing without hint; bad: last answer wrong
 export function state(x) {
   if (!x.seen) return "new";
-  if (x.streak >= 3) return "good";
+  if (x.streak >= LEARN) return "good";
   return x.lastOk ? "mid" : "bad";
 }
 // favourites: one list for the verbs (all their sections), one for the prepositions
@@ -47,9 +49,11 @@ const favDoc = (sec) =>
       ? "favnoun"
       : sec === "adj" || sec === "comp"
         ? "favadj"
-        : sec === "wfrag"
-          ? "favwfrag"
-          : "favorites";
+        : ["wfrag", "num", "adv", "conj"].includes(sec)
+          ? "fav" + sec
+          : sec === "modal"
+            ? "favmodal"
+            : "favorites";
 export const favSet = (sec = "inf") => new Set((rounds[favDoc(sec)] && rounds[favDoc(sec)].list) || []);
 // ★★, the hardest of the favourites: a list of its own, beside the favourites; it counts only for words
 // that are favourites too, so the two lists, synced apart, can never disagree
@@ -65,6 +69,24 @@ export const favWords = (sec = "inf", two = false) => {
   const f = two ? superSet(sec) : favSet(sec);
   return pool(sec).filter((v) => f.has(v.n));
 };
+// "Моя подсказка": the learner's own cue for a word (an association, a sound-alike), one record a word, kept
+// under the name of its favourites list (favDoc), so a verb has one cue in all its sections. A cue taken away
+// stays as an empty text with its time: the other devices learn of it as of any later edit
+const hintId = (n, sec) => favDoc(sec) + "_h" + n;
+export const ownHint = (n, sec = "inf") => {
+  const r = rounds[hintId(n, sec)];
+  return (r && typeof r.text === "string" && r.text) || "";
+};
+export function setOwnHint(n, sec, text) {
+  const t = String(text ?? "")
+    .trim()
+    .slice(0, HINT_MAX);
+  const id = hintId(n, sec);
+  if (t === ownHint(n, sec) || (!t && !rounds[id])) return;
+  rounds[id] = { section: "hint", list: [n], text: t, u: Date.now() };
+  dirty.add(id);
+  flush();
+}
 function writeList(id, set) {
   rounds[id] = { section: "fav", list: [...set].sort((a, b) => a - b), u: Date.now() };
   // starred without signing in: on sign-in this list joins the one in the cloud instead of replacing it
@@ -95,25 +117,14 @@ function toggleFav(n, sec = "inf") {
 const cycleFav = (n, sec = "inf") => setFav(n, sec, (favLevel(n, sec) + 1) % 3);
 const STAR_TEXT = ["☆", "★", "★★"];
 const STAR_LABEL = ["Добавить в избранное", "Добавить в супер-избранное", "Убрать из избранного"];
-const STAR_SAID = ["Убрано из избранного", "★ В избранном", "★★ В супер-избранном"];
-// a short line at the bottom of the screen: what the tap did
-let sayTimer = 0;
-function sayStar(text) {
-  const t = typeof document !== "undefined" ? document.getElementById("toast") : null;
-  if (!t) return;
-  t.textContent = text;
-  t.className = "toast on";
-  clearTimeout(sayTimer);
-  sayTimer = setTimeout(() => {
-    t.className = "toast";
-  }, 1600);
-}
 export function starBtn(v, after) {
   const n = v.vn || v.n;
   const b = el("button", { type: "button", className: "star" });
   const upd = () => {
     const k = favLevel(n, v.sec);
-    b.textContent = STAR_TEXT[k];
+    const ico = starIcons(k);
+    if (ico) b.replaceChildren(...ico);
+    else b.textContent = STAR_TEXT[k];
     b.className = k === 2 ? "star two" : "star";
     b.setAttribute("aria-pressed", String(k > 0));
     b.setAttribute("aria-label", STAR_LABEL[k]);
@@ -123,7 +134,6 @@ export function starBtn(v, after) {
   b.onclick = () => {
     cycleFav(n, v.sec);
     upd();
-    sayStar(STAR_SAID[favLevel(n, v.sec)]);
     if (after) after();
   };
   return b;

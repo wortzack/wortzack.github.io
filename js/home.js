@@ -13,15 +13,16 @@ import {
   resume,
   shuffle,
 } from "./blocks.js";
-import { LOCKED, MODES, PASSES, SECS } from "./config.js";
-import { ITEMS, VERBS } from "./data.js";
+import { LEARN_RULE, LOCKED, MODES, PASSES, SECS } from "./config.js";
 import { trn } from "./i18n.js";
+import { ITEMS, VERBS } from "./data.js";
 import { go, render } from "./main.js";
 import { selected } from "./prefs.js";
 import { state, stats } from "./progress.js";
 import { start } from "./round.js";
 import { moveHint } from "./settings.js";
 import { loaded, rounds, setTab } from "./state.js";
+import { lineIcon, withIcon } from "./icons.js";
 import { btn, el, svgEl } from "./util.js";
 
 // ---- navigation: home (parts of speech) -> topics -> blocks
@@ -30,61 +31,70 @@ export const POS = [
   {
     id: "verb",
     name: "Глаголы",
-    pic: "🏃",
-    topics: ["inf", "per", "perf", "modal"],
+    pic: "verbs",
+    topics: ["inf", "per", "prat", "perf", "modal"],
     open: true,
     unit: "слов",
   },
   {
     id: "noun",
     name: "Существительные",
-    pic: "🏠",
+    pic: "nouns",
     topics: ["noun", "plur"],
     open: true,
     unit: "слов",
   },
-  { id: "prep", name: "Предлоги", pic: "🧭", topics: ["prep"], open: true, unit: "предлогов" },
-  { id: "adj", name: "Прилагательные", pic: "🎨", topics: ["adj", "comp"], open: true, unit: "слов" },
+  { id: "prep", name: "Предлоги", pic: "prep", topics: ["prep"], open: true, unit: "предлогов" },
+  { id: "adj", name: "Прилагательные", pic: "adj", topics: ["adj", "comp"], open: true, unit: "слов" },
   // in the works: shown on the home screen with a lock
   {
     id: "pron",
     name: "Местоимения",
-    pic: "👤",
+    pic: "person",
     topics: ["wfrag", "ppers", "pposs"],
     open: true,
     unit: "слов",
   },
-  { id: "num", name: "Числительные", pic: "🔢", topics: [] },
-  { id: "adv", name: "Наречия", pic: "⏱️", topics: [] },
-  { id: "conj", name: "Союзы", pic: "🔗", topics: [] },
+  { id: "num", name: "Числительные", pic: "num", topics: ["num"], open: true, unit: "слов" },
+  { id: "adv", name: "Наречия", pic: "clock", topics: ["adv"], open: true, unit: "слов" },
+  { id: "conj", name: "Союзы", pic: "link", topics: ["conj"], open: true, unit: "слов" },
 ];
 const TOPIC_PIC = {
-  inf: "🔤",
-  per: "👤",
-  perf: "⏪",
-  prep: "🧭",
-  noun: "🏷️",
-  plur: "👥",
-  adj: "🎨",
-  comp: "📈",
-  modal: "🔑",
-  ppers: "🙋",
-  pposs: "👜",
-  wfrag: "❓",
+  inf: "type",
+  per: "person",
+  prat: "clock",
+  perf: "history",
+  prep: "prep",
+  noun: "tag",
+  plur: "people",
+  adj: "adj",
+  comp: "trend",
+  modal: "key",
+  ppers: "hand",
+  pposs: "bag",
+  wfrag: "question",
+  num: "num",
+  adv: "clock",
+  conj: "link",
 };
 const nWords = (sec) => trn("count.word", ITEMS[sec].length);
-const nVerbs = () => trn("count.verb", VERBS.length);
+const nVerbs = () => trn("count.verb", ITEMS.per.length / 6);
 // counted from the data, so they follow new words
 export const TOPIC_SUB = {
   inf: nWords("inf"),
-  per: trn("count.form", ITEMS.per.length) + ": " + nVerbs() + " × 6 лиц",
-  perf: nVerbs(),
+  per: trn("count.form", ITEMS.per.length) + " A1: " + nVerbs() + " × 6 лиц",
+  prat: trn("count.verb", ITEMS.prat.length) + " A1–B1",
+  perf: trn("count.verb", ITEMS.perf.length) + " A1–B1",
+  modal: trn("count.sentence", ITEMS.modal.length) + ": kann, muss, darf…",
   prep: trn("count.prep", ITEMS.prep.length) + " A1–A2",
-  noun: nWords("noun") + ": der, die, das",
-  plur: nWords("plur"),
-  adj: nWords("adj"),
-  comp: nWords("comp") + ": größer, am größten",
-  wfrag: nWords("wfrag") + ": wer, wo, wann…",
+  noun: nWords("noun") + " A1–A2: der, die, das",
+  plur: nWords("plur") + " A1–A2: die Väter",
+  adj: nWords("adj") + " A1–A2",
+  comp: nWords("comp") + " A1–A2: größer, am größten",
+  wfrag: nWords("wfrag") + " A1–A2: wer, wo, wann…",
+  num: nWords("num") + " A1: drei, zwanzig, der erste",
+  adv: nWords("adv") + " A1: hier, heute, oft…",
+  conj: nWords("conj") + " A1–A2: und, aber, weil…",
 };
 // a part of speech is open while at least one of its topics is
 const posOpen = (p) => !!p.open && !!p.topics && p.topics.some((t) => !LOCKED[t]);
@@ -130,9 +140,14 @@ const bar = (f) =>
     ? el("div", { className: "pb" }, el("i", { style: "width:" + Math.max(1, Math.round(f * 100)) + "%" }))
     : null;
 // page header for nested screens: back like in a round, a big title, where you are under it
-export function pageTop(title, sub, to, toName) {
+export function pageTop(title, sub, to, toName = "назад") {
   const back = Object.assign(
-    btn("←", () => go(to), "back"),
+    withIcon(
+      btn("←", () => (typeof to === "function" ? to() : go(to)), "back"),
+      "back",
+      22,
+      2.2,
+    ),
     { title: "Назад: " + toName },
   );
   back.setAttribute("aria-label", "Назад: " + toName);
@@ -224,7 +239,7 @@ function posRow(p) {
   return el(
     "button",
     { type: "button", className: "row2 pos", onclick: () => go(k) },
-    el("div", { className: "ico", textContent: p.pic }),
+    el("div", { className: "ico" }, lineIcon(p.pic, 28)),
     el(
       "div",
       { className: "b" },
@@ -232,15 +247,13 @@ function posRow(p) {
       el("div", {
         className: "m",
         textContent:
-          all +
-          " " +
-          p.unit +
+          (p.unit === "предлогов" ? trn("count.prep", all) : trn("count.word", all)) +
           " · " +
           (learned ? "выучено " + learned + " (" + pct(learned / all) + ")" : "ещё не начато"),
       }),
       bar(learned / all),
     ),
-    el("span", { className: "chv", textContent: "›" }),
+    withIcon(el("span", { className: "chv", textContent: "›" }), "next", 20),
   );
 }
 // what is still in the works: one quiet card, the parts of speech as small tags; one with planned topics
@@ -278,7 +291,7 @@ export function renderHome(view) {
   view.append(
     el("p", {
       className: "foot mute",
-      textContent: "Выучено — 3 верных ответа подряд в режиме «Написание» без подсказки.",
+      textContent: "Выучено — " + LEARN_RULE + ".",
     }),
   );
 }
@@ -329,7 +342,7 @@ export function renderTopics(view, id) {
         el(
           "div",
           { className: "row2 off" },
-          el("div", { className: "ico", textContent: TOPIC_PIC[k] }),
+          el("div", { className: "ico" }, lineIcon(TOPIC_PIC[k])),
           el(
             "div",
             { className: "b" },
@@ -347,7 +360,7 @@ export function renderTopics(view, id) {
       el(
         "button",
         { type: "button", className: "row2", onclick: () => go(k) },
-        el("div", { className: "ico", textContent: TOPIC_PIC[k] }),
+        el("div", { className: "ico" }, lineIcon(TOPIC_PIC[k])),
         el(
           "div",
           { className: "b" },
@@ -358,7 +371,7 @@ export function renderTopics(view, id) {
           }),
           bar(f),
         ),
-        el("span", { className: "chv", textContent: "›" }),
+        withIcon(el("span", { className: "chv", textContent: "›" }), "next", 20),
       ),
     );
   }
