@@ -25,6 +25,7 @@ import {
   total,
 } from "./blocks.js";
 import {
+  ARTICLES,
   CORE,
   LOCKED,
   MODES,
@@ -157,12 +158,18 @@ const wordCard = (v, rd) => {
       { className: "wline" },
       recog
         ? el("div", { className: "ru", lang: "de", textContent: v.show })
-        : v.sec === "modal"
-          ? // a German sentence with a gap: smaller than a word, not broken at its comma
-            el("div", { className: "ru sent", lang: "de", textContent: v.q })
-          : el("div", { className: "ru", textContent: onLines(v.q) }),
+        : rd.mode === "art"
+          ? el("div", { className: "ru", lang: "de", textContent: v.word ?? v.show })
+          : v.sec === "modal"
+            ? // a German sentence with a gap: smaller than a word, not broken at its comma
+              el("div", { className: "ru sent", lang: "de", textContent: v.q })
+            : el("div", { className: "ru", textContent: onLines(v.q) }),
     ),
-    !recog && v.sub ? el("div", { className: "mute", textContent: v.sub }) : null,
+    rd.mode === "art"
+      ? el("div", { className: "mute", textContent: v.q })
+      : !recog && v.sub
+        ? el("div", { className: "mute", textContent: v.sub })
+        : null,
   );
   const pic = v.pic ? picEl(v) : null;
   if (pic && recog && !rd.result) pic.style.setProperty("visibility", "hidden");
@@ -315,7 +322,11 @@ function swipe(node) {
 function optBtn(v, rd, o) {
   const res = rd.result,
     recog = rd.mode === "recog";
-  const right = recog ? o.key === v.key : o.key === v.key || o.de === v.de;
+  const right = recog
+    ? o.key === v.key
+    : rd.mode === "art"
+      ? o.de === v.art
+      : o.key === v.key || o.de === v.de;
   const text = recog ? o.label : o.de;
   const mark = !res ? "" : right ? "good" : text === res.text ? "bad" : "";
   // a note in brackets goes small, on a line of its own: "тратить" / "(деньги)"
@@ -342,6 +353,9 @@ function optBtn(v, rd, o) {
 // a long Russian word (сосредотачиваться) does not fit half the width: then the options go in one column
 const longLabel = (l) => /[^\s(]{11,}/.test(l) || l.replace(/\s*\(.*$/, "").length > 22;
 function optionsBox(v, rd) {
+  // art: always the three articles, in their usual order (the hand learns where each is)
+  if (rd.mode === "art")
+    return el("div", { className: "opts arts" }, ...ARTICLES.map((a) => optBtn(v, rd, { key: a, de: a })));
   rd.options = rd.options || (rd.mode === "recog" ? recogOptions(v) : options(v));
   const one = rd.mode === "recog" && rd.options.some((o) => longLabel(o.label));
   return el("div", { className: one ? "opts one" : "opts" }, ...rd.options.map((o) => optBtn(v, rd, o)));
@@ -408,6 +422,8 @@ function verdict(v, rd, res) {
   // a modal verb is asked in a sentence with a gap: the sentence whole is what the screen lacks
   let info = rd.mode === "recog" ? "" : [ipaOf(v), v.ex].filter(Boolean).join(" · ");
   if (v.sec === "modal") info = v.show;
+  // art: the noun whole, with its article and its plural; not even in the hidden room before the answer
+  if (rd.mode === "art") info = res ? [v.show, v.ex].filter(Boolean).join(" · ") : "";
   return el(
     "div",
     { className: "verdict " + (res ? (ok ? "good" : "bad") : "slot") },
@@ -432,7 +448,7 @@ document.addEventListener("keydown", (e) => {
     }
     return;
   }
-  if ((round.mode !== "choice" && round.mode !== "recog") || round.result) return;
+  if (!["choice", "recog", "art"].includes(round.mode) || round.result) return;
   const b = /** @type {HTMLButtonElement | undefined} */ (
     document.querySelectorAll(".opts button")[Number(e.key) - 1]
   );
@@ -1392,6 +1408,7 @@ export function renderQuiz(view) {
   const v = round.list[round.i];
   if (round.mode === "cards") return renderCard(view, v, round);
   if (round.mode === "audio") return renderAudio(view, v, round);
-  if (round.mode === "choice" || round.mode === "recog") return renderChoice(view, v, round);
+  if (round.mode === "choice" || round.mode === "recog" || round.mode === "art")
+    return renderChoice(view, v, round);
   return renderSpelling(view, v, round);
 }

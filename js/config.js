@@ -55,9 +55,11 @@ export const ROUND = 10;
 // not needed to finish a block (CORE): its passes count, the block is done by the other three
 // audio: the German word is only heard; "Знаю" or "Не знаю", then the word, its sound and meaning. Like
 // recog it is not needed, and more: its answers are kept nowhere (no passes, no "выучено", no mistakes)
+// art: the noun without its article, three buttons der, die, das. Like recog it is not needed to finish a block
 export const MODES = {
   recog: "Узнавание",
   audio: "Аудиокарточки",
+  art: "Артикль",
   cards: "Карточки",
   choice: "Выбор",
   type: "Написание",
@@ -66,6 +68,7 @@ export const MODES = {
 export const MODE_HINT = {
   recog: "узнай слово · по желанию",
   audio: "услышь и вспомни · по желанию",
+  art: "der, die или das · по желанию",
   cards: "вспомни перевод",
   choice: "выбери из вариантов",
   type: "напечатай слово сам",
@@ -75,10 +78,16 @@ export const CORE = ["cards", "choice", "type"];
 const RECOG = ["inf", "noun", "adj", "wfrag", "num", "adv", "conj"];
 // audio: the verbs, they have the recordings
 const AUDIO = ["inf"];
+// art: the nouns
+const ART = ["noun"];
 export const modesOf = (sec) =>
   Object.keys(MODES).filter(
-    (m) => (m !== "recog" || RECOG.includes(sec)) && (m !== "audio" || AUDIO.includes(sec)),
+    (m) =>
+      (m !== "recog" || RECOG.includes(sec)) &&
+      (m !== "audio" || AUDIO.includes(sec)) &&
+      (m !== "art" || ART.includes(sec)),
   );
+export const ARTICLES = ["der", "die", "das"];
 export const PASSES = 3;
 // a word is learned after this many right answers in a row in "Написание" without a hint (it was 3; one for now)
 export const LEARN = 1;
