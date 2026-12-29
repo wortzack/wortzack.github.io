@@ -25,7 +25,8 @@ import {
   total,
 } from "./blocks.js";
 import { CORE, LOCKED, MODES, MODE_HINT, PAIRS, PASSES, PERSONS, ROUND, SECS, modesOf } from "./config.js";
-import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, ruNum, topicTabs } from "./home.js";
+import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, topicTabs } from "./home.js";
+import { trn } from "./i18n.js";
 import { render } from "./main.js";
 import { options, recogOptions } from "./options.js";
 import { openWordSheet } from "./wordsheet.js";
@@ -499,15 +500,12 @@ function blockGrid(sec, b) {
       },
       l,
       el("small", {
-        textContent: fin ? fin + " из " + ids.length : ruNum(ids.length, "блок", "блока", "блоков"),
+        textContent: fin ? fin + " из " + ids.length : trn("count.block", ids.length),
       }),
       el("i", { className: "lvbar" }, el("b", { style: "width:" + Math.round(f * 100) + "%" })),
     );
     lvb.setAttribute("aria-pressed", String(l === lv));
-    lvb.setAttribute(
-      "aria-label",
-      l + ", " + ruNum(ids.length, "блок", "блока", "блоков") + ", пройдено " + fin,
-    );
+    lvb.setAttribute("aria-label", l + ", " + trn("count.block", ids.length) + ", пройдено " + fin);
     tabs.append(lvb);
   }
   const grid = el("div", { className: "blocks" });
@@ -636,7 +634,7 @@ function badRow(sec, bad) {
       el("small", {
         className: "mute",
         style: "display:block",
-        textContent: ruNum(bad.length, "слово", "слова", "слов"),
+        textContent: trn("count.word", bad.length),
       }),
     ),
     btn("Повторить", () => start(sec, shuffle(bad).slice(0, ROUND), "choice", null, "err")),
@@ -762,7 +760,7 @@ function favSection(sec) {
         : el(
             "div",
             { className: "fhead" },
-            el("span", { textContent: ruNum(fw.length, "слово", "слова", "слов") }),
+            el("span", { textContent: trn("count.word", fw.length) }),
             el("small", { className: "mute", textContent: "из всех блоков" }),
           ),
       el(
@@ -952,7 +950,7 @@ function renderResults(view, rd) {
     mid.append(
       el("div", {
         className: "sec",
-        textContent: ruNum(miss.length, "слово", "слова", "слов") + " на повтор",
+        textContent: trn("count.word", miss.length) + " на повтор",
       }),
       missList(rs, miss),
     );
@@ -964,7 +962,7 @@ function renderResults(view, rd) {
   if (again.length)
     row.append(
       btn(
-        "Повторить " + ruNum(again.length, "слово", "слова", "слов"),
+        "Повторить " + trn("count.word", again.length),
         () => start(rs, again, mode, null, FAV_NAME[kind] ? kind : "err"),
         "primary",
       ),

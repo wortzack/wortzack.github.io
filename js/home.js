@@ -15,6 +15,7 @@ import {
 } from "./blocks.js";
 import { LOCKED, MODES, PASSES, SECS } from "./config.js";
 import { ITEMS, VERBS } from "./data.js";
+import { trn } from "./i18n.js";
 import { go, render } from "./main.js";
 import { selected } from "./prefs.js";
 import { state, stats } from "./progress.js";
@@ -71,23 +72,14 @@ const TOPIC_PIC = {
   pposs: "👜",
   wfrag: "❓",
 };
-// "1 слово", "2 слова", "5 слов"
-export const ruNum = (n, one, few, many) =>
-  n +
-  " " +
-  (n % 10 === 1 && n % 100 !== 11
-    ? one
-    : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)
-      ? few
-      : many);
-const nWords = (sec) => ruNum(ITEMS[sec].length, "слово", "слова", "слов");
-const nVerbs = () => ruNum(VERBS.length, "глагол", "глагола", "глаголов");
+const nWords = (sec) => trn("count.word", ITEMS[sec].length);
+const nVerbs = () => trn("count.verb", VERBS.length);
 // counted from the data, so they follow new words
 export const TOPIC_SUB = {
   inf: nWords("inf"),
-  per: ruNum(ITEMS.per.length, "форма", "формы", "форм") + ": " + nVerbs() + " × 6 лиц",
+  per: trn("count.form", ITEMS.per.length) + ": " + nVerbs() + " × 6 лиц",
   perf: nVerbs(),
-  prep: ruNum(ITEMS.prep.length, "предлог", "предлога", "предлогов") + " A1–A2",
+  prep: trn("count.prep", ITEMS.prep.length) + " A1–A2",
   noun: nWords("noun") + ": der, die, das",
   plur: nWords("plur"),
   adj: nWords("adj"),

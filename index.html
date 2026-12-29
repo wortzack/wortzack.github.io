@@ -136,7 +136,11 @@
             <li>Бесплатно, без установки и без сети; прогресс сохраняется в аккаунте Google</li>
           </ul>
           <p><a href="words.html">Все глаголы A1–B2 списком: перевод, Perfekt, примеры</a></p>
-          <p class="mute">Загружаю слова…</p>
+          <p id="loading" class="mute">Загружаю слова…</p>
+          <!-- shown when the words or the texts of the app do not load (js/i18n.js, showLoadFail) -->
+          <p id="loadfail" hidden>
+            Не удалось загрузить слова. Проверь подключение к интернету и обнови страницу.
+          </p>
         </section>
       </div>
       <p id="status" hidden></p>

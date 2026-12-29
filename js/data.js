@@ -1,6 +1,7 @@
 // The word lists (data/*.json) and the items every section asks about.
 
 import { PERSONS, PREP_CASE } from "./config.js";
+import { showLoadFail } from "./i18n.js";
 
 // ---- word lists: data/*.json, loaded before anything else (a module may wait at the top level)
 // no-cache: always ask the server whether the file changed, so new words never meet an old page
@@ -26,9 +27,7 @@ try {
     ),
   );
 } catch (e) {
-  const view = document.getElementById("view");
-  if (view)
-    view.textContent = "Не удалось загрузить слова. Проверь подключение к интернету и обнови страницу.";
+  showLoadFail();
   throw e;
 }
 // a verb's number n is its position in the list (1-based); statistics are stored by it

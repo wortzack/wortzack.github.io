@@ -1,0 +1,46 @@
+{
+  "person.ich": "я",
+  "person.du": "ты",
+  "person.er": "он, она, оно",
+  "person.wir": "мы",
+  "person.ihr": "вы",
+  "person.sie": "они",
+
+  "sec.inf": "Инфинитив",
+  "sec.per": "Лица",
+  "sec.perf": "Perfekt",
+  "sec.modal": "Модальные глаголы",
+  "sec.prep": "Предлоги",
+  "sec.noun": "С артиклем",
+  "sec.plur": "Множественное число",
+  "sec.adj": "Слова",
+  "sec.comp": "Сравнение",
+  "sec.ppers": "Личные местоимения",
+  "sec.pposs": "Притяжательные",
+  "sec.wfrag": "Вопросительные слова",
+
+  "mode.recog": "Узнавание",
+  "mode.cards": "Карточки",
+  "mode.choice": "Выбор",
+  "mode.type": "Написание",
+  "mode.recog.hint": "узнай слово · по желанию",
+  "mode.cards.hint": "вспомни перевод",
+  "mode.choice.hint": "выбери из вариантов",
+  "mode.type.hint": "напечатай слово сам",
+
+  "prep.case.A": "+ Akkusativ, всегда",
+  "prep.case.D": "+ Dativ, всегда",
+  "prep.case.W": "где? + Dativ · куда? + Akkusativ",
+  "prep.case.G": "+ Genitiv (в разговоре часто Dativ)",
+
+  "count.word": { "one": "{n} слово", "few": "{n} слова", "many": "{n} слов", "other": "{n} слова" },
+  "count.verb": { "one": "{n} глагол", "few": "{n} глагола", "many": "{n} глаголов", "other": "{n} глагола" },
+  "count.form": { "one": "{n} форма", "few": "{n} формы", "many": "{n} форм", "other": "{n} формы" },
+  "count.prep": {
+    "one": "{n} предлог",
+    "few": "{n} предлога",
+    "many": "{n} предлогов",
+    "other": "{n} предлога"
+  },
+  "count.block": { "one": "{n} блок", "few": "{n} блока", "many": "{n} блоков", "other": "{n} блока" }
+}
