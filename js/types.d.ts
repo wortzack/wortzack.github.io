@@ -68,6 +68,8 @@ interface Round {
   anim?: boolean;
   /** cards: the example sentence is open */
   ex?: boolean;
+  /** "Моя подсказка" is open under the word */
+  own?: boolean;
   /** the index of the word already said (recog, audio) */
   said?: number;
 }
@@ -84,7 +86,8 @@ interface StoredAnswer {
   t: number;
 }
 
-/** a record as it is kept and sent to the cloud: a round, or the favourites (section "fav": only a list) */
+/** a record as it is kept and sent to the cloud: a round, the favourites (section "fav": only a list), or the
+ * learner's own cue for a word (section "hint": the word in list, the cue in text) */
 interface StoredRound {
   section: string;
   list: number[];
@@ -101,6 +104,8 @@ interface StoredRound {
   abandoned?: boolean;
   /** favourites: starred without signing in, so on sign-in they join the account's instead of replacing them */
   g?: number;
+  /** "Моя подсказка": the cue */
+  text?: string;
 }
 
 // biome-ignore lint/suspicious/noExplicitAny: the Firebase SDK is loaded from a CDN, without types

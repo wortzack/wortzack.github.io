@@ -2,7 +2,7 @@
 
 import { pool } from "./blocks.js";
 import { cloudUser } from "./cloud.js";
-import { LEARN } from "./config.js";
+import { HINT_MAX, LEARN } from "./config.js";
 import { ITEMS } from "./data.js";
 import { dirty, rounds } from "./state.js";
 import { starIcons } from "./icons.js";
@@ -69,6 +69,24 @@ export const favWords = (sec = "inf", two = false) => {
   const f = two ? superSet(sec) : favSet(sec);
   return pool(sec).filter((v) => f.has(v.n));
 };
+// "Моя подсказка": the learner's own cue for a word (an association, a sound-alike), one record a word, kept
+// under the name of its favourites list (favDoc), so a verb has one cue in all its sections. A cue taken away
+// stays as an empty text with its time: the other devices learn of it as of any later edit
+const hintId = (n, sec) => favDoc(sec) + "_h" + n;
+export const ownHint = (n, sec = "inf") => {
+  const r = rounds[hintId(n, sec)];
+  return (r && typeof r.text === "string" && r.text) || "";
+};
+export function setOwnHint(n, sec, text) {
+  const t = String(text ?? "")
+    .trim()
+    .slice(0, HINT_MAX);
+  const id = hintId(n, sec);
+  if (t === ownHint(n, sec) || (!t && !rounds[id])) return;
+  rounds[id] = { section: "hint", list: [n], text: t, u: Date.now() };
+  dirty.add(id);
+  flush();
+}
 function writeList(id, set) {
   rounds[id] = { section: "fav", list: [...set].sort((a, b) => a - b), u: Date.now() };
   // starred without signing in: on sign-in this list joins the one in the cloud instead of replacing it

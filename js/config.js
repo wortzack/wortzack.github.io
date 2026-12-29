@@ -82,6 +82,8 @@ export const modesOf = (sec) =>
 export const PASSES = 3;
 // a word is learned after this many right answers in a row in "Написание" without a hint (it was 3; one for now)
 export const LEARN = 1;
+// "Моя подсказка": the longest cue a learner may write for a word
+export const HINT_MAX = 200;
 // the rule said in words, under the home screen and the statistics
 export const LEARN_RULE =
   (LEARN === 1 ? "верный ответ" : LEARN + " верных ответа подряд") + " в режиме «Написание» без подсказки";

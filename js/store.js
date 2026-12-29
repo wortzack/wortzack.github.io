@@ -1,6 +1,7 @@
 // Saving progress: the browser copy, then the cloud; moving it between devices as text.
 
 import { cloudDirty, pushCloud } from "./cloud.js";
+import { HINT_MAX } from "./config.js";
 import { LSKEY, db, dirty, local, rounds, saving, setSaving, uid } from "./state.js";
 import { setStatus } from "./util.js";
 
@@ -46,13 +47,22 @@ export function exportData() {
 const RECORD_ID = /^[a-z][a-z0-9_]{0,79}$/i;
 const MAX_TEXT = 5e6,
   MAX_ITEMS = 5000;
-// A record as save() and toggleFav() write it. The text may come from anywhere, so nothing else is let in:
+// A record as save(), toggleFav() and setOwnHint() write it. The text may come from anywhere, so nothing else is let in:
 // the id is a key of `rounds` and a document name in Firestore ("__proto__" and the like are not ids).
 function validRecord(id, r) {
   if (!RECORD_ID.test(id) || id in Object.prototype) return false;
   if (!r || typeof r !== "object" || Array.isArray(r)) return false;
   if (r.section === "fav")
     return Array.isArray(r.list) && r.list.length <= MAX_ITEMS && r.list.every(Number.isInteger);
+  // "Моя подсказка": one word, its text
+  if (r.section === "hint")
+    return (
+      Array.isArray(r.list) &&
+      r.list.length === 1 &&
+      Number.isInteger(r.list[0]) &&
+      typeof r.text === "string" &&
+      r.text.length <= HINT_MAX
+    );
   return (
     Array.isArray(r.answers) &&
     r.answers.length <= MAX_ITEMS &&

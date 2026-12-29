@@ -43,7 +43,7 @@ import { dictIdOf, showInDict } from "./dict.js";
 import { options, recogOptions } from "./options.js";
 import { openWordSheet } from "./wordsheet.js";
 import { ipaEl, ipaOf, selected, setUpdFavCard, updFavCard } from "./prefs.js";
-import { favWords, starBtn, state, stats } from "./progress.js";
+import { favWords, ownHint, starBtn, state, stats } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
 import { lineIcon, starify, withIcon } from "./icons.js";
@@ -178,6 +178,38 @@ const wordCard = (v, rd) => {
   if (!inCorner && sp) answerSpeakers.set(card, sp);
   return card;
 };
+// "Моя подсказка": the learner's own cue for the word, written in its card (from the favourites). Before the
+// answer a quiet link under the word opens it (in typing it counts as a hint); with the answer, in cards, and
+// after a wrong one it shows by itself. Not in recog and audio: they ask the meaning, which the cue gives away
+const ownCue = (v) => ownHint(v.vn || v.n, v.sec);
+const ownText = (t) =>
+  el(
+    "div",
+    { className: "fb mid own" },
+    el("small", { textContent: "Моя подсказка" }),
+    el("span", { textContent: t }),
+  );
+// typing: the letters typed so far stay in the field when the screen is drawn anew
+function ownLink(rd, input) {
+  const b = btn(
+    "Моя подсказка",
+    () => {
+      const t = input?.value;
+      rd.own = true;
+      render();
+      const a = input && field("answer");
+      if (a) a.value = t ?? "";
+    },
+    "link",
+  );
+  b.onpointerdown = (e) => e.preventDefault();
+  return b;
+}
+function ownLine(v, rd, show) {
+  const t = ownCue(v);
+  if (!t) return null;
+  return show || rd.own ? ownText(t) : el("div", { className: "hl" }, ownLink(rd));
+}
 /** @returns {[HTMLElement, HTMLElement]} the top (with the progress bar), the question (the answer is added to it) */
 const header = (v, rd) => [roundTop(v, rd), wordCard(v, rd)];
 // the rounds of the favourites: all of them (★), or only the hardest (★★)
@@ -210,6 +242,8 @@ function renderCard(view, v, rd) {
     group.append(room);
     // and the room of the "Пример" link that comes with it
     if (v.sde) group.append(el("div", { className: "hl room" }));
+    const own = ownLine(v, rd, false);
+    if (own) group.append(own);
     const show = btn(
       "Показать ответ",
       () => {
@@ -247,6 +281,8 @@ function renderCard(view, v, rd) {
         ),
       );
   }
+  const own = ownLine(v, rd, true);
+  if (own) group.append(own);
   // two equal buttons: "Не знал" on the left, "Знал" on the right, as the arrow keys and a swipe go
   card.append(
     el(
@@ -341,6 +377,8 @@ function renderChoice(view, v, rd) {
   const box = optionsBox(v, rd);
   const parts = header(v, rd);
   underWord(v, rd, groups.get(parts[1]));
+  const own = recog ? null : ownLine(v, rd, !!res && !res.ok);
+  if (own) groups.get(parts[1]).append(own);
   // the verdict and "Дальше" make one panel at the bottom; their room is kept (invisible) before the
   // answer, so nothing moves when it comes
   const panel = verdict(v, rd, res);
@@ -1224,6 +1262,7 @@ function spellTools(form, input, v, rd, group) {
     };
     keys.append(b);
   }
+  const cue = ownCue(v);
   const note = el("div", { id: "note" });
   if (rd.hint) {
     note.className = "fb mid";
@@ -1254,8 +1293,11 @@ function spellTools(form, input, v, rd, group) {
   );
   const skip = btn("Не знаю", () => answer("", true), "link");
   for (const b of [hint, skip]) b.onpointerdown = (e) => e.preventDefault();
-  const links = el("div", { className: "hl" }, hint, skip);
-  group?.append(links, note);
+  const own = cue && !rd.own ? ownLink(rd, input) : null;
+  const links = el("div", { className: "hl" }, own, hint, skip);
+  group?.append(links);
+  if (cue && rd.own) group?.append(ownText(cue));
+  group?.append(note);
 }
 // the right word with the letters the answer missed or got wrong marked (a longest common subsequence)
 function marked(right, typed) {
@@ -1305,6 +1347,7 @@ function spellVerdict(form, v, res) {
         : el("b", { lang: "de", className: v.sec === "modal" ? "sent" : "" }, ...word),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
     ),
+    !res.ok && ownCue(v) ? ownText(ownCue(v)) : null,
     el(
       "div",
       { className: "acts " + (res.ok ? "good" : "bad") },

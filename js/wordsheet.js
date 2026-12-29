@@ -2,10 +2,10 @@
 // and its stars, to change or take away without opening its block.
 
 import { cardSpeak, exSpeak } from "./audio.js";
-import { LEARN } from "./config.js";
+import { HINT_MAX, LEARN } from "./config.js";
 import { ITEMS } from "./data.js";
 import { ipaOf } from "./prefs.js";
-import { favLevel, setFav, stats } from "./progress.js";
+import { favLevel, ownHint, setFav, setOwnHint, stats } from "./progress.js";
 import { lineIcon, starIcons, withIcon } from "./icons.js";
 import { $, el } from "./util.js";
 
@@ -21,10 +21,14 @@ let back = null;
 let backN = 0;
 /** @type {((e: KeyboardEvent) => void) | null} */
 let onKey = null;
+/** @type {(() => void) | null} saves the cue being typed, if it has not been saved yet */
+let hintPending = null;
 
 export function closeWordSheet() {
   const host = $("wsheet");
   if (!host || host.hidden) return;
+  hintPending?.();
+  hintPending = null;
   host.hidden = true;
   host.textContent = "";
   if (onKey) document.removeEventListener?.("keydown", onKey);
@@ -64,6 +68,43 @@ function progressLine(sec, key) {
   return p;
 }
 
+// "Моя подсказка": the learner's own cue for the word; saved a moment after the typing stops, when the field
+// is left and when the card closes. In a round it opens under the word, on "Моя подсказка"
+function hintBox(n, sec) {
+  const area = el("textarea", {
+    id: "wshint",
+    className: "wshint",
+    rows: 2,
+    maxLength: HINT_MAX,
+    placeholder: "Созвучие, картинка, своё предложение",
+    value: ownHint(n, sec),
+  });
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let timer;
+  const keep = () => {
+    clearTimeout(timer);
+    hintPending = null;
+    setOwnHint(n, sec, area.value);
+  };
+  area.oninput = () => {
+    clearTimeout(timer);
+    hintPending = keep;
+    timer = setTimeout(keep, 800);
+  };
+  area.onchange = keep;
+  return el(
+    "div",
+    { className: "wshintbox" },
+    el("label", { htmlFor: "wshint", textContent: "Моя подсказка" }),
+    area,
+    el("small", {
+      className: "mute",
+      textContent:
+        "Своя ассоциация запоминается лучше чужой. В тренировке она под словом, по ссылке «Моя подсказка».",
+    }),
+  );
+}
+
 /**
  * @param {Item} w the word as its favourites list has it
  * @param {string} sec the section the list belongs to
@@ -72,6 +113,8 @@ function progressLine(sec, key) {
 export function openWordSheet(w, sec, changed) {
   const host = $("wsheet");
   if (!host) return;
+  hintPending?.();
+  hintPending = null;
   const verb = VERB_SECS.has(sec);
   const v = verb ? ITEMS.inf[w.n - 1] : w;
   const statSec = verb ? "inf" : sec;
@@ -138,6 +181,7 @@ export function openWordSheet(w, sec, changed) {
         )
       : null,
     progressLine(statSec, v.key),
+    hintBox(w.n, sec),
     stars,
   );
   sheet.setAttribute("role", "dialog");

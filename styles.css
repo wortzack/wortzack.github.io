@@ -1490,6 +1490,52 @@ button.star.two {
 .wsdots i.f {
   background: var(--accent);
 }
+/* "Моя подсказка": the learner's own cue for the word */
+.wshintbox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin-top: var(--s-4);
+}
+.wshintbox label {
+  font-weight: 600;
+}
+.wshint {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  padding: var(--s-2) var(--s-3);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: 400 var(--fs-md) var(--font);
+  resize: vertical;
+}
+.wshint:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.wshintbox small {
+  font-size: var(--fs-sm);
+}
+/* in a round: the cue under the word */
+.fb.own {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--s-2) 0 0;
+  padding: var(--s-2) var(--s-3);
+  text-align: left;
+}
+.fb.own small {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.fb.own span {
+  font-size: var(--fs-md);
+  overflow-wrap: anywhere;
+}
 /* ☆ none · ★ · ★★: which list the word is in */
 .wsstars {
   display: grid;

@@ -41,6 +41,7 @@ export function start(sec, list, mode, block, kind) {
     i: 0,
     result: null,
     hint: false,
+    own: false,
     open: false,
     options: null,
     results: [],
@@ -72,7 +73,8 @@ export function save(v, ok, text) {
     m: round.mode,
     a: text,
     ok,
-    hint: round.hint,
+    // the learner's own cue helps as the letters do: in typing either keeps the word from counting as learned
+    hint: round.hint || !!round.own,
     t: Date.now(),
   });
   round.results.push({ v, ok, text });
@@ -117,6 +119,7 @@ export function next() {
   round.i++;
   round.result = null;
   round.hint = false;
+  round.own = false;
   round.open = false;
   round.ex = false;
   round.options = null;
