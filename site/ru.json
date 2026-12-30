@@ -17,8 +17,8 @@
   "intro.words": "Все глаголы A1–B2 списком: перевод, Perfekt, примеры",
   "intro.loading": "Загружаю слова…",
   "intro.loadFail": "Не удалось загрузить слова. Проверь подключение к интернету и обнови страницу.",
-  "manifest.name": "Wortzack — немецкие слова A1–A2",
-  "manifest.description": "Тренажёр немецких слов A1–A2 к экзаменам Goethe и telc: карточки, выбор и написание",
+  "manifest.name": "Wortzack — немецкие слова A1–B2",
+  "manifest.description": "Тренажёр немецких слов A1–B2 к экзаменам Goethe и telc: карточки, выбор и написание",
   "words.count": {
     "one": "{n} глагол",
     "few": "{n} глагола",
