@@ -1,5 +1,6 @@
 // Display and behaviour settings (saved in localStorage) and their cards in the settings.
 
+import { tr } from "./i18n.js";
 import { render } from "./main.js";
 import { btn, el } from "./util.js";
 
@@ -38,12 +39,7 @@ function autoToggle() {
       localStorage.setItem("autoNext", auto ? "1" : "0");
     } catch {}
   };
-  return el(
-    "label",
-    { className: "auto" },
-    box,
-    el("span", { textContent: "Сразу дальше, если ответ верный" }),
-  );
+  return el("label", { className: "auto" }, box, el("span", { textContent: tr("prefs.autoNext") }));
 }
 // the pronunciation (IPA) of the German word: always shown (there used to be a switch; a saved "off" is
 // no longer read)
@@ -52,13 +48,13 @@ export const ipaEl = (v) => (ipaOf(v) ? el("div", { className: "ipa", textConten
 // text size in rounds: the word and the answers (options, field, umlaut keys) together
 /** @type {[string, string, number, number][]} key, name, size of the word, size of the answer */
 const SIZES = [
-  ["xxs", "Крошечный", 18, 12],
-  ["xxs2", "Очень мелкий", 20, 14],
-  ["xs", "Мелкий", 22, 16],
-  ["sm", "Мельче", 25, 18],
-  ["s", "Обычный", 28, 20],
-  ["m", "Крупнее", 32, 24],
-  ["l", "Крупный", 36, 28],
+  ["xxs", tr("prefs.size.xxs"), 18, 12],
+  ["xxs2", tr("prefs.size.xxs2"), 20, 14],
+  ["xs", tr("prefs.size.xs"), 22, 16],
+  ["sm", tr("prefs.size.sm"), 25, 18],
+  ["s", tr("prefs.size.s"), 28, 20],
+  ["m", tr("prefs.size.m"), 32, 24],
+  ["l", tr("prefs.size.l"), 36, 28],
 ];
 /** @type {string} */
 let size = "s";
@@ -79,7 +75,7 @@ function sizeSetting() {
   const row = el("div", { className: "segc" });
   // seven steps do not fit as words on a phone: each button is "Аа" in its own size
   SIZES.forEach(([k, t], i) => {
-    const x = btn("Аа", () => {
+    const x = btn(tr("prefs.size.sample"), () => {
       size = k;
       try {
         localStorage.setItem("size", k);
@@ -100,10 +96,10 @@ function sizeSetting() {
     el(
       "span",
       {},
-      "Размер текста в упражнениях",
+      tr("prefs.size"),
       el("small", {
         className: "mute",
-        textContent: z[1] + ": слово " + z[2] + " px, ответы " + z[3] + " px",
+        textContent: tr("prefs.size.px", { name: z[1], word: z[2], answer: z[3] }),
       }),
     ),
     row,
@@ -113,8 +109,8 @@ export const toggles = () =>
   el(
     "div",
     { className: "setts" },
-    el("div", { className: "sec", textContent: "Текст" }),
+    el("div", { className: "sec", textContent: tr("prefs.text") }),
     el("div", { className: "card lst" }, sizeSetting()),
-    el("div", { className: "sec", textContent: "Тренировка" }),
+    el("div", { className: "sec", textContent: tr("prefs.training") }),
     el("div", { className: "card lst" }, autoToggle()),
   );

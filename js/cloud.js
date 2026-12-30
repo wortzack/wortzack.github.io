@@ -1,6 +1,7 @@
 // Google sign-in and Firestore (Firebase). The browser copy stays the main one.
 
 import { FB_CONFIG, FB_VER } from "./config.js";
+import { tr } from "./i18n.js";
 import { render } from "./main.js";
 import { leaveOnline, onlineTimer, tickOnline } from "./online.js";
 import { LSKEY, dirty, round, rounds } from "./state.js";
@@ -71,9 +72,9 @@ function cloudSay(t) {
 }
 function authError(e) {
   const c = e?.code || "";
-  if (c === "auth/unauthorized-domain") return "Этот адрес не разрешён в настройках Firebase.";
-  if (c === "auth/network-request-failed") return "Нет связи. Попробуй ещё раз, когда появится интернет.";
-  return "Не получилось войти" + (c ? " (" + c + ")" : "") + ".";
+  if (c === "auth/unauthorized-domain") return tr("cloud.signIn.domain");
+  if (c === "auth/network-request-failed") return tr("cloud.signIn.offline");
+  return c ? tr("cloud.signIn.failedCode", { code: c }) : tr("cloud.signIn.failed");
 }
 export function loadFirebase() {
   if (!fbLoading) {
@@ -103,7 +104,7 @@ export function loadFirebase() {
   return fbLoading;
 }
 export function startCloud() {
-  loadFirebase().catch(() => cloudSay("Нет связи с облаком. Синхронизирую, когда появится интернет."));
+  loadFirebase().catch(() => cloudSay(tr("cloud.offline")));
 }
 function saveLocalQuiet() {
   try {
@@ -121,7 +122,7 @@ export function pushCloud() {
     fs.setDoc(fs.doc(store, "data", "users", uidNow, id), JSON.parse(JSON.stringify(rounds[id]))).catch(
       (e) => {
         cloudDirty.add(id);
-        cloudSay("Не удалось сохранить в облако" + (e?.code ? " (" + e.code + ")" : "") + ".");
+        cloudSay(e?.code ? tr("cloud.save.failedCode", { code: e.code }) : tr("cloud.save.failed"));
       },
     );
   }
@@ -152,7 +153,7 @@ function onUser(user) {
   if (!round) render();
   if (!user) return cloudSay("");
   setCloudWanted(true);
-  cloudSay("Синхронизирую…");
+  cloudSay(tr("cloud.syncing"));
   if (!fb) return;
   const { fs, store } = fb;
   let first = true;
@@ -177,7 +178,7 @@ function onUser(user) {
       pushCloud();
       if (!snap.metadata.fromCache) cloudSay("");
     },
-    (e) => cloudSay("Не удалось синхронизировать" + (e?.code ? " (" + e.code + ")" : "") + "."),
+    (e) => cloudSay(e?.code ? tr("cloud.sync.failedCode", { code: e.code }) : tr("cloud.sync.failed")),
   );
 }
 export function signIn() {
@@ -209,23 +210,24 @@ export function accountCard() {
       box.append(
         el("div", {
           className: "m",
-          textContent: "Вход выполнен: " + [cloudUser.name, cloudUser.email].filter(Boolean).join(", "),
+          textContent: tr("cloud.signedIn", {
+            who: [cloudUser.name, cloudUser.email].filter(Boolean).join(", "),
+          }),
         }),
         el("div", {
           className: "m",
-          textContent: cloudNote || "Прогресс сохраняется в облаке и есть на всех устройствах, где ты вошёл.",
+          textContent: cloudNote || tr("cloud.saved"),
         }),
-        el("div", { className: "acts" }, btn("Выйти", signOut)),
+        el("div", { className: "acts" }, btn(tr("cloud.signOut"), signOut)),
       );
       return;
     }
-    const b = btn(fb ? "Войти через Google" : "Загружаю…", signIn, "primary");
+    const b = btn(fb ? tr("cloud.signIn") : tr("cloud.loading"), signIn, "primary");
     b.disabled = !fb;
     box.append(
       el("div", {
         className: "m",
-        textContent:
-          "Войди, чтобы прогресс сохранялся в облаке и был на всех твоих устройствах. Без входа он хранится только в этом браузере.",
+        textContent: tr("cloud.why"),
       }),
       el("div", { className: "acts" }, b),
     );
@@ -237,7 +239,7 @@ export function accountCard() {
   if (!fb)
     loadFirebase().then(
       () => updAccount(),
-      () => cloudSay("Нет связи: войти можно, когда появится интернет."),
+      () => cloudSay(tr("cloud.signIn.later")),
     );
   return box;
 }
