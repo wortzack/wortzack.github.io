@@ -1,5 +1,6 @@
 // Statistics of a word and of a section, the favourites.
 
+import { tr } from "./i18n.js";
 import { pool } from "./blocks.js";
 import { cloudUser } from "./cloud.js";
 import { HINT_MAX, LEARN } from "./config.js";
@@ -116,7 +117,7 @@ function toggleFav(n, sec = "inf") {
 // a tap on the star goes round: ☆ → ★ → ★★ → ☆
 const cycleFav = (n, sec = "inf") => setFav(n, sec, (favLevel(n, sec) + 1) % 3);
 const STAR_TEXT = ["☆", "★", "★★"];
-const STAR_LABEL = ["Добавить в избранное", "Добавить в супер-избранное", "Убрать из избранного"];
+const STAR_LABEL = [tr("star.add"), tr("star.addSuper"), tr("star.remove")];
 export function starBtn(v, after) {
   const n = v.vn || v.n;
   const b = el("button", { type: "button", className: "star" });

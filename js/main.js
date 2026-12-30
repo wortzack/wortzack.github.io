@@ -1,5 +1,6 @@
 // Drawing the current screen, navigation, start of the app.
 
+import { tr } from "./i18n.js";
 import { renderConsent, trackScreen } from "./analytics.js";
 import { cloudWanted, startCloud } from "./cloud.js";
 import { POS, lockIcon, posTarget, renderHome, renderTopics } from "./home.js";
@@ -159,6 +160,16 @@ export function go(t) {
   render();
   window.scrollTo?.(0, 0);
 }
+// the shell's own labels (index.html holds the Russian ones until the script runs)
+for (const [id, label, title] of [
+  ["tab-learn", tr("shell.home"), tr("shell.home.title")],
+  ["tab-stats", tr("stats.title"), tr("stats.title")],
+  ["tab-set", tr("settings.title"), tr("settings.title")],
+]) {
+  $(id).setAttribute("aria-label", label);
+  $(id).title = title;
+}
+$("consent").setAttribute("aria-label", tr("ga.title"));
 $("tab-learn").onclick = () => go("home");
 $("tab-dict").onclick = () => go("dict");
 // statistics is closed for now: the button stays, dimmed, with a lock
@@ -168,8 +179,8 @@ const statsTab = /** @type {HTMLButtonElement} */ ($("tab-stats"));
 statsTab.onclick = () => (tab === "stats" ? go(backFromStats) : go("stats"));
 if (STATS_LOCKED) {
   statsTab.disabled = true;
-  statsTab.title = "Статистика — в разработке";
-  statsTab.setAttribute("aria-label", "Статистика, в разработке");
+  statsTab.title = tr("stats.locked.title");
+  statsTab.setAttribute("aria-label", tr("stats.locked.label"));
   const lock = lockIcon();
   if (lock) statsTab.append(lock);
 }
@@ -178,12 +189,12 @@ $("tab-set").onclick = () => (tab === "set" ? go(backFromSet) : go("set"));
 function ready(msg) {
   const first = !loaded;
   setLoaded(true);
-  if (msg) setStatus(msg);
+  if (msg !== undefined) setStatus(msg);
   if (first || tab === "stats" || !round) render();
 }
 async function init() {
   render();
-  const none = "Статистика здесь не сохраняется: после закрытия страницы ответы пропадут.";
+  const none = tr("store.none");
   try {
     if (window.claude) {
       setDb(await window.claude.use("db"));
@@ -203,15 +214,12 @@ async function init() {
         setLocal(true);
         if (cloudWanted()) startCloud();
         startOnline();
-        return ready("Статистика сохраняется.");
+        return ready("");
       } catch {
         return ready(none);
       }
     }
-    const timer = setTimeout(
-      () => ready("Не получается загрузить статистику. Она может быть неполной."),
-      10000,
-    );
+    const timer = setTimeout(() => ready(tr("store.load.slow")), 10000);
     db.collection("data/users/" + uid).onSnapshot(
       (snap) => {
         for (const d of snap.docs) {
@@ -220,12 +228,12 @@ async function init() {
         }
         if (!snap.metadata.fromCache) {
           clearTimeout(timer);
-          ready("Статистика сохраняется.");
+          ready("");
         }
       },
       () => {
         clearTimeout(timer);
-        ready("Не удалось загрузить статистику.");
+        ready(tr("store.load.failed"));
       },
     );
   } catch {

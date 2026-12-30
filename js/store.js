@@ -1,5 +1,6 @@
 // Saving progress: the browser copy, then the cloud; moving it between devices as text.
 
+import { tr } from "./i18n.js";
 import { cloudDirty, pushCloud } from "./cloud.js";
 import { HINT_MAX } from "./config.js";
 import { LSKEY, db, dirty, local, rounds, saving, setSaving, uid } from "./state.js";
@@ -9,9 +10,9 @@ function saveLocal() {
   try {
     localStorage.setItem(LSKEY, JSON.stringify(rounds));
     dirty.clear();
-    setStatus("Статистика сохраняется.");
+    setStatus("");
   } catch {
-    setStatus("Не удалось сохранить ответ в браузере. Сделайте экспорт данных в настройках.");
+    setStatus(tr("store.failed.local"));
   }
 }
 export async function flush() {
@@ -30,10 +31,10 @@ export async function flush() {
         .collection("data/users/" + uid)
         .doc(id)
         .set(JSON.parse(JSON.stringify(rounds[id])));
-      setStatus("Статистика сохраняется.");
+      setStatus("");
     } catch {
       dirty.add(id);
-      setStatus("Не удалось сохранить ответ. Повторю после следующего ответа.");
+      setStatus(tr("store.failed"));
       break;
     }
   }

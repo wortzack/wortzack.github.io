@@ -1,5 +1,6 @@
 // A round in progress: start, answer, next, grade.
 
+import { tr } from "./i18n.js";
 import { warmAudio } from "./audio.js";
 import { BLOCK_V, abandon, openRounds } from "./blocks.js";
 import { render } from "./main.js";
@@ -90,14 +91,14 @@ export function answer(text, skip) {
     if (v.alt.some((a) => plain(a) === plain(text))) {
       const f = $("note");
       f.className = "fb mid";
-      f.textContent = "По смыслу подходит, но здесь нужен другой глагол. Попробуй ещё.";
+      f.textContent = tr("spell.otherVerb");
       return;
     }
     // a noun without der/die/das: not counted, just asked again
     if (v.sec === "noun" && !/^(der|die|das)\s/.test(norm(text))) {
       const f = $("note");
       f.className = "fb mid";
-      f.textContent = "Напиши с артиклем: der, die или das.";
+      f.textContent = tr("spell.needArticle");
       return;
     }
   }

@@ -1,6 +1,7 @@
 // The card of one favourite word: a sheet from the bottom with its meaning, example and progress,
 // and its stars, to change or take away without opening its block.
 
+import { tr } from "./i18n.js";
 import { cardSpeak, exSpeak } from "./audio.js";
 import { HINT_MAX, LEARN } from "./config.js";
 import { ITEMS } from "./data.js";
@@ -12,9 +13,9 @@ import { $, el, genderOf } from "./util.js";
 // the sections made of verbs keep one list of favourites and their numbers in "inf"
 const VERB_SECS = new Set(["inf", "per", "prat", "perf"]);
 const STARS = [
-  ["☆ нет", "Убрать из избранного"],
-  ["★", "В избранном"],
-  ["★★", "Самое трудное"],
+  [tr("wordsheet.star.none"), tr("star.remove")],
+  ["★", tr("wordsheet.star.one")],
+  ["★★", tr("wordsheet.star.two")],
 ];
 /** @type {HTMLElement | null} */
 let back = null;
@@ -48,13 +49,13 @@ export function closeWordSheet() {
 // learned: LEARN correct answers in a row in "Написание"; until then how many of them (one: what is needed)
 function progressLine(sec, key) {
   const x = stats(sec)[key];
-  if (!x?.seen) return el("p", { className: "wsprog mute", textContent: "Ещё не тренировалось" });
+  if (!x?.seen) return el("p", { className: "wsprog mute", textContent: tr("wordsheet.never") });
   if (x.streak >= LEARN)
-    return el("p", { className: "wsprog good" }, lineIcon("ok", 18, 2.6) || "", "Выучено");
+    return el("p", { className: "wsprog good" }, lineIcon("ok", 18, 2.6) || "", tr("wordsheet.learned"));
   if (LEARN === 1)
     return el("p", {
       className: "wsprog mute",
-      textContent: "Ещё не выучено: нужен верный ответ в «Написании» без подсказки",
+      textContent: tr("wordsheet.notLearned"),
     });
   const dots = Array.from({ length: LEARN }, (_, i) => i).map((i) =>
     el("i", { className: i < x.streak ? "f" : "" }),
@@ -63,7 +64,7 @@ function progressLine(sec, key) {
     "p",
     { className: "wsprog mute" },
     el("span", { className: "wsdots", ariaHidden: "true" }, ...dots),
-    "Написание: " + x.streak + " из " + LEARN + " верно подряд",
+    tr("wordsheet.streak", { n: x.streak, all: LEARN }),
   );
   return p;
 }
@@ -76,7 +77,7 @@ function hintBox(n, sec) {
     className: "wshint",
     rows: 2,
     maxLength: HINT_MAX,
-    placeholder: "Созвучие, картинка, своё предложение",
+    placeholder: tr("own.placeholder"),
     value: ownHint(n, sec),
   });
   /** @type {ReturnType<typeof setTimeout> | undefined} */
@@ -95,12 +96,11 @@ function hintBox(n, sec) {
   return el(
     "div",
     { className: "wshintbox" },
-    el("label", { htmlFor: "wshint", textContent: "Моя подсказка" }),
+    el("label", { htmlFor: "wshint", textContent: tr("own.title") }),
     area,
     el("small", {
       className: "mute",
-      textContent:
-        "Своя ассоциация запоминается лучше чужой. В тренировке она под словом, по ссылке «Моя подсказка».",
+      textContent: tr("own.why"),
     }),
   );
 }
@@ -126,12 +126,12 @@ export function openWordSheet(w, sec, changed) {
     20,
     2.4,
   );
-  close.setAttribute("aria-label", "Закрыть");
+  close.setAttribute("aria-label", tr("wordsheet.close"));
   close.onclick = closeWordSheet;
   const btns = STARS.map(([text, label], i) => {
     const b = el("button", { type: "button", textContent: text });
     const ico = starIcons(i, 17);
-    if (ico) b.replaceChildren(...ico, ...(i === 0 ? [" нет"] : []));
+    if (ico) b.replaceChildren(...ico, ...(i === 0 ? [" " + tr("wordsheet.star.noneWord")] : []));
     b.setAttribute("aria-label", label);
     b.onclick = () => {
       setFav(w.n, sec, i);

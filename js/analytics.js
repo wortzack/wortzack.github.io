@@ -1,6 +1,7 @@
 // Google Analytics 4, only with consent, and the screen names it gets.
 
 import { MODES } from "./config.js";
+import { tr } from "./i18n.js";
 import { POS, secLabel } from "./home.js";
 import { render } from "./main.js";
 import { round, tab } from "./state.js";
@@ -89,40 +90,34 @@ export function renderConsent(inRound) {
   box.hidden = !ask;
   if (!ask) return;
   box.append(
-    el("h2", { textContent: "Статистика посещений" }),
+    el("h2", { textContent: tr("ga.title") }),
     el("p", {
-      textContent:
-        "Можно собирать статистику посещений через Google Analytics? Так видно, какие разделы нужны. Cookie появятся, только если разрешите.",
+      textContent: tr("ga.ask"),
     }),
     el(
       "div",
       { className: "acts" },
-      btn("Не надо", () => setConsent(false)),
-      btn("Разрешить", () => setConsent(true)),
+      btn(tr("ga.no"), () => setConsent(false)),
+      btn(tr("ga.yes"), () => setConsent(true)),
     ),
-    el("a", { href: "privacy.html", textContent: "Подробнее о конфиденциальности" }),
+    el("a", { href: "privacy.html", textContent: tr("ga.privacy") }),
   );
 }
 export function statsToggle() {
   const box = el("input", { type: "checkbox", id: "gastats", checked: consent() === "1" });
   box.onchange = () => setConsent(box.checked);
-  const more = el("a", { href: "privacy.html", textContent: "Подробнее" });
+  const more = el("a", { href: "privacy.html", textContent: tr("ga.more") });
   return el(
     "label",
     { className: "auto" },
     box,
-    el(
-      "span",
-      {},
-      "Статистика посещений",
-      el("small", { className: "hint" }, "Google Analytics. Без неё приложение работает так же. ", more),
-    ),
+    el("span", {}, tr("ga.title"), el("small", { className: "hint" }, tr("ga.note") + " ", more)),
   );
 }
 function screenOf() {
-  if (tab === "stats") return { path: "/stats", title: "Статистика" };
-  if (tab === "set") return { path: "/settings", title: "Настройки" };
-  if (tab === "home") return { path: "/", title: "Главная" };
+  if (tab === "stats") return { path: "/stats", title: tr("stats.title") };
+  if (tab === "set") return { path: "/settings", title: tr("settings.title") };
+  if (tab === "home") return { path: "/", title: tr("ga.screen.home") };
   if (String(tab).startsWith("pos:")) {
     const p = POS.find((x) => "pos:" + x.id === tab);
     return { path: "/pos/" + tab.slice(4), title: p ? p.name : tab.slice(4) };
@@ -132,7 +127,9 @@ function screenOf() {
     kind = round.kind && round.kind !== "block" ? "/" + round.kind : "";
   return {
     path: (done ? "/done/" : "/round/") + round.sec + "/" + round.mode + kind,
-    title: secLabel(round.sec) + " · " + MODES[round.mode] + (done ? " · итог" : ""),
+    title: done
+      ? tr("ga.screen.done", { sec: secLabel(round.sec), mode: MODES[round.mode] })
+      : tr("ga.screen.round", { sec: secLabel(round.sec), mode: MODES[round.mode] }),
   };
 }
 export function trackScreen() {

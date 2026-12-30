@@ -1,5 +1,6 @@
 // Who is online: the number in the header, the presence mark.
 
+import { tr } from "./i18n.js";
 import { cloudUser, cloudWanted, fb, startCloud } from "./cloud.js";
 import { FB_CONFIG } from "./config.js";
 import { $ } from "./util.js";
@@ -28,7 +29,7 @@ export let guestMarked = false;
 export let skew = 0;
 const pageHidden = () => !!document && document.visibilityState === "hidden";
 function onlineText() {
-  return online ? "Сейчас онлайн: " + online : "";
+  return online ? tr("online.now", { n: online }) : "";
 }
 function showOnline() {
   const e = $("online");

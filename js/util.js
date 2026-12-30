@@ -57,9 +57,8 @@ export const strip = (v, t) =>
       : norm(t);
 export function setStatus(t) {
   const e = $("status");
-  const msg = t === "Статистика сохраняется." ? "" : t;
-  e.textContent = msg;
-  e.hidden = !msg;
+  e.textContent = t;
+  e.hidden = !t;
   e.className = "fb mid";
 }
 // An SVG drawn with DOM calls, not parsed from text: no HTML is ever built from strings.

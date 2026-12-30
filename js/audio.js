@@ -1,5 +1,6 @@
 // Speaking a word or an example: the recording, or the device's own voice as a fallback.
 
+import { tr } from "./i18n.js";
 import { lineIcon } from "./icons.js";
 import { el } from "./util.js";
 
@@ -24,8 +25,8 @@ const audioCache = new Map();
 let playing = null;
 // The voices, in the order the speaker goes through them: Thorsten in audio/, Kerstin in audio/kerstin/
 const VOICES = [
-  { dir: "", name: "Торстен" },
-  { dir: "kerstin/", name: "Керстин" },
+  { dir: "", name: tr("voice.thorsten") },
+  { dir: "kerstin/", name: tr("voice.kerstin") },
 ];
 // audio/<word>.mp3, audio/slow/…; the example sentence of the word: audio/ex/<word>.mp3, audio/ex/slow/…;
 // the other voices the same under their folder: audio/kerstin/slow/<word>.mp3
@@ -173,7 +174,8 @@ function speedBtn(className, label, play, text) {
       b.replaceChildren(ico, ...(slow ? [el("i", { className: "sb", textContent: "½" })] : []));
       if (text) b.append(" " + text);
     } else b.textContent = (slow ? "½" : "") + (text ? " " + text : "");
-    b.setAttribute("aria-label", label + (slow ? " медленно" : "") + ", голос " + voice.name);
+    const named = { label, voice: voice.name };
+    b.setAttribute("aria-label", slow ? tr("audio.button.slow", named) : tr("audio.button", named));
   };
   b.onclick = () => {
     play(step % 2 === 1, step >> 1);
@@ -206,11 +208,13 @@ export function cardSpeak(v) {
         const url = sayUrl(said(v), slow, voice);
         if (!audioCache.has(url)) load(url).catch(() => {});
       }
-    return speedBtn("cspeak", "Произнести: " + v.show, (slow, voice) => speakSay(said(v), slow, voice));
+    return speedBtn("cspeak", tr("audio.say", { word: v.show }), (slow, voice) =>
+      speakSay(said(v), slow, voice),
+    );
   }
   if (v.sec !== "inf") return null;
   preloadWord(v.de);
-  return speedBtn("cspeak", "Произнести: " + v.de, (slow, voice) =>
+  return speedBtn("cspeak", tr("audio.say", { word: v.de }), (slow, voice) =>
     speak(v.de, slow, false, undefined, voice),
   );
 }
@@ -219,9 +223,9 @@ export const wordSpeak = (sec, v) =>
   !canSpeak()
     ? null
     : hasSay(v)
-      ? speedBtn("wspeak", "Произнести: " + v.show, (slow, voice) => speakSay(said(v), slow, voice))
+      ? speedBtn("wspeak", tr("audio.say", { word: v.show }), (slow, voice) => speakSay(said(v), slow, voice))
       : sec === "inf"
-        ? speedBtn("wspeak", "Произнести: " + v.de, (slow, voice) =>
+        ? speedBtn("wspeak", tr("audio.say", { word: v.de }), (slow, voice) =>
             speak(v.de, slow, false, undefined, voice),
           )
         : null;
@@ -230,9 +234,9 @@ export const exSpeak = (v) =>
   !canSpeak() || !v.sde
     ? null
     : hasSay(v)
-      ? speedBtn("exspeak", "Произнести пример", (slow, voice) => speakSay(v.sde, slow, voice))
+      ? speedBtn("exspeak", tr("audio.sayExample"), (slow, voice) => speakSay(v.sde, slow, voice))
       : v.sec === "inf"
-        ? speedBtn("exspeak", "Произнести пример", (slow, voice) => speak(v.de, slow, true, v.sde, voice))
+        ? speedBtn("exspeak", tr("audio.sayExample"), (slow, voice) => speak(v.de, slow, true, v.sde, voice))
         : null;
 // the audio cards: the word said when it comes up, and again by the speaker (a second tap: slow). B2 has no
 // recordings yet: the device's own voice reads it straight away
@@ -242,5 +246,5 @@ export const sayAudio = (v, slow = false, voice = 0) =>
 export function audioSpeak(v) {
   if (!canSpeak()) return null;
   if (!noRecording(v)) preloadWord(v.de);
-  return speedBtn("cspeak", "Повторить слово", (slow, voice) => sayAudio(v, slow, voice));
+  return speedBtn("cspeak", tr("audio.repeat"), (slow, voice) => sayAudio(v, slow, voice));
 }
