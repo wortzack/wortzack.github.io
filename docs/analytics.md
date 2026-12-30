@@ -1,12 +1,12 @@
-# Статистика посещений
+# Analytics
 
-Google Analytics 4, только с согласия (GDPR). Работает только на сайте (https): не внутри Claude, не на localhost, не из файла, и только когда в `js/analytics.js` задан `GA_ID`.
+Google Analytics 4, with consent only (GDPR). It runs only on the https site (not inside Claude, on localhost or from a file) and only when `GA_ID` is set in `js/analytics.js`.
 
-- При первом заходе снизу появляется вопрос с равными кнопками «Не надо» / «Разрешить» (в упражнении он не показывается). Ответ хранится в `localStorage` под ключом `wortzack.stats`. Пока не нажато «Разрешить», от Google ничего не грузится и cookie не ставятся.
-- Изменить ответ: «Настройки» → «Данные» → «Статистика посещений». При отказе cookie `_ga*` удаляются.
-- Реклама и Google Signals выключены.
-- Страница одна и перерисовывается, поэтому каждый экран уходит как отдельный `page_view`: `/`, `/pos/verb`, `/topic/inf`, `/round/inf/choice` (с `/fav` или `/err`), `/done/inf/choice` (итог прогона), `/stats`, `/settings`.
+- On the first visit a bar asks, with two equal buttons ("No, thanks" / "Allow"); not during an exercise. The answer is kept in `localStorage` under `wortzack.stats`. Before "Allow" nothing from Google loads and no cookie is set.
+- The answer can be changed in Settings → Data; refusing deletes the `_ga*` cookies.
+- Ads and Google Signals are off.
+- The app is one page, so each screen is sent as a `page_view`: `/`, `/pos/verb`, `/topic/inf`, `/round/inf/choice` (plus `/fav` or `/err`), `/done/inf/choice`, `/stats`, `/settings`.
 
-Что собирается и как отозвать согласие, написано в `privacy.html`.
+What is collected and how to withdraw consent is told in `privacy.html`.
 
-В самом Google Analytics: Admin → Data collection and modification → Data retention — 2 месяца; Google Signals не включать.
+In Google Analytics: Admin → Data collection and modification → Data retention: 2 months; keep Google Signals off.

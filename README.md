@@ -22,15 +22,15 @@ npx playwright install chromium && npm run e2e
 
 The site is GitHub Pages from `main`.
 
-| Where                | What                                                                           |
-| -------------------- | ------------------------------------------------------------------------------ |
-| `js/`                | the app, entry `main.js`; types in `types.d.ts` and JSDoc                      |
-| `data/`              | German words; translations in `data/<language>/`                               |
-| `lang/`              | interface texts, one file per language                                         |
-| `site/`              | templates and texts of `index.html`, the manifest, `words.html`                |
-| `audio/`, `tools/`   | recordings; build and audio scripts                                            |
-| `tests/`, `e2e/`     | `node:test` with a DOM stub; Playwright                                        |
-| `docs/` (in Russian) | [sign-in, sync, online counter](docs/cloud.md), [analytics](docs/analytics.md) |
+| Where              | What                                                                           |
+| ------------------ | ------------------------------------------------------------------------------ |
+| `js/`              | the app, entry `main.js`; types in `types.d.ts` and JSDoc                      |
+| `data/`            | German words; translations in `data/<language>/`                               |
+| `lang/`            | interface texts, one file per language                                         |
+| `site/`            | templates and texts of `index.html`, the manifest, `words.html`                |
+| `audio/`, `tools/` | recordings; build and audio scripts                                            |
+| `tests/`, `e2e/`   | `node:test` with a DOM stub; Playwright                                        |
+| `docs/`            | [sign-in, sync, online counter](docs/cloud.md), [analytics](docs/analytics.md) |
 
 ## Rules
 
