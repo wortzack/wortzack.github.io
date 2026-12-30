@@ -2,7 +2,7 @@
 
 import { LANG, LANGS, LANG_KEY, tr } from "./i18n.js";
 import { render } from "./main.js";
-import { btn, el } from "./util.js";
+import { btn, el, svgEl } from "./util.js";
 
 export let updFavCard = () => {};
 export function setUpdFavCard(v) {
@@ -105,6 +105,24 @@ function sizeSetting() {
     row,
   );
 }
+// a small flag by each language, drawn here: Windows shows no flag emoji. 18 × 12; English has the British one
+/** @type {Record<string, [string, Record<string, string>][]>} */
+const FLAGS = {
+  ru: [
+    ["path", { d: "M0 0h18v4H0z", fill: "#fff" }],
+    ["path", { d: "M0 4h18v4H0z", fill: "#0039a6" }],
+    ["path", { d: "M0 8h18v4H0z", fill: "#d52b1e" }],
+  ],
+  en: [
+    ["path", { d: "M0 0h18v12H0z", fill: "#012169" }],
+    ["path", { d: "M0 0l18 12M18 0L0 12", stroke: "#fff", "stroke-width": "2.6" }],
+    ["path", { d: "M0 0l18 12M18 0L0 12", stroke: "#c8102e", "stroke-width": "1" }],
+    ["path", { d: "M9 0v12M0 6h18", stroke: "#fff", "stroke-width": "4" }],
+    ["path", { d: "M9 0v12M0 6h18", stroke: "#c8102e", "stroke-width": "2.2" }],
+  ],
+};
+const flag = (code) =>
+  FLAGS[code] ? svgEl({ class: "flag", viewBox: "0 0 18 12", "aria-hidden": "true" }, FLAGS[code]) : null;
 // the language of the interface and of the translations, each named in itself; the page loads anew in it
 export function langCard(langs = LANGS) {
   const row = el("div", { className: "segc" });
@@ -120,6 +138,8 @@ export function langCard(langs = LANGS) {
       location.reload();
     });
     x.lang = code;
+    const f = flag(code);
+    if (f) x.prepend(f);
     x.setAttribute("aria-pressed", String(code === LANG));
     row.append(x);
   }

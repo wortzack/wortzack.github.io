@@ -1174,6 +1174,10 @@ button.row2.off {
 .sizes .segc {
   margin: var(--s-3) 0 0;
 }
+/* a row alone in its card (the languages): the same room above as below */
+.sizes .segc:only-child {
+  margin-top: 0;
+}
 .sizes .segc button {
   min-height: var(--h-btn);
   line-height: 1;
@@ -1196,6 +1200,14 @@ button.row2.off {
   stroke-linejoin: round;
   margin-right: var(--s-1);
   vertical-align: -1px;
+}
+/* the flag beside a language's name; the line round it keeps a white stripe seen on a white button */
+.segc svg.flag {
+  width: 18px;
+  height: 12px;
+  margin-right: var(--s-2);
+  vertical-align: -1px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
 }
 .segc button:disabled {
   opacity: 0.55;
