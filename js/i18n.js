@@ -1,8 +1,8 @@
 // The words of the interface: lang/<code>.json, one file a language, loaded before anything is drawn.
 // The language is the page's own (<html lang>): every language gets a page of its own, so search engines
 // find each one. The code asks for a text by its key, never writes one itself:
-//   tr("quiz.streak", { n: 5 })  →  "5 подряд"
-//   trn("count.block", 5)        →  "5 блоков" (the form for the number, by Intl.PluralRules)
+//   tr("quiz.streak", { n: 5 })  →  "5 in a row"
+//   trn("count.block", 5)        →  "5 blocks" (the form for the number, by Intl.PluralRules)
 // Keys are written out in full where they are used (no "sec." + k): tests/i18n.test.js finds them so.
 // This module imports nothing, so any module may call tr at its top level.
 
@@ -62,7 +62,7 @@ export function trn(key, n, params) {
 }
 
 /**
- * A text with elements in it, such as links: "Транскрипция — из {wiki}." with params.wiki a link.
+ * A text with elements in it, such as links: "Transcription from {wiki}." with params.wiki a link.
  * Returns the pieces in order, texts and elements, for el() or append().
  * @param {string} key
  * @param {Record<string, unknown>} params

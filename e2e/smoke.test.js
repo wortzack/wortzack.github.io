@@ -87,13 +87,13 @@ async function shot(page, name, step) {
   }
 }
 
-/** home → Глаголы: the blocks of its first topic, three modes */
-// the modes of a block: 0 Узнавание, 1 Карточки, 2 Выбор, 3 Написание
+/** home → Verbs: the blocks of its first topic, three modes */
+// the modes of a block: 0 Recognition, 1 Cards, 2 Choice, 3 Spelling
 async function toBlocks(page) {
   await page.locator(".row2.pos").first().click();
   await page.locator(".stage").first().waitFor();
 }
-/** the card mode of the first block, answered "Знал" to the end */
+/** the card mode of the first block, answered "Knew it" to the end */
 async function playCards(page) {
   await page.locator(".stage > button").nth(2).click();
   for (let i = 0; i < 40; i++) {
@@ -151,7 +151,7 @@ test("the other two modes: a choice is graded, a typed answer is checked", { tim
   await shot(page, "modes", async () => {
     await page.goto(base);
     await toBlocks(page);
-    // choice: any option is answered, the result shows, "Дальше" goes on
+    // choice: any option is answered, the result shows, "Next" goes on
     await page.locator(".stage > button").nth(3).click();
     await page.locator(".opts button").first().click();
     await page.locator("#next").waitFor();
@@ -159,7 +159,7 @@ test("the other two modes: a choice is graded, a typed answer is checked", { tim
     await page.locator("#next").click();
     await page.locator(".opts button").first().waitFor();
     await page.locator(".top .back").click();
-    // spelling: "Не знаю" shows the right answer, then "Дальше"
+    // spelling: "Don't know" shows the right answer, then "Next"
     await page.locator(".stage > button").nth(4).click();
     await page.locator("#answer").fill("xx");
     await page.getByRole("button", { name: "Проверить" }).click();

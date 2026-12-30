@@ -8,8 +8,8 @@ import { round, tab } from "./state.js";
 import { $, btn, el } from "./util.js";
 
 // ---- visits: Google Analytics 4, only with consent (GDPR). Only on the site, not inside Claude,
-// not on localhost or from a file, and only once GA_ID is set. Until the visitor taps "Разрешить"
-// nothing of Google loads and no cookie is set; "Не надо" or the switch in the settings stops it.
+// not on localhost or from a file, and only once GA_ID is set. Until the visitor taps "Allow"
+// nothing of Google loads and no cookie is set; "No, thanks" or the switch in the settings stops it.
 // The page is one screen that redraws itself, so each screen is sent as a page of its own:
 // /, /pos/verb, /topic/inf, /round/inf/choice, /done/inf/choice …
 const GA_ID = "G-VW0WXZRD6B"; // from analytics.google.com: the web stream of wortzack.github.io

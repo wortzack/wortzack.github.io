@@ -12,7 +12,7 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   assert.equal(s.tab, "home");
   for (const t of ["Части речи", "Глаголы", "Существительные", "Предлоги", "Прилагательные"])
     assert.ok(has(t), t);
-  // the parts of speech with an open topic are rows; the others small tags in one "Скоро" card
+  // the parts of speech with an open topic are rows; the others small tags in one "Soon" card
   for (const t of [
     "Глаголы",
     "Существительные",
@@ -60,7 +60,7 @@ test("from home to a round and back, with the shipped LOCKED flags", async () =>
   s.go("pos:verb");
   assert.equal(s.tab, "inf", "the old address of the verbs leads to their blocks");
 
-  // the lead button starts the cards; Узнавание before them is there, but not needed for the block
+  // the lead button starts the cards; Recognition before them is there, but not needed for the block
   app
     .byClass("primary")
     .find((b) => b.textContent === "Прогон 1")

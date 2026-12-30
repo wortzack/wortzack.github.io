@@ -1,5 +1,5 @@
 "use strict";
-// "Артикль": the noun without its article, three buttons der, die, das.
+// "Article": the noun without its article, three buttons der, die, das.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { loadApp } = require("./helpers/app.js");

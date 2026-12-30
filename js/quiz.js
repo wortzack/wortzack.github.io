@@ -139,8 +139,8 @@ function speaker(v, rd) {
 }
 // the block of the word card that holds the word and what comes under it (the answer, the transcription)
 const groups = new WeakMap();
-// the meanings go on lines of their own, after a comma or a semicolon ("снимать (одежду);" / "съезжать (с
-// квартиры)"); a comma inside the brackets stays where it is, and short brackets do not break
+// the meanings go on lines of their own, after a comma or a semicolon ("to take off (clothes);" / "to move out (of a
+// flat)"); a comma inside the brackets stays where it is, and short brackets do not break
 const onLines = (q) =>
   q.replace(/([,;])\s+(?![^(]*\))/g, "$1\n").replace(/\([^()]{1,24}\)/g, (b) => b.replace(/ /g, "\u00a0"));
 const answerSpeakers = new WeakMap();
@@ -187,7 +187,7 @@ const wordCard = (v, rd) => {
   if (!inCorner && sp) answerSpeakers.set(card, sp);
   return card;
 };
-// "Моя подсказка": the learner's own cue for the word, written in its card (from the favourites). Before the
+// "My hint": the learner's own cue for the word, written in its card (from the favourites). Before the
 // answer a quiet link under the word opens it (in typing it counts as a hint); with the answer, in cards, and
 // after a wrong one it shows by itself. Not in recog and audio: they ask the meaning, which the cue gives away
 const ownCue = (v) => ownHint(v.vn || v.n, v.sec);
@@ -249,7 +249,7 @@ function renderCard(view, v, rd) {
     const room = answerBox("fb ans");
     room.style.setProperty("visibility", "hidden");
     group.append(room);
-    // and the room of the "Пример" link that comes with it
+    // and the room of the "Example" link that comes with it
     if (v.sde) group.append(el("div", { className: "hl room" }));
     const own = ownLine(v, rd, false);
     if (own) group.append(own);
@@ -268,7 +268,7 @@ function renderCard(view, v, rd) {
   }
   // the answer appears under the word; the pair stays in the middle
   group.append(answerBox("fb ans"));
-  // with the answer: "Пример", a quiet link under it that opens the example sentence (and closes it again)
+  // with the answer: "Example", a quiet link under it that opens the example sentence (and closes it again)
   if (v.sde) {
     const ex = btn(
       rd.ex ? tr("cards.exampleHide") : tr("cards.example"),
@@ -292,7 +292,7 @@ function renderCard(view, v, rd) {
   }
   const own = ownLine(v, rd, true);
   if (own) group.append(own);
-  // two equal buttons: "Не знал" on the left, "Знал" on the right, as the arrow keys and a swipe go
+  // two equal buttons: "Didn't know" on the left, "Knew it" on the right, as the arrow keys and a swipe go
   card.append(
     el(
       "div",
@@ -304,7 +304,7 @@ function renderCard(view, v, rd) {
   swipe(parts[1]);
   view.append(card);
 }
-// a swipe of the word card, once the answer is shown: to the right "Знал", to the left "Не знал"
+// a swipe of the word card, once the answer is shown: to the right "Knew it", to the left "Didn't know"
 function swipe(node) {
   let x0 = null;
   node.onpointerdown = (e) => {
@@ -331,7 +331,7 @@ function optBtn(v, rd, o) {
       : o.key === v.key || o.de === v.de;
   const text = recog ? o.label : o.de;
   const mark = !res ? "" : right ? "good" : text === res.text ? "bad" : "";
-  // a note in brackets goes small, on a line of its own: "тратить" / "(деньги)"
+  // a note in brackets goes small, on a line of its own: "to spend" / "(money)"
   const note = recog ? text.match(/^(.+?)\s*(\(.+\))$/) : null;
   const b = btn(
     note ? note[1] : text,
@@ -352,7 +352,7 @@ function optBtn(v, rd, o) {
   b.disabled = !!res;
   return b;
 }
-// a long Russian word (сосредотачиваться) does not fit half the width: then the options go in one column
+// a long translated word (Russian ones run to 17 letters) does not fit half the width: one column then
 const longLabel = (l) => /[^\s(]{11,}/.test(l) || l.replace(/\s*\(.*$/, "").length > 22;
 function optionsBox(v, rd) {
   // art: always the three articles, in their usual order (the hand learns where each is)
@@ -395,7 +395,7 @@ function renderChoice(view, v, rd) {
   underWord(v, rd, groups.get(parts[1]));
   const own = recog ? null : ownLine(v, rd, !!res && !res.ok);
   if (own) groups.get(parts[1]).append(own);
-  // the verdict and "Дальше" make one panel at the bottom; their room is kept (invisible) before the
+  // the verdict and "Next" make one panel at the bottom; their room is kept (invisible) before the
   // answer, so nothing moves when it comes
   const panel = verdict(v, rd, res);
   const card = el(
@@ -416,9 +416,9 @@ function renderChoice(view, v, rd) {
   if (res) focusLater($("next"), { preventScroll: true });
 }
 // the verdict of a choice: only what the screen does not show yet. Right or wrong is said by the options (a
-// green tick, a red cross) and the colour of "Дальше"; the right word is on its green option, its sound in
+// green tick, a red cross) and the colour of "Next"; the right word is on its green option, its sound in
 // the corner of the word card. The panel adds the forms and the transcription; recog has none to add (its
-// word, example and meaning are all above), only "Дальше"
+// word, example and meaning are all above), only "Next"
 function verdict(v, rd, res) {
   const ok = !!res?.ok;
   // a modal verb is asked in a sentence with a gap: the sentence whole is what the screen lacks
@@ -442,7 +442,7 @@ function verdict(v, rd, res) {
 }
 document.addEventListener("keydown", (e) => {
   if (tab === "stats" || tab === "set" || !round || e.ctrlKey || e.metaKey || e.altKey) return;
-  // audio cards: the right arrow is "Знаю", the left one "Не знаю"
+  // audio cards: the right arrow is "I know", the left one "Don't know"
   if (round.mode === "audio") {
     if (audioOn && !round.result && round.i < round.list.length && /^Arrow(Right|Left)$/.test(e.key)) {
       e.preventDefault();
@@ -450,7 +450,7 @@ document.addEventListener("keydown", (e) => {
     }
     return;
   }
-  // a shown card: the right arrow is "Знал", the left one "Не знал"
+  // a shown card: the right arrow is "Knew it", the left one "Didn't know"
   if (round.mode === "cards" && round.open && round.i < round.list.length) {
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
@@ -466,9 +466,9 @@ document.addEventListener("keydown", (e) => {
 });
 // ---- the audio cards: the German word is heard, only its number is seen ----
 
-// "Слушать" was tapped once: from then on the words sound by themselves (iOS needs a tap to start the sound)
+// "Listen" was tapped once: from then on the words sound by themselves (iOS needs a tap to start the sound)
 let audioOn = false;
-// "Знаю" or "Не знаю": kept for the summary of this round only, not saved (no passes, no "выучено", no mistakes)
+// "I know" or "Don't know": kept for the summary of this round only, not saved (no passes, no "learned", no mistakes)
 function audioAnswer(knew) {
   const rd = round;
   if (!rd || rd.result) return;
@@ -560,7 +560,7 @@ const pick = (sec, i) => {
   render();
   showModes();
 };
-// a block is learned when every word of it is (LEARN right answers in a row in "Написание" without a hint), as in the
+// a block is learned when every word of it is (LEARN right answers in a row in "Spelling" without a hint), as in the
 // statistics; the passes alone do not make it
 const blockLearned = (sec, i, st) =>
   blockItems(sec, i, "type").every((v) => st[v.key] && state(st[v.key]) === "good");
@@ -1059,7 +1059,7 @@ function scoreRing(good, all) {
     "div",
     { className: "ring" },
     ring,
-    // the right answers big, how many there were small under them: "50 из 56" in one line runs onto the ring
+    // the right answers big, how many there were small under them: "50 of 56" in one line runs onto the ring
     el(
       "div",
       { className: "score" },
@@ -1077,7 +1077,7 @@ const praise = (good, all) =>
       : good / all >= 0.4
         ? tr("result.fair")
         : tr("result.poor");
-// "Дальше": the next pass in this block, else in another one
+// "Next": the next pass in this block, else in another one
 function nextRun(rs, b, row, kind = "primary") {
   const order = [b, ...Array.from({ length: nBlocks(rs) }, (_, i) => i).filter((i) => i !== b)];
   const target = order.find((i) => nextMode(rs, i));
@@ -1256,7 +1256,7 @@ export function keyboardUp(on) {
   } else document.documentElement?.style?.removeProperty("--vvh");
 }
 window.visualViewport?.addEventListener("resize", fitAboveKeyboard);
-// "Проверить" sits in the field, at its end, as in a messenger: the room under the field stays free
+// "Check" sits in the field, at its end, as in a messenger: the room under the field stays free
 function spellField(input) {
   input.setAttribute("enterkeyhint", "go");
   const go = el("button", { type: "submit", className: "go", title: tr("spell.check") });
@@ -1267,7 +1267,7 @@ function spellField(input) {
   go.onpointerdown = (e) => e.preventDefault();
   return el("div", { className: "ifield" }, input, go);
 }
-// before the answer: the umlaut keys; under the word the hint and "Не знаю" ("Проверить" is in the field,
+// before the answer: the umlaut keys; under the word the hint and "Don't know" ("Check" is in the field,
 // spellField)
 function spellTools(form, input, v, rd, group) {
   const keys = el("div", { className: "keys" });
@@ -1311,7 +1311,7 @@ function spellTools(form, input, v, rd, group) {
     keyboardUp(false);
   };
   form.append(keys);
-  // the hint and "Не знаю": quiet links under the word, the hint itself under them. A tap keeps the focus in
+  // the hint and "Don't know": quiet links under the word, the hint itself under them. A tap keeps the focus in
   // the field: else the keyboard went down on the finger, the round moved and the tap missed the link
   const hint = btn(
     tr("spell.hintLink"),
@@ -1364,7 +1364,7 @@ function marked(right, typed) {
   return out;
 }
 // after the answer: a panel at the bottom with only what the screen does not show yet. The field says right
-// or wrong (green, or red and struck through), "Дальше" in its colour too. A wrong answer, or a right one
+// or wrong (green, or red and struck through), "Next" in its colour too. A wrong answer, or a right one
 // with a slip ("ae" for "ä"), gets the right word with the letters it missed marked; the forms under it. A
 // modal verb always gets its sentence whole: the field holds only the verb
 function spellVerdict(form, v, res) {
@@ -1379,7 +1379,7 @@ function spellVerdict(form, v, res) {
         ? null
         : el("b", { lang: "de", className: v.sec === "modal" ? "sent" : genderOf(v) }, ...word),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
-      // inside the panel: append() would write a null out as text, and "Дальше" must follow the panel
+      // inside the panel: append() would write a null out as text, and "Next" must follow the panel
       !res.ok && ownCue(v) ? ownText(ownCue(v)) : null,
     ),
     el(

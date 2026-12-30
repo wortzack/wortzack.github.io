@@ -73,7 +73,7 @@ function applySize() {
 applySize();
 function sizeSetting() {
   const row = el("div", { className: "segc" });
-  // seven steps do not fit as words on a phone: each button is "Аа" in its own size
+  // seven steps do not fit as words on a phone: each button is "Aa" in its own size
   SIZES.forEach(([k, t], i) => {
     const x = btn(tr("prefs.size.sample"), () => {
       size = k;

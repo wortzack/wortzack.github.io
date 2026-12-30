@@ -1,5 +1,5 @@
 "use strict";
-// "Моя подсказка": the learner's own cue for a word, written in its card, shown in a round.
+// "My hint": the learner's own cue for a word, written in its card, shown in a round.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { loadApp } = require("./helpers/app.js");

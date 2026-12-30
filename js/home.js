@@ -96,7 +96,7 @@ export const TOPIC_SUB = {
 // a part of speech is open while at least one of its topics is
 const posOpen = (p) => !!p.open && !!p.topics && p.topics.some((t) => !LOCKED[t]);
 export const posOf = (sec) => POS.find((p) => p.topics.includes(sec)) || POS[0];
-// "Глаголы · Инфинитив", or just "Предлоги" when the part of speech has one topic
+// "Verbs · Infinitive", or just "Prepositions" when the part of speech has one topic
 export const secLabel = (sec) => {
   const p = posOf(sec);
   return p.topics.length > 1 ? p.name + " · " + SECS[sec] : p.name;
@@ -132,7 +132,7 @@ function lockNote(text) {
 // a share as percent with tenths, no ",0", in the way of the language: 0%, 0,4%, 12,7%, 50% (en: 12.7%)
 const pctFormat = new Intl.NumberFormat(LANG, { maximumFractionDigits: 1, useGrouping: false });
 const pct = (f) => pctFormat.format(f * 100) + "%";
-// a progress bar; none while nothing is done (an empty bar says nothing: the line above says "ещё не начато")
+// a progress bar; none while nothing is done (an empty bar says nothing: the line above says "not started yet")
 const bar = (f) =>
   f > 0
     ? el("div", { className: "pb" }, el("i", { style: "width:" + Math.max(1, Math.round(f * 100)) + "%" }))
@@ -215,7 +215,7 @@ function goResume(ri) {
   if (ri.m) return start(ri.sec, shuffle(blockItems(ri.sec, ri.b, ri.m)), ri.m, ri.b);
   render();
 }
-// "Следующий шаг": where to go on
+// "Next step": where to go on
 function resumeCard(ri) {
   return el(
     "div",

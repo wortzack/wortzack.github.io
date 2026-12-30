@@ -675,7 +675,7 @@ button.chip[aria-pressed="true"] {
   color: var(--mute);
   font-size: var(--fs-xs);
 }
-/* a phone: a narrower button column, so the longest name ("3. Написание") keeps one line */
+/* a phone: a narrower button column, so the longest name ("3. Spelling") keeps one line */
 @media (max-width: 400px) {
   .stage {
     grid-template-columns: minmax(0, 1fr) auto 112px;
@@ -686,7 +686,7 @@ button.chip[aria-pressed="true"] {
     padding: 0 var(--s-1);
   }
 }
-/* "Заново" / "Сбросить": a small text action in the line about the unfinished pass */
+/* "Start over" / "Reset": a small text action in the line about the unfinished pass */
 .stage .unf button.inl {
   min-height: 0;
   padding: var(--s-1) 0;
@@ -1500,7 +1500,7 @@ button.star.two {
 .wsdots i.f {
   background: var(--accent);
 }
-/* "Моя подсказка": the learner's own cue for the word */
+/* "My hint": the learner's own cue for the word */
 .wshintbox {
   display: flex;
   flex-direction: column;
@@ -1978,7 +1978,7 @@ body.inround #view {
   min-height: 60px;
   padding: 10px var(--s-4);
 }
-/* "Артикль": der, die, das in one row, always in this order */
+/* "Article": der, die, das in one row, always in this order */
 .card.q .opts.arts {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -2006,7 +2006,7 @@ body.inround #view {
   outline: 1px solid var(--accent);
   outline-offset: 0;
 }
-/* "Проверить": a round arrow inside the field, at its end, as in a messenger */
+/* "Check": a round arrow inside the field, at its end, as in a messenger */
 .card.q .ifield {
   position: relative;
 }
@@ -2044,7 +2044,7 @@ body.inround #view {
   height: 40px;
   font-size: var(--fs-lg);
 }
-/* typing: the hint and "Не знаю" are quiet links under the word (the one place with bare links: they are
+/* typing: the hint and "Don't know" are quiet links under the word (the one place with bare links: they are
    asked for rarely, and the word and the field come first) */
 .card.q .hl {
   display: flex;
@@ -2309,7 +2309,7 @@ body.inround .card.q {
   right: 4px;
   bottom: 4px;
 }
-/* "Не знал" and "Знал": the same size and weight, a cross and a tick, red and green tints */
+/* "Didn't know" and "Knew it": the same size and weight, a cross and a tick, red and green tints */
 .card.q > .acts.grade {
   gap: var(--s-3);
 }
@@ -2380,7 +2380,7 @@ body.inround .card.q {
 .card.q .opts button.bad .obadge {
   background: var(--bad);
 }
-/* the verdict panel: edge to edge at the bottom, over "Дальше", only what the screen does not show yet (the
+/* the verdict panel: edge to edge at the bottom, over "Next", only what the screen does not show yet (the
    forms). Its room is kept before the answer (.slot, invisible); its height is fixed, its line cut short */
 .card.q > .verdict {
   height: 44px;
@@ -2427,7 +2427,7 @@ body.inround .card.q {
   text-overflow: ellipsis;
 }
 /* the panel itself is neutral: green and red would read as the genders' colours (das green, die red).
-   Right or wrong is said by the options' ticks and crosses, the field, and the colour of "Дальше" */
+   Right or wrong is said by the options' ticks and crosses, the field, and the colour of "Next" */
 .verdict.good,
 .verdict.good + .acts,
 .card.q > .fb.good,
@@ -2893,7 +2893,7 @@ button.star.two svg + svg {
   height: 40px;
   padding: 0;
 }
-/* the room of the "Пример" link before the answer: as high as the link */
+/* the room of the "Example" link before the answer: as high as the link */
 .card.q .hl.room {
   height: 44px;
 }

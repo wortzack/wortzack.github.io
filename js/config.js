@@ -55,8 +55,8 @@ export const levelOpen = (sec, level) => !OPEN_LEVELS[sec] || OPEN_LEVELS[sec].i
 export const ROUND = 10;
 // recog goes the other way: the German word, Russian options. It comes first, as the easiest step, and is
 // not needed to finish a block (CORE): its passes count, the block is done by the other three
-// audio: the German word is only heard; "Знаю" or "Не знаю", then the word, its sound and meaning. Like
-// recog it is not needed, and more: its answers are kept nowhere (no passes, no "выучено", no mistakes)
+// audio: the German word is only heard; "I know" or "Don't know", then the word, its sound and meaning. Like
+// recog it is not needed, and more: its answers are kept nowhere (no passes, no "learned", no mistakes)
 // art: the noun without its article, three buttons der, die, das. Like recog it is not needed to finish a block
 export const MODES = {
   recog: tr("mode.recog"),
@@ -91,9 +91,9 @@ export const modesOf = (sec) =>
   );
 export const ARTICLES = ["der", "die", "das"];
 export const PASSES = 3;
-// a word is learned after this many right answers in a row in "Написание" without a hint (it was 3; one for now)
+// a word is learned after this many right answers in a row in "Spelling" without a hint (it was 3; one for now)
 export const LEARN = 1;
-// "Моя подсказка": the longest cue a learner may write for a word
+// "My hint": the longest cue a learner may write for a word
 export const HINT_MAX = 200;
 // the rule said in words, under the home screen and the statistics
 export const LEARN_RULE = LEARN === 1 ? tr("learn.rule.one") : tr("learn.rule.more", { n: LEARN });

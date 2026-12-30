@@ -55,7 +55,7 @@ function validRecord(id, r) {
   if (!r || typeof r !== "object" || Array.isArray(r)) return false;
   if (r.section === "fav")
     return Array.isArray(r.list) && r.list.length <= MAX_ITEMS && r.list.every(Number.isInteger);
-  // "Моя подсказка": one word, its text
+  // "My hint": one word, its text
   if (r.section === "hint")
     return (
       Array.isArray(r.list) &&

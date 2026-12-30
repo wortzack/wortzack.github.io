@@ -68,7 +68,7 @@ interface Round {
   anim?: boolean;
   /** cards: the example sentence is open */
   ex?: boolean;
-  /** "Моя подсказка" is open under the word */
+  /** "My hint" is open under the word */
   own?: boolean;
   /** the index of the word already said (recog, audio) */
   said?: number;
@@ -104,7 +104,7 @@ interface StoredRound {
   abandoned?: boolean;
   /** favourites: starred without signing in, so on sign-in they join the account's instead of replacing them */
   g?: number;
-  /** "Моя подсказка": the cue */
+  /** "My hint": the cue */
   text?: string;
 }
 

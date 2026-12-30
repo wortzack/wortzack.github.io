@@ -363,7 +363,7 @@ test("audio cards: heard, not seen; Знаю or Не знаю; nothing is kept",
     this.pause = () => {};
     this.play = async () => played.push(this.src);
   };
-  // a wait lets the sound come; it also lets the timers of the tests before this one fire ("Сразу дальше"),
+  // a wait lets the sound come; it also lets the timers of the tests before this one fire ("Go on at once"),
   // which draw their own app into the shared page: this app draws itself again after it
   const settle = async () => {
     await new Promise((r) => setTimeout(r, 20));
@@ -378,7 +378,7 @@ test("audio cards: heard, not seen; Знаю or Не знаю; nothing is kept",
     app.button("Начать").click();
     assert.equal(s.round.mode, "audio");
     const list = s.round.list;
-    // before the first word: one big "Слушать", so that iOS lets the sound play; nothing is said yet
+    // before the first word: one big "Listen", so that iOS lets the sound play; nothing is said yet
     await settle();
     assert.equal(played.filter(Boolean).length, 0, "nothing played");
     assert.ok(!app.text().includes(list[0].de), "the word is not on the screen");
@@ -398,7 +398,7 @@ test("audio cards: heard, not seen; Знаю or Не знаю; nothing is kept",
     assert.ok(app.text().includes(list[0].show), "then the word");
     assert.ok(app.text().includes("[" + list[0].ipa + "]"), "its sound");
     assert.ok(app.byClass("amean")[0].textContent.length > 1, "and its meaning");
-    // "Сразу дальше" is on by default, but this round waits for "Дальше" in the test: the timer is not run
+    // "Go on at once" is on by default, but this round waits for "Next" in the test: the timer is not run
     app.button("Дальше").click();
     await settle();
     assert.equal(played.at(-1), file(list[1]), "the next word is said by itself");

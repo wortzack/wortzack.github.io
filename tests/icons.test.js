@@ -9,7 +9,7 @@ const JS = path.join(__dirname, "..", "js");
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]|\u{FE0F}/gu;
 // the picture of a word that has none: a word picture too
 const WORD_PIC = "🙂";
-// the stars of the favourites are text in the labels ("★ Все · 56"), like letters; ✓ and ✕ are only what the
+// the stars of the favourites are text in the labels ("★ All · 56"), like letters; ✓ and ✕ are only what the
 // test DOM shows in place of an icon
 const TEXT = new Set([WORD_PIC, "★", "☆", "✓", "✕"]);
 

@@ -118,7 +118,7 @@ async function playUrl(url) {
   playing.src = src;
   await playing.play();
 }
-// the first tap of the audio cards ("Слушать"): starts the player and the device's voice inside the tap, so the
+// the first tap of the audio cards ("Listen"): starts the player and the device's voice inside the tap, so the
 // words that follow may sound without one (iOS keeps both silent until a tap has started them)
 export function unlockAudio() {
   try {

@@ -158,7 +158,7 @@ function onUser(user) {
   const { fs, store } = fb;
   let first = true;
   // with the local cache the first answer comes from it; when the server then agrees, only the
-  // metadata changes, and without includeMetadataChanges that answer never comes: "Синхронизирую…"
+  // metadata changes, and without includeMetadataChanges that answer never comes: "Syncing…"
   // would stay, and what only this device has would never go up
   cloudOff = fs.onSnapshot(
     fs.collection(store, "data", "users", user.uid),
@@ -235,7 +235,7 @@ export function accountCard() {
   };
   fill();
   updAccount = fill;
-  // load the SDK now, so the tap on "Войти" can open Google's window at once
+  // load the SDK now, so the tap on "Sign in" can open Google's window at once
   if (!fb)
     loadFirebase().then(
       () => updAccount(),

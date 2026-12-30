@@ -130,7 +130,7 @@ export function starIcons(level, size = 20) {
   return stars.every(Boolean) ? /** @type {SVGSVGElement[]} */ (stars) : null;
 }
 
-// the stars written in text ("★ Все · 56", "★★ werden", "звёздочкой ☆"): each one becomes our star icon, as
+// the stars written in text ("★ All · 56", "★★ werden", "with the star ☆"): each one becomes our star icon, as
 // big as the letters around it, so every star of the app is the same. Run on what was just drawn; the
 // test DOM (no SVG, no TreeWalker) keeps the characters
 const STAR_PART = /(★★|★|☆)/;

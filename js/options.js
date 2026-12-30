@@ -86,9 +86,9 @@ function compOptions(v) {
   return shuffle([v, ...picks.slice(0, 3).map((x) => ({ key: "x" + x, de: x }))]);
 }
 // recog: the Russian meanings. The others share no word of the meaning with it (bekommen and erhalten are both
-// "получать", haben "иметь" and dürfen "иметь разрешение") and are not its synonyms; a long meaning shows its first
-// part only ("мочь, уметь" → "мочь")
-// words that say nothing about the meaning ("что-то", "себя"; "to", "something" in English)
+// "to get"; haben "to have" and dürfen "to have permission") and are not its synonyms; a long meaning shows its first
+// part only ("can, be able to" → "can")
+// words that say nothing about the meaning ("something", "oneself", "to")
 const STOP = new Set(tr("options.stop").split(" "));
 const meaningWords = (text) =>
   text
@@ -166,7 +166,7 @@ export function options(v) {
   );
   if (v.sec !== "inf") return shuffle([v, ...rest.slice(0, 3)]);
   // a verb: words of its own level first, and none that shares a word of the meaning
-  // ("называть, обозначать" is bezeichnen, so nennen "называть" is no wrong answer)
+  // ("to call, to name" is bezeichnen, so nennen "to call" is no wrong answer)
   const mine = new Set(meaningWords(v.mean));
   const near = [...rest.filter((o) => o.level === v.level), ...rest.filter((o) => o.level !== v.level)];
   return shuffle([v, ...near.filter((o) => !meaningWords(o.mean).some((w) => mine.has(w))).slice(0, 3)]);

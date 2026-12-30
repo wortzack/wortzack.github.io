@@ -188,7 +188,7 @@ export const ITEMS = {
   adv: simpleItems("adv", ADV_DATA),
   conj: simpleItems("conj", CONJ_DATA),
 };
-// adjectives: "Слова" asks for the German word, "Сравнение" for the comparative (not every adjective has one)
+// adjectives: "Words" asks for the German word, "Comparison" for the comparative (not every adjective has one)
 ADJ_DATA.forEach((d, i) => {
   const base = { n: i + 1, key: i + 1, word: d.de, level: d.level, mean: d.mean, pic: d.pic };
   const ex = { sde: d.example.de, smean: d.example.mean, alt: [] };
@@ -219,7 +219,7 @@ ADJ_DATA.forEach((d, i) => {
       also: d.compAlso || [],
     });
 });
-// nouns: "С артиклем" asks for der/die/das + the word, "Множественное число" for the plural
+// nouns: "With article" asks for der/die/das + the word, "Plural" for the plural
 NOUN_DATA.forEach((d, i) => {
   if (!levelOpen("noun", d.level)) return;
   const one = d.art + " " + d.de,

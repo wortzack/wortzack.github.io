@@ -70,7 +70,7 @@ export const favWords = (sec = "inf", two = false) => {
   const f = two ? superSet(sec) : favSet(sec);
   return pool(sec).filter((v) => f.has(v.n));
 };
-// "Моя подсказка": the learner's own cue for a word (an association, a sound-alike), one record a word, kept
+// "My hint": the learner's own cue for a word (an association, a sound-alike), one record a word, kept
 // under the name of its favourites list (favDoc), so a verb has one cue in all its sections. A cue taken away
 // stays as an empty text with its time: the other devices learn of it as of any later edit
 const hintId = (n, sec) => favDoc(sec) + "_h" + n;

@@ -195,7 +195,7 @@ export const badItems = (sec) => {
   const s = stats(sec);
   return ITEMS[sec].filter((v) => state(s[v.key]) === "bad");
 };
-// "Лица": pass 1 = ich+du, pass 2 = er+wir, pass 3 = ihr+sie, later passes pick two at random
+// "Persons": pass 1 = ich+du, pass 2 = er+wir, pass 3 = ihr+sie, later passes pick two at random
 function persPair(k) {
   return k < PASSES ? PAIRS[k] : shuffle([0, 1, 2, 3, 4, 5]).slice(0, 2);
 }

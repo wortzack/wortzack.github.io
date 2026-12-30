@@ -46,7 +46,7 @@ export function closeWordSheet() {
   b?.focus?.();
 }
 
-// learned: LEARN correct answers in a row in "Написание"; until then how many of them (one: what is needed)
+// learned: LEARN correct answers in a row in "Spelling"; until then how many of them (one: what is needed)
 function progressLine(sec, key) {
   const x = stats(sec)[key];
   if (!x?.seen) return el("p", { className: "wsprog mute", textContent: tr("wordsheet.never") });
@@ -69,8 +69,8 @@ function progressLine(sec, key) {
   return p;
 }
 
-// "Моя подсказка": the learner's own cue for the word; saved a moment after the typing stops, when the field
-// is left and when the card closes. In a round it opens under the word, on "Моя подсказка"
+// "My hint": the learner's own cue for the word; saved a moment after the typing stops, when the field
+// is left and when the card closes. In a round it opens under the word, on "My hint"
 function hintBox(n, sec) {
   const area = el("textarea", {
     id: "wshint",

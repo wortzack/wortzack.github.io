@@ -20,7 +20,7 @@ export const fold = (s) =>
     .replace(/ö/g, "o")
     .replace(/ü/g, "u")
     .replace(/ß/g, "ss")
-    // Russian ё is typed as е (U+0451 as U+0435)
+    // Russian yo is typed as ye (U+0451 as U+0435)
     .replace(/\u0451/g, "\u0435")
     .replace(/[^\p{L}\p{N} -]+/gu, " ")
     .replace(/\s+/g, " ")
