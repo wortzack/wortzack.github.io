@@ -561,10 +561,10 @@ function blockTile(sec, i, b, st) {
     all = PASSES * CORE.length;
   const x = btn(String(blockNo(sec, i)), () => pick(sec, i), t === all ? "done" : "");
   x.style.setProperty("--fill", Math.round(fill(sec, i) * 100) + "%");
-  x.setAttribute("aria-label", "Блок " + blockName(sec, i) + ", прогонов " + t + " из " + all);
-  x.title = "Слова " + blockRange(sec, i);
   const learned = blockLearned(sec, i, st);
-  if (learned) x.setAttribute("aria-label", x.getAttribute("aria-label") + ", все слова выучены");
+  const tile = { name: blockName(sec, i), t, all };
+  x.setAttribute("aria-label", learned ? tr("block.tile.learned", tile) : tr("block.tile", tile));
+  x.title = tr("block.tile.title", { range: blockRange(sec, i) });
   if (learned) x.append(el("small", {}, icon("ok", 11) || "✓"));
   x.setAttribute("aria-pressed", String(i === b));
   return x;
@@ -582,19 +582,19 @@ function blockGrid(sec, b) {
     st = stats(sec);
   const tabs = el("div", { className: "segc lvseg" });
   tabs.setAttribute("role", "group");
-  tabs.setAttribute("aria-label", "Уровни");
+  tabs.setAttribute("aria-label", tr("level.tabs"));
   for (const l of LEVELS) {
     const ids = list.flatMap((x, i) => (x.level === l ? [i] : []));
     if (!ids.length) {
       if (l !== soon) continue;
       const lock = el(
         "button",
-        { type: "button", className: "lockb", disabled: true, title: l + " — в разработке" },
+        { type: "button", className: "lockb", disabled: true, title: tr("level.lock.title", { level: l }) },
         lockIcon(),
         l,
-        el("small", { textContent: "скоро" }),
+        el("small", { textContent: tr("level.lock.soon") }),
       );
-      lock.setAttribute("aria-label", "Уровень " + l + " в разработке");
+      lock.setAttribute("aria-label", tr("level.lock.label", { level: l }));
       tabs.append(lock);
       continue;
     }
@@ -612,16 +612,16 @@ function blockGrid(sec, b) {
       },
       l,
       el("small", {
-        textContent: fin ? fin + " из " + ids.length : trn("count.block", ids.length),
+        textContent: fin ? tr("level.learned", { fin, all: ids.length }) : trn("count.block", ids.length),
       }),
       el("i", { className: "lvbar" }, el("b", { style: "width:" + Math.round(f * 100) + "%" })),
     );
     lvb.setAttribute("aria-pressed", String(l === lv));
-    lvb.setAttribute("aria-label", l + ", " + trn("count.block", ids.length) + ", выучено " + fin);
+    lvb.setAttribute("aria-label", trn("level.label", ids.length, { level: l, fin }));
     tabs.append(lvb);
   }
   const grid = el("div", { className: "blocks" });
-  grid.setAttribute("aria-label", "Блоки " + lv);
+  grid.setAttribute("aria-label", tr("level.blocks", { level: lv }));
   list.forEach((x, i) => {
     if (x.level === lv) grid.append(blockTile(sec, i, b, st));
   });
@@ -639,33 +639,38 @@ function blockHead(sec, b) {
       );
     const ok = to >= 0 && to < nBlocks(sec);
     x.disabled = !ok;
-    x.setAttribute("aria-label", ok ? name + ": блок " + blockName(sec, to) : name);
-    if (ok) x.title = name + ": " + blockName(sec, to);
+    x.setAttribute("aria-label", ok ? tr("block.step.label", { dir: name, name: blockName(sec, to) }) : name);
+    if (ok) x.title = tr("block.step.title", { dir: name, name: blockName(sec, to) });
     return x;
   };
   return el(
     "div",
     { className: "sec modes-h bhead" },
-    step(-1, "‹", "Предыдущий"),
-    el("span", {}, "Блок " + blockName(sec, b), el("i", { textContent: SEC_HINT[sec] ?? "" })),
-    step(1, "›", "Следующий"),
+    step(-1, "‹", tr("block.prev")),
+    el(
+      "span",
+      {},
+      tr("round.block", { name: blockName(sec, b) }),
+      el("i", { textContent: SEC_HINT[sec] ? " · " + SEC_HINT[sec] : "" }),
+    ),
+    step(1, "›", tr("block.next")),
   );
 }
 
 const SEC_HINT = {
-  per: " · в прогоне 20 вопросов",
-  prat: " · пример ответа: ging",
-  perf: " · пример ответа: ist gegangen",
-  prep: " · падеж покажется с ответом",
-  noun: " · ответ с артиклем: der Tisch",
-  plur: " · ответ: die Tische",
-  comp: " · ответ: größer",
-  modal: " · ответ: форма глагола, например muss",
+  per: tr("sec.hint.per"),
+  prat: tr("sec.hint.prat"),
+  perf: tr("sec.hint.perf"),
+  prep: tr("sec.hint.prep"),
+  noun: tr("sec.hint.noun"),
+  plur: tr("sec.hint.plur"),
+  comp: tr("sec.hint.comp"),
+  modal: tr("sec.hint.modal"),
 };
 
 // what is unfinished, with a small action after it: start over, or drop it
 function openNote(r, act, fn) {
-  const n = el("small", { className: "unf" }, "Не закончен: " + done(r) + " из " + r.size);
+  const n = el("small", { className: "unf" }, tr("stage.unfinished", { done: done(r), all: r.size }));
   if (act) n.append(" · ", btn(act, fn, "inl"));
   return n;
 }
@@ -686,19 +691,25 @@ function stageRow(sec, b, m, i, lead, o) {
   );
   // audio: nothing is kept, so no passes and nothing unfinished; it starts afresh every time
   if (m === "audio")
-    return el("div", { className: "stage" }, label, el("span", { className: "dots" }), btn("Начать", fresh));
-  if (o) label.append(openNote(o, "Заново", fresh));
+    return el(
+      "div",
+      { className: "stage" },
+      label,
+      el("span", { className: "dots" }),
+      btn(tr("stage.start"), fresh),
+    );
+  if (o) label.append(openNote(o, tr("stage.restart"), fresh));
   const kind = m === lead ? "primary" : "";
   const go = o
     ? btn(
-        "Продолжить",
+        tr("stage.resume"),
         () => {
           selected[sec] = b;
           resume(o.id);
         },
         kind,
       )
-    : btn(n >= PASSES ? "Ещё раз" : "Прогон " + (n + 1) + extra, fresh, kind);
+    : btn(n >= PASSES ? tr("again") : tr("stage.pass", { n: n + 1 }) + extra, fresh, kind);
   return el(
     "div",
     { className: "stage" },
@@ -706,7 +717,7 @@ function stageRow(sec, b, m, i, lead, o) {
     el("span", {
       className: "dots",
       textContent: "●".repeat(n) + "○".repeat(PASSES - n),
-      title: n + " из " + PASSES,
+      title: tr("stage.dots", { n, all: PASSES }),
     }),
     go,
   );
@@ -733,15 +744,16 @@ function otherRounds(sec) {
         el(
           "span",
           {},
-          (FAV_NAME[r.kind] ? FAV_STAR[r.kind] + " " + FAV_NAME[r.kind] : "Повторение ошибок") +
-            " · " +
-            MODES[r.mode],
-          openNote(r, "Сбросить", () => {
+          tr("stage.other", {
+            what: FAV_NAME[r.kind] ? FAV_STAR[r.kind] + " " + FAV_NAME[r.kind] : tr("round.errors"),
+            mode: MODES[r.mode],
+          }),
+          openNote(r, tr("stage.drop"), () => {
             abandon(r.id);
             render();
           }),
         ),
-        btn("Продолжить", () => resume(r.id)),
+        btn(tr("stage.resume"), () => resume(r.id)),
       ),
     );
 }
@@ -752,14 +764,14 @@ function badRow(sec, bad) {
     el(
       "span",
       {},
-      "Ошибки из всех блоков",
+      tr("errors.all"),
       el("small", {
         className: "mute",
         style: "display:block",
         textContent: trn("count.word", bad.length),
       }),
     ),
-    btn("Повторить", () => start(sec, shuffle(bad).slice(0, ROUND), "choice", null, "err")),
+    btn(tr("errors.repeat"), () => start(sec, shuffle(bad).slice(0, ROUND), "choice", null, "err")),
   );
 }
 // the block's words, each with its star (for those who may keep favourites)
@@ -786,7 +798,7 @@ function wordsDetails(sec, b) {
     el(
       "summary",
       {},
-      el("span", { textContent: "Слова блока" }),
+      el("span", { textContent: tr("block.words") }),
       el("span", { textContent: String(words.length) }),
     ),
     el(
@@ -808,7 +820,7 @@ function wordsDetails(sec, b) {
               {
                 type: "button",
                 className: "wopen",
-                title: "В словарике: " + w.de,
+                title: tr("block.inDict", { word: w.de }),
                 onclick: () => openInDict(sec, w),
               },
               ...text,
@@ -869,7 +881,7 @@ function favChips(sec, fw, hard, redraw) {
   );
   if (!long) return [chips];
   const more = btn(
-    favOpen[sec] ? "Свернуть" : "Показать все " + words.length,
+    favOpen[sec] ? tr("fav.less") : tr("fav.more", { n: words.length }),
     () => {
       favOpen[sec] = !favOpen[sec];
       redraw();
@@ -903,8 +915,8 @@ function favSection(sec) {
     return el(
       "div",
       { className: "segs" },
-      seg("fav", "★ Все · " + all.length),
-      seg("fav2", "★★ Трудные · " + two.length),
+      seg("fav", tr("fav.seg.all", { n: all.length })),
+      seg("fav2", tr("fav.seg.hard", { n: two.length })),
     );
   };
   const filled = (all, two) => {
@@ -918,7 +930,7 @@ function favSection(sec) {
             "div",
             { className: "fhead" },
             el("span", { textContent: trn("count.word", fw.length) }),
-            el("small", { className: "mute", textContent: "из всех блоков" }),
+            el("small", { className: "mute", textContent: tr("fav.fromAll") }),
           ),
       el(
         "div",
@@ -935,10 +947,7 @@ function favSection(sec) {
       el("p", {
         className: "mute",
         textContent:
-          (sec === "per"
-            ? "В раунде все эти глаголы вперемешку, каждый в двух случайных лицах."
-            : "В раунде все эти слова вперемешку.") +
-          (two.length ? "" : " Нажмите на ★ у слова ещё раз — оно станет ★★, самым трудным."),
+          (sec === "per" ? tr("fav.mix.per") : tr("fav.mix")) + (two.length ? "" : " " + tr("fav.tip.hard")),
       }),
     ];
   };
@@ -950,8 +959,7 @@ function favSection(sec) {
       favCard.append(
         el("p", {
           className: "mute",
-          textContent:
-            "Отмечайте трудные слова звёздочкой ☆ в «Словах блока» или в раунде — они соберутся здесь из всех блоков. Вторая звёздочка ★★ — для самых трудных.",
+          textContent: tr("fav.empty"),
         }),
       );
     else favCard.append(...filled(all, two));
@@ -962,7 +970,7 @@ function favSection(sec) {
 
 function renderBlocks(view, sec) {
   if (!loaded) {
-    view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
+    view.append(el("div", { className: "card", textContent: tr("loading.progress") }));
     return;
   }
   const b = selected[sec] ?? firstOpen(sec);
@@ -972,14 +980,14 @@ function renderBlocks(view, sec) {
   const [favCard, fillFav] = favSection(sec);
   const pp = posOf(sec);
   view.append(
-    pageTop(pp.name, TOPIC_SUB[sec], "home", "Учить"),
+    pageTop(pp.name, TOPIC_SUB[sec], "home", tr("nav.learn")),
     ...(pp.topics.length > 1 ? [topicTabs(pp, sec)] : []),
     grid,
     blockHead(sec, b),
     card,
-    el("div", { className: "sec", textContent: "★ Избранное" }),
+    el("div", { className: "sec", textContent: tr("fav.heading") }),
     favCard,
-    el("div", { className: "sec", textContent: "Ещё" }),
+    el("div", { className: "sec", textContent: tr("more.heading") }),
     more,
   );
   setUpdFavCard(fillFav);
