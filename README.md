@@ -64,7 +64,7 @@ New words are recorded with `python3 tools/make-audio.py <model.onnx> --only-new
 
 The code takes texts by key: `tr("quiz.streak", { n })`, `trn("count.block", n)` for plurals, `trNodes` for texts with links. Write the whole key literally and translate whole phrases; the tests check keys, parameters and plural forms.
 
-A new language needs `lang/<code>.json`, a complete `data/<code>/`, `site/<code>.json`, the code in `LANGS` (`js/i18n.js`), `data/<code>` in `tools/build-sw.js`, and its own `privacy.html`, `licenses.html`, `llms.txt`. The site builders still build Russian only (`tools/site-texts.js`). `data/en/` is a start, not loaded yet.
+A new language needs `lang/<code>.json`, a complete `data/<code>/`, `site/<code>.json`, the code in `LANGS` (`js/i18n.js`), `data/<code>` in `tools/build-sw.js`, and its own `privacy.html`, `licenses.html`, `llms.txt` (English ones are ready in `en/`, not linked yet). The site builders still build Russian only (`tools/site-texts.js`). `data/en/` is a start, not loaded yet.
 
 ## Licence
 

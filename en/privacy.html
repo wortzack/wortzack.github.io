@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Privacy · Wortzack</title>
+    <meta
+      name="description"
+      content="What Wortzack keeps about visitors, when Google Analytics is turned on and how to withdraw consent."
+    />
+    <link rel="canonical" href="https://wortzack.github.io/en/privacy.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png" />
+    <meta name="theme-color" content="#2f4bb5" />
+    <style>
+      /* Inter from the site itself (fonts/, SIL OFL), not from Google Fonts: no request to Google on a visit.
+         One variable file a script, every weight from 400 to 700. */
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(../fonts/inter-latin-ext.woff2) format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+          U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(../fonts/inter-latin.woff2) format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      body {
+        margin: 0;
+        background: #eef0f4;
+        color: #1b2340;
+        font:
+          16px/1.55 "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      header {
+        background: #2f4bb5;
+        padding: env(safe-area-inset-top) 16px 0;
+      }
+      header a {
+        display: inline-block;
+        padding: 18px 0;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 26px;
+        line-height: 1.25;
+      }
+      h2 {
+        margin: 24px 0 6px;
+        font-size: 17px;
+      }
+      p,
+      ul {
+        margin: 0 0 10px;
+      }
+      a {
+        color: #2f4bb5;
+      }
+      .mute {
+        color: #5d6580;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header><a href="../">← Wortzack</a></header>
+    <main>
+      <h1>Privacy</h1>
+      <p>
+        Wortzack is a German vocabulary trainer. In short: what data there is, where it is kept and how to
+        turn it off.
+      </p>
+
+      <h2>Visit statistics (Google Analytics)</h2>
+      <p>
+        Turned on only if you tapped “Allow”. Until then nothing is loaded from Google and no cookies are set.
+      </p>
+      <ul>
+        <li>
+          What is collected: which screens of the app were opened, where you came to the site from, the
+          approximate country, the type of device and browser. No name, email or answers of yours.
+        </li>
+        <li>
+          Who processes it: Google Analytics (Google Ireland Ltd). Google does not store IP addresses;
+          advertising data and Google Signals are off.
+        </li>
+        <li>Cookies: <code>_ga</code> and <code>_ga_…</code>, to tell repeat visits apart.</li>
+        <li>How long it is kept: 2 months.</li>
+        <li>
+          Legal basis: your consent (GDPR, Art. 6(1)(a)). To withdraw it: Settings → Data → Visit statistics.
+          Google’s cookies are then deleted.
+        </li>
+      </ul>
+
+      <h2>Your progress</h2>
+      <p>
+        Answers, statistics and favourites are kept in your browser. If you have signed in with Google, they
+        are also saved in Firebase (Google Cloud) and visible only to you. The name and email of your Google
+        account are needed only to sign in and are not shown to others. You can sign out in Settings →
+        Account.
+      </p>
+
+      <h2>The “online now” counter</h2>
+      <p>
+        While the app is open, once a minute it leaves a mark in Firebase that holds only the time. For a
+        guest it is stored under a random device number, for a signed-in user under the account number. It
+        holds no names or email. When you close the page, the mark is deleted.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You can find out what data there is about you, ask to have it corrected or deleted, and withdraw your
+        consent. Contact:
+        <a href="https://github.com/wortzack/wortzack.github.io/issues"
+          >github.com/wortzack/wortzack.github.io/issues</a
+        >.
+      </p>
+
+      <p class="mute">Updated: December 2026.</p>
+    </main>
+  </body>
+</html>

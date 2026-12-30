@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sources and licences · Wortzack</title>
+    <meta
+      name="description"
+      content="Where Wortzack’s words, transcriptions, audio and font come from, and under which licences they are used."
+    />
+    <link rel="canonical" href="https://wortzack.github.io/en/licenses.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png" />
+    <meta name="theme-color" content="#2f4bb5" />
+    <style>
+      /* Inter from the site itself (fonts/, SIL OFL), not from Google Fonts: no request to Google on a visit.
+         One variable file a script, every weight from 400 to 700. */
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(../fonts/inter-latin-ext.woff2) format("woff2");
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+          U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(../fonts/inter-latin.woff2) format("woff2");
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      body {
+        margin: 0;
+        background: #eef0f4;
+        color: #1b2340;
+        font:
+          16px/1.55 "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      header {
+        background: #2f4bb5;
+        padding: env(safe-area-inset-top) 16px 0;
+      }
+      header a {
+        display: inline-block;
+        padding: 18px 0;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 26px;
+        line-height: 1.25;
+      }
+      h2 {
+        margin: 24px 0 6px;
+        font-size: 17px;
+      }
+      p,
+      ul {
+        margin: 0 0 10px;
+      }
+      a {
+        color: #2f4bb5;
+      }
+      .mute {
+        color: #5d6580;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header><a href="../">← Wortzack</a></header>
+    <main>
+      <h1>Sources and licences</h1>
+      <p>
+        Where Wortzack’s words, transcriptions, audio and font come from, and on what terms they are used.
+      </p>
+
+      <h2>Transcription (IPA): Wiktionary</h2>
+      <p>
+        The pronunciation transcription (the <code>ipa</code> field in <code>data/verbs.json</code>, on the
+        screens of the app and in the word list) is taken from the entries of the German Wiktionary,
+        <a href="https://de.wiktionary.org/">de.wiktionary.org</a>. The page of each word is at
+        <code>https://de.wiktionary.org/wiki/&lt;word&gt;</code>, for example
+        <a href="https://de.wiktionary.org/wiki/gehen">gehen</a>; the authors of an entry are listed in its
+        revision history.
+      </p>
+      <ul>
+        <li>
+          Licence:
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+            >Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a
+          >.
+        </li>
+        <li>
+          Changes: only the transcription is taken from the entries; for reflexive verbs “zɪç” is added at the
+          beginning.
+        </li>
+        <li>
+          This data is passed on under the same terms, CC BY-SA 4.0, and is provided “as is”, without
+          warranties.
+        </li>
+      </ul>
+
+      <h2>Audio</h2>
+      <p>
+        Words and examples are spoken by the synthetic voices Thorsten and Kerstin in the
+        <a href="https://github.com/rhasspy/piper">Piper</a> project. Both voices are released under
+        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> (Thorsten:
+        <a href="https://www.thorsten-voice.de/">thorsten-voice.de</a>; Kerstin:
+        <a href="https://github.com/OHF-Voice/voice-datasets">OHF-Voice/voice-datasets</a>).
+      </p>
+
+      <h2>Font</h2>
+      <p>
+        <a href="https://github.com/rsms/inter">Inter</a>, © The Inter Project Authors, licensed under the
+        <a href="../fonts/OFL.txt">SIL Open Font License 1.1</a>. The font is served by the site itself;
+        nothing is requested from Google Fonts.
+      </p>
+
+      <h2>Words and levels</h2>
+      <p>
+        Words and levels are checked against the official lists of the Goethe-Institut and telc (links are in
+        Settings → Sources and under the word list on the page <a href="../words.html">German words A1–B2</a>,
+        in Russian). The translations, examples and pictures were made for the app. Wortzack is not affiliated
+        with the Goethe-Institut or telc; their names belong to their owners.
+      </p>
+
+      <h2>Copyright</h2>
+      <p>
+        © 2026 Wortzack. All rights reserved: the code, translations, examples and pictures may not be copied,
+        changed or distributed without the author’s permission. The exception is the third-party material
+        described above: it keeps its own licences.
+      </p>
+      <p>
+        The source code can be viewed on <a href="https://github.com/wortzack/wortzack.github.io">GitHub</a>:
+        free hosting of the site requires a public repository. This is not a licence to use the code.
+      </p>
+
+      <p class="mute">Updated: December 2026.</p>
+    </main>
+  </body>
+</html>

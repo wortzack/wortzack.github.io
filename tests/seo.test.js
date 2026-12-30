@@ -102,3 +102,13 @@ test("the site is at the root of its domain: robots.txt names the sitemap, favic
   for (const f of ["index.html", "sitemap.xml", "llms.txt", "privacy.html", "licenses.html", "words.html"])
     assert.ok(!read(f).includes("mkrt4an"), f + " has no old address");
 });
+
+test("en/: the documents in English, their local links leading somewhere", () => {
+  for (const f of ["privacy.html", "licenses.html", "llms.txt"]) {
+    const s = read("en/" + f);
+    assert.ok(!/[А-Яа-яЁё]/.test(s), f + " is in English");
+    for (const m of s.matchAll(/(?:href="|url\()(\.\.\/[^")#]*)/g))
+      assert.ok(fs.existsSync(path.join(ROOT, "en", m[1])), `en/${f}: ${m[1]}`);
+  }
+  assert.ok(read("en/llms.txt").includes(JSON.parse(read("data/verbs.json")).length + " verbs"));
+});

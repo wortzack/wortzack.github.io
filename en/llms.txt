@@ -1,0 +1,19 @@
+# Wortzack
+
+> A free trainer for German words at A1–B2 level for Russian speakers preparing for the Goethe, telc and ÖSD exams: A1 for the visa (family reunion), A2 and B1 for citizenship, B2 for work and study. A1–B1 words are checked against the official Goethe and telc word lists; there is no official B2 list, so the B2 verbs are chosen from the DeReWo frequency list and the B2 model tests.
+
+The app and its translations are in Russian for now. It has 865 verbs: all the verbs of the A1 list (Start Deutsch 1, shared by Goethe and telc), of Goethe-Zertifikat A2 and B1, and 195 frequent B2 verbs, with a Russian translation, transcription (IPA), an example and the Perfekt form. The A1–B1 words and examples can be listened to at normal and slow speed. Words are learned in blocks of 10 in three modes: flashcards, multiple choice, typing. There is review of mistakes and favourites; progress is saved in the browser and, after Google sign-in, in the cloud. It works in the browser and offline, and installs on a phone as an app. Nouns, adjectives and prepositions are being prepared.
+
+## Pages
+
+- [Trainer](https://wortzack.github.io/): the app itself
+- [German words A1–B2 with translation](https://wortzack.github.io/words.html): all A1, A2, B1 and B2 verbs as a list with Russian translation, Perfekt and example
+- [Privacy](https://wortzack.github.io/en/privacy.html): what data is kept and how to withdraw consent to statistics
+
+## Word sources
+
+- [Goethe / telc “Start Deutsch 1” (A1)](https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf)
+- [Goethe-Zertifikat A2](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf)
+- [Goethe-Zertifikat B1](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf)
+- [telc “Deutsch-Test für Zuwanderer”](https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf)
+- [DeReWo frequency list, IDS Mannheim (B2)](https://www.ids-mannheim.de/en/s/corpus-linguistics/projects/methods-of-analysis/corpus-based-lemma-and-word-form-lists/)
