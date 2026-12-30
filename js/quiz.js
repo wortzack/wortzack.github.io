@@ -38,7 +38,8 @@ import {
   SECS,
   modesOf,
 } from "./config.js";
-import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, ruNum, topicTabs } from "./home.js";
+import { TOPIC_SUB, allVerbs, lockIcon, pageTop, posOf, topicTabs } from "./home.js";
+import { tr, trn } from "./i18n.js";
 import { render } from "./main.js";
 import { dictIdOf, showInDict } from "./dict.js";
 import { options, recogOptions } from "./options.js";
@@ -90,21 +91,21 @@ function roundTop(v, rd) {
       },
       "back",
     ),
-    { title: "К блокам" },
+    { title: tr("round.toBlocks") },
   );
   const x = icon("x", 20);
   if (x) back.append(x);
-  back.setAttribute("aria-label", "К блокам");
+  back.setAttribute("aria-label", tr("round.toBlocks"));
   const what =
     rd.kind === "fav" || rd.kind === "fav2"
       ? FAV_NAME[rd.kind]
       : rd.kind === "err"
-        ? "Повторение ошибок"
-        : "Блок " + blockName(rd.sec, rd.block);
+        ? tr("round.errors")
+        : tr("round.block", { name: blockName(rd.sec, rd.block) });
   const mid = el(
     "div",
     { className: "rtitle" },
-    el("small", { textContent: what + " · " + MODES[rd.mode] + " · " + SECS[rd.sec] }),
+    el("small", { textContent: tr("round.where", { what, mode: MODES[rd.mode], sec: SECS[rd.sec] }) }),
   );
   if (v)
     mid.append(
@@ -194,13 +195,13 @@ const ownText = (t) =>
   el(
     "div",
     { className: "fb mid own" },
-    el("small", { textContent: "Моя подсказка" }),
+    el("small", { textContent: tr("own.title") }),
     el("span", { textContent: t }),
   );
 // typing: the letters typed so far stay in the field when the screen is drawn anew
 function ownLink(rd, input) {
   const b = btn(
-    "Моя подсказка",
+    tr("own.title"),
     () => {
       const t = input?.value;
       rd.own = true;
@@ -221,9 +222,9 @@ function ownLine(v, rd, show) {
 /** @returns {[HTMLElement, HTMLElement]} the top (with the progress bar), the question (the answer is added to it) */
 const header = (v, rd) => [roundTop(v, rd), wordCard(v, rd)];
 // the rounds of the favourites: all of them (★), or only the hardest (★★)
-const FAV_NAME = { fav: "Избранное", fav2: "Самые трудные" };
+const FAV_NAME = { fav: tr("fav.all"), fav2: tr("fav.hard") };
 const FAV_STAR = { fav: "★", fav2: "★★" };
-const nextBtn = () => Object.assign(btn("Дальше", next, "primary"), { id: "next" });
+const nextBtn = () => Object.assign(btn(tr("round.next"), next, "primary"), { id: "next" });
 function renderCard(view, v, rd) {
   const parts = header(v, rd),
     group = groups.get(parts[1]),
@@ -253,7 +254,7 @@ function renderCard(view, v, rd) {
     const own = ownLine(v, rd, false);
     if (own) group.append(own);
     const show = btn(
-      "Показать ответ",
+      tr("cards.show"),
       () => {
         rd.open = true;
         render();
@@ -270,7 +271,7 @@ function renderCard(view, v, rd) {
   // with the answer: "Пример", a quiet link under it that opens the example sentence (and closes it again)
   if (v.sde) {
     const ex = btn(
-      rd.ex ? "Скрыть пример" : "Пример",
+      rd.ex ? tr("cards.exampleHide") : tr("cards.example"),
       () => {
         rd.ex = !rd.ex;
         render();
@@ -296,8 +297,8 @@ function renderCard(view, v, rd) {
     el(
       "div",
       { className: "acts grade" },
-      iconBtn("Не знал", "x", () => grade(false), "no"),
-      iconBtn("Знал", "ok", () => grade(true), "yes"),
+      iconBtn(tr("cards.didntKnow"), "x", () => grade(false), "no"),
+      iconBtn(tr("cards.knew"), "ok", () => grade(true), "yes"),
     ),
   );
   swipe(parts[1]);
@@ -505,7 +506,7 @@ function renderAudio(view, v, rd) {
   let focus;
   if (!audioOn) {
     focus = btn(
-      "Слушать",
+      tr("audio.listen"),
       () => {
         unlockAudio();
         audioOn = true;
@@ -519,8 +520,8 @@ function renderAudio(view, v, rd) {
       el(
         "div",
         { className: "acts grade" },
-        iconBtn("Не знаю", "x", () => audioAnswer(false), "no"),
-        iconBtn("Знаю", "ok", () => audioAnswer(true), "yes"),
+        iconBtn(tr("audio.dontKnow"), "x", () => audioAnswer(false), "no"),
+        iconBtn(tr("audio.know"), "ok", () => audioAnswer(true), "yes"),
       ),
     );
   else {
@@ -538,7 +539,7 @@ function renderLocked(view, sec) {
       { className: "card lockcard" },
       el("div", { className: "lockico" }, lineIcon("lock", 44, 1.8) || ""),
       el("h2", { textContent: SECS[sec] }),
-      el("p", { className: "mute", textContent: "Раздел в разработке. Скоро откроется." }),
+      el("p", { className: "mute", textContent: tr("locked.soon") }),
     ),
   );
 }
@@ -569,10 +570,10 @@ function blockTile(sec, i, b, st) {
     all = PASSES * CORE.length;
   const x = btn(String(blockNo(sec, i)), () => pick(sec, i), t === all ? "done" : "");
   x.style.setProperty("--fill", Math.round(fill(sec, i) * 100) + "%");
-  x.setAttribute("aria-label", "Блок " + blockName(sec, i) + ", прогонов " + t + " из " + all);
-  x.title = "Слова " + blockRange(sec, i);
   const learned = blockLearned(sec, i, st);
-  if (learned) x.setAttribute("aria-label", x.getAttribute("aria-label") + ", все слова выучены");
+  const tile = { name: blockName(sec, i), t, all };
+  x.setAttribute("aria-label", learned ? tr("block.tile.learned", tile) : tr("block.tile", tile));
+  x.title = tr("block.tile.title", { range: blockRange(sec, i) });
   if (learned) x.append(el("small", {}, icon("ok", 11) || "✓"));
   x.setAttribute("aria-pressed", String(i === b));
   return x;
@@ -590,19 +591,19 @@ function blockGrid(sec, b) {
     st = stats(sec);
   const tabs = el("div", { className: "segc lvseg" });
   tabs.setAttribute("role", "group");
-  tabs.setAttribute("aria-label", "Уровни");
+  tabs.setAttribute("aria-label", tr("level.tabs"));
   for (const l of LEVELS) {
     const ids = list.flatMap((x, i) => (x.level === l ? [i] : []));
     if (!ids.length) {
       if (l !== soon) continue;
       const lock = el(
         "button",
-        { type: "button", className: "lockb", disabled: true, title: l + " — в разработке" },
+        { type: "button", className: "lockb", disabled: true, title: tr("level.lock.title", { level: l }) },
         lockIcon(),
         l,
-        el("small", { textContent: "скоро" }),
+        el("small", { textContent: tr("level.lock.soon") }),
       );
-      lock.setAttribute("aria-label", "Уровень " + l + " в разработке");
+      lock.setAttribute("aria-label", tr("level.lock.label", { level: l }));
       tabs.append(lock);
       continue;
     }
@@ -620,19 +621,16 @@ function blockGrid(sec, b) {
       },
       l,
       el("small", {
-        textContent: fin ? fin + " из " + ids.length : ruNum(ids.length, "блок", "блока", "блоков"),
+        textContent: fin ? tr("level.learned", { fin, all: ids.length }) : trn("count.block", ids.length),
       }),
       el("i", { className: "lvbar" }, el("b", { style: "width:" + Math.round(f * 100) + "%" })),
     );
     lvb.setAttribute("aria-pressed", String(l === lv));
-    lvb.setAttribute(
-      "aria-label",
-      l + ", " + ruNum(ids.length, "блок", "блока", "блоков") + ", выучено " + fin,
-    );
+    lvb.setAttribute("aria-label", trn("level.label", ids.length, { level: l, fin }));
     tabs.append(lvb);
   }
   const grid = el("div", { className: "blocks" });
-  grid.setAttribute("aria-label", "Блоки " + lv);
+  grid.setAttribute("aria-label", tr("level.blocks", { level: lv }));
   list.forEach((x, i) => {
     if (x.level === lv) grid.append(blockTile(sec, i, b, st));
   });
@@ -650,33 +648,38 @@ function blockHead(sec, b) {
       );
     const ok = to >= 0 && to < nBlocks(sec);
     x.disabled = !ok;
-    x.setAttribute("aria-label", ok ? name + ": блок " + blockName(sec, to) : name);
-    if (ok) x.title = name + ": " + blockName(sec, to);
+    x.setAttribute("aria-label", ok ? tr("block.step.label", { dir: name, name: blockName(sec, to) }) : name);
+    if (ok) x.title = tr("block.step.title", { dir: name, name: blockName(sec, to) });
     return x;
   };
   return el(
     "div",
     { className: "sec modes-h bhead" },
-    step(-1, "‹", "Предыдущий"),
-    el("span", {}, "Блок " + blockName(sec, b), el("i", { textContent: SEC_HINT[sec] ?? "" })),
-    step(1, "›", "Следующий"),
+    step(-1, "‹", tr("block.prev")),
+    el(
+      "span",
+      {},
+      tr("round.block", { name: blockName(sec, b) }),
+      el("i", { textContent: SEC_HINT[sec] ? " · " + SEC_HINT[sec] : "" }),
+    ),
+    step(1, "›", tr("block.next")),
   );
 }
 
 const SEC_HINT = {
-  per: " · в прогоне 20 вопросов",
-  prat: " · пример ответа: ging",
-  perf: " · пример ответа: ist gegangen",
-  prep: " · падеж покажется с ответом",
-  noun: " · ответ с артиклем: der Tisch",
-  plur: " · ответ: die Tische",
-  comp: " · ответ: größer",
-  modal: " · ответ: форма глагола, например muss",
+  per: tr("sec.hint.per"),
+  prat: tr("sec.hint.prat"),
+  perf: tr("sec.hint.perf"),
+  prep: tr("sec.hint.prep"),
+  noun: tr("sec.hint.noun"),
+  plur: tr("sec.hint.plur"),
+  comp: tr("sec.hint.comp"),
+  modal: tr("sec.hint.modal"),
 };
 
 // what is unfinished, with a small action after it: start over, or drop it
 function openNote(r, act, fn) {
-  const n = el("small", { className: "unf" }, "Не закончен: " + done(r) + " из " + r.size);
+  const n = el("small", { className: "unf" }, tr("stage.unfinished", { done: done(r), all: r.size }));
   if (act) n.append(" · ", btn(act, fn, "inl"));
   return n;
 }
@@ -697,19 +700,25 @@ function stageRow(sec, b, m, i, lead, o) {
   );
   // audio: nothing is kept, so no passes and nothing unfinished; it starts afresh every time
   if (m === "audio")
-    return el("div", { className: "stage" }, label, el("span", { className: "dots" }), btn("Начать", fresh));
-  if (o) label.append(openNote(o, "Заново", fresh));
+    return el(
+      "div",
+      { className: "stage" },
+      label,
+      el("span", { className: "dots" }),
+      btn(tr("stage.start"), fresh),
+    );
+  if (o) label.append(openNote(o, tr("stage.restart"), fresh));
   const kind = m === lead ? "primary" : "";
   const go = o
     ? btn(
-        "Продолжить",
+        tr("stage.resume"),
         () => {
           selected[sec] = b;
           resume(o.id);
         },
         kind,
       )
-    : btn(n >= PASSES ? "Ещё раз" : "Прогон " + (n + 1) + extra, fresh, kind);
+    : btn(n >= PASSES ? tr("again") : tr("stage.pass", { n: n + 1 }) + extra, fresh, kind);
   return el(
     "div",
     { className: "stage" },
@@ -717,7 +726,7 @@ function stageRow(sec, b, m, i, lead, o) {
     el("span", {
       className: "dots",
       textContent: "●".repeat(n) + "○".repeat(PASSES - n),
-      title: n + " из " + PASSES,
+      title: tr("stage.dots", { n, all: PASSES }),
     }),
     go,
   );
@@ -744,15 +753,16 @@ function otherRounds(sec) {
         el(
           "span",
           {},
-          (FAV_NAME[r.kind] ? FAV_STAR[r.kind] + " " + FAV_NAME[r.kind] : "Повторение ошибок") +
-            " · " +
-            MODES[r.mode],
-          openNote(r, "Сбросить", () => {
+          tr("stage.other", {
+            what: FAV_NAME[r.kind] ? FAV_STAR[r.kind] + " " + FAV_NAME[r.kind] : tr("round.errors"),
+            mode: MODES[r.mode],
+          }),
+          openNote(r, tr("stage.drop"), () => {
             abandon(r.id);
             render();
           }),
         ),
-        btn("Продолжить", () => resume(r.id)),
+        btn(tr("stage.resume"), () => resume(r.id)),
       ),
     );
 }
@@ -763,14 +773,14 @@ function badRow(sec, bad) {
     el(
       "span",
       {},
-      "Ошибки из всех блоков",
+      tr("errors.all"),
       el("small", {
         className: "mute",
         style: "display:block",
-        textContent: ruNum(bad.length, "слово", "слова", "слов"),
+        textContent: trn("count.word", bad.length),
       }),
     ),
-    btn("Повторить", () => start(sec, shuffle(bad).slice(0, ROUND), "choice", null, "err")),
+    btn(tr("errors.repeat"), () => start(sec, shuffle(bad).slice(0, ROUND), "choice", null, "err")),
   );
 }
 // the block's words, each with its star (for those who may keep favourites)
@@ -797,7 +807,7 @@ function wordsDetails(sec, b) {
     el(
       "summary",
       {},
-      el("span", { textContent: "Слова блока" }),
+      el("span", { textContent: tr("block.words") }),
       el("span", { textContent: String(words.length) }),
     ),
     el(
@@ -823,7 +833,7 @@ function wordsDetails(sec, b) {
               {
                 type: "button",
                 className: "wopen",
-                title: "В словарике: " + w.de,
+                title: tr("block.inDict", { word: w.de }),
                 onclick: () => openInDict(sec, w),
               },
               ...text,
@@ -885,7 +895,7 @@ function favChips(sec, fw, hard, redraw) {
   );
   if (!long) return [chips];
   const more = btn(
-    favOpen[sec] ? "Свернуть" : "Показать все " + words.length,
+    favOpen[sec] ? tr("fav.less") : tr("fav.more", { n: words.length }),
     () => {
       favOpen[sec] = !favOpen[sec];
       redraw();
@@ -919,8 +929,8 @@ function favSection(sec) {
     return el(
       "div",
       { className: "segs" },
-      seg("fav", "★ Все · " + all.length),
-      seg("fav2", "★★ Трудные · " + two.length),
+      seg("fav", tr("fav.seg.all", { n: all.length })),
+      seg("fav2", tr("fav.seg.hard", { n: two.length })),
     );
   };
   const filled = (all, two) => {
@@ -933,8 +943,8 @@ function favSection(sec) {
         : el(
             "div",
             { className: "fhead" },
-            el("span", { textContent: ruNum(fw.length, "слово", "слова", "слов") }),
-            el("small", { className: "mute", textContent: "из всех блоков" }),
+            el("span", { textContent: trn("count.word", fw.length) }),
+            el("small", { className: "mute", textContent: tr("fav.fromAll") }),
           ),
       el(
         "div",
@@ -951,10 +961,7 @@ function favSection(sec) {
       el("p", {
         className: "mute",
         textContent:
-          (sec === "per"
-            ? "В раунде все эти глаголы вперемешку, каждый в двух случайных лицах."
-            : "В раунде все эти слова вперемешку.") +
-          (two.length ? "" : " Нажмите на ★ у слова ещё раз — оно станет ★★, самым трудным."),
+          (sec === "per" ? tr("fav.mix.per") : tr("fav.mix")) + (two.length ? "" : " " + tr("fav.tip.hard")),
       }),
     ];
   };
@@ -966,8 +973,7 @@ function favSection(sec) {
       favCard.append(
         el("p", {
           className: "mute",
-          textContent:
-            "Отмечайте трудные слова звёздочкой ☆ в «Словах блока» или в раунде — они соберутся здесь из всех блоков. Вторая звёздочка ★★ — для самых трудных.",
+          textContent: tr("fav.empty"),
         }),
       );
     else favCard.append(...filled(all, two));
@@ -978,7 +984,7 @@ function favSection(sec) {
 
 function renderBlocks(view, sec) {
   if (!loaded) {
-    view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
+    view.append(el("div", { className: "card", textContent: tr("loading.progress") }));
     return;
   }
   const b = selected[sec] ?? firstOpen(sec);
@@ -988,14 +994,14 @@ function renderBlocks(view, sec) {
   const [favCard, fillFav] = favSection(sec);
   const pp = posOf(sec);
   view.append(
-    pageTop(pp.name, TOPIC_SUB[sec], "home", "Учить"),
+    pageTop(pp.name, TOPIC_SUB[sec], "home", tr("nav.learn")),
     ...(pp.topics.length > 1 ? [topicTabs(pp, sec)] : []),
     grid,
     blockHead(sec, b),
     card,
-    el("div", { className: "sec", textContent: "★ Избранное" }),
+    el("div", { className: "sec", textContent: tr("fav.heading") }),
     favCard,
-    el("div", { className: "sec", textContent: "Ещё" }),
+    el("div", { className: "sec", textContent: tr("more.heading") }),
     more,
   );
   setUpdFavCard(fillFav);
@@ -1008,9 +1014,9 @@ function resultLabel(rs, rd) {
   const where = FAV_NAME[rd.kind]
     ? FAV_NAME[rd.kind]
     : rd.block === null
-      ? "Повторение ошибок"
-      : "Блок " + blockName(rs, rd.block);
-  return where + " · " + MODES[rd.mode] + " · " + SECS[rs];
+      ? tr("round.errors")
+      : tr("round.block", { name: blockName(rs, rd.block) });
+  return tr("round.where", { what: where, mode: MODES[rd.mode], sec: SECS[rs] });
 }
 // the words to go over: the German word big, the meaning under it, the speaker; what was answered, struck
 function missList(rs, miss) {
@@ -1059,18 +1065,18 @@ function scoreRing(good, all) {
       { className: "score" },
       el("b", { textContent: String(good) }),
       " ",
-      el("small", { textContent: "из " + all }),
+      el("small", { textContent: tr("result.of", { all }) }),
     ),
   );
 }
 const praise = (good, all) =>
   good === all
-    ? "Без ошибок"
+    ? tr("result.perfect")
     : good / all >= 0.7
-      ? "Хороший прогон"
+      ? tr("result.good")
       : good / all >= 0.4
-        ? "Неплохо"
-        : "Стоит повторить";
+        ? tr("result.fair")
+        : tr("result.poor");
 // "Дальше": the next pass in this block, else in another one
 function nextRun(rs, b, row, kind = "primary") {
   const order = [b, ...Array.from({ length: nBlocks(rs) }, (_, i) => i).filter((i) => i !== b)];
@@ -1078,7 +1084,7 @@ function nextRun(rs, b, row, kind = "primary") {
   if (target === undefined) return;
   const m = nextMode(rs, target);
   const go = btn(
-    "Дальше: " + MODES[m] + " · прогон " + (passes(rs, target, m) + 1),
+    tr("result.next", { mode: MODES[m], n: passes(rs, target, m) + 1 }),
     () => {
       selected[rs] = target;
       start(rs, shuffle(blockItems(rs, target, m)), m, target);
@@ -1086,7 +1092,8 @@ function nextRun(rs, b, row, kind = "primary") {
     kind,
   );
   // another block: said under the label, so the button stays one line
-  if (target !== b) go.append(el("small", { textContent: "блок " + blockName(rs, target) }));
+  if (target !== b)
+    go.append(el("small", { textContent: tr("result.nextBlock", { name: blockName(rs, target) }) }));
   row.append(go);
 }
 // the passes of a block's mode as short bars: done ones filled
@@ -1101,7 +1108,10 @@ function passBars(rs, rd) {
       { className: "pbars", "aria-hidden": "true" },
       ...Array.from({ length: PASSES }, (_, i) => el("i", { className: i < n ? "on" : "" })),
     ),
-    el("small", { className: "mute", textContent: "прогон " + Math.min(n, PASSES) + " из " + PASSES }),
+    el("small", {
+      className: "mute",
+      textContent: tr("result.pass", { n: Math.min(n, PASSES), all: PASSES }),
+    }),
   );
 }
 function renderResults(view, rd) {
@@ -1124,7 +1134,7 @@ function renderResults(view, rd) {
     mid.append(
       el("div", {
         className: "sec",
-        textContent: ruNum(miss.length, "слово", "слова", "слов") + " на повтор",
+        textContent: trn("result.toRepeat", miss.length),
       }),
       missList(rs, miss),
     );
@@ -1136,7 +1146,7 @@ function renderResults(view, rd) {
   if (again.length)
     row.append(
       btn(
-        "Повторить " + ruNum(again.length, "слово", "слова", "слов"),
+        trn("result.repeat", again.length),
         () => start(rs, again, mode, null, FAV_NAME[kind] ? kind : "err"),
         "primary",
       ),
@@ -1144,7 +1154,7 @@ function renderResults(view, rd) {
   if (rd.block !== null && mode === "audio")
     row.append(
       btn(
-        "Ещё раз",
+        tr("again"),
         () => start(rs, shuffle(blockItems(rs, rd.block, mode)), mode, rd.block),
         again.length ? "" : "primary",
       ),
@@ -1153,13 +1163,13 @@ function renderResults(view, rd) {
   if (FAV_NAME[kind])
     row.append(
       btn(
-        "Ещё раз",
+        tr("again"),
         () => start(rs, favList(rs, kind === "fav2"), mode, null, kind),
         again.length ? "" : "primary",
       ),
     );
   row.append(
-    btn("К блокам", () => {
+    btn(tr("round.toBlocks"), () => {
       setRound(null);
       render();
     }),
@@ -1172,34 +1182,34 @@ function renderResults(view, rd) {
 
 const SPELL_HOLD = {
   inf: "Infinitiv",
-  per: "Форма глагола",
-  modal: "Форма глагола",
+  per: tr("spell.hold.per"),
+  modal: tr("spell.hold.modal"),
   prat: "Präteritum, er/sie/es",
   perf: "hat/ist + Partizip II",
-  noun: "Артикль и слово",
-  plur: "die + множественное число",
-  prep: "Предлог",
-  adj: "Прилагательное",
-  comp: "Сравнительная степень",
-  wfrag: "Вопросительное слово",
-  num: "Числительное",
-  adv: "Наречие",
-  conj: "Союз",
+  noun: tr("spell.hold.noun"),
+  plur: tr("spell.hold.plur"),
+  prep: tr("spell.hold.prep"),
+  adj: tr("spell.hold.adj"),
+  comp: tr("spell.hold.comp"),
+  wfrag: tr("spell.hold.wfrag"),
+  num: tr("spell.hold.num"),
+  adv: tr("spell.hold.adv"),
+  conj: tr("spell.hold.conj"),
 };
 const SPELL_LABEL = {
-  noun: "Слово с артиклем по-немецки",
-  plur: "Множественное число по-немецки",
-  prep: "Предлог по-немецки",
-  adj: "Прилагательное по-немецки",
-  comp: "Сравнительная степень по-немецки",
-  wfrag: "Вопросительное слово по-немецки",
-  num: "Числительное по-немецки",
-  adv: "Наречие по-немецки",
-  conj: "Союз по-немецки",
-  inf: "Инфинитив по-немецки",
-  per: "Форма глагола по-немецки",
-  modal: "Форма модального глагола",
-  prat: "Präteritum по-немецки",
+  noun: tr("spell.label.noun"),
+  plur: tr("spell.label.plur"),
+  prep: tr("spell.label.prep"),
+  adj: tr("spell.label.adj"),
+  comp: tr("spell.label.comp"),
+  wfrag: tr("spell.label.wfrag"),
+  num: tr("spell.label.num"),
+  adv: tr("spell.label.adv"),
+  conj: tr("spell.label.conj"),
+  inf: tr("spell.label.inf"),
+  per: tr("spell.label.per"),
+  modal: tr("spell.label.modal"),
+  prat: tr("spell.label.prat"),
 };
 function spellInput(v, res) {
   const input = el("input", {
@@ -1215,20 +1225,13 @@ function spellInput(v, res) {
   });
   input.setAttribute("autocapitalize", "off");
   input.setAttribute("autocorrect", "off");
-  input.setAttribute("aria-label", SPELL_LABEL[v.sec] ?? "Perfekt по-немецки");
+  input.setAttribute("aria-label", SPELL_LABEL[v.sec] ?? tr("spell.label.perf"));
   return input;
 }
 function hintText(v) {
-  if (v.sec !== "perf") return "Начинается на «" + v.de.slice(0, 2) + "», букв: " + v.de.length;
-  return (
-    "Вспомогательный: " +
-    v.aux +
-    (v.mid ? ", с sich" : "") +
-    ". Причастие начинается на «" +
-    v.part.slice(0, 2) +
-    "», букв: " +
-    v.part.length
-  );
+  if (v.sec !== "perf") return tr("spell.hint", { start: v.de.slice(0, 2), len: v.de.length });
+  const p = { aux: v.aux, start: v.part.slice(0, 2), len: v.part.length };
+  return v.mid ? tr("spell.hint.perfRefl", p) : tr("spell.hint.perf", p);
 }
 // iOS keeps the page as tall as the screen when the keyboard comes up, and scrolls all of it up to show
 // the field: the cross and the word went out of sight. While the field has the focus the round takes the
@@ -1256,8 +1259,8 @@ window.visualViewport?.addEventListener("resize", fitAboveKeyboard);
 // "Проверить" sits in the field, at its end, as in a messenger: the room under the field stays free
 function spellField(input) {
   input.setAttribute("enterkeyhint", "go");
-  const go = el("button", { type: "submit", className: "go", title: "Проверить" });
-  go.setAttribute("aria-label", "Проверить");
+  const go = el("button", { type: "submit", className: "go", title: tr("spell.check") });
+  go.setAttribute("aria-label", tr("spell.check"));
   const i = icon("go", 22);
   if (i) go.append(i);
   // keep the keyboard up while the finger is down: the round does not jump under it before the click
@@ -1311,7 +1314,7 @@ function spellTools(form, input, v, rd, group) {
   // the hint and "Не знаю": quiet links under the word, the hint itself under them. A tap keeps the focus in
   // the field: else the keyboard went down on the finger, the round moved and the tap missed the link
   const hint = btn(
-    "Подсказка",
+    tr("spell.hintLink"),
     () => {
       const t = input.value;
       rd.hint = true;
@@ -1321,7 +1324,7 @@ function spellTools(form, input, v, rd, group) {
     },
     "link",
   );
-  const skip = btn("Не знаю", () => answer("", true), "link");
+  const skip = btn(tr("spell.skip"), () => answer("", true), "link");
   for (const b of [hint, skip]) b.onpointerdown = (e) => e.preventDefault();
   const own = cue && !rd.own ? ownLink(rd, input) : null;
   const links = el("div", { className: "hl" }, own, hint, skip);
@@ -1371,7 +1374,7 @@ function spellVerdict(form, v, res) {
     el(
       "div",
       { className: "fb " + (res.ok ? "good" : "bad") },
-      res.ok && !exact ? el("div", { className: "vnote", textContent: "Проверь написание" }) : null,
+      res.ok && !exact ? el("div", { className: "vnote", textContent: tr("spell.slip") }) : null,
       exact && v.sec !== "modal" && v.sec !== "noun"
         ? null
         : el("b", { lang: "de", className: v.sec === "modal" ? "sent" : genderOf(v) }, ...word),
@@ -1382,7 +1385,7 @@ function spellVerdict(form, v, res) {
     el(
       "div",
       { className: "acts " + (res.ok ? "good" : "bad") },
-      el("button", { type: "submit", id: "next", className: "primary", textContent: "Дальше" }),
+      el("button", { type: "submit", id: "next", className: "primary", textContent: tr("round.next") }),
     ),
   );
 }

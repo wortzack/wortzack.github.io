@@ -14,6 +14,7 @@ import {
   shuffle,
 } from "./blocks.js";
 import { LEARN_RULE, LOCKED, MODES, PASSES, SECS } from "./config.js";
+import { LANG, tr, trn } from "./i18n.js";
 import { ITEMS, VERBS } from "./data.js";
 import { go, render } from "./main.js";
 import { selected } from "./prefs.js";
@@ -25,38 +26,35 @@ import { lineIcon, withIcon } from "./icons.js";
 import { btn, el, svgEl } from "./util.js";
 
 // ---- navigation: home (parts of speech) -> topics -> blocks
-/** @type {{ id: string, name: string, pic: string, topics: string[], open?: boolean, unit?: string }[]} */
+/** @type {{ id: string, name: string, pic: string, topics: string[], open?: boolean }[]} */
 export const POS = [
   {
     id: "verb",
-    name: "Глаголы",
+    name: tr("pos.verb"),
     pic: "verbs",
     topics: ["inf", "per", "prat", "perf", "modal"],
     open: true,
-    unit: "слов",
   },
   {
     id: "noun",
-    name: "Существительные",
+    name: tr("pos.noun"),
     pic: "nouns",
     topics: ["noun", "plur"],
     open: true,
-    unit: "слов",
   },
-  { id: "prep", name: "Предлоги", pic: "prep", topics: ["prep"], open: true, unit: "предлогов" },
-  { id: "adj", name: "Прилагательные", pic: "adj", topics: ["adj", "comp"], open: true, unit: "слов" },
+  { id: "prep", name: tr("pos.prep"), pic: "prep", topics: ["prep"], open: true },
+  { id: "adj", name: tr("pos.adj"), pic: "adj", topics: ["adj", "comp"], open: true },
   // in the works: shown on the home screen with a lock
   {
     id: "pron",
-    name: "Местоимения",
+    name: tr("pos.pron"),
     pic: "person",
     topics: ["wfrag", "ppers", "pposs"],
     open: true,
-    unit: "слов",
   },
-  { id: "num", name: "Числительные", pic: "num", topics: ["num"], open: true, unit: "слов" },
-  { id: "adv", name: "Наречия", pic: "clock", topics: ["adv"], open: true, unit: "слов" },
-  { id: "conj", name: "Союзы", pic: "link", topics: ["conj"], open: true, unit: "слов" },
+  { id: "num", name: tr("pos.num"), pic: "num", topics: ["num"], open: true },
+  { id: "adv", name: tr("pos.adv"), pic: "clock", topics: ["adv"], open: true },
+  { id: "conj", name: tr("pos.conj"), pic: "link", topics: ["conj"], open: true },
 ];
 const TOPIC_PIC = {
   inf: "type",
@@ -76,25 +74,16 @@ const TOPIC_PIC = {
   adv: "clock",
   conj: "link",
 };
-// "1 слово", "2 слова", "5 слов"
-export const ruNum = (n, one, few, many) =>
-  n +
-  " " +
-  (n % 10 === 1 && n % 100 !== 11
-    ? one
-    : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)
-      ? few
-      : many);
-const nWords = (sec) => ruNum(ITEMS[sec].length, "слово", "слова", "слов");
-const nVerbs = () => ruNum(ITEMS.per.length / 6, "глагол", "глагола", "глаголов");
+const nWords = (sec) => trn("count.word", ITEMS[sec].length);
+const nVerbs = () => trn("count.verb", ITEMS.per.length / 6);
 // counted from the data, so they follow new words
 export const TOPIC_SUB = {
   inf: nWords("inf"),
-  per: ruNum(ITEMS.per.length, "форма", "формы", "форм") + " A1: " + nVerbs() + " × 6 лиц",
-  prat: ruNum(ITEMS.prat.length, "глагол", "глагола", "глаголов") + " A1–B1",
-  perf: ruNum(ITEMS.perf.length, "глагол", "глагола", "глаголов") + " A1–B1",
-  modal: ruNum(ITEMS.modal.length, "предложение", "предложения", "предложений") + ": kann, muss, darf…",
-  prep: ruNum(ITEMS.prep.length, "предлог", "предлога", "предлогов") + " A1–A2",
+  per: tr("topic.sub.per", { forms: trn("count.form", ITEMS.per.length), verbs: nVerbs() }),
+  prat: trn("count.verb", ITEMS.prat.length) + " A1–B1",
+  perf: trn("count.verb", ITEMS.perf.length) + " A1–B1",
+  modal: trn("count.sentence", ITEMS.modal.length) + ": kann, muss, darf…",
+  prep: trn("count.prep", ITEMS.prep.length) + " A1–A2",
   noun: nWords("noun") + " A1–A2: der, die, das",
   plur: nWords("plur") + " A1–A2: die Väter",
   adj: nWords("adj") + " A1–A2",
@@ -140,15 +129,16 @@ function lockNote(text) {
   );
   return m;
 }
-// a share as percent with tenths, a comma, no ",0": 0%, 0,4%, 12,7%, 50%
-const pct = (f) => String(Math.round(f * 1000) / 10).replace(".", ",") + "%";
+// a share as percent with tenths, no ",0", in the way of the language: 0%, 0,4%, 12,7%, 50% (en: 12.7%)
+const pctFormat = new Intl.NumberFormat(LANG, { maximumFractionDigits: 1, useGrouping: false });
+const pct = (f) => pctFormat.format(f * 100) + "%";
 // a progress bar; none while nothing is done (an empty bar says nothing: the line above says "ещё не начато")
 const bar = (f) =>
   f > 0
     ? el("div", { className: "pb" }, el("i", { style: "width:" + Math.max(1, Math.round(f * 100)) + "%" }))
     : null;
 // page header for nested screens: back like in a round, a big title, where you are under it
-export function pageTop(title, sub, to, toName = "назад") {
+export function pageTop(title, sub, to, toName = tr("nav.back")) {
   const back = Object.assign(
     withIcon(
       btn("←", () => (typeof to === "function" ? to() : go(to)), "back"),
@@ -156,9 +146,9 @@ export function pageTop(title, sub, to, toName = "назад") {
       22,
       2.2,
     ),
-    { title: "Назад: " + toName },
+    { title: tr("nav.backTo", { to: toName }) },
   );
-  back.setAttribute("aria-label", "Назад: " + toName);
+  back.setAttribute("aria-label", tr("nav.backTo", { to: toName }));
   return el(
     "div",
     { className: "top ph" },
@@ -191,17 +181,14 @@ function resumeInfo() {
       sec,
       b: open.block,
       run: open,
-      sub:
-        "Блок " +
-        blockName(sec, open.block) +
-        " · " +
-        MODES[open.mode] +
-        ", " +
-        done(open) +
-        " из " +
-        open.size,
+      sub: tr("home.resume.open", {
+        name: blockName(sec, open.block),
+        mode: MODES[open.mode],
+        done: done(open),
+        all: open.size,
+      }),
       prog: fill(sec, open.block),
-      label: "Продолжить",
+      label: tr("stage.resume"),
     };
   const b = best ? firstOpen(sec) : 0,
     m = nextMode(sec, b);
@@ -209,13 +196,16 @@ function resumeInfo() {
     sec,
     b,
     m,
-    sub:
-      "Блок " +
-      blockName(sec, b) +
-      " · " +
-      (m ? MODES[m] + ", прогон " + (passes(sec, b, m) + 1) + " из " + PASSES : "всё пройдено"),
+    sub: m
+      ? tr("home.resume.next", {
+          name: blockName(sec, b),
+          mode: MODES[m],
+          n: passes(sec, b, m) + 1,
+          all: PASSES,
+        })
+      : tr("home.resume.done", { name: blockName(sec, b) }),
     prog: fill(sec, b),
-    label: best ? "Продолжить" : "Начать",
+    label: best ? tr("stage.resume") : tr("stage.start"),
   };
 }
 function goResume(ri) {
@@ -230,7 +220,7 @@ function resumeCard(ri) {
   return el(
     "div",
     { className: "card cont" },
-    el("div", { className: "cap", textContent: "Следующий шаг" }),
+    el("div", { className: "cap", textContent: tr("home.next") }),
     el("div", { className: "t", textContent: secLabel(ri.sec) }),
     el("div", { className: "s", textContent: ri.sub }),
     bar(ri.prog),
@@ -255,11 +245,9 @@ function posRow(p) {
       el("div", {
         className: "m",
         textContent:
-          (p.unit === "предлогов"
-            ? ruNum(all, "предлог", "предлога", "предлогов")
-            : ruNum(all, "слово", "слова", "слов")) +
+          (p.id === "prep" ? trn("count.prep", all) : trn("count.word", all)) +
           " · " +
-          (learned ? "выучено " + learned + " (" + pct(learned / all) + ")" : "ещё не начато"),
+          (learned ? tr("home.learned", { n: learned, pct: pct(learned / all) }) : tr("home.notStarted")),
       }),
       bar(learned / all),
     ),
@@ -282,8 +270,8 @@ function soonCard(parts) {
       "div",
       { className: "soonh" },
       lockIcon(),
-      el("b", { textContent: "Скоро" }),
-      el("span", { className: "mute", textContent: "в разработке" }),
+      el("b", { textContent: tr("soon.title") }),
+      el("span", { className: "mute", textContent: tr("wip") }),
     ),
     el("div", { className: "chips" }, ...tags),
   );
@@ -293,15 +281,15 @@ export function renderHome(view) {
     const h = moveHint();
     if (h) view.append(h);
     view.append(resumeCard(resumeInfo()));
-  } else view.append(el("div", { className: "card", textContent: "Загружаю прогресс…" }));
-  view.append(el("h2", { className: "hsec", textContent: "Части речи" }));
+  } else view.append(el("div", { className: "card", textContent: tr("loading.progress") }));
+  view.append(el("h2", { className: "hsec", textContent: tr("home.pos") }));
   for (const p of POS.filter(posOpen)) view.append(posRow(p));
   const soon = POS.filter((x) => !posOpen(x));
   if (soon.length) view.append(soonCard(soon));
   view.append(
     el("p", {
       className: "foot mute",
-      textContent: "Выучено — " + LEARN_RULE + ".",
+      textContent: tr("home.rule", { rule: LEARN_RULE }),
     }),
   );
 }
@@ -312,7 +300,7 @@ export function allVerbs() {
   return el(
     "a",
     { className: "lrow", href: "words.html#verbs" },
-    el("span", { textContent: "Все глаголы A1–B2 списком" }),
+    el("span", { textContent: tr("home.allVerbs") }),
     el("span", { className: "mute", textContent: String(n) }),
   );
 }
@@ -323,7 +311,12 @@ export function topicTabs(p, sec) {
     { className: "ttabs" },
     ...p.topics.map((k) => {
       if (LOCKED[k])
-        return el("span", { className: "ttab off", title: SECS[k] + " — в разработке" }, lockIcon(), SECS[k]);
+        return el(
+          "span",
+          { className: "ttab off", title: tr("topic.lock.title", { topic: SECS[k] }) },
+          lockIcon(),
+          SECS[k],
+        );
       const b = el(
         "button",
         { type: "button", className: k === sec ? "ttab on" : "ttab", onclick: () => go(k) },
@@ -334,7 +327,7 @@ export function topicTabs(p, sec) {
     }),
   );
   row.setAttribute("role", "group");
-  row.setAttribute("aria-label", "Темы");
+  row.setAttribute("aria-label", tr("topic.tabs"));
   return row;
 }
 // a part of speech with an open topic opens on its blocks; one still in the works shows its topics, locked
@@ -345,7 +338,7 @@ export function posTarget(t) {
 }
 export function renderTopics(view, id) {
   const p = POS.find((x) => x.id === id) || POS[0];
-  view.append(pageTop(p.name, "", "home", "Учить"));
+  view.append(pageTop(p.name, "", "home", tr("nav.learn")));
   for (const k of p.topics) {
     if (LOCKED[k]) {
       view.append(
@@ -357,7 +350,7 @@ export function renderTopics(view, id) {
             "div",
             { className: "b" },
             el("div", { className: "n", textContent: SECS[k] }),
-            lockNote("в разработке"),
+            lockNote(tr("wip")),
           ),
         ),
       );
@@ -377,7 +370,7 @@ export function renderTopics(view, id) {
           el("div", { className: "n", textContent: SECS[k] }),
           el("div", {
             className: "m",
-            textContent: TOPIC_SUB[k] + " · пройдено " + Math.round(f * 100) + "%",
+            textContent: tr("topic.done", { sub: TOPIC_SUB[k], pct: Math.round(f * 100) + "%" }),
           }),
           bar(f),
         ),

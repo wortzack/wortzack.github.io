@@ -1,6 +1,7 @@
 // The word lists (data/*.json) and the items every section asks about.
 
 import { PERSONS, PREP_CASE, levelOpen } from "./config.js";
+import { showLoadFail, tr } from "./i18n.js";
 
 // ---- word lists: data/*.json, loaded before anything else (a module may wait at the top level)
 // no-cache: always ask the server whether the file changed, so new words never meet an old page
@@ -35,9 +36,7 @@ try {
       ].map(loadJson),
     );
 } catch (e) {
-  const view = document.getElementById("view");
-  if (view)
-    view.textContent = "Не удалось загрузить слова. Проверь подключение к интернету и обнови страницу.";
+  showLoadFail();
   throw e;
 }
 // the lists as they came, for the dictionary (dict.js): it shows all that is known of a word
@@ -200,7 +199,7 @@ ADJ_DATA.forEach((d, i) => {
       sup: d.sup,
       q: d.de,
       sub: d.ru,
-      ex: "превосходная: am " + d.sup,
+      ex: tr("adj.sup", { sup: "am " + d.sup }),
       also: d.compAlso || [],
     });
 });
@@ -229,7 +228,7 @@ NOUN_DATA.forEach((d, i) => {
     show: one,
     q: d.ru,
     sub: "",
-    ex: "мн. ч.: " + many,
+    ex: tr("noun.plural", { pl: many }),
     also: [],
   });
   ITEMS.plur.push({
@@ -240,7 +239,7 @@ NOUN_DATA.forEach((d, i) => {
     show: many,
     q: one,
     sub: d.ru,
-    ex: "ед. ч.: " + one,
+    ex: tr("noun.singular", { one }),
     also: (d.plAlso || []).map((x) => "die " + x),
   });
 });
@@ -273,10 +272,10 @@ for (const v of VERBS) {
 }
 // why the verb takes sein in Perfekt (perfekt.reason in the data)
 export const SEIN_REASON = {
-  motion: "движение, поэтому sein",
-  change: "изменение состояния, поэтому sein",
-  exception: "исключение: всегда sein",
-  event: "происшествие, поэтому sein",
+  motion: tr("perf.reason.motion"),
+  change: tr("perf.reason.change"),
+  exception: tr("perf.reason.exception"),
+  event: tr("perf.reason.event"),
 };
 VERB_DATA.forEach((d, i) => {
   const v = VERBS[i];
@@ -284,12 +283,13 @@ VERB_DATA.forEach((d, i) => {
   const { aux, participle: part, reason, alsoAux, note } = d.perfekt;
   const refl = d.de.startsWith("sich ");
   const mid = refl ? "sich " : "";
-  const why =
-    (aux === "ist"
+  const base =
+    aux === "ist"
       ? SEIN_REASON[reason]
       : alsoAux === "ist" && !note
-        ? "haben; на юге и в Австрии часто sein"
-        : "haben, как у большинства глаголов") + (note ? "; " + note : "");
+        ? tr("perf.reason.habenSouth")
+        : tr("perf.reason.haben");
+  const why = note ? tr("perf.reason.note", { why: base, note }) : base;
   ITEMS.perf.push({
     sec: "perf",
     n: v.n,
@@ -305,15 +305,7 @@ VERB_DATA.forEach((d, i) => {
     en: v.en,
     q: "Perfekt: " + v.de,
     sub: v.ru + " · er/sie/es",
-    ex:
-      "Hilfsverb: " +
-      aux +
-      " (" +
-      why +
-      "). Partizip II: " +
-      part +
-      "." +
-      (refl ? " Возвратное: нужно sich." : ""),
+    ex: refl ? tr("perf.explain.refl", { aux, why, part }) : tr("perf.explain", { aux, why, part }),
     sde: EXS[v.de].fde,
     sru: EXS[v.de].fru,
     pic: PIC[v.de] || "🙂",
@@ -337,10 +329,10 @@ VERB_DATA.forEach((d, i) => {
     if (t !== "sich") word = word.startsWith(t + " ") ? word.slice(t.length + 1) : word.replace(t, "");
   const stem = er.split(" ")[0];
   const kind = !stem.endsWith("te")
-    ? "сильный глагол: меняется основа"
+    ? tr("prat.kind.strong")
     : pres.split(" ")[0].replace(/t$/, "") + "te" === stem
-      ? "правильный: основа + -te"
-      : "неправильный: меняется основа, но окончание -te";
+      ? tr("prat.kind.weak")
+      : tr("prat.kind.mixed");
   ITEMS.prat.push({
     sec: "prat",
     n: v.n,
@@ -357,19 +349,7 @@ VERB_DATA.forEach((d, i) => {
     en: v.en,
     q: "Präteritum: " + v.de,
     sub: v.ru + " · er/sie/es",
-    ex:
-      v.de +
-      " – " +
-      er +
-      " – " +
-      f.aux +
-      " " +
-      mid +
-      f.participle +
-      ". " +
-      kind[0].toUpperCase() +
-      kind.slice(1) +
-      ".",
+    ex: tr("prat.explain", { forms: v.de + " – " + er + " – " + f.aux + " " + mid + f.participle, kind }),
     sde: "",
     sru: "",
     pic: PIC[v.de] || "🙂",

@@ -4,7 +4,8 @@
 import { cardSpeak, exSpeak } from "./audio.js";
 import { PERSONS, PREP_CASE } from "./config.js";
 import { ITEMS, RAW, SEIN_REASON } from "./data.js";
-import { pageTop, ruNum } from "./home.js";
+import { pageTop } from "./home.js";
+import { trn } from "./i18n.js";
 import { go, render } from "./main.js";
 import { ipaOf } from "./prefs.js";
 import { starBtn } from "./progress.js";
@@ -266,7 +267,7 @@ export function renderDict(view) {
   if (e) return renderEntry(view, e);
   picked = null;
   const all = allEntries();
-  view.append(pageTop("Словарик", ruNum(all.length, "слово", "слова", "слов") + " A1–B2", backTo, "назад"));
+  view.append(pageTop("Словарик", trn("count.word", all.length) + " A1–B2", backTo, "назад"));
   const input = el("input", {
     type: "search",
     id: "dq",

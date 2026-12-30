@@ -1,32 +1,34 @@
 // Names and fixed settings: sections, modes, which sections are still locked.
+// The names are in lang/<code>.json; i18n.js imports nothing, so this module still depends on no other.
+
+import { tr } from "./i18n.js";
 
 export const PERSONS = [
-  ["ich", "я"],
-  ["du", "ты"],
-  ["er/sie/es", "он, она, оно"],
-  ["wir", "мы"],
-  ["ihr", "вы"],
-  ["sie", "они"],
+  ["ich", tr("person.ich")],
+  ["du", tr("person.du")],
+  ["er/sie/es", tr("person.er")],
+  ["wir", tr("person.wir")],
+  ["ihr", tr("person.ihr")],
+  ["sie", tr("person.sie")],
 ];
 export const SECS = {
-  inf: "Инфинитив",
-  per: "Лица",
-  prat: "Präteritum",
-  perf: "Perfekt",
-  modal: "Модальные глаголы",
-  prep: "Предлоги",
-  noun: "С артиклем",
-  plur: "Множественное число",
-  adj: "Слова",
-  comp: "Сравнение",
-  ppers: "Личные местоимения",
-  pposs: "Притяжательные",
-  wfrag: "Вопросительные слова",
-  num: "Числительные",
-  adv: "Наречия",
-  conj: "Союзы",
+  inf: tr("sec.inf"),
+  per: tr("sec.per"),
+  prat: tr("sec.prat"),
+  perf: tr("sec.perf"),
+  modal: tr("sec.modal"),
+  prep: tr("sec.prep"),
+  noun: tr("sec.noun"),
+  plur: tr("sec.plur"),
+  adj: tr("sec.adj"),
+  comp: tr("sec.comp"),
+  ppers: tr("sec.ppers"),
+  pposs: tr("sec.pposs"),
+  wfrag: tr("sec.wfrag"),
+  num: tr("sec.num"),
+  adv: tr("sec.adv"),
+  conj: tr("sec.conj"),
 };
-// разделы в разработке: поставить false, чтобы открыть
 // closed for now, shown with a lock. Verbs first: they are being completed to the whole A1 and A2 lists
 // (Goethe/telc); nouns, prepositions, adjectives and pronouns wait until then. Saved progress stays.
 export const LOCKED = {
@@ -57,21 +59,21 @@ export const ROUND = 10;
 // recog it is not needed, and more: its answers are kept nowhere (no passes, no "выучено", no mistakes)
 // art: the noun without its article, three buttons der, die, das. Like recog it is not needed to finish a block
 export const MODES = {
-  recog: "Узнавание",
-  audio: "Аудиокарточки",
-  art: "Артикль",
-  cards: "Карточки",
-  choice: "Выбор",
-  type: "Написание",
+  recog: tr("mode.recog"),
+  audio: tr("mode.audio"),
+  art: tr("mode.art"),
+  cards: tr("mode.cards"),
+  choice: tr("mode.choice"),
+  type: tr("mode.type"),
 };
 // what a mode asks of you: said under its name in a block's card
 export const MODE_HINT = {
-  recog: "узнай слово · по желанию",
-  audio: "услышь и вспомни · по желанию",
-  art: "der, die или das · по желанию",
-  cards: "вспомни перевод",
-  choice: "выбери из вариантов",
-  type: "напечатай слово сам",
+  recog: tr("mode.recog.hint"),
+  audio: tr("mode.audio.hint"),
+  art: tr("mode.art.hint"),
+  cards: tr("mode.cards.hint"),
+  choice: tr("mode.choice.hint"),
+  type: tr("mode.type.hint"),
 };
 export const CORE = ["cards", "choice", "type"];
 // recog asks for the meaning, so only the topics whose answer is a translation have it (not a form of the word)
@@ -94,18 +96,17 @@ export const LEARN = 1;
 // "Моя подсказка": the longest cue a learner may write for a word
 export const HINT_MAX = 200;
 // the rule said in words, under the home screen and the statistics
-export const LEARN_RULE =
-  (LEARN === 1 ? "верный ответ" : LEARN + " верных ответа подряд") + " в режиме «Написание» без подсказки";
+export const LEARN_RULE = LEARN === 1 ? tr("learn.rule.one") : tr("learn.rule.more", { n: LEARN });
 export const PAIRS = [
   [0, 1],
   [2, 3],
   [4, 5],
 ];
 export const PREP_CASE = {
-  A: "+ Akkusativ, всегда",
-  D: "+ Dativ, всегда",
-  W: "где? + Dativ · куда? + Akkusativ",
-  G: "+ Genitiv (в разговоре часто Dativ)",
+  A: tr("prep.case.A"),
+  D: tr("prep.case.D"),
+  W: tr("prep.case.W"),
+  G: tr("prep.case.G"),
 };
 
 // the Firebase project (the key is public by design: access is set by the Firestore rules) and the SDK version
