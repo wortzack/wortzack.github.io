@@ -53,7 +53,7 @@ test("what comes from Wiktionary is credited with its licence, on the page and i
   assert.match(page, /CC0/, "the voice licence");
   assert.ok(fs.existsSync(path.join(ROOT, "fonts/OFL.txt")));
   assert.match(page, /Все права защищены/, "the rights are reserved, said out loud");
-  assert.match(read("README.md"), /Все права защищены/);
+  assert.match(read("README.md"), /All rights reserved/);
   assert.ok(!fs.existsSync(path.join(ROOT, "LICENSE")), "no LICENSE file: that would grant rights");
   assert.ok(read("js/settings.js").includes('href: "licenses.html"'), "the settings link to it");
   assert.ok(read("tools/build-words.js").includes('href="licenses.html"'), "words.html links to it");

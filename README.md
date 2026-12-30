@@ -1,50 +1,47 @@
 # Wortzack
 
-Тренажёр немецких слов A1–B2 для русскоговорящих, которые готовятся к экзаменам Goethe, telc и ÖSD (A1 для визы, A2, B1 для гражданства, B2 для работы и учёбы).
+German vocabulary trainer (A1–B2) for Russian speakers preparing for the Goethe, telc and ÖSD exams.
 
-**Сайт: https://wortzack.github.io/**
+**https://wortzack.github.io/**
 
-Сейчас открыты 865 глаголов: перевод, транскрипция (IPA), озвучка слова и примера (обычная и медленная; у B2 пока голос устройства), форма Perfekt. Существительные, прилагательные, предлоги и вопросительные слова уже лежат в данных, но в приложении пока закрыты (`LOCKED` в `js/config.js`).
+865 verbs with translation, IPA, audio, Perfekt and examples (B2 uses the device voice for now). Nouns, adjectives, prepositions and question words are in the data but locked (`LOCKED` in `js/config.js`). Words are learned in blocks of 10 in three modes (cards, choice, spelling), with favourites, statistics, Google sync and offline use (PWA).
 
-Слова и уровни сверены с официальными списками: [Start Deutsch 1 (A1)](https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf), [Goethe A2](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf), [Goethe B1](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf), [telc DTZ](https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf). Официального списка B2 нет: глаголы B2 — самые частые глаголы по [DeReWo (IDS Mannheim)](https://www.ids-mannheim.de/en/s/corpus-linguistics/projects/methods-of-analysis/corpus-based-lemma-and-word-form-lists/), которых нет в A1–B1, сверенные с модельными тестами Goethe и telc B2.
+Levels follow the official lists: [A1](https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf), [A2](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf), [B1](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf), [DTZ](https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf). There is no official B2 list: B2 verbs are the most frequent ones in [DeReWo](https://www.ids-mannheim.de/en/s/corpus-linguistics/projects/methods-of-analysis/corpus-based-lemma-and-word-form-lists/) missing from A1–B1, checked against Goethe and telc B2 model tests.
 
-## Как учится
+## Development
 
-- Слова идут блоками по 10, по уровням: сначала A1, потом A2.
-- Три режима: «Карточки» (вспомнить перевод), «Выбор» (выбрать слово), «Написание» (напечатать).
-- Три прохода на блок, повторение ошибок.
-- Слово считается выученным после верного ответа в «Написании» без подсказки.
-- Звёздочка ☆ и «Избранное» (отдельная тренировка) для всех; после входа через Google избранное и прогресс синхронизируются между устройствами.
-- Работает без сети и ставится на экран телефона (PWA).
+Node.js 22+. No build step for the code: plain ES modules, served as they are.
 
-## Из чего состоит
+```sh
+npm ci
+python3 -m http.server   # http://localhost:8000 (file:// does not work)
+npm run build            # index.html, manifest, words.html, sw.js: after any change
+npm run check            # format, lint, types, tests (what CI runs)
+npx playwright install chromium && npm run e2e
+```
 
-| Что                                              | Где                                                           |
-| ------------------------------------------------ | ------------------------------------------------------------- |
-| Страница (оболочка), стили                       | `index.html` (собирается), `styles.css`                       |
-| Шаблоны и тексты страниц вокруг приложения       | `site/`                                                       |
-| Код приложения, ES-модули без сборки             | `js/` (вход — `js/main.js`, обзор ниже)                       |
-| Слова, по записи на слово                        | `data/*.json`, переводы в `data/<язык>/`                      |
-| Тексты интерфейса, по файлу на язык              | `lang/*.json` (ниже, «Языки»)                                 |
-| Озвучка слов и примеров                          | `audio/`                                                      |
-| Тексты для поиска и ИИ                           | `words.html`, `llms.txt`, `sitemap.xml`, `robots.txt`         |
-| Офлайн и установка                               | `sw.js`, `manifest.webmanifest`, `icons/`                     |
-| Шрифт Inter (с сайта, без Google Fonts)          | `fonts/`                                                      |
-| Политика конфиденциальности                      | `privacy.html`                                                |
-| Источники и лицензии (Викисловарь, Piper, Inter) | `licenses.html`                                               |
-| Скрипты                                          | `tools/`                                                      |
-| Тесты                                            | `tests/` (`node:test`, заглушка DOM в `tests/helpers/app.js`) |
-| Подробности (вход, счётчик онлайн, статистика)   | `docs/`                                                       |
+The site is GitHub Pages from `main`.
 
-Сайт лежит в корне домена `wortzack.github.io` (репозиторий `wortzack/wortzack.github.io`, GitHub Pages из `main`), поэтому `robots.txt`, `favicon.ico` и `llms.txt` там, где их ищут.
+| Where                | What                                                                           |
+| -------------------- | ------------------------------------------------------------------------------ |
+| `js/`                | the app, entry `main.js`; types in `types.d.ts` and JSDoc                      |
+| `data/`              | German words; translations in `data/<language>/`                               |
+| `lang/`              | interface texts, one file per language                                         |
+| `site/`              | templates and texts of `index.html`, the manifest, `words.html`                |
+| `audio/`, `tools/`   | recordings; build and audio scripts                                            |
+| `tests/`, `e2e/`     | `node:test` with a DOM stub; Playwright                                        |
+| `docs/` (in Russian) | [sign-in, sync, online counter](docs/cloud.md), [analytics](docs/analytics.md) |
 
-## Данные
+## Rules
 
-Номер слова — его место в списке: по нему хранятся статистика и избранное. **Новые слова добавлять только в конец, порядок не менять.**
+- **A word's number is its place in the list** (statistics and favourites are kept by it): add words only at the end, never reorder.
+- Add a word to `data/<list>.json` and to every `data/<language>/<list>.json`, in the same order.
+- Don't edit `index.html`, `manifest.webmanifest` or `words.html` by hand (edit `site/` and `tools/`), nor the file list in `sw.js`: `npm run build` writes them.
+- Module names must not repeat across `js/` (the tests join the modules into one script). Don't read an importing module's values at the top level: imports are circular.
+- CSP: no inline scripts or styles, no `style` attributes, no `innerHTML`. A new external address goes into the policy first.
+- If you re-record mp3 files, raise `AUDIO` in `sw.js`.
 
-Немецкое и переводы лежат отдельно: `data/<список>.json` — общее для всех языков, `data/<язык>/<список>.json` — переводы, по записи на слово **в том же порядке**, с немецким словом `de` для сверки. Новое слово добавляется в оба файла (и в каждый язык).
-
-Глагол (`data/verbs.json`):
+## Words and audio
 
 ```json
 {
@@ -59,110 +56,16 @@
 }
 ```
 
-и его перевод (`data/ru/verbs.json`):
+Its translation: `{ "de": "gehen", "tr": "…", "example": "…", "perfektExample": "…" }`, optionally `note` and `perfektNote`. Other lists have their own fields (`art`, `pl`, `comp`, `sup`, `case`, `also`); `tests/data.test.js` checks them all. Synonyms link both ways.
 
-```json
-{ "de": "gehen", "tr": "идти", "example": "Я иду домой.", "perfektExample": "…" }
-```
+New words are recorded with `python3 tools/make-audio.py <model.onnx> --only-new`, once for each voice (Thorsten and Kerstin, Piper); setup is described at the top of the script.
 
-- `ipa` из немецкого Викисловаря (CC BY-SA 4.0); у возвратных глаголов начинается с «zɪç».
-- `perfekt.reason` для `ist`: `motion`, `change`, `exception`, `event`; необязательное `alsoAux`.
-- `synonyms` связаны в обе стороны: ответ-синоним не считается ошибкой.
-- Существительное (`nouns.json`): `de`, `art`, `pl`, `plAlso`. Прилагательное (`adjs.json`): `comp`, `sup`, `compAlso`. Предлог (`preps.json`): `case` (`A`, `D`, `W`, `G`), `also`. Вопросительное слово (`questions.json`): `also`. У всех ещё `pic`, `example`.
-- В переводе: `tr`, `example` (если у слова есть пример), `perfektExample` у глаголов; необязательные `note` (пояснение к слову) и `perfektNote` (к Perfekt).
-- `data/en/` — прежние короткие английские переводы, заготовка: приложение их пока не грузит, английского языка в `LANGS` нет.
+## Languages
 
-`tests/data.test.js` проверяет структуру каждой записи.
+The code takes texts by key: `tr("quiz.streak", { n })`, `trn("count.block", n)` for plurals, `trNodes` for texts with links. Write the whole key literally and translate whole phrases; the tests check keys, parameters and plural forms.
 
-## После изменения слов
+A new language needs `lang/<code>.json`, a complete `data/<code>/`, `site/<code>.json`, the code in `LANGS` (`js/i18n.js`), `data/<code>` in `tools/build-sw.js`, and its own `privacy.html`, `licenses.html`, `llms.txt`. The site builders still build Russian only (`tools/site-texts.js`). `data/en/` is a start, not loaded yet.
 
-```sh
-npm run build                # words.html и sw.js (тесты проверяют, что они не отстали)
-python3 tools/make-audio.py <модель .onnx> --only-new   # озвучить новые слова (для каждой из двух моделей)
-```
+## Licence
 
-Озвучка: голоса Thorsten и Kerstin (Piper, CC0). Динамик по кругу: Thorsten, Thorsten медленно, Kerstin, Kerstin медленно. Как поставить Piper и скачать модели — в начале `tools/make-audio.py` (скрипт запускается отдельно для каждой модели). Для каждого глагола нужны четыре файла голоса Thorsten: `audio/<слово>.mp3`, `audio/slow/…`, `audio/ex/…`, `audio/ex/slow/…` — и те же четыре у Kerstin в `audio/kerstin/`; тест проверяет, что они есть. Имя файла строится из слова (`ä ö ü ß` → `ae oe ue ss`, остальное → `_`).
-
-## Разработка
-
-Нужен Node.js 22+.
-
-```sh
-npm ci                # Prettier, Biome, TypeScript
-npm test              # тесты
-npm run lint          # Biome: ошибки и мёртвый код
-npm run typecheck     # tsc: проверка типов по JSDoc в js/, sw.js, tools/ и e2e/
-npm run format        # отформатировать (Prettier)
-npm run check         # всё, что запускает CI: формат, lint, типы, тесты
-npx playwright install chromium   # один раз: браузер для e2e
-npm run e2e           # приложение в настоящем браузере (в CI отдельная задача)
-```
-
-Линтер — Biome (`biome.jsonc`): набор `recommended` плюс строгие правила (`noShadow`, `noReturnAssign`, `useAwait`, `noConsole`, `noExplicitAny`, `useImportExtensions`, сложность функции не больше 20, `for…of` вместо `forEach`, явный компаратор в `sort` и др.), формат — Prettier, типы — `tsc --checkJs` без сборки: код остаётся обычным JavaScript, типы лежат в JSDoc-комментариях и в `js/globals.d.ts`. `strictNullChecks` включён; `noImplicitAny` пока выключен (около 420 замечаний: параметры функций без типов), его можно включать по одному файлу за раз. Формы данных (`Item`, `Round`, `StoredRound`, `Firebase`) описаны в `js/types.d.ts` и подставляются в JSDoc. Если линтер ругается на осознанное место, пишите `// biome-ignore lint/…: причина`, не отключайте правило целиком.
-
-Запуск: `python3 -m http.server` в папке проекта и `http://localhost:8000` (из `file://` браузер не загрузит `data/*.json`). Офлайн-режим работает только по https или на localhost.
-
-Список файлов для офлайна и версия кэша в `sw.js` пишутся скриптом: после изменения любого файла из `js/`, `data/`, `fonts/`, `icons/`, страниц или стилей выполните `npm run build` (он же перестраивает `words.html`); `tests/sw.test.js` и `seo.test.js` проверяют, что они не отстали. Версия — хеш файлов, поэтому при изменении любого из них кэш обновляется целиком, а старый удаляется. Озвучка в этот список не входит: запись кладётся в отдельный кэш `wortzack-audio-v1`, когда её проигрывают или когда начинается блок со словом (по ~30 КБ на слово), и версия приложения её не стирает. Если перезаписать сами mp3, поднимите номер в `AUDIO` в `sw.js`.
-
-`npm run e2e` (папка `e2e/`, Playwright + `node:test`) открывает приложение в Chromium: оно загружается без ошибок и нарушений CSP, раунд проходится до конца (карточки; выбор и написание — по одному вопросу), прогресс переживает перезагрузку, а после одного визита приложение работает без сети. Всё, что не с локального сервера (Google, Firebase), заблокировано, поэтому тест не зависит от интернета. При падении в CI снимок экрана лежит в артефакте `e2e-screenshots`.
-
-Тесты по умолчанию открывают закрытые разделы; `navigation.test.js` проверяет приложение с флагами как в продакшене.
-
-### Безопасность страницы
-
-В `index.html` стоит Content-Security-Policy (мета-тег: GitHub Pages заголовков не даёт, поэтому `frame-ancestors` недоступен). Скрипты и стили только со своего сайта, инлайна нет совсем, `eval` нет, из внешних адресов — только Google (вход и Firestore, Firebase SDK с `gstatic.com`, Analytics после согласия). Отсюда правила:
-
-- Нельзя ставить `style="…"` и `setAttribute("style", …)`: стиль задавайте классом или через `el.style.setProperty(…)`. Нельзя собирать HTML из строк (`innerHTML` и т. п.): значки рисует `svgEl` из `util.js`.
-- Новый внешний адрес (шрифт, API, скрипт) сначала впишите в политику; `tests/security.test.js` падает, если код обращается к адресу, которого там нет.
-- Импортируемый прогресс принимается только в виде записей, которые пишет само приложение (`importData` в `store.js`): имя записи — буквы, цифры и `_`, число ответов ограничено.
-
-### Код: `js/`
-
-Браузер грузит модули сам, сборки нет. Модули ссылаются друг на друга по кругу (экраны зовут `render` и `go` из `main.js`), это нормально для функций, но на верхнем уровне модуля нельзя читать значения из модуля, который его импортирует: такие константы (например, `FB_CONFIG`) лежат в `config.js`, который зависит только от `i18n.js`, а тот — ни от кого.
-
-| Модуль                                | Что в нём                                                     |
-| ------------------------------------- | ------------------------------------------------------------- |
-| `i18n.js`                             | тексты интерфейса: `tr`, `trn`, язык страницы                 |
-| `config.js`, `data.js`                | названия, `LOCKED`, настройки Firebase; списки слов и `ITEMS` |
-| `state.js`, `store.js`                | общее состояние (меняют через `setX`), сохранение прогресса   |
-| `util.js`                             | `$`, `el`, `btn`, нормализация текста                         |
-| `progress.js`, `blocks.js`            | статистика и избранное; блоки, проходы                        |
-| `round.js`, `options.js`, `quiz.js`   | ход раунда, варианты ответа, экран раунда                     |
-| `home.js`, `stats-view.js`            | главная и темы, статистика                                    |
-| `settings.js`, `prefs.js`, `audio.js` | настройки, перенос прогресса, озвучка                         |
-| `cloud.js`, `online.js`               | вход через Google и Firestore, счётчик «онлайн»               |
-| `analytics.js`, `main.js`             | Google Analytics с согласием; отрисовка экрана, запуск        |
-
-Тесты собирают модули из `js/` в один скрипт в порядке запуска (`tests/helpers/app.js`), поэтому имена в модулях не должны повторяться (это проверяется). Отдельный тест грузит их как настоящие ES-модули.
-
-### Языки
-
-Тексты интерфейса лежат в `lang/<код>.json`, по файлу на язык; код в `js/` их не пишет, а берёт по ключу:
-
-```js
-tr("mode.cards"); // «Карточки»
-tr("quiz.streak", { n: 5 }); // «5 подряд»: {n} в тексте заменяется
-trn("count.block", 5); // «5 блоков»: форма по числу (Intl.PluralRules)
-```
-
-- Язык — это `<html lang>` страницы; файл языка грузится до первого экрана, вместе со словами. Если он или слова не загрузились, показывается `#loadfail` из `index.html`.
-- Ключ пишется целиком (`tr("sec.inf")`, не `tr("sec." + k)`): по таким вызовам `tests/i18n.test.js` проверяет, что каждый ключ есть в `lang/ru.json` и что лишних там нет.
-- Фраза переводится целиком: не `"Блок " + name`, а `tr("block.title", { name })`, потому что порядок слов в языках разный. Один смысл — один ключ, даже если по‑русски тексты совпадают.
-- Текст с числом — объект с формой на каждую категорию языка (для русского `one`, `few`, `many`, `other`), в каждой форме есть `{n}`.
-- Новый язык: файл `lang/<код>.json` с теми же ключами и `{параметрами}`, код в `LANGS` в `js/i18n.js`; тест проверяет и то и другое.
-
-- Для текста со ссылками внутри есть `trNodes("source.note", { wiki, all })`: куски текста и элементы по порядку.
-- В `js/` нет русских строк, это проверяет тест.
-- Переводы слов — в `data/<язык>/`; в коде они лежат в `mean` и `smean` (пример). Слова, не говорящие о смысле («что-то», «себя»), при подборе вариантов отбрасываются по ключу `options.stop`.
-- Для нового языка нужны `lang/<код>.json`, полный `data/<код>/`, код в `LANGS` и строка `data/<код>` в `tools/build-sw.js`; тесты проверяют, что переводы полные и в порядке слов.
-- `index.html`, `manifest.webmanifest` и `words.html` не правят руками: их собирает `npm run build` из шаблонов `site/*.template.*` (и `tools/build-words.js`) и текстов `site/ru.json`. `privacy.html`, `licenses.html` и `llms.txt` — цельные документы, по файлу на язык.
-- Переводы слов и примеров пока только русские.
-
-## Подробнее
-
-- [docs/cloud.md](docs/cloud.md): вход через Google, синхронизация, счётчик «онлайн», правила Firestore.
-- [docs/analytics.md](docs/analytics.md): Google Analytics с согласием, какие экраны уходят в статистику.
-
-## Права и лицензии
-
-© 2026 Wortzack. Все права защищены: репозиторий публичный только потому, что так работает бесплатный GitHub Pages, и это не лицензия на использование кода, текстов и картинок. Материалы третьих лиц остаются на своих лицензиях: транскрипция (IPA) — Викисловарь, CC BY-SA 4.0; озвучка — Thorsten и Kerstin/Piper, CC0; шрифт Inter — SIL OFL 1.1. Подробнее: `licenses.html`.
+© 2026 Wortzack. All rights reserved: the repository is public only because free GitHub Pages requires it. Third-party material keeps its own licence: IPA from Wiktionary (CC BY-SA 4.0), voices Thorsten and Kerstin (Piper, CC0), Inter font (SIL OFL 1.1). See `licenses.html`.
