@@ -72,3 +72,58 @@ test("favourites can be trained by article too", async () => {
   assert.equal(s.round.kind, "fav");
   assert.ok(arts(app));
 });
+
+// ---- the colours of the genders: der blue, die red, das green, once the article is known
+const genderNodes = (app, node) => {
+  const walk = (n) => [n, ...n.kids.flatMap(walk)];
+  return walk(node ?? app.view).filter((e) => /\bg-(der|die|das)\b/.test(e.className));
+};
+
+test("Артикль: the word is plain before the answer and takes its gender's colour with it", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("noun");
+  s.start("noun", [noun(s, "Frau")], "art", 0);
+  assert.equal(genderNodes(app).length, 0, "no colour before the answer: it would tell the article");
+  arts(app).kids[0].click();
+  const g = genderNodes(app);
+  assert.ok(g.length >= 2, "the word and the noun in the panel");
+  assert.ok(g.every((e) => /\bg-die\b/.test(e.className)));
+});
+
+test("cards and typing show the noun in its colour; the plural never gets one", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("noun");
+  s.start("noun", [noun(s, "Tisch")], "cards", 0);
+  // before the answer the card keeps its room, invisible, with the answer in it: the colour is there too, unseen
+  app.button("Показать").click();
+  assert.deepEqual(
+    genderNodes(app).map((e) => e.className),
+    ["g-der"],
+  );
+  s.start("noun", [noun(s, "Kind")], "type", 0);
+  s.answer("das Kind");
+  assert.equal(s.round.result.ok, true);
+  assert.ok(
+    genderNodes(app).some((e) => /g-das/.test(e.className)),
+    "a right answer shows the word too",
+  );
+  s.go("plur");
+  s.start("plur", [s.ITEMS.plur.find((x) => x.word === "Kind")], "cards", 0);
+  app.button("Показать").click();
+  assert.equal(genderNodes(app).length, 0, "die Kinder: a plural, not the feminine");
+});
+
+test("the block's word list and the dictionary colour the nouns, not the other words", async () => {
+  const app = await loadApp();
+  const s = app.scope;
+  s.go("noun");
+  const list = genderNodes(app);
+  assert.equal(list.length, s.blockWords("noun", 0).length, "every noun of the block");
+  s.go("inf");
+  assert.equal(genderNodes(app).length, 0, "verbs have no gender");
+  assert.equal(s.genderClass("der"), "g-der");
+  assert.equal(s.genderClass("die"), "g-die");
+  assert.equal(s.genderClass("Tisch"), "");
+});

@@ -37,6 +37,10 @@
   --line: #d5d9e4;
   --accent: #2f4bb5;
   --on-accent: #fff;
+  /* the genders of nouns: der blue, die red, das green, as in the textbooks */
+  --der: #2f4bb5;
+  --die: #c0392b;
+  --das: #1e7a4c;
   --good: #1e7a4c;
   --good-bg: #def2e6;
   --bad: #b3352b;
@@ -95,6 +99,9 @@
     --bad-bg: #44201e;
     --mid: #efcd6a;
     --mid-bg: #3d3214;
+    --der: #8ea2f5;
+    --die: #ff9a8f;
+    --das: #74d3a0;
     --st-good: #8ea2f5;
     --st-mid: #34407a;
     --st-mid-line: #5566b0;
@@ -106,6 +113,9 @@
   }
 }
 :root[data-theme="dark"] {
+  --der: #8ea2f5;
+  --die: #ff9a8f;
+  --das: #74d3a0;
   --bg: #12141d;
   --card: #1b1f2c;
   --ink: #e7e9f2;
@@ -2416,19 +2426,18 @@ body.inround .card.q {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* the panel itself is neutral: green and red would read as the genders' colours (das green, die red).
+   Right or wrong is said by the options' ticks and crosses, the field, and the colour of "Дальше" */
 .verdict.good,
 .verdict.good + .acts,
 .card.q > .fb.good,
-.card.q > .fb.good + .acts {
-  background: var(--good-bg);
-  color: var(--good);
-}
+.card.q > .fb.good + .acts,
 .verdict.bad,
 .verdict.bad + .acts,
 .card.q > .fb.bad,
 .card.q > .fb.bad + .acts {
-  background: var(--bad-bg);
-  color: var(--bad);
+  background: var(--bg);
+  color: var(--ink);
 }
 .card.q > .acts.good button.primary {
   background: var(--good);
@@ -3026,4 +3035,21 @@ a.dlink:first-child {
 .card.dgram,
 .card.dex {
   margin-bottom: var(--s-3);
+}
+
+/* the gender of a noun, once its article is known: der blue, die red, das green (--der, --die, --das) */
+.g-der,
+.card.q .g-der,
+.card.q > .fb > b.g-der {
+  color: var(--der);
+}
+.g-die,
+.card.q .g-die,
+.card.q > .fb > b.g-die {
+  color: var(--die);
+}
+.g-das,
+.card.q .g-das,
+.card.q > .fb > b.g-das {
+  color: var(--das);
 }

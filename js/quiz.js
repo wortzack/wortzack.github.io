@@ -48,7 +48,7 @@ import { favWords, ownHint, starBtn, state, stats } from "./progress.js";
 import { advance, answer, grade, next, save, start } from "./round.js";
 import { loaded, round, setRound, tab } from "./state.js";
 import { lineIcon, starify, withIcon } from "./icons.js";
-import { $, btn, el, field, focusLater, svgEl } from "./util.js";
+import { $, btn, el, field, focusLater, genderOf, svgEl } from "./util.js";
 
 // the line icons of the round (js/icons.js), a little bolder than elsewhere; null in the test DOM
 const icon = (name, size = 20) => lineIcon(name, size, 2.6);
@@ -143,6 +143,20 @@ const groups = new WeakMap();
 const onLines = (q) =>
   q.replace(/([,;])\s+(?![^(]*\))/g, "$1\n").replace(/\([^()]{1,24}\)/g, (b) => b.replace(/ /g, "\u00a0"));
 const answerSpeakers = new WeakMap();
+// the question of the word card: recog the German word, art the noun without its article (in its gender's
+// colour once answered), a modal verb its sentence with a gap, the others the Russian meaning
+function question(v, rd) {
+  if (rd.mode === "recog") return el("div", { className: "ru", lang: "de", textContent: v.show });
+  if (rd.mode === "art")
+    return el("div", {
+      className: "ru" + (rd.result ? " " + genderOf(v) : ""),
+      lang: "de",
+      textContent: v.word ?? v.show,
+    });
+  // a German sentence with a gap: smaller than a word, not broken at its comma
+  if (v.sec === "modal") return el("div", { className: "ru sent", lang: "de", textContent: v.q });
+  return el("div", { className: "ru", textContent: onLines(v.q) });
+}
 const wordCard = (v, rd) => {
   const sp = speaker(v, rd);
   // cards: the speaker sits beside the German answer (wordCard leaves it out of the corner)
@@ -150,26 +164,13 @@ const wordCard = (v, rd) => {
   // recog asks with the German word; its picture would give the meaning away, so it comes with the answer
   // (its room is kept, so nothing jumps)
   const recog = rd.mode === "recog";
+  // under it: the meaning in art, the hint line (sub) in the others but recog
+  const under = rd.mode === "art" ? v.q : recog ? "" : v.sub;
   const group = el(
     "div",
     { className: "wgroup" },
-    el(
-      "div",
-      { className: "wline" },
-      recog
-        ? el("div", { className: "ru", lang: "de", textContent: v.show })
-        : rd.mode === "art"
-          ? el("div", { className: "ru", lang: "de", textContent: v.word ?? v.show })
-          : v.sec === "modal"
-            ? // a German sentence with a gap: smaller than a word, not broken at its comma
-              el("div", { className: "ru sent", lang: "de", textContent: v.q })
-            : el("div", { className: "ru", textContent: onLines(v.q) }),
-    ),
-    rd.mode === "art"
-      ? el("div", { className: "mute", textContent: v.q })
-      : !recog && v.sub
-        ? el("div", { className: "mute", textContent: v.sub })
-        : null,
+    el("div", { className: "wline" }, question(v, rd)),
+    under ? el("div", { className: "mute", textContent: under }) : null,
   );
   const pic = v.pic ? picEl(v) : null;
   if (pic && recog && !rd.result) pic.style.setProperty("visibility", "hidden");
@@ -236,7 +237,7 @@ function renderCard(view, v, rd) {
       el(
         "div",
         { className: "dline" },
-        el("b", { lang: "de", className: v.sec === "modal" ? "sent" : "", textContent: v.show }),
+        el("b", { lang: "de", className: v.sec === "modal" ? "sent" : genderOf(v), textContent: v.show }),
         sp || null,
       ),
       ipaEl(v),
@@ -422,13 +423,21 @@ function verdict(v, rd, res) {
   // a modal verb is asked in a sentence with a gap: the sentence whole is what the screen lacks
   let info = rd.mode === "recog" ? "" : [ipaOf(v), v.ex].filter(Boolean).join(" · ");
   if (v.sec === "modal") info = v.show;
-  // art: the noun whole, with its article and its plural; not even in the hidden room before the answer
-  if (rd.mode === "art") info = res ? [v.show, v.ex].filter(Boolean).join(" · ") : "";
-  return el(
-    "div",
-    { className: "verdict " + (res ? (ok ? "good" : "bad") : "slot") },
-    info ? el("div", { className: "vline", lang: "de", textContent: info }) : null,
-  );
+  // art: the noun whole in the colour of its gender, with its plural; not even in the hidden room before the answer
+  const line =
+    rd.mode === "art"
+      ? res
+        ? el(
+            "div",
+            { className: "vline", lang: "de" },
+            el("span", { className: genderOf(v), textContent: v.show }),
+            v.ex ? " · " + v.ex : "",
+          )
+        : null
+      : info
+        ? el("div", { className: "vline", lang: "de", textContent: info })
+        : null;
+  return el("div", { className: "verdict " + (res ? (ok ? "good" : "bad") : "slot") }, line);
 }
 document.addEventListener("keydown", (e) => {
   if (tab === "stats" || tab === "set" || !round || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -799,7 +808,11 @@ function wordsDetails(sec, b) {
           el(
             "span",
             { className: "wde", lang: "de" },
-            w.sec === "modal" ? w.show : w.de,
+            w.sec === "noun"
+              ? el("span", { className: genderOf(w), textContent: w.de })
+              : w.sec === "modal"
+                ? w.show
+                : w.de,
             ipaOf(w) ? el("small", { className: "ipa", textContent: ipaOf(w) }) : null,
           ),
           el("span", { className: "wru", textContent: w.ru }),
@@ -860,10 +873,11 @@ function favChips(sec, fw, hard, redraw) {
         type: "button",
         className: "fchip",
         lang: "de",
-        textContent: (hard.has(w.n) ? "★★ " : "★ ") + w.de,
+        textContent: (hard.has(w.n) ? "★★ " : "★ ") + (w.sec === "noun" ? "" : w.de),
         // the card in view then, not this one: a sync may have drawn the screen anew meanwhile
         onclick: () => openWordSheet(w, sec, () => updFavCard()),
       });
+      if (w.sec === "noun") c.append(el("span", { className: genderOf(w), textContent: w.de }));
       c.setAttribute("aria-haspopup", "dialog");
       c.setAttribute("data-n", String(w.n));
       return c;
@@ -1358,12 +1372,13 @@ function spellVerdict(form, v, res) {
       "div",
       { className: "fb " + (res.ok ? "good" : "bad") },
       res.ok && !exact ? el("div", { className: "vnote", textContent: "Проверь написание" }) : null,
-      exact && v.sec !== "modal"
+      exact && v.sec !== "modal" && v.sec !== "noun"
         ? null
-        : el("b", { lang: "de", className: v.sec === "modal" ? "sent" : "" }, ...word),
+        : el("b", { lang: "de", className: v.sec === "modal" ? "sent" : genderOf(v) }, ...word),
       v.ex ? el("span", { lang: "de", textContent: v.ex }) : null,
+      // inside the panel: append() would write a null out as text, and "Дальше" must follow the panel
+      !res.ok && ownCue(v) ? ownText(ownCue(v)) : null,
     ),
-    !res.ok && ownCue(v) ? ownText(ownCue(v)) : null,
     el(
       "div",
       { className: "acts " + (res.ok ? "good" : "bad") },

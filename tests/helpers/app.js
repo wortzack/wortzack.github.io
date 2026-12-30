@@ -75,7 +75,11 @@ class FakeElement {
     };
   }
   append(...kids) {
-    for (const k of kids) this.kids.push(typeof k === "string" ? FakeElement.text(k) : k);
+    for (const k of kids) {
+      // a browser writes null, undefined or false out as text ("null"): never meant
+      if (k === null || k === undefined || k === false) throw new Error("append(" + k + ")");
+      this.kids.push(typeof k === "string" ? FakeElement.text(k) : k);
+    }
   }
   setAttribute(k, v) {
     this.attrs[k] = String(v);

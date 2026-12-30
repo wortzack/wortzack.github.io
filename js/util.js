@@ -38,6 +38,11 @@ export function takeFocus() {
   focusNext = null;
   f?.[0].focus?.(f[1]);
 }
+// the colour of a noun's gender, as a class: der blue, die red, das green. Only a singular with its article
+// gets one (a plural is always die, whatever the gender); none before the answer, where it would tell it
+export const genderClass = (art) => (art === "der" || art === "die" || art === "das" ? "g-" + art : "");
+/** the gender class of a round's item: the nouns of "С артиклем" */
+export const genderOf = (v) => (v?.sec === "noun" ? genderClass(v.art) : "");
 export const btn = (text, fn, cls) =>
   el("button", { type: "button", textContent: text, onclick: fn, className: cls || "" });
 export const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, " ");

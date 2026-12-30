@@ -9,7 +9,7 @@ import { go, render } from "./main.js";
 import { ipaOf } from "./prefs.js";
 import { starBtn } from "./progress.js";
 import { lineIcon } from "./icons.js";
-import { el } from "./util.js";
+import { el, genderClass } from "./util.js";
 
 // what is typed and what is found: umlauts and ß may be typed plainly (schon finds schön), ё as е
 export const fold = (s) =>
@@ -218,7 +218,7 @@ function resultRow(e) {
     el(
       "span",
       { className: "dde" },
-      el("b", { lang: "de", textContent: e.head }),
+      el("b", { lang: "de", className: headGender(e), textContent: e.head }),
       el("small", { className: "mute", textContent: e.level + " · " + POS_NAME[e.pos] }),
     ),
     el("span", { className: "dru", textContent: e.ru }),
@@ -287,6 +287,8 @@ export function renderDict(view) {
   view.append(el("div", { className: "dsearch" }, input), box);
   results(box);
 }
+// a noun's head (der Tisch) in the colour of its gender
+const headGender = (e) => (e.pos === "noun" ? genderClass(e.head.split(" ")[0]) : "");
 function renderEntry(view, e) {
   const top = pageTop("Словарик", e.level + " · " + POS_NAME[e.pos], () => {
     picked = null;
@@ -325,7 +327,7 @@ function renderEntry(view, e) {
     el(
       "div",
       { className: "dword" },
-      el("b", { lang: "de", textContent: e.head }),
+      el("b", { lang: "de", className: headGender(e), textContent: e.head }),
       it && ipaOf(it) ? el("small", { className: "ipa", textContent: ipaOf(it) }) : null,
     ),
     it ? cardSpeak(it) : null,

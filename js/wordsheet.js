@@ -7,7 +7,7 @@ import { ITEMS } from "./data.js";
 import { ipaOf } from "./prefs.js";
 import { favLevel, ownHint, setFav, setOwnHint, stats } from "./progress.js";
 import { lineIcon, starIcons, withIcon } from "./icons.js";
-import { $, el } from "./util.js";
+import { $, el, genderOf } from "./util.js";
 
 // the sections made of verbs keep one list of favourites and their numbers in "inf"
 const VERB_SECS = new Set(["inf", "per", "prat", "perf"]);
@@ -149,7 +149,7 @@ export function openWordSheet(w, sec, changed) {
   };
   const stars = el("div", { className: "wsstars" }, ...btns);
   paint();
-  const title = el("h2", { id: "wstitle", lang: "de", textContent: v.de });
+  const title = el("h2", { id: "wstitle", lang: "de", className: genderOf(v), textContent: v.de });
   const sheet = el(
     "div",
     { className: "wsheet" },
