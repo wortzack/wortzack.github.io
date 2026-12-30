@@ -4,22 +4,14 @@
 // Only parts of speech that are open in the app go here: their lists are checked against the exam lists.
 const fs = require("node:fs");
 const path = require("node:path");
+const { LANG, t, plural } = require("./site-texts.js");
 
 const ROOT = path.join(__dirname, "..");
 const URL = "https://wortzack.github.io/";
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const ruNum = (n, one, few, many) =>
-  n +
-  " " +
-  (n % 10 === 1 && n % 100 !== 11
-    ? one
-    : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)
-      ? few
-      : many);
-
-const SOURCES = [
+const sources = () => [
   [
     "Goethe / telc «Start Deutsch 1» (A1)",
     "https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf",
@@ -28,18 +20,19 @@ const SOURCES = [
   ["Goethe-Zertifikat B1", "https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf"],
   ["telc «Deutsch-Test für Zuwanderer»", "https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf"],
   [
-    "частотный список DeReWo (B2)",
+    t("words.source.dere"),
     "https://www.ids-mannheim.de/en/s/corpus-linguistics/projects/methods-of-analysis/corpus-based-lemma-and-word-form-lists/",
   ],
 ];
 
 function build() {
-  // the German words with their Russian translations (the same order)
-  const words = JSON.parse(read("data/ru/verbs.json"));
+  const verbCount = (k) => plural("words.count", k);
+  // the German words with their translations (the same order)
+  const words = JSON.parse(read(`data/${LANG}/verbs.json`));
   const verbs = JSON.parse(read("data/verbs.json")).map((v, i) => ({
     ...v,
-    ru: words[i].tr,
-    example: { de: v.example.de, ru: words[i].example },
+    tr: words[i].tr,
+    example: { de: v.example.de, tr: words[i].example },
   }));
   const by = (l) => verbs.filter((v) => v.level === l);
   const levels = ["A1", "A2", "B1", "B2"].map((l) => [l, by(l)]).filter(([, list]) => list.length);
@@ -47,37 +40,26 @@ function build() {
   const shown = verbs.length;
   const perf = (v) => v.perfekt.aux + " " + (v.de.startsWith("sich ") ? "sich " : "") + v.perfekt.participle;
   const row = (v) =>
-    `<tr><td lang="de" class="de">${esc(v.de)}${v.ipa ? `<span class="ipa">[${esc(v.ipa)}]</span>` : ""}</td><td class="ru">${esc(v.ru)}</td>` +
+    `<tr><td lang="de" class="de">${esc(v.de)}${v.ipa ? `<span class="ipa">[${esc(v.ipa)}]</span>` : ""}</td><td class="ru">${esc(v.tr)}</td>` +
     `<td lang="de" class="pf">${esc(perf(v))}</td>` +
-    `<td class="ex"><span lang="de">${esc(v.example.de)}</span> <span class="mute">${esc(v.example.ru)}</span></td></tr>`;
+    `<td class="ex"><span lang="de">${esc(v.example.de)}</span> <span class="mute">${esc(v.example.tr)}</span></td></tr>`;
   const table = (list) =>
-    `<table><thead><tr><th>Глагол</th><th>Перевод</th><th>Perfekt</th><th>Пример</th></tr></thead>` +
+    `<table><thead><tr><th>${t("words.col.verb")}</th><th>${t("words.col.tr")}</th><th>Perfekt</th><th>${t("words.col.example")}</th></tr></thead>` +
     `<tbody>\n${list.map(row).join("\n")}\n</tbody></table>`;
   // only facts from the exam lists and from this list itself
-  const faq = [
-    [
-      "Сколько глаголов нужно знать для экзамена A1?",
-      `В официальном списке слов экзамена «Start Deutsch 1», общем для Goethe и telc, около 150 глаголов. Здесь все они: ${ruNum(n("A1"), "глагол", "глагола", "глаголов")}.`,
-    ],
-    [
-      "Сколько глаголов добавляется на уровне A2?",
-      `Список Goethe-Zertifikat A2 добавляет к A1 ещё ${ruNum(n("A2"), "глагол", "глагола", "глаголов")}.`,
-    ],
-    [
-      "Сколько глаголов добавляется на уровне B1?",
-      `Список Goethe-Zertifikat B1 добавляет к A1 и A2 ещё ${ruNum(n("B1"), "глагол", "глагола", "глаголов")}.`,
-    ],
-    [
-      "Откуда глаголы уровня B2?",
-      `Официального списка слов B2 у Goethe и telc нет. Здесь ${ruNum(n("B2"), "глагол", "глагола", "глаголов")} B2: самые частые глаголы немецкого по частотному списку DeReWo (IDS Mannheim), которых нет в списках A1–B1, сверенные с модельными тестами Goethe и telc B2. Всего на этой странице ${ruNum(shown, "глагол", "глагола", "глаголов")}.`,
-    ],
-    [
-      "Откуда взяты слова и уровни?",
-      "A1–B1 — из официальных списков слов Goethe-Institut и telc: Start Deutsch 1 (A1), Goethe-Zertifikat A2 и B1, Deutsch-Test für Zuwanderer. B2 — по частотному списку DeReWo и модельным тестам Goethe и telc B2. Перевод, примеры и формы Perfekt составлены для Wortzack.",
-    ],
-  ];
-  const title = "Немецкие слова A1–B2 с переводом: глаголы к экзаменам Goethe и telc — Wortzack";
-  const desc = `Все ${ruNum(shown, "немецкий глагол", "немецких глагола", "немецких глаголов")} уровней A1–B2 к экзаменам Goethe и telc: перевод на русский, Perfekt и пример. С тренажёром для запоминания.`;
+  const numbers = {
+    a1: verbCount(n("A1")),
+    a2: verbCount(n("A2")),
+    b1: verbCount(n("B1")),
+    b2: verbCount(n("B2")),
+    shown: verbCount(shown),
+  };
+  const faq = ["a1", "a2", "b1", "b2", "src"].map((k) => [
+    t(`words.faq.${k}.q`),
+    t(`words.faq.${k}.a`, numbers),
+  ]);
+  const title = t("words.title");
+  const desc = t("words.description", { verbs: plural("words.countGerman", shown) });
   const ld = [
     {
       "@context": "https://schema.org",
@@ -93,7 +75,7 @@ function build() {
   if (!fontsMatch) throw new Error("no @font-face in privacy.html");
   const fonts = fontsMatch[0];
   return `<!doctype html>
-<html lang="ru">
+<html lang="${t("page.lang")}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -105,7 +87,7 @@ function build() {
 <meta name="theme-color" content="#2f4bb5" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Wortzack" />
-<meta property="og:locale" content="ru_RU" />
+<meta property="og:locale" content="${t("page.locale")}" />
 <meta property="og:url" content="${URL}words.html" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(desc)}" />
@@ -158,27 +140,30 @@ td.ex{font-size:13px;color:#5d6580}
 </style>
 </head>
 <body>
-<header><nav><a class="home" href="./">Wortzack</a><a class="go" href="./">Учить слова →</a></nav></header>
+<header><nav><a class="home" href="./">Wortzack</a><a class="go" href="./">${t("words.learn")}</a></nav></header>
 <main>
-<h1>Немецкие слова A1–B2 с переводом</h1>
-<p class="lead">Слова уровней A1–B2 с переводом на русский, формами и примерами. A1–B1 сверены с официальными списками Goethe и telc, B2 — с частотным списком и модельными тестами B2. Сейчас здесь глаголы; существительные и другие части речи появятся, когда будут готовы в приложении.</p>
+<h1>${t("words.h1")}</h1>
+<p class="lead">${t("words.lead")}</p>
 <ul class="toc">
-${levels.map(([l, list]) => `<li><a href="#verbs-${l.toLowerCase()}">Глаголы ${l} · ${list.length}</a></li>`).join("\n")}
-<li><a href="#faq">Частые вопросы</a></li>
+${levels.map(([l, list]) => `<li><a href="#verbs-${l.toLowerCase()}">${t("words.toc", { level: l, n: list.length })}</a></li>`).join("\n")}
+<li><a href="#faq">${t("words.faq.title")}</a></li>
 </ul>
-<h2 id="verbs">Глаголы — ${shown}</h2>
+<h2 id="verbs">${t("words.all", { n: shown })}</h2>
 ${levels
   .map(
-    ([l, list]) =>
-      `<h3 id="verbs-${l.toLowerCase()}">${l} — ${ruNum(list.length, "глагол", "глагола", "глаголов")}</h3>\n${table(list)}`,
+    ([l, list]) => `<h3 id="verbs-${l.toLowerCase()}">${l} — ${verbCount(list.length)}</h3>\n${table(list)}`,
   )
   .join("\n")}
-<h2 id="faq">Частые вопросы</h2>
+<h2 id="faq">${t("words.faq.title")}</h2>
 <div class="faq">
 ${faq.map(([q, a], i) => `<details${i ? "" : " open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
 </div>
-<div class="cta"><b>Выучить эти слова: карточки, выбор, написание</b><a href="./">Начать бесплатно</a></div>
-<p class="src">Источники: ${SOURCES.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join(", ")}. Транскрипция (IPA) — <a href="https://de.wiktionary.org/">Викисловарь</a>, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</a>. <a href="licenses.html">Все источники и лицензии</a>.</p>
+<div class="cta"><b>${t("words.cta")}</b><a href="./">${t("words.start")}</a></div>
+<p class="src">${t("words.sources")}: ${sources()
+    .map(([name, u]) => `<a href="${u}">${esc(name)}</a>`)
+    .join(
+      ", ",
+    )}. ${t("words.ipa")} — <a href="https://de.wiktionary.org/">${t("words.wiki")}</a>, ${t("words.license")} <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.${t("page.lang")}">CC BY-SA 4.0</a>. <a href="licenses.html">${t("words.allSources")}</a>.</p>
 </main>
 </body>
 </html>

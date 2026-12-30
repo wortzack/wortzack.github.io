@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="{{page.lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- what the page may load and run. Inline script and style are not allowed at all.
+         Google: sign-in (apis.google.com, the auth frame, identitytoolkit/securetoken/firestore),
+         the Firebase SDK (gstatic.com), Analytics after consent. Everything else is the site itself.
+         A meta tag cannot carry frame-ancestors; GitHub Pages sets no headers. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';
+        script-src 'self' https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com;
+        style-src 'self';
+        img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com;
+        font-src 'self';
+        media-src 'self' blob:;
+        connect-src 'self' https://apis.google.com https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;
+        frame-src https://wortzack.firebaseapp.com https://accounts.google.com https://*.googleapis.com;
+        manifest-src 'self';
+        worker-src 'self';
+        object-src 'none';
+        base-uri 'none';
+        form-action 'self'"
+    />
+    <title>{{page.title}}</title>
+    <meta
+      name="description"
+      content="{{page.description}}"
+    />
+    <link rel="canonical" href="https://wortzack.github.io/" />
+    <!-- link previews (Telegram, WhatsApp, VK, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wortzack" />
+    <meta property="og:locale" content="{{page.locale}}" />
+    <meta property="og:url" content="https://wortzack.github.io/" />
+    <meta property="og:title" content="{{page.title}}" />
+    <meta
+      property="og:description"
+      content="{{page.description}}"
+    />
+    <meta property="og:image" content="https://wortzack.github.io/icons/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="{{page.imageAlt}}"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Wortzack",
+        "url": "https://wortzack.github.io/",
+        "description": "{{page.description}}",
+        "inLanguage": "{{page.lang}}",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "{{page.os}}",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "educationalLevel": ["A1", "A2"],
+        "teaches": "{{page.teaches}}",
+        "image": "https://wortzack.github.io/icons/icon-512.png"
+      }
+    </script>
+    <!-- logo: speech bubble with "wz" drawn as one zigzag and an umlaut over the w -->
+    <!-- Safari does not take SVG tab icons: PNG first, the same logo -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96.png" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 8 92 94'%3E%3Cpath d='M24 12h52a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H46l-18 16V82H24a16 16 0 0 1-16-16V28a16 16 0 0 1 16-16z' fill='%232f4bb5'/%3E%3Cpolyline points='30,42 39.2,67 50,47 60.8,67 70,42' fill='none' stroke='%23fff' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='42' cy='27.8' r='5.5' fill='%23f5b700'/%3E%3Ccircle cx='58' cy='27.8' r='5.5' fill='%23f5b700'/%3E%3C/svg%3E"
+    />
+    <!-- installable app (PWA): manifest, home screen icons, offline via sw.js -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Wortzack" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12141d" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="claude:search"
+      content="{{page.aiDescription}}"
+    />
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="appbar" id="tabs">
+      <button id="tab-learn" class="home" aria-label="{{app:shell.home}}" title="{{app:shell.home.title}}">
+        <svg viewBox="4 8 92 94" aria-hidden="true">
+          <path
+            class="logo-b"
+            d="M24 12h52a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H46l-18 16V82H24a16 16 0 0 1-16-16V28a16 16 0 0 1 16-16z"
+          />
+          <polyline class="logo-l" points="30,42 39.2,67 50,47 60.8,67 70,42" />
+          <circle class="logo-d" cx="42" cy="27.8" r="5.5" />
+          <circle class="logo-d" cx="58" cy="27.8" r="5.5" /></svg
+        ><span>Wortzack</span>
+      </button>
+      <span class="sp"></span>
+      <span id="online" class="onl" role="status" hidden></span>
+      <button id="tab-dict" class="ib" aria-label="{{app:dict.title}}" title="{{app:dict.title}}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.5 15.5 20 20" />
+        </svg>
+      </button>
+      <button id="tab-stats" class="ib" aria-label="{{app:stats.title}}" title="{{app:stats.title}}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7" /></svg>
+      </button>
+      <button id="tab-set" class="ib" aria-label="{{app:settings.title}}" title="{{app:settings.title}}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="8" cy="17" r="2" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <h1 class="sr">{{intro.h1}}</h1>
+
+      <!-- what search engines and link previews read before the script draws the app; render() replaces it -->
+      <div id="view">
+        <section class="intro">
+          <h2>{{intro.h2}}</h2>
+          <p>
+            {{intro.text}}
+          </p>
+          <ul>
+            <li>
+              <span id="intro-verbs">{{verbs}}</span> {{intro.verbs}}
+            </li>
+            <li>{{intro.modes}}</li>
+            <li>{{intro.blocks}}</li>
+            <li>{{intro.free}}</li>
+          </ul>
+          <p><a href="words.html">{{intro.words}}</a></p>
+          <p id="loading" class="mute">{{intro.loading}}</p>
+          <!-- shown when the words or the texts of the app do not load (js/i18n.js, showLoadFail) -->
+          <p id="loadfail" hidden>
+            {{intro.loadFail}}
+          </p>
+        </section>
+      </div>
+      <p id="status" hidden></p>
+    </main>
+    <aside id="consent" class="consent" aria-label="{{app:ga.title}}" hidden></aside>
+    <div id="wsheet" hidden></div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

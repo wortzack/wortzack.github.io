@@ -1,3 +1,6 @@
 package-lock.json
 google*.html
 words.html
+# built from site/ (tools/build-site.js)
+index.html
+site/*.template.*

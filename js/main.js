@@ -163,6 +163,7 @@ export function go(t) {
 // the shell's own labels (index.html holds the Russian ones until the script runs)
 for (const [id, label, title] of [
   ["tab-learn", tr("shell.home"), tr("shell.home.title")],
+  ["tab-dict", tr("dict.title"), tr("dict.title")],
   ["tab-stats", tr("stats.title"), tr("stats.title")],
   ["tab-set", tr("settings.title"), tr("settings.title")],
 ]) {
