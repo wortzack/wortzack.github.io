@@ -38,7 +38,7 @@ const fillParams = (s, params) =>
  * The text of a key, with its {params} filled in. A missing key shows itself (the tests make sure
  * none is missing).
  * @param {string} key
- * @param {Record<string, string | number>} [params]
+ * @param {Record<string, unknown>} [params]
  * @returns {string}
  */
 export function tr(key, params) {
@@ -52,7 +52,7 @@ const plurals = new Intl.PluralRules(LANG);
  * (ru: one, few, many, other); {n} is the number.
  * @param {string} key
  * @param {number} n
- * @param {Record<string, string | number>} [params]
+ * @param {Record<string, unknown>} [params]
  * @returns {string}
  */
 export function trn(key, n, params) {
