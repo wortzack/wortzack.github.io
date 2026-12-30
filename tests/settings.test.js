@@ -2,7 +2,7 @@
 // Display settings: pictures, English line, option numbers, example sentences.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { loadApp, MemoryStorage } = require("./helpers/app.js");
+const { loadApp, MemoryStorage, readData } = require("./helpers/app.js");
 
 const checkbox = (app, id) => app.nodes().find((e) => e.tag === "input" && e.id === id);
 const pictures = (app) => app.nodes().filter((e) => /(^| )pic( |$)/.test(e.className));
@@ -55,20 +55,21 @@ test("English is never shown", async () => {
   storage.setItem("en", "1"); // a switch saved by an older version is no longer read
   const app = await loadApp({ storage });
   const s = app.scope;
-  for (const [sec, i] of [
-    ["inf", 10],
-    ["per", 62],
-    ["perf", 10],
-    ["comp", 5],
-    ["plur", 5],
+  for (const [sec, i, list] of [
+    ["inf", 10, "verbs"],
+    ["per", 62, "verbs"],
+    ["perf", 10, "verbs"],
+    ["comp", 5, "adjs"],
+    ["plur", 5, "nouns"],
   ]) {
     const item = s.ITEMS[sec][i];
-    assert.ok(item.en, `${sec}: the data keeps English`);
-    assert.ok(!item.sub.includes(item.en), `${sec}: no English in the line under the word`);
+    const en = readData(`en/${list}.json`)[item.n - 1].tr;
+    assert.ok(en, `${sec}: the English translations are kept`);
+    assert.ok(!item.sub.includes(en), `${sec}: no English in the line under the word`);
     for (const mode of ["cards", "choice", "type"]) {
       s.go(sec);
       s.start(sec, [item], mode, 0);
-      assert.ok(!app.text().includes("(" + item.en + ")"), `${sec} ${mode}`);
+      assert.ok(!app.text().includes("(" + en + ")"), `${sec} ${mode}`);
     }
   }
 });

@@ -4,12 +4,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Männer",
-    "ru": "мужчина, муж",
-    "en": "man",
     "pic": "👨",
     "example": {
-      "de": "Der Mann liest die Zeitung.",
-      "ru": "Мужчина читает газету."
+      "de": "Der Mann liest die Zeitung."
     }
   },
   {
@@ -17,12 +14,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Frauen",
-    "ru": "женщина, жена",
-    "en": "woman",
     "pic": "👩",
     "example": {
-      "de": "Die Frau arbeitet in einer Bank.",
-      "ru": "Женщина работает в банке."
+      "de": "Die Frau arbeitet in einer Bank."
     }
   },
   {
@@ -30,12 +24,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Kinder",
-    "ru": "ребёнок",
-    "en": "child",
     "pic": "🧒",
     "example": {
-      "de": "Das Kind spielt im Garten.",
-      "ru": "Ребёнок играет в саду."
+      "de": "Das Kind spielt im Garten."
     }
   },
   {
@@ -43,12 +34,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Väter",
-    "ru": "отец",
-    "en": "father",
     "pic": "👨‍👧",
     "example": {
-      "de": "Mein Vater kocht gern.",
-      "ru": "Мой отец любит готовить."
+      "de": "Mein Vater kocht gern."
     }
   },
   {
@@ -56,12 +44,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Mütter",
-    "ru": "мать",
-    "en": "mother",
     "pic": "👩‍👧",
     "example": {
-      "de": "Meine Mutter heißt Anna.",
-      "ru": "Мою маму зовут Анна."
+      "de": "Meine Mutter heißt Anna."
     }
   },
   {
@@ -69,12 +54,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Brüder",
-    "ru": "брат",
-    "en": "brother",
     "pic": "👦",
     "example": {
-      "de": "Mein Bruder ist zwanzig.",
-      "ru": "Моему брату двадцать."
+      "de": "Mein Bruder ist zwanzig."
     }
   },
   {
@@ -82,12 +64,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Schwestern",
-    "ru": "сестра",
-    "en": "sister",
     "pic": "👧",
     "example": {
-      "de": "Meine Schwester wohnt in Köln.",
-      "ru": "Моя сестра живёт в Кёльне."
+      "de": "Meine Schwester wohnt in Köln."
     }
   },
   {
@@ -95,12 +74,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Söhne",
-    "ru": "сын",
-    "en": "son",
     "pic": "👶",
     "example": {
-      "de": "Unser Sohn geht zur Schule.",
-      "ru": "Наш сын ходит в школу."
+      "de": "Unser Sohn geht zur Schule."
     }
   },
   {
@@ -108,12 +84,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Töchter",
-    "ru": "дочь",
-    "en": "daughter",
     "pic": "👧",
     "example": {
-      "de": "Ihre Tochter lernt Englisch.",
-      "ru": "Её дочь учит английский."
+      "de": "Ihre Tochter lernt Englisch."
     }
   },
   {
@@ -121,12 +94,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Freunde",
-    "ru": "друг",
-    "en": "friend",
     "pic": "🤝",
     "example": {
-      "de": "Mein Freund kommt heute.",
-      "ru": "Мой друг сегодня придёт."
+      "de": "Mein Freund kommt heute."
     }
   },
   {
@@ -134,12 +104,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Häuser",
-    "ru": "дом",
-    "en": "house",
     "pic": "🏠",
     "example": {
-      "de": "Das Haus ist sehr alt.",
-      "ru": "Дом очень старый."
+      "de": "Das Haus ist sehr alt."
     }
   },
   {
@@ -147,12 +114,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Wohnungen",
-    "ru": "квартира",
-    "en": "flat",
     "pic": "🏢",
     "example": {
-      "de": "Die Wohnung hat drei Zimmer.",
-      "ru": "В квартире три комнаты."
+      "de": "Die Wohnung hat drei Zimmer."
     }
   },
   {
@@ -160,12 +124,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Zimmer",
-    "ru": "комната",
-    "en": "room",
     "pic": "🚪",
     "example": {
-      "de": "Mein Zimmer ist klein.",
-      "ru": "Моя комната маленькая."
+      "de": "Mein Zimmer ist klein."
     }
   },
   {
@@ -173,12 +134,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Küchen",
-    "ru": "кухня",
-    "en": "kitchen",
     "pic": "🍳",
     "example": {
-      "de": "Wir essen in der Küche.",
-      "ru": "Мы едим на кухне."
+      "de": "Wir essen in der Küche."
     }
   },
   {
@@ -186,12 +144,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Bäder",
-    "ru": "ванная",
-    "en": "bathroom",
     "pic": "🛁",
     "example": {
-      "de": "Das Bad ist neu.",
-      "ru": "Ванная новая."
+      "de": "Das Bad ist neu."
     }
   },
   {
@@ -199,12 +154,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Tische",
-    "ru": "стол",
-    "en": "table",
     "pic": "🪑",
     "example": {
-      "de": "Das Buch liegt auf dem Tisch.",
-      "ru": "Книга лежит на столе."
+      "de": "Das Buch liegt auf dem Tisch."
     }
   },
   {
@@ -212,12 +164,9 @@
     "level": "A2",
     "art": "der",
     "pl": "Stühle",
-    "ru": "стул",
-    "en": "chair",
     "pic": "🪑",
     "example": {
-      "de": "Der Stuhl ist bequem.",
-      "ru": "Стул удобный."
+      "de": "Der Stuhl ist bequem."
     }
   },
   {
@@ -225,12 +174,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Betten",
-    "ru": "кровать",
-    "en": "bed",
     "pic": "🛏️",
     "example": {
-      "de": "Das Bett ist zu kurz.",
-      "ru": "Кровать слишком короткая."
+      "de": "Das Bett ist zu kurz."
     }
   },
   {
@@ -238,12 +184,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Türen",
-    "ru": "дверь",
-    "en": "door",
     "pic": "🚪",
     "example": {
-      "de": "Mach bitte die Tür zu!",
-      "ru": "Закрой, пожалуйста, дверь!"
+      "de": "Mach bitte die Tür zu!"
     }
   },
   {
@@ -251,12 +194,9 @@
     "level": "A2",
     "art": "das",
     "pl": "Fenster",
-    "ru": "окно",
-    "en": "window",
     "pic": "🪟",
     "example": {
-      "de": "Das Fenster ist offen.",
-      "ru": "Окно открыто."
+      "de": "Das Fenster ist offen."
     }
   },
   {
@@ -264,12 +204,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Äpfel",
-    "ru": "яблоко",
-    "en": "apple",
     "pic": "🍎",
     "example": {
-      "de": "Der Apfel ist rot.",
-      "ru": "Яблоко красное."
+      "de": "Der Apfel ist rot."
     }
   },
   {
@@ -277,12 +214,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Bananen",
-    "ru": "банан",
-    "en": "banana",
     "pic": "🍌",
     "example": {
-      "de": "Ich esse eine Banane.",
-      "ru": "Я ем банан."
+      "de": "Ich esse eine Banane."
     }
   },
   {
@@ -290,12 +224,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Eier",
-    "ru": "яйцо",
-    "en": "egg",
     "pic": "🥚",
     "example": {
-      "de": "Zum Frühstück esse ich ein Ei.",
-      "ru": "На завтрак я ем яйцо."
+      "de": "Zum Frühstück esse ich ein Ei."
     }
   },
   {
@@ -303,12 +234,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Kuchen",
-    "ru": "пирог, торт",
-    "en": "cake",
     "pic": "🍰",
     "example": {
-      "de": "Der Kuchen schmeckt gut.",
-      "ru": "Пирог вкусный."
+      "de": "Der Kuchen schmeckt gut."
     }
   },
   {
@@ -316,12 +244,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Tomaten",
-    "ru": "помидор",
-    "en": "tomato",
     "pic": "🍅",
     "example": {
-      "de": "Die Tomate ist frisch.",
-      "ru": "Помидор свежий."
+      "de": "Die Tomate ist frisch."
     }
   },
   {
@@ -329,12 +254,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Kartoffeln",
-    "ru": "картофель",
-    "en": "potato",
     "pic": "🥔",
     "example": {
-      "de": "Ich koche Kartoffeln.",
-      "ru": "Я варю картошку."
+      "de": "Ich koche Kartoffeln."
     }
   },
   {
@@ -342,12 +264,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Brote",
-    "ru": "хлеб",
-    "en": "bread",
     "pic": "🍞",
     "example": {
-      "de": "Das Brot ist frisch.",
-      "ru": "Хлеб свежий."
+      "de": "Das Brot ist frisch."
     }
   },
   {
@@ -355,12 +274,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Fische",
-    "ru": "рыба",
-    "en": "fish",
     "pic": "🐟",
     "example": {
-      "de": "Heute gibt es Fisch.",
-      "ru": "Сегодня рыба."
+      "de": "Heute gibt es Fisch."
     }
   },
   {
@@ -368,12 +284,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Suppen",
-    "ru": "суп",
-    "en": "soup",
     "pic": "🍲",
     "example": {
-      "de": "Die Suppe ist heiß.",
-      "ru": "Суп горячий."
+      "de": "Die Suppe ist heiß."
     }
   },
   {
@@ -381,12 +294,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Getränke",
-    "ru": "напиток",
-    "en": "drink",
     "pic": "🥤",
     "example": {
-      "de": "Welches Getränk möchtest du?",
-      "ru": "Какой напиток ты хочешь?"
+      "de": "Welches Getränk möchtest du?"
     }
   },
   {
@@ -394,12 +304,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Städte",
-    "ru": "город",
-    "en": "city",
     "pic": "🏙️",
     "example": {
-      "de": "Berlin ist eine große Stadt.",
-      "ru": "Берлин — большой город."
+      "de": "Berlin ist eine große Stadt."
     }
   },
   {
@@ -407,12 +314,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Straßen",
-    "ru": "улица",
-    "en": "street",
     "pic": "🛣️",
     "example": {
-      "de": "Ich wohne in der Goethestraße.",
-      "ru": "Я живу на улице Гёте."
+      "de": "Ich wohne in der Goethestraße."
     }
   },
   {
@@ -420,12 +324,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Bahnhöfe",
-    "ru": "вокзал",
-    "en": "station",
     "pic": "🚉",
     "example": {
-      "de": "Der Bahnhof ist dort.",
-      "ru": "Вокзал вон там."
+      "de": "Der Bahnhof ist dort."
     }
   },
   {
@@ -433,12 +334,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Plätze",
-    "ru": "площадь, место",
-    "en": "square, seat",
     "pic": "📍",
     "example": {
-      "de": "Ist der Platz frei?",
-      "ru": "Это место свободно?"
+      "de": "Ist der Platz frei?"
     }
   },
   {
@@ -446,12 +344,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Kirchen",
-    "ru": "церковь",
-    "en": "church",
     "pic": "⛪",
     "example": {
-      "de": "Die Kirche ist sehr alt.",
-      "ru": "Церковь очень старая."
+      "de": "Die Kirche ist sehr alt."
     }
   },
   {
@@ -459,12 +354,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Geschäfte",
-    "ru": "магазин",
-    "en": "shop",
     "pic": "🏪",
     "example": {
-      "de": "Das Geschäft ist heute zu.",
-      "ru": "Магазин сегодня закрыт."
+      "de": "Das Geschäft ist heute zu."
     }
   },
   {
@@ -472,12 +364,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Banken",
-    "ru": "банк",
-    "en": "bank",
     "pic": "🏦",
     "example": {
-      "de": "Die Bank öffnet um neun.",
-      "ru": "Банк открывается в девять."
+      "de": "Die Bank öffnet um neun."
     }
   },
   {
@@ -485,12 +374,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Apotheken",
-    "ru": "аптека",
-    "en": "pharmacy",
     "pic": "💊",
     "example": {
-      "de": "Die Apotheke ist am Markt.",
-      "ru": "Аптека у рынка."
+      "de": "Die Apotheke ist am Markt."
     }
   },
   {
@@ -498,12 +384,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Hotels",
-    "ru": "гостиница",
-    "en": "hotel",
     "pic": "🏨",
     "example": {
-      "de": "Das Hotel hat einen Pool.",
-      "ru": "В гостинице есть бассейн."
+      "de": "Das Hotel hat einen Pool."
     }
   },
   {
@@ -511,12 +394,9 @@
     "level": "A2",
     "art": "der",
     "pl": "Parks",
-    "ru": "парк",
-    "en": "park",
     "pic": "🌳",
     "example": {
-      "de": "Wir gehen in den Park.",
-      "ru": "Мы идём в парк."
+      "de": "Wir gehen in den Park."
     }
   },
   {
@@ -524,12 +404,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Autos",
-    "ru": "машина",
-    "en": "car",
     "pic": "🚗",
     "example": {
-      "de": "Das Auto ist neu.",
-      "ru": "Машина новая."
+      "de": "Das Auto ist neu."
     }
   },
   {
@@ -537,12 +414,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Busse",
-    "ru": "автобус",
-    "en": "bus",
     "pic": "🚌",
     "example": {
-      "de": "Der Bus kommt gleich.",
-      "ru": "Автобус сейчас придёт."
+      "de": "Der Bus kommt gleich."
     }
   },
   {
@@ -550,12 +424,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Züge",
-    "ru": "поезд",
-    "en": "train",
     "pic": "🚆",
     "example": {
-      "de": "Der Zug hat Verspätung.",
-      "ru": "Поезд опаздывает."
+      "de": "Der Zug hat Verspätung."
     }
   },
   {
@@ -563,12 +434,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Fahrräder",
-    "ru": "велосипед",
-    "en": "bike",
     "pic": "🚲",
     "example": {
-      "de": "Ich fahre mit dem Fahrrad.",
-      "ru": "Я еду на велосипеде."
+      "de": "Ich fahre mit dem Fahrrad."
     }
   },
   {
@@ -576,12 +444,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Flugzeuge",
-    "ru": "самолёт",
-    "en": "plane",
     "pic": "✈️",
     "example": {
-      "de": "Das Flugzeug landet um zehn.",
-      "ru": "Самолёт приземляется в десять."
+      "de": "Das Flugzeug landet um zehn."
     }
   },
   {
@@ -589,12 +454,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Taxis",
-    "ru": "такси",
-    "en": "taxi",
     "pic": "🚕",
     "example": {
-      "de": "Wir nehmen ein Taxi.",
-      "ru": "Мы берём такси."
+      "de": "Wir nehmen ein Taxi."
     }
   },
   {
@@ -602,12 +464,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Fahrkarten",
-    "ru": "билет (на транспорт)",
-    "en": "ticket",
     "pic": "🎫",
     "example": {
-      "de": "Die Fahrkarte kostet drei Euro.",
-      "ru": "Билет стоит три евро."
+      "de": "Die Fahrkarte kostet drei Euro."
     }
   },
   {
@@ -615,12 +474,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Haltestellen",
-    "ru": "остановка",
-    "en": "stop",
     "pic": "🚏",
     "example": {
-      "de": "Die Haltestelle ist da vorne.",
-      "ru": "Остановка вон впереди."
+      "de": "Die Haltestelle ist da vorne."
     }
   },
   {
@@ -628,12 +484,9 @@
     "level": "A2",
     "art": "der",
     "pl": "Wege",
-    "ru": "путь, дорога",
-    "en": "way",
     "pic": "🧭",
     "example": {
-      "de": "Ist das der Weg zum Bahnhof?",
-      "ru": "Это дорога к вокзалу?"
+      "de": "Ist das der Weg zum Bahnhof?"
     }
   },
   {
@@ -641,12 +494,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Reisen",
-    "ru": "путешествие, поездка",
-    "en": "trip",
     "pic": "🧳",
     "example": {
-      "de": "Die Reise war schön.",
-      "ru": "Поездка была хорошей."
+      "de": "Die Reise war schön."
     }
   },
   {
@@ -654,12 +504,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Tage",
-    "ru": "день",
-    "en": "day",
     "pic": "☀️",
     "example": {
-      "de": "Der Tag war lang.",
-      "ru": "День был длинным."
+      "de": "Der Tag war lang."
     }
   },
   {
@@ -667,12 +514,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Wochen",
-    "ru": "неделя",
-    "en": "week",
     "pic": "📅",
     "example": {
-      "de": "Die Woche hat sieben Tage.",
-      "ru": "В неделе семь дней."
+      "de": "Die Woche hat sieben Tage."
     }
   },
   {
@@ -680,12 +524,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Monate",
-    "ru": "месяц",
-    "en": "month",
     "pic": "🗓️",
     "example": {
-      "de": "Der Monat ist bald zu Ende.",
-      "ru": "Месяц скоро закончится."
+      "de": "Der Monat ist bald zu Ende."
     }
   },
   {
@@ -693,12 +534,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Jahre",
-    "ru": "год",
-    "en": "year",
     "pic": "🎆",
     "example": {
-      "de": "Das Jahr hat zwölf Monate.",
-      "ru": "В году двенадцать месяцев."
+      "de": "Das Jahr hat zwölf Monate."
     }
   },
   {
@@ -706,12 +544,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Stunden",
-    "ru": "час",
-    "en": "hour",
     "pic": "⏳",
     "example": {
-      "de": "Der Kurs dauert eine Stunde.",
-      "ru": "Курс длится час."
+      "de": "Der Kurs dauert eine Stunde."
     }
   },
   {
@@ -719,12 +554,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Minuten",
-    "ru": "минута",
-    "en": "minute",
     "pic": "⏱️",
     "example": {
-      "de": "Warte eine Minute!",
-      "ru": "Подожди минуту!"
+      "de": "Warte eine Minute!"
     }
   },
   {
@@ -732,12 +564,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Morgen",
-    "ru": "утро",
-    "en": "morning",
     "pic": "🌅",
     "example": {
-      "de": "Am Morgen trinke ich Kaffee.",
-      "ru": "Утром я пью кофе."
+      "de": "Am Morgen trinke ich Kaffee."
     }
   },
   {
@@ -745,12 +574,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Abende",
-    "ru": "вечер",
-    "en": "evening",
     "pic": "🌆",
     "example": {
-      "de": "Am Abend sehe ich fern.",
-      "ru": "Вечером я смотрю телевизор."
+      "de": "Am Abend sehe ich fern."
     }
   },
   {
@@ -758,12 +584,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Nächte",
-    "ru": "ночь",
-    "en": "night",
     "pic": "🌙",
     "example": {
-      "de": "Die Nacht war kalt.",
-      "ru": "Ночь была холодной."
+      "de": "Die Nacht war kalt."
     }
   },
   {
@@ -771,12 +594,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Uhren",
-    "ru": "часы",
-    "en": "clock, watch",
     "pic": "🕰️",
     "example": {
-      "de": "Die Uhr ist kaputt.",
-      "ru": "Часы сломаны."
+      "de": "Die Uhr ist kaputt."
     }
   },
   {
@@ -784,12 +604,9 @@
     "level": "A2",
     "art": "das",
     "pl": "Büros",
-    "ru": "офис",
-    "en": "office",
     "pic": "🏢",
     "example": {
-      "de": "Ich arbeite im Büro.",
-      "ru": "Я работаю в офисе."
+      "de": "Ich arbeite im Büro."
     }
   },
   {
@@ -797,12 +614,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Berufe",
-    "ru": "профессия",
-    "en": "job",
     "pic": "💼",
     "example": {
-      "de": "Was ist Ihr Beruf?",
-      "ru": "Кто вы по профессии?"
+      "de": "Was ist Ihr Beruf?"
     }
   },
   {
@@ -810,12 +624,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Firmen",
-    "ru": "фирма",
-    "en": "company",
     "pic": "🏭",
     "example": {
-      "de": "Die Firma ist in München.",
-      "ru": "Фирма находится в Мюнхене."
+      "de": "Die Firma ist in München."
     }
   },
   {
@@ -823,12 +634,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Chefs",
-    "ru": "начальник",
-    "en": "boss",
     "pic": "🧑‍💼",
     "example": {
-      "de": "Der Chef ist heute nicht da.",
-      "ru": "Начальника сегодня нет."
+      "de": "Der Chef ist heute nicht da."
     }
   },
   {
@@ -836,12 +644,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Kollegen",
-    "ru": "коллега",
-    "en": "colleague",
     "pic": "👥",
     "example": {
-      "de": "Mein Kollege ist nett.",
-      "ru": "Мой коллега приятный."
+      "de": "Mein Kollege ist nett."
     }
   },
   {
@@ -849,12 +654,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Schulen",
-    "ru": "школа",
-    "en": "school",
     "pic": "🏫",
     "example": {
-      "de": "Die Schule beginnt um acht.",
-      "ru": "Школа начинается в восемь."
+      "de": "Die Schule beginnt um acht."
     }
   },
   {
@@ -862,12 +664,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Lehrer",
-    "ru": "учитель",
-    "en": "teacher",
     "pic": "🧑‍🏫",
     "example": {
-      "de": "Der Lehrer erklärt die Regel.",
-      "ru": "Учитель объясняет правило."
+      "de": "Der Lehrer erklärt die Regel."
     }
   },
   {
@@ -875,12 +674,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Kurse",
-    "ru": "курс",
-    "en": "course",
     "pic": "📚",
     "example": {
-      "de": "Der Kurs ist am Montag.",
-      "ru": "Курс в понедельник."
+      "de": "Der Kurs ist am Montag."
     }
   },
   {
@@ -888,12 +684,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Prüfungen",
-    "ru": "экзамен",
-    "en": "exam",
     "pic": "📝",
     "example": {
-      "de": "Die Prüfung war leicht.",
-      "ru": "Экзамен был лёгким."
+      "de": "Die Prüfung war leicht."
     }
   },
   {
@@ -901,12 +694,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Bücher",
-    "ru": "книга",
-    "en": "book",
     "pic": "📖",
     "example": {
-      "de": "Das Buch ist spannend.",
-      "ru": "Книга интересная."
+      "de": "Das Buch ist spannend."
     }
   },
   {
@@ -914,12 +704,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Köpfe",
-    "ru": "голова",
-    "en": "head",
     "pic": "🙂",
     "example": {
-      "de": "Mein Kopf tut weh.",
-      "ru": "У меня болит голова."
+      "de": "Mein Kopf tut weh."
     }
   },
   {
@@ -927,12 +714,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Augen",
-    "ru": "глаз",
-    "en": "eye",
     "pic": "👁️",
     "example": {
-      "de": "Sie hat blaue Augen.",
-      "ru": "У неё голубые глаза."
+      "de": "Sie hat blaue Augen."
     }
   },
   {
@@ -940,12 +724,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Hände",
-    "ru": "рука (кисть)",
-    "en": "hand",
     "pic": "✋",
     "example": {
-      "de": "Wasch dir die Hände!",
-      "ru": "Помой руки!"
+      "de": "Wasch dir die Hände!"
     }
   },
   {
@@ -953,12 +734,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Füße",
-    "ru": "нога (ступня)",
-    "en": "foot",
     "pic": "🦶",
     "example": {
-      "de": "Mein Fuß tut weh.",
-      "ru": "У меня болит нога."
+      "de": "Mein Fuß tut weh."
     }
   },
   {
@@ -966,12 +744,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Beine",
-    "ru": "нога (целиком)",
-    "en": "leg",
     "pic": "🦵",
     "example": {
-      "de": "Er hat lange Beine.",
-      "ru": "У него длинные ноги."
+      "de": "Er hat lange Beine."
     }
   },
   {
@@ -979,12 +754,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Bäuche",
-    "ru": "живот",
-    "en": "belly",
     "pic": "🤰",
     "example": {
-      "de": "Der Bauch tut mir weh.",
-      "ru": "У меня болит живот."
+      "de": "Der Bauch tut mir weh."
     }
   },
   {
@@ -992,12 +764,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Ärzte",
-    "ru": "врач",
-    "en": "doctor",
     "pic": "🩺",
     "example": {
-      "de": "Ich gehe heute zum Arzt.",
-      "ru": "Я сегодня иду к врачу."
+      "de": "Ich gehe heute zum Arzt."
     }
   },
   {
@@ -1005,12 +774,9 @@
     "level": "B1",
     "art": "das",
     "pl": "Krankenhäuser",
-    "ru": "больница",
-    "en": "hospital",
     "pic": "🏥",
     "example": {
-      "de": "Das Krankenhaus ist groß.",
-      "ru": "Больница большая."
+      "de": "Das Krankenhaus ist groß."
     }
   },
   {
@@ -1018,12 +784,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Tabletten",
-    "ru": "таблетка",
-    "en": "pill",
     "pic": "💊",
     "example": {
-      "de": "Nimm eine Tablette!",
-      "ru": "Прими таблетку!"
+      "de": "Nimm eine Tablette!"
     }
   },
   {
@@ -1031,12 +794,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Termine",
-    "ru": "приём, встреча (по записи)",
-    "en": "appointment",
     "pic": "📆",
     "example": {
-      "de": "Ich habe morgen einen Termin.",
-      "ru": "У меня завтра запись."
+      "de": "Ich habe morgen einen Termin."
     }
   },
   {
@@ -1044,12 +804,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Hosen",
-    "ru": "брюки",
-    "en": "trousers",
     "pic": "👖",
     "example": {
-      "de": "Die Hose ist zu lang.",
-      "ru": "Брюки слишком длинные."
+      "de": "Die Hose ist zu lang."
     }
   },
   {
@@ -1057,12 +814,9 @@
     "level": "A2",
     "art": "das",
     "pl": "Hemden",
-    "ru": "рубашка",
-    "en": "shirt",
     "pic": "👔",
     "example": {
-      "de": "Das Hemd ist weiß.",
-      "ru": "Рубашка белая."
+      "de": "Das Hemd ist weiß."
     }
   },
   {
@@ -1070,12 +824,9 @@
     "level": "A2",
     "art": "der",
     "pl": "Röcke",
-    "ru": "юбка",
-    "en": "skirt",
     "pic": "👗",
     "example": {
-      "de": "Der Rock ist kurz.",
-      "ru": "Юбка короткая."
+      "de": "Der Rock ist kurz."
     }
   },
   {
@@ -1083,12 +834,9 @@
     "level": "A2",
     "art": "das",
     "pl": "Kleider",
-    "ru": "платье",
-    "en": "dress",
     "pic": "👗",
     "example": {
-      "de": "Das Kleid ist schön.",
-      "ru": "Платье красивое."
+      "de": "Das Kleid ist schön."
     }
   },
   {
@@ -1096,12 +844,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Jacken",
-    "ru": "куртка",
-    "en": "jacket",
     "pic": "🧥",
     "example": {
-      "de": "Nimm eine Jacke mit!",
-      "ru": "Возьми куртку!"
+      "de": "Nimm eine Jacke mit!"
     }
   },
   {
@@ -1109,12 +854,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Schuhe",
-    "ru": "ботинок, туфля",
-    "en": "shoe",
     "pic": "👟",
     "example": {
-      "de": "Die Schuhe sind neu.",
-      "ru": "Ботинки новые."
+      "de": "Die Schuhe sind neu."
     }
   },
   {
@@ -1122,12 +864,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Taschen",
-    "ru": "сумка",
-    "en": "bag",
     "pic": "👜",
     "example": {
-      "de": "Die Tasche ist schwer.",
-      "ru": "Сумка тяжёлая."
+      "de": "Die Tasche ist schwer."
     }
   },
   {
@@ -1135,12 +874,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Preise",
-    "ru": "цена",
-    "en": "price",
     "pic": "🏷️",
     "example": {
-      "de": "Der Preis ist gut.",
-      "ru": "Цена хорошая."
+      "de": "Der Preis ist gut."
     }
   },
   {
@@ -1148,12 +884,9 @@
     "level": "A2",
     "art": "der",
     "pl": "Supermärkte",
-    "ru": "супермаркет",
-    "en": "supermarket",
     "pic": "🛒",
     "example": {
-      "de": "Der Supermarkt ist bis acht offen.",
-      "ru": "Супермаркет открыт до восьми."
+      "de": "Der Supermarkt ist bis acht offen."
     }
   },
   {
@@ -1161,12 +894,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Größen",
-    "ru": "размер",
-    "en": "size",
     "pic": "📏",
     "example": {
-      "de": "Welche Größe haben Sie?",
-      "ru": "Какой у вас размер?"
+      "de": "Welche Größe haben Sie?"
     }
   },
   {
@@ -1174,12 +904,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Bäume",
-    "ru": "дерево",
-    "en": "tree",
     "pic": "🌳",
     "example": {
-      "de": "Der Baum ist sehr hoch.",
-      "ru": "Дерево очень высокое."
+      "de": "Der Baum ist sehr hoch."
     }
   },
   {
@@ -1187,12 +914,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Blumen",
-    "ru": "цветок",
-    "en": "flower",
     "pic": "🌷",
     "example": {
-      "de": "Die Blume riecht gut.",
-      "ru": "Цветок хорошо пахнет."
+      "de": "Die Blume riecht gut."
     }
   },
   {
@@ -1200,12 +924,9 @@
     "level": "A2",
     "art": "der",
     "pl": "Berge",
-    "ru": "гора",
-    "en": "mountain",
     "pic": "⛰️",
     "example": {
-      "de": "Der Berg ist hoch.",
-      "ru": "Гора высокая."
+      "de": "Der Berg ist hoch."
     }
   },
   {
@@ -1213,12 +934,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Seen",
-    "ru": "озеро",
-    "en": "lake",
     "pic": "🏞️",
     "example": {
-      "de": "Wir schwimmen im See.",
-      "ru": "Мы плаваем в озере."
+      "de": "Wir schwimmen im See."
     }
   },
   {
@@ -1226,12 +944,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Meere",
-    "ru": "море",
-    "en": "sea",
     "pic": "🌊",
     "example": {
-      "de": "Im Sommer fahren wir ans Meer.",
-      "ru": "Летом мы едем на море."
+      "de": "Im Sommer fahren wir ans Meer."
     }
   },
   {
@@ -1239,12 +954,9 @@
     "level": "A2",
     "art": "der",
     "pl": "Flüsse",
-    "ru": "река",
-    "en": "river",
     "pic": "🏞️",
     "example": {
-      "de": "Der Fluss ist breit.",
-      "ru": "Река широкая."
+      "de": "Der Fluss ist breit."
     }
   },
   {
@@ -1252,12 +964,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Gärten",
-    "ru": "сад",
-    "en": "garden",
     "pic": "🌻",
     "example": {
-      "de": "Der Garten ist schön.",
-      "ru": "Сад красивый."
+      "de": "Der Garten ist schön."
     }
   },
   {
@@ -1265,12 +974,9 @@
     "level": "A2",
     "art": "das",
     "pl": "Tiere",
-    "ru": "животное",
-    "en": "animal",
     "pic": "🐾",
     "example": {
-      "de": "Hast du ein Tier?",
-      "ru": "У тебя есть животное?"
+      "de": "Hast du ein Tier?"
     }
   },
   {
@@ -1278,12 +984,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Hunde",
-    "ru": "собака",
-    "en": "dog",
     "pic": "🐕",
     "example": {
-      "de": "Der Hund bellt.",
-      "ru": "Собака лает."
+      "de": "Der Hund bellt."
     }
   },
   {
@@ -1291,12 +994,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Katzen",
-    "ru": "кошка",
-    "en": "cat",
     "pic": "🐈",
     "example": {
-      "de": "Die Katze schläft.",
-      "ru": "Кошка спит."
+      "de": "Die Katze schläft."
     }
   },
   {
@@ -1304,12 +1004,9 @@
     "level": "A2",
     "art": "der",
     "pl": "Teller",
-    "ru": "тарелка",
-    "en": "plate",
     "pic": "🍽️",
     "example": {
-      "de": "Der Teller ist leer.",
-      "ru": "Тарелка пустая."
+      "de": "Der Teller ist leer."
     }
   },
   {
@@ -1317,12 +1014,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Tassen",
-    "ru": "чашка",
-    "en": "cup",
     "pic": "☕",
     "example": {
-      "de": "Eine Tasse Kaffee, bitte.",
-      "ru": "Чашку кофе, пожалуйста."
+      "de": "Eine Tasse Kaffee, bitte."
     }
   },
   {
@@ -1330,12 +1024,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Gläser",
-    "ru": "стакан",
-    "en": "glass",
     "pic": "🥛",
     "example": {
-      "de": "Ein Glas Wasser, bitte.",
-      "ru": "Стакан воды, пожалуйста."
+      "de": "Ein Glas Wasser, bitte."
     }
   },
   {
@@ -1343,12 +1034,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Flaschen",
-    "ru": "бутылка",
-    "en": "bottle",
     "pic": "🍾",
     "example": {
-      "de": "Die Flasche ist leer.",
-      "ru": "Бутылка пустая."
+      "de": "Die Flasche ist leer."
     }
   },
   {
@@ -1356,12 +1044,9 @@
     "level": "A2",
     "art": "der",
     "pl": "Löffel",
-    "ru": "ложка",
-    "en": "spoon",
     "pic": "🥄",
     "example": {
-      "de": "Ich brauche einen Löffel.",
-      "ru": "Мне нужна ложка."
+      "de": "Ich brauche einen Löffel."
     }
   },
   {
@@ -1369,12 +1054,9 @@
     "level": "A2",
     "art": "das",
     "pl": "Messer",
-    "ru": "нож",
-    "en": "knife",
     "pic": "🔪",
     "example": {
-      "de": "Das Messer ist scharf.",
-      "ru": "Нож острый."
+      "de": "Das Messer ist scharf."
     }
   },
   {
@@ -1382,12 +1064,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Gabeln",
-    "ru": "вилка",
-    "en": "fork",
     "pic": "🍴",
     "example": {
-      "de": "Die Gabel liegt links.",
-      "ru": "Вилка лежит слева."
+      "de": "Die Gabel liegt links."
     }
   },
   {
@@ -1395,12 +1074,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Restaurants",
-    "ru": "ресторан",
-    "en": "restaurant",
     "pic": "🍝",
     "example": {
-      "de": "Das Restaurant ist voll.",
-      "ru": "Ресторан полный."
+      "de": "Das Restaurant ist voll."
     }
   },
   {
@@ -1408,12 +1084,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Rechnungen",
-    "ru": "счёт",
-    "en": "bill",
     "pic": "🧾",
     "example": {
-      "de": "Die Rechnung, bitte!",
-      "ru": "Счёт, пожалуйста!"
+      "de": "Die Rechnung, bitte!"
     }
   },
   {
@@ -1421,12 +1094,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Speisekarten",
-    "ru": "меню",
-    "en": "menu",
     "pic": "📜",
     "example": {
-      "de": "Die Speisekarte, bitte.",
-      "ru": "Меню, пожалуйста."
+      "de": "Die Speisekarte, bitte."
     }
   },
   {
@@ -1434,12 +1104,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Handys",
-    "ru": "мобильный телефон",
-    "en": "mobile phone",
     "pic": "📱",
     "example": {
-      "de": "Mein Handy ist leer.",
-      "ru": "У меня сел телефон."
+      "de": "Mein Handy ist leer."
     }
   },
   {
@@ -1447,12 +1114,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Computer",
-    "ru": "компьютер",
-    "en": "computer",
     "pic": "💻",
     "example": {
-      "de": "Der Computer ist langsam.",
-      "ru": "Компьютер медленный."
+      "de": "Der Computer ist langsam."
     }
   },
   {
@@ -1460,12 +1124,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Briefe",
-    "ru": "письмо",
-    "en": "letter",
     "pic": "✉️",
     "example": {
-      "de": "Ich schreibe einen Brief.",
-      "ru": "Я пишу письмо."
+      "de": "Ich schreibe einen Brief."
     }
   },
   {
@@ -1473,12 +1134,9 @@
     "level": "A1",
     "art": "die",
     "pl": "E-Mails",
-    "ru": "электронное письмо",
-    "en": "email",
     "pic": "📧",
     "example": {
-      "de": "Ich schicke dir eine E-Mail.",
-      "ru": "Я пришлю тебе письмо."
+      "de": "Ich schicke dir eine E-Mail."
     }
   },
   {
@@ -1486,12 +1144,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Telefone",
-    "ru": "телефон",
-    "en": "telephone",
     "pic": "☎️",
     "example": {
-      "de": "Das Telefon klingelt.",
-      "ru": "Телефон звонит."
+      "de": "Das Telefon klingelt."
     }
   },
   {
@@ -1499,12 +1154,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Nachrichten",
-    "ru": "сообщение",
-    "en": "message",
     "pic": "💬",
     "example": {
-      "de": "Ich habe eine Nachricht für dich.",
-      "ru": "У меня для тебя сообщение."
+      "de": "Ich habe eine Nachricht für dich."
     }
   },
   {
@@ -1512,12 +1164,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Adressen",
-    "ru": "адрес",
-    "en": "address",
     "pic": "📮",
     "example": {
-      "de": "Wie ist deine Adresse?",
-      "ru": "Какой у тебя адрес?"
+      "de": "Wie ist deine Adresse?"
     }
   },
   {
@@ -1525,12 +1174,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Nummern",
-    "ru": "номер",
-    "en": "number",
     "pic": "🔢",
     "example": {
-      "de": "Wie ist deine Nummer?",
-      "ru": "Какой у тебя номер?"
+      "de": "Wie ist deine Nummer?"
     }
   },
   {
@@ -1538,12 +1184,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Wörter",
-    "ru": "слово",
-    "en": "word",
     "pic": "🔤",
     "example": {
-      "de": "Das Wort ist neu für mich.",
-      "ru": "Это слово для меня новое."
+      "de": "Das Wort ist neu für mich."
     },
     "plAlso": ["Worte"]
   },
@@ -1552,12 +1195,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Fragen",
-    "ru": "вопрос",
-    "en": "question",
     "pic": "❓",
     "example": {
-      "de": "Ich habe eine Frage.",
-      "ru": "У меня есть вопрос."
+      "de": "Ich habe eine Frage."
     }
   },
   {
@@ -1565,12 +1205,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Hobbys",
-    "ru": "хобби",
-    "en": "hobby",
     "pic": "🎨",
     "example": {
-      "de": "Mein Hobby ist Lesen.",
-      "ru": "Моё хобби — чтение."
+      "de": "Mein Hobby ist Lesen."
     }
   },
   {
@@ -1578,12 +1215,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Filme",
-    "ru": "фильм",
-    "en": "film",
     "pic": "🎞️",
     "example": {
-      "de": "Der Film war gut.",
-      "ru": "Фильм был хорошим."
+      "de": "Der Film war gut."
     }
   },
   {
@@ -1591,12 +1225,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Kinos",
-    "ru": "кинотеатр",
-    "en": "cinema",
     "pic": "🎬",
     "example": {
-      "de": "Gehen wir ins Kino?",
-      "ru": "Пойдём в кино?"
+      "de": "Gehen wir ins Kino?"
     }
   },
   {
@@ -1604,12 +1235,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Lieder",
-    "ru": "песня",
-    "en": "song",
     "pic": "🎵",
     "example": {
-      "de": "Das Lied ist schön.",
-      "ru": "Песня красивая."
+      "de": "Das Lied ist schön."
     }
   },
   {
@@ -1617,12 +1245,9 @@
     "level": "A2",
     "art": "das",
     "pl": "Spiele",
-    "ru": "игра",
-    "en": "game",
     "pic": "🎲",
     "example": {
-      "de": "Das Spiel beginnt um drei.",
-      "ru": "Игра начинается в три."
+      "de": "Das Spiel beginnt um drei."
     }
   },
   {
@@ -1630,12 +1255,9 @@
     "level": "A2",
     "art": "das",
     "pl": "Feste",
-    "ru": "праздник",
-    "en": "celebration",
     "pic": "🎉",
     "example": {
-      "de": "Das Fest war toll.",
-      "ru": "Праздник был отличным."
+      "de": "Das Fest war toll."
     }
   },
   {
@@ -1643,12 +1265,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Urlaube",
-    "ru": "отпуск",
-    "en": "holiday",
     "pic": "🏖️",
     "example": {
-      "de": "Im Urlaub fahre ich ans Meer.",
-      "ru": "В отпуск я еду на море."
+      "de": "Im Urlaub fahre ich ans Meer."
     }
   },
   {
@@ -1656,12 +1275,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Partys",
-    "ru": "вечеринка",
-    "en": "party",
     "pic": "🥳",
     "example": {
-      "de": "Die Party ist am Samstag.",
-      "ru": "Вечеринка в субботу."
+      "de": "Die Party ist am Samstag."
     }
   },
   {
@@ -1669,12 +1285,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Fotos",
-    "ru": "фотография",
-    "en": "photo",
     "pic": "📷",
     "example": {
-      "de": "Das Foto ist schön.",
-      "ru": "Фотография красивая."
+      "de": "Das Foto ist schön."
     }
   },
   {
@@ -1682,12 +1295,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Ausflüge",
-    "ru": "экскурсия, вылазка",
-    "en": "excursion",
     "pic": "🥾",
     "example": {
-      "de": "Am Sonntag machen wir einen Ausflug.",
-      "ru": "В воскресенье мы едем на прогулку."
+      "de": "Am Sonntag machen wir einen Ausflug."
     }
   },
   {
@@ -1695,12 +1305,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Menschen",
-    "ru": "человек",
-    "en": "person",
     "pic": "🧑",
     "example": {
-      "de": "Er ist ein netter Mensch.",
-      "ru": "Он приятный человек."
+      "de": "Er ist ein netter Mensch."
     }
   },
   {
@@ -1708,12 +1315,9 @@
     "level": "A2",
     "art": "der",
     "pl": "Nachbarn",
-    "ru": "сосед",
-    "en": "neighbour",
     "pic": "🏘️",
     "example": {
-      "de": "Mein Nachbar ist sehr laut.",
-      "ru": "Мой сосед очень шумный."
+      "de": "Mein Nachbar ist sehr laut."
     }
   },
   {
@@ -1721,12 +1325,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Gäste",
-    "ru": "гость",
-    "en": "guest",
     "pic": "🛎️",
     "example": {
-      "de": "Wir haben heute Gäste.",
-      "ru": "У нас сегодня гости."
+      "de": "Wir haben heute Gäste."
     }
   },
   {
@@ -1734,12 +1335,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Babys",
-    "ru": "младенец",
-    "en": "baby",
     "pic": "👶",
     "example": {
-      "de": "Das Baby schläft.",
-      "ru": "Малыш спит."
+      "de": "Das Baby schläft."
     }
   },
   {
@@ -1747,12 +1345,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Jungen",
-    "ru": "мальчик",
-    "en": "boy",
     "pic": "👦",
     "example": {
-      "de": "Der Junge spielt Fußball.",
-      "ru": "Мальчик играет в футбол."
+      "de": "Der Junge spielt Fußball."
     }
   },
   {
@@ -1760,12 +1355,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Mädchen",
-    "ru": "девочка",
-    "en": "girl",
     "pic": "👧",
     "example": {
-      "de": "Das Mädchen singt.",
-      "ru": "Девочка поёт."
+      "de": "Das Mädchen singt."
     }
   },
   {
@@ -1773,12 +1365,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Familien",
-    "ru": "семья",
-    "en": "family",
     "pic": "👨‍👩‍👧",
     "example": {
-      "de": "Meine Familie ist groß.",
-      "ru": "У меня большая семья."
+      "de": "Meine Familie ist groß."
     }
   },
   {
@@ -1786,12 +1375,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Namen",
-    "ru": "имя",
-    "en": "name",
     "pic": "🏷️",
     "example": {
-      "de": "Wie ist Ihr Name?",
-      "ru": "Как вас зовут?"
+      "de": "Wie ist Ihr Name?"
     }
   },
   {
@@ -1799,12 +1385,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Länder",
-    "ru": "страна",
-    "en": "country",
     "pic": "🗺️",
     "example": {
-      "de": "Deutschland ist ein schönes Land.",
-      "ru": "Германия — красивая страна."
+      "de": "Deutschland ist ein schönes Land."
     }
   },
   {
@@ -1812,12 +1395,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Sprachen",
-    "ru": "язык",
-    "en": "language",
     "pic": "🗣️",
     "example": {
-      "de": "Deutsch ist eine schwere Sprache.",
-      "ru": "Немецкий — трудный язык."
+      "de": "Deutsch ist eine schwere Sprache."
     }
   },
   {
@@ -1825,12 +1405,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Schlüssel",
-    "ru": "ключ",
-    "en": "key",
     "pic": "🔑",
     "example": {
-      "de": "Wo ist mein Schlüssel?",
-      "ru": "Где мой ключ?"
+      "de": "Wo ist mein Schlüssel?"
     }
   },
   {
@@ -1838,12 +1415,9 @@
     "level": "A2",
     "art": "die",
     "pl": "Lampen",
-    "ru": "лампа",
-    "en": "lamp",
     "pic": "💡",
     "example": {
-      "de": "Die Lampe ist kaputt.",
-      "ru": "Лампа сломана."
+      "de": "Die Lampe ist kaputt."
     }
   },
   {
@@ -1851,12 +1425,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Sofas",
-    "ru": "диван",
-    "en": "sofa",
     "pic": "🛋️",
     "example": {
-      "de": "Das Sofa ist bequem.",
-      "ru": "Диван удобный."
+      "de": "Das Sofa ist bequem."
     }
   },
   {
@@ -1864,12 +1435,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Schränke",
-    "ru": "шкаф",
-    "en": "cupboard",
     "pic": "🗄️",
     "example": {
-      "de": "Der Schrank ist voll.",
-      "ru": "Шкаф полный."
+      "de": "Der Schrank ist voll."
     }
   },
   {
@@ -1877,12 +1445,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Kühlschränke",
-    "ru": "холодильник",
-    "en": "fridge",
     "pic": "🧊",
     "example": {
-      "de": "Die Milch ist im Kühlschrank.",
-      "ru": "Молоко в холодильнике."
+      "de": "Die Milch ist im Kühlschrank."
     }
   },
   {
@@ -1890,12 +1455,9 @@
     "level": "A1",
     "art": "die",
     "pl": "Treppen",
-    "ru": "лестница",
-    "en": "stairs",
     "pic": "🪜",
     "example": {
-      "de": "Die Treppe ist steil.",
-      "ru": "Лестница крутая."
+      "de": "Die Treppe ist steil."
     }
   },
   {
@@ -1903,12 +1465,9 @@
     "level": "A1",
     "art": "der",
     "pl": "Balkone",
-    "ru": "балкон",
-    "en": "balcony",
     "pic": "🌇",
     "example": {
-      "de": "Wir sitzen auf dem Balkon.",
-      "ru": "Мы сидим на балконе."
+      "de": "Wir sitzen auf dem Balkon."
     },
     "plAlso": ["Balkons"]
   },
@@ -1917,12 +1476,9 @@
     "level": "B1",
     "art": "die",
     "pl": "Wände",
-    "ru": "стена",
-    "en": "wall",
     "pic": "🧱",
     "example": {
-      "de": "Das Bild hängt an der Wand.",
-      "ru": "Картина висит на стене."
+      "de": "Das Bild hängt an der Wand."
     }
   },
   {
@@ -1930,12 +1486,9 @@
     "level": "B1",
     "art": "der",
     "pl": "Böden",
-    "ru": "пол",
-    "en": "floor",
     "pic": "🟫",
     "example": {
-      "de": "Die Tasche steht auf dem Boden.",
-      "ru": "Сумка стоит на полу."
+      "de": "Die Tasche steht auf dem Boden."
     }
   },
   {
@@ -1943,12 +1496,9 @@
     "level": "A1",
     "art": "das",
     "pl": "Probleme",
-    "ru": "проблема",
-    "en": "problem",
     "pic": "⚠️",
     "example": {
-      "de": "Kein Problem!",
-      "ru": "Без проблем!"
+      "de": "Kein Problem!"
     }
   }
 ]

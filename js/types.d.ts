@@ -11,8 +11,8 @@ interface Item {
   vn?: number;
   level: string;
   de: string;
-  ru: string;
-  en: string;
+  /** the translation, in the language of the page */
+  mean: string;
   /** what is asked */
   q: string;
   sub: string;
@@ -21,7 +21,7 @@ interface Item {
   /** the line under the answer */
   ex: string;
   sde: string;
-  sru: string;
+  smean: string;
   pic: string;
   /** synonyms: typing one of them is not a mistake, but not the answer either */
   alt: string[];

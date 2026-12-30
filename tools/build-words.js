@@ -34,7 +34,13 @@ const SOURCES = [
 ];
 
 function build() {
-  const verbs = JSON.parse(read("data/verbs.json"));
+  // the German words with their Russian translations (the same order)
+  const words = JSON.parse(read("data/ru/verbs.json"));
+  const verbs = JSON.parse(read("data/verbs.json")).map((v, i) => ({
+    ...v,
+    ru: words[i].tr,
+    example: { de: v.example.de, ru: words[i].example },
+  }));
   const by = (l) => verbs.filter((v) => v.level === l);
   const levels = ["A1", "A2", "B1", "B2"].map((l) => [l, by(l)]).filter(([, list]) => list.length);
   const n = (l) => by(l).length;

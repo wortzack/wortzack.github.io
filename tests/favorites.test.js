@@ -271,7 +271,8 @@ test("a favourite word opens its card: meaning, example, progress, and its stars
   assert.equal(sheet.hidden, false, "open");
   const v = s.ITEMS.inf[b - 1];
   const text = app.textOf(sheet);
-  for (const part of [v.de, v.ru, v.sde, v.sru, "Ещё не тренировалось"]) assert.ok(text.includes(part), part);
+  for (const part of [v.de, v.mean, v.sde, v.smean, "Ещё не тренировалось"])
+    assert.ok(text.includes(part), part);
   const dialog = app.within(sheet, "wsheet")[0];
   assert.equal(dialog.getAttribute("role"), "dialog");
   assert.equal(dialog.getAttribute("aria-modal"), "true");

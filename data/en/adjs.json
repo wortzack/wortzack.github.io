@@ -1,0 +1,402 @@
+[
+  {
+    "de": "gut",
+    "tr": "good"
+  },
+  {
+    "de": "schlecht",
+    "tr": "bad"
+  },
+  {
+    "de": "groß",
+    "tr": "big"
+  },
+  {
+    "de": "klein",
+    "tr": "small"
+  },
+  {
+    "de": "alt",
+    "tr": "old"
+  },
+  {
+    "de": "neu",
+    "tr": "new"
+  },
+  {
+    "de": "jung",
+    "tr": "young"
+  },
+  {
+    "de": "lang",
+    "tr": "long"
+  },
+  {
+    "de": "kurz",
+    "tr": "short"
+  },
+  {
+    "de": "schön",
+    "tr": "beautiful"
+  },
+  {
+    "de": "hoch",
+    "tr": "high"
+  },
+  {
+    "de": "niedrig",
+    "tr": "low"
+  },
+  {
+    "de": "breit",
+    "tr": "wide"
+  },
+  {
+    "de": "schmal",
+    "tr": "narrow"
+  },
+  {
+    "de": "dick",
+    "tr": "thick, fat"
+  },
+  {
+    "de": "dünn",
+    "tr": "thin"
+  },
+  {
+    "de": "schwer",
+    "tr": "heavy"
+  },
+  {
+    "de": "leicht",
+    "tr": "light, easy"
+  },
+  {
+    "de": "stark",
+    "tr": "strong"
+  },
+  {
+    "de": "schwach",
+    "tr": "weak"
+  },
+  {
+    "de": "warm",
+    "tr": "warm"
+  },
+  {
+    "de": "kalt",
+    "tr": "cold"
+  },
+  {
+    "de": "heiß",
+    "tr": "hot"
+  },
+  {
+    "de": "kühl",
+    "tr": "cool"
+  },
+  {
+    "de": "nass",
+    "tr": "wet"
+  },
+  {
+    "de": "trocken",
+    "tr": "dry"
+  },
+  {
+    "de": "hell",
+    "tr": "bright"
+  },
+  {
+    "de": "dunkel",
+    "tr": "dark"
+  },
+  {
+    "de": "laut",
+    "tr": "loud"
+  },
+  {
+    "de": "leise",
+    "tr": "quiet"
+  },
+  {
+    "de": "schnell",
+    "tr": "fast"
+  },
+  {
+    "de": "langsam",
+    "tr": "slow"
+  },
+  {
+    "de": "früh",
+    "tr": "early"
+  },
+  {
+    "de": "spät",
+    "tr": "late"
+  },
+  {
+    "de": "nah",
+    "tr": "near"
+  },
+  {
+    "de": "weit",
+    "tr": "far"
+  },
+  {
+    "de": "viel",
+    "tr": "much, many"
+  },
+  {
+    "de": "wenig",
+    "tr": "little, few"
+  },
+  {
+    "de": "voll",
+    "tr": "full"
+  },
+  {
+    "de": "leer",
+    "tr": "empty"
+  },
+  {
+    "de": "teuer",
+    "tr": "expensive"
+  },
+  {
+    "de": "billig",
+    "tr": "cheap"
+  },
+  {
+    "de": "reich",
+    "tr": "rich"
+  },
+  {
+    "de": "arm",
+    "tr": "poor"
+  },
+  {
+    "de": "richtig",
+    "tr": "right"
+  },
+  {
+    "de": "falsch",
+    "tr": "wrong"
+  },
+  {
+    "de": "einfach",
+    "tr": "simple"
+  },
+  {
+    "de": "schwierig",
+    "tr": "difficult"
+  },
+  {
+    "de": "wichtig",
+    "tr": "important"
+  },
+  {
+    "de": "sicher",
+    "tr": "safe, sure"
+  },
+  {
+    "de": "glücklich",
+    "tr": "happy"
+  },
+  {
+    "de": "traurig",
+    "tr": "sad"
+  },
+  {
+    "de": "müde",
+    "tr": "tired"
+  },
+  {
+    "de": "wach",
+    "tr": "awake"
+  },
+  {
+    "de": "krank",
+    "tr": "ill"
+  },
+  {
+    "de": "gesund",
+    "tr": "healthy"
+  },
+  {
+    "de": "ruhig",
+    "tr": "calm"
+  },
+  {
+    "de": "nervös",
+    "tr": "nervous"
+  },
+  {
+    "de": "froh",
+    "tr": "glad"
+  },
+  {
+    "de": "böse",
+    "tr": "angry"
+  },
+  {
+    "de": "nett",
+    "tr": "nice"
+  },
+  {
+    "de": "freundlich",
+    "tr": "friendly"
+  },
+  {
+    "de": "lustig",
+    "tr": "funny"
+  },
+  {
+    "de": "ernst",
+    "tr": "serious"
+  },
+  {
+    "de": "klug",
+    "tr": "clever"
+  },
+  {
+    "de": "dumm",
+    "tr": "stupid"
+  },
+  {
+    "de": "fleißig",
+    "tr": "hard-working"
+  },
+  {
+    "de": "faul",
+    "tr": "lazy"
+  },
+  {
+    "de": "höflich",
+    "tr": "polite"
+  },
+  {
+    "de": "ehrlich",
+    "tr": "honest"
+  },
+  {
+    "de": "frisch",
+    "tr": "fresh"
+  },
+  {
+    "de": "süß",
+    "tr": "sweet"
+  },
+  {
+    "de": "sauer",
+    "tr": "sour"
+  },
+  {
+    "de": "salzig",
+    "tr": "salty"
+  },
+  {
+    "de": "scharf",
+    "tr": "spicy, sharp"
+  },
+  {
+    "de": "lecker",
+    "tr": "tasty"
+  },
+  {
+    "de": "sauber",
+    "tr": "clean"
+  },
+  {
+    "de": "schmutzig",
+    "tr": "dirty"
+  },
+  {
+    "de": "bequem",
+    "tr": "comfortable"
+  },
+  {
+    "de": "praktisch",
+    "tr": "practical"
+  },
+  {
+    "de": "rot",
+    "tr": "red"
+  },
+  {
+    "de": "blau",
+    "tr": "blue"
+  },
+  {
+    "de": "grün",
+    "tr": "green"
+  },
+  {
+    "de": "gelb",
+    "tr": "yellow"
+  },
+  {
+    "de": "schwarz",
+    "tr": "black"
+  },
+  {
+    "de": "weiß",
+    "tr": "white"
+  },
+  {
+    "de": "grau",
+    "tr": "grey"
+  },
+  {
+    "de": "braun",
+    "tr": "brown"
+  },
+  {
+    "de": "bunt",
+    "tr": "colourful"
+  },
+  {
+    "de": "rosa",
+    "tr": "pink"
+  },
+  {
+    "de": "interessant",
+    "tr": "interesting"
+  },
+  {
+    "de": "langweilig",
+    "tr": "boring"
+  },
+  {
+    "de": "modern",
+    "tr": "modern"
+  },
+  {
+    "de": "fremd",
+    "tr": "foreign, strange"
+  },
+  {
+    "de": "bekannt",
+    "tr": "known"
+  },
+  {
+    "de": "berühmt",
+    "tr": "famous"
+  },
+  {
+    "de": "gefährlich",
+    "tr": "dangerous"
+  },
+  {
+    "de": "ledig",
+    "tr": "single"
+  },
+  {
+    "de": "verheiratet",
+    "tr": "married"
+  },
+  {
+    "de": "kaputt",
+    "tr": "broken"
+  }
+]

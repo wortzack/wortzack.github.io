@@ -2,9 +2,50 @@
 // Built-in word data: every item is complete and every question gets 4 distinct options.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const { cmp, loadApp, readData } = require("./helpers/app.js");
 
+const DATA = path.join(__dirname, "..", "data");
+
 const SECTIONS = ["inf", "per", "perf", "prep", "noun", "plur", "adj", "comp", "wfrag", "num", "adv", "conj"];
+
+// ---- the translations: data/<language>/, one record a word, in the order of data/
+const LISTS = fs.readdirSync(path.join(DATA, ".")).filter((f) => f.endsWith(".json"));
+const LANGS = JSON.parse(
+  fs
+    .readFileSync(path.join(DATA, "..", "js", "i18n.js"), "utf8")
+    .match(/export const LANGS = (\[[^\]]*\])/)[1],
+);
+const translated = fs.readdirSync(DATA).filter((d) => fs.statSync(path.join(DATA, d)).isDirectory());
+
+test("data/<language>/: the records are of the words of data/, in their order", () => {
+  for (const code of translated)
+    for (const f of fs.readdirSync(path.join(DATA, code)))
+      assert.deepEqual(
+        readData(`${code}/${f}`).map((t) => t.de),
+        readData(f).map((d) => d.de),
+        `data/${code}/${f}`,
+      );
+});
+
+test("data/<language>/: a language of the app has every list, with every text of its words", () => {
+  for (const code of LANGS)
+    for (const f of LISTS) {
+      const words = readData(f),
+        texts = readData(`${code}/${f}`);
+      words.forEach((d, i) => {
+        const t = texts[i],
+          where = `data/${code}/${f}: ${d.de}`;
+        const want = ["de", "tr", "example", "perfektExample"].filter(
+          (k) => k === "de" || k === "tr" || (k === "example" ? d.example : d.perfekt),
+        );
+        const got = keysOf(t).filter((k) => k !== "note" && k !== "perfektNote");
+        assert.deepEqual(got, want.sort(cmp), `${where}: fields`);
+        for (const k of keysOf(t)) assert.ok(nonEmpty(t[k]), `${where}: ${k}`);
+      });
+    }
+});
 
 // ---- the verbs-data block itself
 const VERB_DATA = readData("verbs.json");
@@ -16,22 +57,12 @@ test("verbs-data: every record has the expected shape", () => {
     const where = v.de;
     const extra = keysOf(v).filter(
       (k) =>
-        ![
-          "de",
-          "level",
-          "ru",
-          "en",
-          "ipa",
-          "pic",
-          "example",
-          "present",
-          "praeteritum",
-          "perfekt",
-          "synonyms",
-        ].includes(k),
+        !["de", "level", "ipa", "pic", "example", "present", "praeteritum", "perfekt", "synonyms"].includes(
+          k,
+        ),
     );
     assert.deepEqual(extra, [], `${where}: unknown fields`);
-    for (const f of ["de", "ru", "en", "pic"]) assert.ok(nonEmpty(v[f]), `${where}: ${f}`);
+    for (const f of ["de", "pic"]) assert.ok(nonEmpty(v[f]), `${where}: ${f}`);
     // IPA from Wiktionary: stressed, no brackets; a space only after the pronoun of a reflexive verb
     // and between the words of a verb of two words (stehen bleiben)
     assert.ok(nonEmpty(v.ipa), `${where}: ipa`);
@@ -41,8 +72,8 @@ test("verbs-data: every record has the expected shape", () => {
     const body = parts.join("");
     assert.ok(!/[\s[\]/]/.test(body), `${where}: ipa ${v.ipa}`);
     assert.ok(/ˈ|^[\u032f\u0329\u0361a-zçʁɪʊɛɔœøʏəɐŋʃʒɡːɑ]+$/.test(body), `${where}: ipa letters ${v.ipa}`);
-    assert.deepEqual(keysOf(v.example), ["de", "ru"], `${where}: example`);
-    assert.ok(nonEmpty(v.example.de) && nonEmpty(v.example.ru), `${where}: example text`);
+    assert.deepEqual(keysOf(v.example), ["de"], `${where}: example`);
+    assert.ok(nonEmpty(v.example.de), `${where}: example text`);
     assert.equal(v.present.length, 6, `${where}: six present forms`);
     assert.ok(v.present.every(nonEmpty), `${where}: present forms`);
     // Präteritum: six forms; what follows the verb (its particle, sich, a second word) is as in Präsens;
@@ -69,7 +100,7 @@ test("verbs-data: every record has the expected shape", () => {
 
     const p = v.perfekt;
     const extraP = keysOf(p).filter(
-      (k) => !["aux", "participle", "reason", "alsoAux", "note", "example"].includes(k),
+      (k) => !["aux", "participle", "reason", "alsoAux", "example"].includes(k),
     );
     assert.deepEqual(extraP, [], `${where}: unknown perfekt fields`);
     assert.ok(["hat", "ist"].includes(p.aux), `${where}: aux`);
@@ -78,7 +109,7 @@ test("verbs-data: every record has the expected shape", () => {
       assert.ok(["motion", "change", "exception", "event"].includes(p.reason), `${where}: reason for sein`);
     else assert.equal(p.reason, undefined, `${where}: reason only for sein`);
     if (p.alsoAux !== undefined) assert.notEqual(p.alsoAux, p.aux, `${where}: alsoAux differs from aux`);
-    assert.ok(nonEmpty(p.example.de) && nonEmpty(p.example.ru), `${where}: perfekt example`);
+    assert.ok(nonEmpty(p.example.de), `${where}: perfekt example`);
     assert.ok(p.example.de.includes(p.participle), `${where}: perfekt example uses the participle`);
   }
 });
@@ -199,7 +230,7 @@ test("every verb has conjugation, picture and examples", async () => {
   }
   for (const sec of SECTIONS)
     for (const item of s.ITEMS[sec])
-      assert.ok(item.sde && item.sru, `example sentence for ${sec}: ${item.q}`);
+      assert.ok(item.sde && item.smean, `example sentence for ${sec}: ${item.q}`);
 });
 
 test("options: 4 distinct, one correct, no accepted alternative among wrong ones", async () => {
@@ -301,4 +332,17 @@ test("verbs-data: Präteritum of some verbs everybody knows", () => {
     "fandet",
     "fanden",
   ]);
+});
+
+// a translation file that does not fit its words is an old copy
+test("translations of other words are fetched again past the cache", async () => {
+  const asked = [];
+  await loadApp({
+    serve: (file, data, cache) => {
+      asked.push(file + " " + cache);
+      return file === "data/ru/preps.json" && cache !== "reload" ? data.slice(1) : data;
+    },
+  });
+  assert.ok(asked.includes("data/ru/preps.json reload"));
+  assert.ok(!asked.includes("data/ru/verbs.json reload"), "matching lists are fetched once");
 });

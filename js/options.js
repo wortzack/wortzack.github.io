@@ -1,5 +1,6 @@
 // The answer options of the choice mode.
 
+import { tr } from "./i18n.js";
 import { shuffle } from "./blocks.js";
 import { CONJ, ITEMS, VERBS } from "./data.js";
 
@@ -87,41 +88,31 @@ function compOptions(v) {
 // recog: the Russian meanings. The others share no word of the meaning with it (bekommen and erhalten are both
 // "получать", haben "иметь" and dürfen "иметь разрешение") and are not its synonyms; a long meaning shows its first
 // part only ("мочь, уметь" → "мочь")
-const STOP = new Set([
-  "что-то",
-  "кого-то",
-  "кому-то",
-  "чем-то",
-  "чего-то",
-  "ком-то",
-  "себя",
-  "себе",
-  "для",
-  "при",
-]);
-const meaningWords = (ru) =>
-  ru
+// words that say nothing about the meaning ("что-то", "себя"; "to", "something" in English)
+const STOP = new Set(tr("options.stop").split(" "));
+const meaningWords = (text) =>
+  text
     .toLowerCase()
     .replace(/\([^)]*\)/g, " ")
-    .split(/[^а-яё-]+/)
+    .split(/[^\p{L}-]+/u)
     .filter((w) => w.length > 2 && !STOP.has(w));
-export const firstMeaning = (ru) => ru.split(/[,;]\s*(?![^(]*\))/)[0].trim();
+export const firstMeaning = (text) => text.split(/[,;]\s*(?![^(]*\))/)[0].trim();
 export function recogOptions(v) {
-  const mine = new Set(meaningWords(v.ru));
-  const seen = new Set([firstMeaning(v.ru)]);
+  const mine = new Set(meaningWords(v.mean));
+  const seen = new Set([firstMeaning(v.mean)]);
   const picks = [];
   // words of its own level first: a B1 word among A1 ones gives itself away
   const others = shuffle(ITEMS[v.sec].filter((x) => x.key !== v.key));
   const near = [...others.filter((x) => x.level === v.level), ...others.filter((x) => x.level !== v.level)];
   for (const o of near) {
     if (picks.length === 3) break;
-    const label = firstMeaning(o.ru);
+    const label = firstMeaning(o.mean);
     if (seen.has(label) || v.alt.includes(o.de) || o.alt.includes(v.de)) continue;
-    if (meaningWords(o.ru).some((w) => mine.has(w))) continue;
+    if (meaningWords(o.mean).some((w) => mine.has(w))) continue;
     seen.add(label);
     picks.push({ key: o.key, de: o.de, label });
   }
-  return shuffle([{ key: v.key, de: v.de, label: firstMeaning(v.ru) }, ...picks]);
+  return shuffle([{ key: v.key, de: v.de, label: firstMeaning(v.mean) }, ...picks]);
 }
 // a modal verb in a sentence: another person's form of the same verb, and the same person of another modal
 // verb (kann for muss), then more of both
@@ -176,7 +167,7 @@ export function options(v) {
   if (v.sec !== "inf") return shuffle([v, ...rest.slice(0, 3)]);
   // a verb: words of its own level first, and none that shares a word of the meaning
   // ("называть, обозначать" is bezeichnen, so nennen "называть" is no wrong answer)
-  const mine = new Set(meaningWords(v.ru));
+  const mine = new Set(meaningWords(v.mean));
   const near = [...rest.filter((o) => o.level === v.level), ...rest.filter((o) => o.level !== v.level)];
-  return shuffle([v, ...near.filter((o) => !meaningWords(o.ru).some((w) => mine.has(w))).slice(0, 3)]);
+  return shuffle([v, ...near.filter((o) => !meaningWords(o.mean).some((w) => mine.has(w))).slice(0, 3)]);
 }

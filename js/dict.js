@@ -1,4 +1,4 @@
-// The dictionary: a search over all the words of the lists, German or Russian, and a page for each word
+// The dictionary: a search over all the words of the lists, German or the translation, and a page for each word
 // with all that is known of it: translation, forms, example, links to the big dictionaries.
 
 import { cardSpeak, exSpeak } from "./audio.js";
@@ -12,7 +12,7 @@ import { starBtn } from "./progress.js";
 import { lineIcon } from "./icons.js";
 import { el, genderClass } from "./util.js";
 
-// what is typed and what is found: umlauts and ß may be typed plainly (schon finds schön), ё as е
+// what is typed and what is found: umlauts and ß may be typed plainly (schon finds schön)
 export const fold = (s) =>
   String(s)
     .toLowerCase()
@@ -20,7 +20,8 @@ export const fold = (s) =>
     .replace(/ö/g, "o")
     .replace(/ü/g, "u")
     .replace(/ß/g, "ss")
-    .replace(/ё/g, "е")
+    // Russian ё is typed as е (U+0451 as U+0435)
+    .replace(/\u0451/g, "\u0435")
     .replace(/[^\p{L}\p{N} -]+/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -42,8 +43,8 @@ const POS_NAME = {
 const GENDER = { der: tr("dict.gender.der"), die: tr("dict.gender.die"), das: tr("dict.gender.das") };
 /**
  * @typedef {{ id: string, pos: string, sec: string, n: number, head: string, word: string, level: string,
- *   ru: string, ipa: string, pic: string, sde: string, sru: string, forms: string[],
- *   rows: [string, string][], note: string, whole?: string[], key?: string, fforms?: string[], fru?: string }} Entry
+ *   mean: string, ipa: string, pic: string, sde: string, smean: string, forms: string[],
+ *   rows: [string, string][], note: string, whole?: string[], key?: string, fforms?: string[], fmean?: string }} Entry
  */
 /** @type {Entry[] | null} */
 let entries = null;
@@ -61,11 +62,11 @@ function allEntries() {
     head: d.de,
     word: d.de,
     level: d.level,
-    ru: d.ru,
+    mean: d.mean,
     ipa: d.ipa || "",
     pic: d.pic || "🙂",
     sde: d.example?.de ?? "",
-    sru: d.example?.ru ?? "",
+    smean: d.example?.mean ?? "",
     forms: [],
     rows: [],
     note: d.note || "",
@@ -141,7 +142,7 @@ function allEntries() {
     e.key = fold(bare(e.word));
     e.fforms = e.forms.map(fold);
     e.whole = (e.whole ?? e.forms).map(fold);
-    e.fru = fold(e.ru);
+    e.fmean = fold(e.mean);
   }
   entries = out;
   return out;
@@ -152,12 +153,12 @@ function rank(e, q) {
   if (e.whole?.includes(q)) return 1;
   if (e.fforms?.includes(q)) return 2;
   if (e.key.startsWith(q)) return 3;
-  const ru = e.fru.split(/[ ,-]+/);
-  if (ru.includes(q)) return 4;
-  if (ru.some((w) => w.startsWith(q))) return 5;
+  const words = e.fmean.split(/[ ,-]+/);
+  if (words.includes(q)) return 4;
+  if (words.some((w) => w.startsWith(q))) return 5;
   if (e.fforms?.some((f) => f.startsWith(q))) return 6;
   if (q.length > 2 && e.key.includes(q)) return 7;
-  if (q.length > 2 && e.fru.includes(q)) return 8;
+  if (q.length > 2 && e.fmean.includes(q)) return 8;
   return null;
 }
 const LEVEL_ORDER = ["A1", "A2", "B1", "B2"];
@@ -227,7 +228,7 @@ function resultRow(e) {
       el("b", { lang: "de", className: headGender(e), textContent: e.head }),
       el("small", { className: "mute", textContent: e.level + " · " + POS_NAME[e.pos] }),
     ),
-    el("span", { className: "dru", textContent: e.ru }),
+    el("span", { className: "dru", textContent: e.mean }),
   );
   b.onclick = () => {
     picked = e.id;
@@ -312,10 +313,9 @@ function renderEntry(view, e) {
       de: e.word,
       show: e.head,
       sde: e.sde,
-      sru: e.sru,
+      smean: e.smean,
       ipa: e.ipa,
-      ru: e.ru,
-      en: "",
+      mean: e.mean,
       q: "",
       sub: "",
       ex: "",
@@ -340,7 +340,7 @@ function renderEntry(view, e) {
       "div",
       { className: "card dcard" },
       head,
-      el("p", { className: "dmean", textContent: e.ru }),
+      el("p", { className: "dmean", textContent: e.mean }),
       e.note ? el("p", { className: "mute", textContent: e.note }) : null,
     ),
   );
@@ -368,7 +368,7 @@ function renderEntry(view, e) {
           "div",
           {},
           el("p", { lang: "de", textContent: e.sde }),
-          el("p", { className: "mute", textContent: e.sru }),
+          el("p", { className: "mute", textContent: e.smean }),
         ),
         it ? exSpeak(it) : null,
       ),

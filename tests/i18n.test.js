@@ -123,14 +123,8 @@ test("index.html has the message for a failed load, hidden until then", () => {
 
 // every text goes through lang/: a Russian string left in the code would not be translated
 test("js/ holds no Russian text of its own", () => {
-  // still there on purpose: they belong to the translations of the words, which are Russian only for now
-  // (the stop words that choose the options of a round, and ё = е in the dictionary search)
-  const allowed = { "options.js": /.*/g, "dict.js": /\.replace\(\/ё\/g, "е"\)/g };
   for (const { f, text } of sources) {
-    const code = text
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/(^|\s)\/\/.*$/gm, "$1")
-      .replace(allowed[f] ?? /(?!)/g, "");
+    const code = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
     assert.equal(code.match(/.*[А-Яа-яЁё].*/)?.[0].trim(), undefined, `js/${f}: a text for lang/ru.json`);
   }
 });

@@ -286,7 +286,7 @@ function renderCard(view, v, rd) {
           "div",
           { className: "rex cex" },
           el("div", { className: "exline" }, el("div", { lang: "de", textContent: v.sde }), exSpeak(v)),
-          el("div", { className: "mute", textContent: v.sru }),
+          el("div", { className: "mute", textContent: v.smean }),
         ),
       );
   }
@@ -377,7 +377,7 @@ function underWord(v, rd, group) {
     "div",
     { className: "rex" },
     el("div", { lang: "de", textContent: v.sde }),
-    el("div", { className: "mute", textContent: v.sru }),
+    el("div", { className: "mute", textContent: v.smean }),
   );
   if (!rd.result) hide(ex);
   group.append(ex);
@@ -825,7 +825,7 @@ function wordsDetails(sec, b) {
                 : w.de,
             ipaOf(w) ? el("small", { className: "ipa", textContent: ipaOf(w) }) : null,
           ),
-          el("span", { className: "wru", textContent: w.ru }),
+          el("span", { className: "wru", textContent: w.mean }),
         ];
         const open = link
           ? el(

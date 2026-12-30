@@ -166,7 +166,7 @@ export function openWordSheet(w, sec, changed) {
       cardSpeak(v),
       close,
     ),
-    el("p", { className: "wsru", textContent: v.ru }),
+    el("p", { className: "wsru", textContent: v.mean }),
     v.sde
       ? el(
           "div",
@@ -175,7 +175,7 @@ export function openWordSheet(w, sec, changed) {
             "div",
             {},
             el("p", { lang: "de", textContent: v.sde }),
-            el("p", { className: "mute", textContent: v.sru }),
+            el("p", { className: "mute", textContent: v.smean }),
           ),
           exSpeak(v),
         )

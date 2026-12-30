@@ -1,0 +1,3462 @@
+[
+  {
+    "de": "sein",
+    "tr": "to be"
+  },
+  {
+    "de": "haben",
+    "tr": "to have"
+  },
+  {
+    "de": "werden",
+    "tr": "to become"
+  },
+  {
+    "de": "können",
+    "tr": "can"
+  },
+  {
+    "de": "müssen",
+    "tr": "must, have to"
+  },
+  {
+    "de": "wollen",
+    "tr": "to want"
+  },
+  {
+    "de": "sollen",
+    "tr": "should, be supposed to"
+  },
+  {
+    "de": "dürfen",
+    "tr": "may, be allowed to"
+  },
+  {
+    "de": "mögen",
+    "tr": "to like"
+  },
+  {
+    "de": "machen",
+    "tr": "to do, make"
+  },
+  {
+    "de": "gehen",
+    "tr": "to go"
+  },
+  {
+    "de": "kommen",
+    "tr": "to come"
+  },
+  {
+    "de": "sagen",
+    "tr": "to say"
+  },
+  {
+    "de": "geben",
+    "tr": "to give"
+  },
+  {
+    "de": "sehen",
+    "tr": "to see"
+  },
+  {
+    "de": "wissen",
+    "tr": "to know (a fact)"
+  },
+  {
+    "de": "kennen",
+    "tr": "to know (be familiar)"
+  },
+  {
+    "de": "nehmen",
+    "tr": "to take"
+  },
+  {
+    "de": "finden",
+    "tr": "to find"
+  },
+  {
+    "de": "stehen",
+    "tr": "to stand"
+  },
+  {
+    "de": "liegen",
+    "tr": "to lie"
+  },
+  {
+    "de": "bleiben",
+    "tr": "to stay"
+  },
+  {
+    "de": "lassen",
+    "tr": "to leave, let"
+  },
+  {
+    "de": "heißen",
+    "tr": "to be called"
+  },
+  {
+    "de": "denken",
+    "tr": "to think"
+  },
+  {
+    "de": "fahren",
+    "tr": "to drive, go"
+  },
+  {
+    "de": "sprechen",
+    "tr": "to speak"
+  },
+  {
+    "de": "bringen",
+    "tr": "to bring"
+  },
+  {
+    "de": "leben",
+    "tr": "to live"
+  },
+  {
+    "de": "wohnen",
+    "tr": "to reside, live"
+  },
+  {
+    "de": "arbeiten",
+    "tr": "to work"
+  },
+  {
+    "de": "lernen",
+    "tr": "to learn"
+  },
+  {
+    "de": "fragen",
+    "tr": "to ask"
+  },
+  {
+    "de": "brauchen",
+    "tr": "to need"
+  },
+  {
+    "de": "spielen",
+    "tr": "to play"
+  },
+  {
+    "de": "kaufen",
+    "tr": "to buy"
+  },
+  {
+    "de": "bezahlen",
+    "tr": "to pay"
+  },
+  {
+    "de": "suchen",
+    "tr": "to look for"
+  },
+  {
+    "de": "essen",
+    "tr": "to eat"
+  },
+  {
+    "de": "trinken",
+    "tr": "to drink"
+  },
+  {
+    "de": "schlafen",
+    "tr": "to sleep"
+  },
+  {
+    "de": "lesen",
+    "tr": "to read"
+  },
+  {
+    "de": "schreiben",
+    "tr": "to write"
+  },
+  {
+    "de": "hören",
+    "tr": "to hear, listen"
+  },
+  {
+    "de": "verstehen",
+    "tr": "to understand"
+  },
+  {
+    "de": "helfen",
+    "tr": "to help"
+  },
+  {
+    "de": "beginnen",
+    "tr": "to begin"
+  },
+  {
+    "de": "treffen",
+    "tr": "to meet"
+  },
+  {
+    "de": "anrufen",
+    "tr": "to call"
+  },
+  {
+    "de": "aufstehen",
+    "tr": "to get up"
+  },
+  {
+    "de": "schwimmen",
+    "tr": "to swim"
+  },
+  {
+    "de": "laufen",
+    "tr": "to run, walk"
+  },
+  {
+    "de": "tragen",
+    "tr": "to carry, wear"
+  },
+  {
+    "de": "halten",
+    "tr": "to hold, stop"
+  },
+  {
+    "de": "waschen",
+    "tr": "to wash"
+  },
+  {
+    "de": "fallen",
+    "tr": "to fall"
+  },
+  {
+    "de": "einladen",
+    "tr": "to invite"
+  },
+  {
+    "de": "fernsehen",
+    "tr": "to watch TV"
+  },
+  {
+    "de": "einkaufen",
+    "tr": "to go shopping"
+  },
+  {
+    "de": "aufmachen",
+    "tr": "to open"
+  },
+  {
+    "de": "zumachen",
+    "tr": "to close"
+  },
+  {
+    "de": "anfangen",
+    "tr": "to start"
+  },
+  {
+    "de": "mitkommen",
+    "tr": "to come along"
+  },
+  {
+    "de": "ankommen",
+    "tr": "to arrive"
+  },
+  {
+    "de": "abfahren",
+    "tr": "to depart"
+  },
+  {
+    "de": "einsteigen",
+    "tr": "to get on"
+  },
+  {
+    "de": "aussteigen",
+    "tr": "to get off"
+  },
+  {
+    "de": "umziehen",
+    "tr": "to move (house)"
+  },
+  {
+    "de": "aufräumen",
+    "tr": "to tidy up"
+  },
+  {
+    "de": "kochen",
+    "tr": "to cook"
+  },
+  {
+    "de": "putzen",
+    "tr": "to clean"
+  },
+  {
+    "de": "öffnen",
+    "tr": "to open"
+  },
+  {
+    "de": "schließen",
+    "tr": "to close"
+  },
+  {
+    "de": "warten",
+    "tr": "to wait"
+  },
+  {
+    "de": "antworten",
+    "tr": "to answer"
+  },
+  {
+    "de": "erzählen",
+    "tr": "to tell"
+  },
+  {
+    "de": "erklären",
+    "tr": "to explain"
+  },
+  {
+    "de": "bestellen",
+    "tr": "to order"
+  },
+  {
+    "de": "besuchen",
+    "tr": "to visit"
+  },
+  {
+    "de": "bekommen",
+    "tr": "to get, receive"
+  },
+  {
+    "de": "vergessen",
+    "tr": "to forget"
+  },
+  {
+    "de": "verlieren",
+    "tr": "to lose"
+  },
+  {
+    "de": "gewinnen",
+    "tr": "to win"
+  },
+  {
+    "de": "verkaufen",
+    "tr": "to sell"
+  },
+  {
+    "de": "mieten",
+    "tr": "to rent"
+  },
+  {
+    "de": "reisen",
+    "tr": "to travel"
+  },
+  {
+    "de": "fliegen",
+    "tr": "to fly"
+  },
+  {
+    "de": "sitzen",
+    "tr": "to sit"
+  },
+  {
+    "de": "stellen",
+    "tr": "to put (upright)"
+  },
+  {
+    "de": "legen",
+    "tr": "to put, lay"
+  },
+  {
+    "de": "zeigen",
+    "tr": "to show"
+  },
+  {
+    "de": "lieben",
+    "tr": "to love"
+  },
+  {
+    "de": "lachen",
+    "tr": "to laugh"
+  },
+  {
+    "de": "tanzen",
+    "tr": "to dance"
+  },
+  {
+    "de": "singen",
+    "tr": "to sing"
+  },
+  {
+    "de": "glauben",
+    "tr": "to believe"
+  },
+  {
+    "de": "hoffen",
+    "tr": "to hope"
+  },
+  {
+    "de": "studieren",
+    "tr": "to study"
+  },
+  {
+    "de": "gefallen",
+    "tr": "to please, to like"
+  },
+  {
+    "de": "weinen",
+    "tr": "to cry"
+  },
+  {
+    "de": "holen",
+    "tr": "to fetch, get"
+  },
+  {
+    "de": "abholen",
+    "tr": "to pick up"
+  },
+  {
+    "de": "mitbringen",
+    "tr": "to bring along"
+  },
+  {
+    "de": "schicken",
+    "tr": "to send"
+  },
+  {
+    "de": "schenken",
+    "tr": "to give (as a gift)"
+  },
+  {
+    "de": "leihen",
+    "tr": "to lend, borrow"
+  },
+  {
+    "de": "rufen",
+    "tr": "to call, shout"
+  },
+  {
+    "de": "anbieten",
+    "tr": "to offer"
+  },
+  {
+    "de": "kosten",
+    "tr": "to cost"
+  },
+  {
+    "de": "verdienen",
+    "tr": "to earn"
+  },
+  {
+    "de": "telefonieren",
+    "tr": "to phone"
+  },
+  {
+    "de": "zuhören",
+    "tr": "to listen to"
+  },
+  {
+    "de": "wiederholen",
+    "tr": "to repeat"
+  },
+  {
+    "de": "vorbereiten",
+    "tr": "to prepare"
+  },
+  {
+    "de": "benutzen",
+    "tr": "to use"
+  },
+  {
+    "de": "buchen",
+    "tr": "to book"
+  },
+  {
+    "de": "planen",
+    "tr": "to plan"
+  },
+  {
+    "de": "versuchen",
+    "tr": "to try"
+  },
+  {
+    "de": "ausfüllen",
+    "tr": "to fill in"
+  },
+  {
+    "de": "unterschreiben",
+    "tr": "to sign"
+  },
+  {
+    "de": "feiern",
+    "tr": "to celebrate"
+  },
+  {
+    "de": "gratulieren",
+    "tr": "to congratulate"
+  },
+  {
+    "de": "übernachten",
+    "tr": "to stay overnight"
+  },
+  {
+    "de": "fotografieren",
+    "tr": "to photograph"
+  },
+  {
+    "de": "rauchen",
+    "tr": "to smoke"
+  },
+  {
+    "de": "funktionieren",
+    "tr": "to work, function"
+  },
+  {
+    "de": "reparieren",
+    "tr": "to repair"
+  },
+  {
+    "de": "bauen",
+    "tr": "to build"
+  },
+  {
+    "de": "bedeuten",
+    "tr": "to mean"
+  },
+  {
+    "de": "aussehen",
+    "tr": "to look (like)"
+  },
+  {
+    "de": "passieren",
+    "tr": "to happen"
+  },
+  {
+    "de": "verpassen",
+    "tr": "to miss"
+  },
+  {
+    "de": "zurückkommen",
+    "tr": "to come back"
+  },
+  {
+    "de": "aufhören",
+    "tr": "to stop"
+  },
+  {
+    "de": "teilnehmen",
+    "tr": "to take part"
+  },
+  {
+    "de": "schneiden",
+    "tr": "to cut"
+  },
+  {
+    "de": "sparen",
+    "tr": "to save"
+  },
+  {
+    "de": "erlauben",
+    "tr": "to allow"
+  },
+  {
+    "de": "fehlen",
+    "tr": "to be missing"
+  },
+  {
+    "de": "gehören",
+    "tr": "to belong to"
+  },
+  {
+    "de": "sich freuen",
+    "tr": "to be glad"
+  },
+  {
+    "de": "sich setzen",
+    "tr": "to sit down"
+  },
+  {
+    "de": "sich fühlen",
+    "tr": "to feel"
+  },
+  {
+    "de": "sich interessieren",
+    "tr": "to be interested"
+  },
+  {
+    "de": "sich erinnern",
+    "tr": "to remember"
+  },
+  {
+    "de": "sich beeilen",
+    "tr": "to hurry"
+  },
+  {
+    "de": "sich ärgern",
+    "tr": "to be annoyed"
+  },
+  {
+    "de": "sich entscheiden",
+    "tr": "to decide"
+  },
+  {
+    "de": "passen",
+    "tr": "to fit, suit"
+  },
+  {
+    "de": "schmecken",
+    "tr": "to taste"
+  },
+  {
+    "de": "abfliegen",
+    "tr": "to take off, to depart by plane"
+  },
+  {
+    "de": "abgeben",
+    "tr": "to hand in"
+  },
+  {
+    "de": "anklicken",
+    "tr": "to click on"
+  },
+  {
+    "de": "ankreuzen",
+    "tr": "to tick, to mark with a cross"
+  },
+  {
+    "de": "anmachen",
+    "tr": "to switch on"
+  },
+  {
+    "de": "anmelden",
+    "tr": "to register, to sign up"
+  },
+  {
+    "de": "anziehen",
+    "tr": "to put on"
+  },
+  {
+    "de": "ausmachen",
+    "tr": "to switch off"
+  },
+  {
+    "de": "ausziehen",
+    "tr": "to take off; to move out"
+  },
+  {
+    "de": "baden",
+    "tr": "to bathe, to swim"
+  },
+  {
+    "de": "besichtigen",
+    "tr": "to visit, to view"
+  },
+  {
+    "de": "bitten",
+    "tr": "to ask, to request"
+  },
+  {
+    "de": "buchstabieren",
+    "tr": "to spell"
+  },
+  {
+    "de": "danken",
+    "tr": "to thank"
+  },
+  {
+    "de": "dauern",
+    "tr": "to last, to take (time)"
+  },
+  {
+    "de": "drucken",
+    "tr": "to print"
+  },
+  {
+    "de": "drücken",
+    "tr": "to press, to push"
+  },
+  {
+    "de": "duschen",
+    "tr": "to take a shower"
+  },
+  {
+    "de": "empfehlen",
+    "tr": "to recommend"
+  },
+  {
+    "de": "enden",
+    "tr": "to end"
+  },
+  {
+    "de": "sich entschuldigen",
+    "tr": "to apologize"
+  },
+  {
+    "de": "frühstücken",
+    "tr": "to have breakfast"
+  },
+  {
+    "de": "grillen",
+    "tr": "to grill, to barbecue"
+  },
+  {
+    "de": "heiraten",
+    "tr": "to marry"
+  },
+  {
+    "de": "kennenlernen",
+    "tr": "to get to know, to meet"
+  },
+  {
+    "de": "kriegen",
+    "tr": "to get"
+  },
+  {
+    "de": "mitmachen",
+    "tr": "to join in, to take part"
+  },
+  {
+    "de": "mitnehmen",
+    "tr": "to take along"
+  },
+  {
+    "de": "möchten",
+    "tr": "would like"
+  },
+  {
+    "de": "regnen",
+    "tr": "to rain"
+  },
+  {
+    "de": "riechen",
+    "tr": "to smell"
+  },
+  {
+    "de": "scheinen",
+    "tr": "to shine; to seem"
+  },
+  {
+    "de": "tun",
+    "tr": "to do"
+  },
+  {
+    "de": "vermieten",
+    "tr": "to rent out"
+  },
+  {
+    "de": "vorstellen",
+    "tr": "to introduce"
+  },
+  {
+    "de": "wandern",
+    "tr": "to hike"
+  },
+  {
+    "de": "zahlen",
+    "tr": "to pay"
+  },
+  {
+    "de": "überweisen",
+    "tr": "to transfer (money)"
+  },
+  {
+    "de": "abschließen",
+    "tr": "to lock; to complete"
+  },
+  {
+    "de": "ansehen",
+    "tr": "to look at, to watch"
+  },
+  {
+    "de": "aufpassen",
+    "tr": "to pay attention, to look after"
+  },
+  {
+    "de": "ausgeben",
+    "tr": "to spend (money)"
+  },
+  {
+    "de": "ausgehen",
+    "tr": "to go out"
+  },
+  {
+    "de": "auspacken",
+    "tr": "to unpack"
+  },
+  {
+    "de": "sich ausruhen",
+    "tr": "to rest"
+  },
+  {
+    "de": "aussprechen",
+    "tr": "to pronounce"
+  },
+  {
+    "de": "austragen",
+    "tr": "to deliver (newspapers)"
+  },
+  {
+    "de": "backen",
+    "tr": "to bake"
+  },
+  {
+    "de": "basteln",
+    "tr": "to do crafts, to make"
+  },
+  {
+    "de": "beantworten",
+    "tr": "to answer (sth)"
+  },
+  {
+    "de": "sich bedanken",
+    "tr": "to say thank you"
+  },
+  {
+    "de": "beenden",
+    "tr": "to finish, to end (sth)"
+  },
+  {
+    "de": "begründen",
+    "tr": "to give reasons for"
+  },
+  {
+    "de": "beraten",
+    "tr": "to advise"
+  },
+  {
+    "de": "berichten",
+    "tr": "to report"
+  },
+  {
+    "de": "beschreiben",
+    "tr": "to describe"
+  },
+  {
+    "de": "sich beschweren",
+    "tr": "to complain"
+  },
+  {
+    "de": "bestehen",
+    "tr": "to pass (an exam)"
+  },
+  {
+    "de": "bestätigen",
+    "tr": "to confirm"
+  },
+  {
+    "de": "sich bewerben",
+    "tr": "to apply"
+  },
+  {
+    "de": "braten",
+    "tr": "to fry"
+  },
+  {
+    "de": "chatten",
+    "tr": "to chat (online)"
+  },
+  {
+    "de": "diskutieren",
+    "tr": "to discuss"
+  },
+  {
+    "de": "einpacken",
+    "tr": "to pack, to wrap"
+  },
+  {
+    "de": "eintragen",
+    "tr": "to enter, to fill in"
+  },
+  {
+    "de": "einziehen",
+    "tr": "to move in"
+  },
+  {
+    "de": "erreichen",
+    "tr": "to reach"
+  },
+  {
+    "de": "herstellen",
+    "tr": "to produce, to manufacture"
+  },
+  {
+    "de": "herunterladen",
+    "tr": "to download"
+  },
+  {
+    "de": "husten",
+    "tr": "to cough"
+  },
+  {
+    "de": "hängen",
+    "tr": "to hang"
+  },
+  {
+    "de": "joggen",
+    "tr": "to jog"
+  },
+  {
+    "de": "klappen",
+    "tr": "to work out"
+  },
+  {
+    "de": "kontrollieren",
+    "tr": "to check, to control"
+  },
+  {
+    "de": "sich kümmern",
+    "tr": "to take care of"
+  },
+  {
+    "de": "kündigen",
+    "tr": "to cancel, to quit"
+  },
+  {
+    "de": "liefern",
+    "tr": "to deliver"
+  },
+  {
+    "de": "lügen",
+    "tr": "to lie"
+  },
+  {
+    "de": "malen",
+    "tr": "to paint"
+  },
+  {
+    "de": "meinen",
+    "tr": "to think, to mean"
+  },
+  {
+    "de": "merken",
+    "tr": "to notice; to remember"
+  },
+  {
+    "de": "nennen",
+    "tr": "to name, to call"
+  },
+  {
+    "de": "notieren",
+    "tr": "to note down"
+  },
+  {
+    "de": "organisieren",
+    "tr": "to organize"
+  },
+  {
+    "de": "packen",
+    "tr": "to pack"
+  },
+  {
+    "de": "parken",
+    "tr": "to park"
+  },
+  {
+    "de": "probieren",
+    "tr": "to try, to taste"
+  },
+  {
+    "de": "prüfen",
+    "tr": "to check, to test"
+  },
+  {
+    "de": "raten",
+    "tr": "to advise; to guess"
+  },
+  {
+    "de": "rechnen",
+    "tr": "to calculate"
+  },
+  {
+    "de": "reden",
+    "tr": "to talk"
+  },
+  {
+    "de": "reiten",
+    "tr": "to ride (a horse)"
+  },
+  {
+    "de": "renovieren",
+    "tr": "to renovate"
+  },
+  {
+    "de": "reservieren",
+    "tr": "to reserve"
+  },
+  {
+    "de": "sammeln",
+    "tr": "to collect"
+  },
+  {
+    "de": "schaffen",
+    "tr": "to manage"
+  },
+  {
+    "de": "schimpfen",
+    "tr": "to scold, to grumble"
+  },
+  {
+    "de": "schneien",
+    "tr": "to snow"
+  },
+  {
+    "de": "speichern",
+    "tr": "to save (data)"
+  },
+  {
+    "de": "stattfinden",
+    "tr": "to take place"
+  },
+  {
+    "de": "sterben",
+    "tr": "to die"
+  },
+  {
+    "de": "sich streiten",
+    "tr": "to argue, to quarrel"
+  },
+  {
+    "de": "stören",
+    "tr": "to disturb"
+  },
+  {
+    "de": "surfen",
+    "tr": "to surf"
+  },
+  {
+    "de": "teilen",
+    "tr": "to share, to divide"
+  },
+  {
+    "de": "trainieren",
+    "tr": "to train, to work out"
+  },
+  {
+    "de": "träumen",
+    "tr": "to dream"
+  },
+  {
+    "de": "umsteigen",
+    "tr": "to change (trains)"
+  },
+  {
+    "de": "sich unterhalten",
+    "tr": "to have a conversation"
+  },
+  {
+    "de": "unternehmen",
+    "tr": "to do (an activity)"
+  },
+  {
+    "de": "untersuchen",
+    "tr": "to examine"
+  },
+  {
+    "de": "vereinbaren",
+    "tr": "to arrange, to agree on"
+  },
+  {
+    "de": "vergleichen",
+    "tr": "to compare"
+  },
+  {
+    "de": "sich verletzen",
+    "tr": "to get hurt"
+  },
+  {
+    "de": "sich verlieben",
+    "tr": "to fall in love"
+  },
+  {
+    "de": "verreisen",
+    "tr": "to go away (on a trip)"
+  },
+  {
+    "de": "verschieben",
+    "tr": "to postpone"
+  },
+  {
+    "de": "wechseln",
+    "tr": "to change, to exchange"
+  },
+  {
+    "de": "wecken",
+    "tr": "to wake (sb) up"
+  },
+  {
+    "de": "wehtun",
+    "tr": "to hurt"
+  },
+  {
+    "de": "wählen",
+    "tr": "to choose; to vote; to dial"
+  },
+  {
+    "de": "zeichnen",
+    "tr": "to draw"
+  },
+  {
+    "de": "ändern",
+    "tr": "to change"
+  },
+  {
+    "de": "üben",
+    "tr": "to practise"
+  },
+  {
+    "de": "übersetzen",
+    "tr": "to translate"
+  },
+  {
+    "de": "abbiegen",
+    "tr": "to turn (off)"
+  },
+  {
+    "de": "abheben",
+    "tr": "to withdraw (money)"
+  },
+  {
+    "de": "abhängen",
+    "tr": "to depend"
+  },
+  {
+    "de": "ablehnen",
+    "tr": "to reject, refuse"
+  },
+  {
+    "de": "abmachen",
+    "tr": "to agree on, arrange"
+  },
+  {
+    "de": "abnehmen",
+    "tr": "to lose weight; to take off"
+  },
+  {
+    "de": "abonnieren",
+    "tr": "to subscribe"
+  },
+  {
+    "de": "absagen",
+    "tr": "to cancel"
+  },
+  {
+    "de": "abschreiben",
+    "tr": "to copy (down)"
+  },
+  {
+    "de": "abstimmen",
+    "tr": "to vote"
+  },
+  {
+    "de": "abwaschen",
+    "tr": "to wash up"
+  },
+  {
+    "de": "achten",
+    "tr": "to pay attention; to respect"
+  },
+  {
+    "de": "akzeptieren",
+    "tr": "to accept"
+  },
+  {
+    "de": "sich amüsieren",
+    "tr": "to have fun"
+  },
+  {
+    "de": "analysieren",
+    "tr": "to analyse"
+  },
+  {
+    "de": "anerkennen",
+    "tr": "to recognise, acknowledge"
+  },
+  {
+    "de": "angeben",
+    "tr": "to state; to show off"
+  },
+  {
+    "de": "anhaben",
+    "tr": "to have on, wear"
+  },
+  {
+    "de": "ankündigen",
+    "tr": "to announce"
+  },
+  {
+    "de": "annehmen",
+    "tr": "to accept; to assume"
+  },
+  {
+    "de": "anschaffen",
+    "tr": "to buy, acquire"
+  },
+  {
+    "de": "anschließen",
+    "tr": "to connect"
+  },
+  {
+    "de": "anschnallen",
+    "tr": "to fasten (seat belt)"
+  },
+  {
+    "de": "ansprechen",
+    "tr": "to speak to, address"
+  },
+  {
+    "de": "anstellen",
+    "tr": "to switch on; to employ"
+  },
+  {
+    "de": "sich anstrengen",
+    "tr": "to make an effort"
+  },
+  {
+    "de": "anwenden",
+    "tr": "to apply, use"
+  },
+  {
+    "de": "anzeigen",
+    "tr": "to show; to report"
+  },
+  {
+    "de": "atmen",
+    "tr": "to breathe"
+  },
+  {
+    "de": "auffallen",
+    "tr": "to stand out, be noticed"
+  },
+  {
+    "de": "auffordern",
+    "tr": "to ask, invite (to do)"
+  },
+  {
+    "de": "aufführen",
+    "tr": "to perform, stage"
+  },
+  {
+    "de": "aufgeben",
+    "tr": "to give up; to post"
+  },
+  {
+    "de": "aufhalten",
+    "tr": "to hold up, delay"
+  },
+  {
+    "de": "aufheben",
+    "tr": "to pick up; to keep"
+  },
+  {
+    "de": "aufladen",
+    "tr": "to charge"
+  },
+  {
+    "de": "auflösen",
+    "tr": "to dissolve"
+  },
+  {
+    "de": "aufnehmen",
+    "tr": "to record; to take in"
+  },
+  {
+    "de": "aufregen",
+    "tr": "to upset, excite"
+  },
+  {
+    "de": "aufschreiben",
+    "tr": "to write down"
+  },
+  {
+    "de": "auftreten",
+    "tr": "to perform, appear"
+  },
+  {
+    "de": "aufwachen",
+    "tr": "to wake up"
+  },
+  {
+    "de": "ausdrucken",
+    "tr": "to print out"
+  },
+  {
+    "de": "ausfallen",
+    "tr": "to be cancelled; to fail"
+  },
+  {
+    "de": "ausreichen",
+    "tr": "to be enough"
+  },
+  {
+    "de": "ausrichten",
+    "tr": "to pass on (a message)"
+  },
+  {
+    "de": "ausschließen",
+    "tr": "to exclude, rule out"
+  },
+  {
+    "de": "ausstellen",
+    "tr": "to exhibit; to issue"
+  },
+  {
+    "de": "aussuchen",
+    "tr": "to choose, pick"
+  },
+  {
+    "de": "auswählen",
+    "tr": "to select"
+  },
+  {
+    "de": "beachten",
+    "tr": "to observe, follow"
+  },
+  {
+    "de": "beantragen",
+    "tr": "to apply for"
+  },
+  {
+    "de": "bedienen",
+    "tr": "to serve; to operate"
+  },
+  {
+    "de": "beeinflussen",
+    "tr": "to influence"
+  },
+  {
+    "de": "sich befinden",
+    "tr": "to be located"
+  },
+  {
+    "de": "begegnen",
+    "tr": "to meet, come across"
+  },
+  {
+    "de": "begleiten",
+    "tr": "to accompany"
+  },
+  {
+    "de": "begrüßen",
+    "tr": "to greet, welcome"
+  },
+  {
+    "de": "behalten",
+    "tr": "to keep; to remember"
+  },
+  {
+    "de": "behandeln",
+    "tr": "to treat"
+  },
+  {
+    "de": "behaupten",
+    "tr": "to claim"
+  },
+  {
+    "de": "behindern",
+    "tr": "to hinder, obstruct"
+  },
+  {
+    "de": "beißen",
+    "tr": "to bite"
+  },
+  {
+    "de": "beleidigen",
+    "tr": "to insult"
+  },
+  {
+    "de": "bemerken",
+    "tr": "to notice"
+  },
+  {
+    "de": "sich bemühen",
+    "tr": "to try hard"
+  },
+  {
+    "de": "benötigen",
+    "tr": "to need, require"
+  },
+  {
+    "de": "beobachten",
+    "tr": "to watch, observe"
+  },
+  {
+    "de": "berechnen",
+    "tr": "to calculate; to charge"
+  },
+  {
+    "de": "beruhigen",
+    "tr": "to calm"
+  },
+  {
+    "de": "beschließen",
+    "tr": "to decide, resolve"
+  },
+  {
+    "de": "beschränken",
+    "tr": "to limit"
+  },
+  {
+    "de": "beschädigen",
+    "tr": "to damage"
+  },
+  {
+    "de": "beschäftigen",
+    "tr": "to occupy; to employ"
+  },
+  {
+    "de": "besetzen",
+    "tr": "to occupy, take"
+  },
+  {
+    "de": "besitzen",
+    "tr": "to own"
+  },
+  {
+    "de": "besorgen",
+    "tr": "to get, buy"
+  },
+  {
+    "de": "besprechen",
+    "tr": "to discuss"
+  },
+  {
+    "de": "bestrafen",
+    "tr": "to punish"
+  },
+  {
+    "de": "sich beteiligen",
+    "tr": "to take part"
+  },
+  {
+    "de": "betreuen",
+    "tr": "to look after"
+  },
+  {
+    "de": "betrügen",
+    "tr": "to cheat, deceive"
+  },
+  {
+    "de": "bewegen",
+    "tr": "to move"
+  },
+  {
+    "de": "beweisen",
+    "tr": "to prove"
+  },
+  {
+    "de": "bieten",
+    "tr": "to offer"
+  },
+  {
+    "de": "blitzen",
+    "tr": "to flash (lightning)"
+  },
+  {
+    "de": "bloggen",
+    "tr": "to blog"
+  },
+  {
+    "de": "bluten",
+    "tr": "to bleed"
+  },
+  {
+    "de": "blühen",
+    "tr": "to bloom"
+  },
+  {
+    "de": "brechen",
+    "tr": "to break"
+  },
+  {
+    "de": "bremsen",
+    "tr": "to brake"
+  },
+  {
+    "de": "brennen",
+    "tr": "to burn"
+  },
+  {
+    "de": "campen",
+    "tr": "to camp"
+  },
+  {
+    "de": "checken",
+    "tr": "to check; to get it"
+  },
+  {
+    "de": "darstellen",
+    "tr": "to show, represent"
+  },
+  {
+    "de": "dekorieren",
+    "tr": "to decorate"
+  },
+  {
+    "de": "dienen",
+    "tr": "to serve"
+  },
+  {
+    "de": "donnern",
+    "tr": "to thunder"
+  },
+  {
+    "de": "drehen",
+    "tr": "to turn"
+  },
+  {
+    "de": "duzen",
+    "tr": "to say «du» to someone"
+  },
+  {
+    "de": "sich eignen",
+    "tr": "to be suitable"
+  },
+  {
+    "de": "eilen",
+    "tr": "to hurry"
+  },
+  {
+    "de": "einbrechen",
+    "tr": "to break in"
+  },
+  {
+    "de": "einfallen",
+    "tr": "to occur to, come to mind"
+  },
+  {
+    "de": "einfügen",
+    "tr": "to insert, paste"
+  },
+  {
+    "de": "einführen",
+    "tr": "to introduce; to import"
+  },
+  {
+    "de": "sich einigen",
+    "tr": "to agree"
+  },
+  {
+    "de": "einnehmen",
+    "tr": "to take (medicine)"
+  },
+  {
+    "de": "einrichten",
+    "tr": "to furnish, set up"
+  },
+  {
+    "de": "einschalten",
+    "tr": "to switch on"
+  },
+  {
+    "de": "einsetzen",
+    "tr": "to use, employ; to insert"
+  },
+  {
+    "de": "einstellen",
+    "tr": "to hire; to adjust"
+  },
+  {
+    "de": "eintreten",
+    "tr": "to enter; to join"
+  },
+  {
+    "de": "einzahlen",
+    "tr": "to pay in"
+  },
+  {
+    "de": "empfangen",
+    "tr": "to receive"
+  },
+  {
+    "de": "entdecken",
+    "tr": "to discover"
+  },
+  {
+    "de": "entfernen",
+    "tr": "to remove"
+  },
+  {
+    "de": "entgegenkommen",
+    "tr": "to come towards; to meet halfway"
+  },
+  {
+    "de": "enthalten",
+    "tr": "to contain"
+  },
+  {
+    "de": "entlassen",
+    "tr": "to dismiss; to discharge"
+  },
+  {
+    "de": "sich entschließen",
+    "tr": "to decide"
+  },
+  {
+    "de": "entsorgen",
+    "tr": "to dispose of"
+  },
+  {
+    "de": "entstehen",
+    "tr": "to arise, come into being"
+  },
+  {
+    "de": "enttäuschen",
+    "tr": "to disappoint"
+  },
+  {
+    "de": "entwickeln",
+    "tr": "to develop"
+  },
+  {
+    "de": "sich ereignen",
+    "tr": "to happen, occur"
+  },
+  {
+    "de": "erfahren",
+    "tr": "to find out, learn"
+  },
+  {
+    "de": "erfinden",
+    "tr": "to invent; to make up"
+  },
+  {
+    "de": "erfordern",
+    "tr": "to require"
+  },
+  {
+    "de": "erfüllen",
+    "tr": "to fulfil"
+  },
+  {
+    "de": "ergänzen",
+    "tr": "to complete, add"
+  },
+  {
+    "de": "erhalten",
+    "tr": "to receive"
+  },
+  {
+    "de": "sich erholen",
+    "tr": "to recover, relax"
+  },
+  {
+    "de": "erhöhen",
+    "tr": "to raise, increase"
+  },
+  {
+    "de": "erkennen",
+    "tr": "to recognise"
+  },
+  {
+    "de": "sich erkundigen",
+    "tr": "to enquire"
+  },
+  {
+    "de": "erleben",
+    "tr": "to experience"
+  },
+  {
+    "de": "erledigen",
+    "tr": "to get done, deal with"
+  },
+  {
+    "de": "erleichtern",
+    "tr": "to make easier"
+  },
+  {
+    "de": "ernähren",
+    "tr": "to feed, nourish"
+  },
+  {
+    "de": "erschrecken",
+    "tr": "to be frightened"
+  },
+  {
+    "de": "ersetzen",
+    "tr": "to replace; to compensate"
+  },
+  {
+    "de": "erstellen",
+    "tr": "to create, draw up"
+  },
+  {
+    "de": "erwarten",
+    "tr": "to expect"
+  },
+  {
+    "de": "erziehen",
+    "tr": "to raise, educate"
+  },
+  {
+    "de": "eröffnen",
+    "tr": "to open"
+  },
+  {
+    "de": "fangen",
+    "tr": "to catch"
+  },
+  {
+    "de": "fassen",
+    "tr": "to grab; to catch"
+  },
+  {
+    "de": "faulenzen",
+    "tr": "to laze about"
+  },
+  {
+    "de": "faxen",
+    "tr": "to fax"
+  },
+  {
+    "de": "festhalten",
+    "tr": "to hold (on to)"
+  },
+  {
+    "de": "festlegen",
+    "tr": "to fix, set"
+  },
+  {
+    "de": "festnehmen",
+    "tr": "to arrest"
+  },
+  {
+    "de": "festsetzen",
+    "tr": "to set, fix"
+  },
+  {
+    "de": "feststehen",
+    "tr": "to be certain, fixed"
+  },
+  {
+    "de": "feststellen",
+    "tr": "to find, establish"
+  },
+  {
+    "de": "finanzieren",
+    "tr": "to finance"
+  },
+  {
+    "de": "fliehen",
+    "tr": "to flee"
+  },
+  {
+    "de": "fließen",
+    "tr": "to flow"
+  },
+  {
+    "de": "folgen",
+    "tr": "to follow"
+  },
+  {
+    "de": "fordern",
+    "tr": "to demand"
+  },
+  {
+    "de": "fortsetzen",
+    "tr": "to continue"
+  },
+  {
+    "de": "fressen",
+    "tr": "to eat (of animals)"
+  },
+  {
+    "de": "frieren",
+    "tr": "to be cold, freeze"
+  },
+  {
+    "de": "fördern",
+    "tr": "to support, promote"
+  },
+  {
+    "de": "führen",
+    "tr": "to lead, run"
+  },
+  {
+    "de": "fürchten",
+    "tr": "to fear"
+  },
+  {
+    "de": "füttern",
+    "tr": "to feed"
+  },
+  {
+    "de": "garantieren",
+    "tr": "to guarantee"
+  },
+  {
+    "de": "gebrauchen",
+    "tr": "to use"
+  },
+  {
+    "de": "gelingen",
+    "tr": "to succeed"
+  },
+  {
+    "de": "gelten",
+    "tr": "to be valid; to be considered"
+  },
+  {
+    "de": "genehmigen",
+    "tr": "to approve"
+  },
+  {
+    "de": "genießen",
+    "tr": "to enjoy"
+  },
+  {
+    "de": "genügen",
+    "tr": "to be enough"
+  },
+  {
+    "de": "geschehen",
+    "tr": "to happen"
+  },
+  {
+    "de": "gewöhnen",
+    "tr": "to get used to"
+  },
+  {
+    "de": "gießen",
+    "tr": "to water; to pour"
+  },
+  {
+    "de": "googeln",
+    "tr": "to google"
+  },
+  {
+    "de": "greifen",
+    "tr": "to grab, reach"
+  },
+  {
+    "de": "gründen",
+    "tr": "to found"
+  },
+  {
+    "de": "grüßen",
+    "tr": "to greet"
+  },
+  {
+    "de": "gucken",
+    "tr": "to look, watch"
+  },
+  {
+    "de": "hageln",
+    "tr": "to hail"
+  },
+  {
+    "de": "handeln",
+    "tr": "to act; to trade"
+  },
+  {
+    "de": "hassen",
+    "tr": "to hate"
+  },
+  {
+    "de": "heben",
+    "tr": "to lift"
+  },
+  {
+    "de": "heizen",
+    "tr": "to heat"
+  },
+  {
+    "de": "herausfinden",
+    "tr": "to find out"
+  },
+  {
+    "de": "herunterfahren",
+    "tr": "to shut down"
+  },
+  {
+    "de": "hinterlassen",
+    "tr": "to leave (behind)"
+  },
+  {
+    "de": "hinweisen",
+    "tr": "to point out"
+  },
+  {
+    "de": "hochladen",
+    "tr": "to upload"
+  },
+  {
+    "de": "hupen",
+    "tr": "to honk"
+  },
+  {
+    "de": "informieren",
+    "tr": "to inform"
+  },
+  {
+    "de": "installieren",
+    "tr": "to install"
+  },
+  {
+    "de": "integrieren",
+    "tr": "to integrate"
+  },
+  {
+    "de": "sich irren",
+    "tr": "to be mistaken"
+  },
+  {
+    "de": "jobben",
+    "tr": "to do odd jobs"
+  },
+  {
+    "de": "kaputtgehen",
+    "tr": "to break (down)"
+  },
+  {
+    "de": "kaputtmachen",
+    "tr": "to break"
+  },
+  {
+    "de": "klagen",
+    "tr": "to complain"
+  },
+  {
+    "de": "kleben",
+    "tr": "to stick, glue"
+  },
+  {
+    "de": "klettern",
+    "tr": "to climb"
+  },
+  {
+    "de": "klicken",
+    "tr": "to click"
+  },
+  {
+    "de": "klingeln",
+    "tr": "to ring"
+  },
+  {
+    "de": "klingen",
+    "tr": "to sound"
+  },
+  {
+    "de": "klopfen",
+    "tr": "to knock"
+  },
+  {
+    "de": "klären",
+    "tr": "to clarify, sort out"
+  },
+  {
+    "de": "konsumieren",
+    "tr": "to consume"
+  },
+  {
+    "de": "sich konzentrieren",
+    "tr": "to concentrate"
+  },
+  {
+    "de": "kopieren",
+    "tr": "to copy"
+  },
+  {
+    "de": "korrigieren",
+    "tr": "to correct"
+  },
+  {
+    "de": "kritisieren",
+    "tr": "to criticise"
+  },
+  {
+    "de": "kämpfen",
+    "tr": "to fight"
+  },
+  {
+    "de": "küssen",
+    "tr": "to kiss"
+  },
+  {
+    "de": "landen",
+    "tr": "to land"
+  },
+  {
+    "de": "sich langweilen",
+    "tr": "to be bored"
+  },
+  {
+    "de": "leiden",
+    "tr": "to suffer"
+  },
+  {
+    "de": "leisten",
+    "tr": "to achieve; to afford"
+  },
+  {
+    "de": "leiten",
+    "tr": "to lead, manage"
+  },
+  {
+    "de": "loben",
+    "tr": "to praise"
+  },
+  {
+    "de": "sich lohnen",
+    "tr": "to be worth it"
+  },
+  {
+    "de": "losfahren",
+    "tr": "to set off"
+  },
+  {
+    "de": "lächeln",
+    "tr": "to smile"
+  },
+  {
+    "de": "löschen",
+    "tr": "to delete; to put out"
+  },
+  {
+    "de": "lösen",
+    "tr": "to solve"
+  },
+  {
+    "de": "mailen",
+    "tr": "to email"
+  },
+  {
+    "de": "markieren",
+    "tr": "to mark"
+  },
+  {
+    "de": "melden",
+    "tr": "to report; to register"
+  },
+  {
+    "de": "messen",
+    "tr": "to measure"
+  },
+  {
+    "de": "mischen",
+    "tr": "to mix"
+  },
+  {
+    "de": "mitteilen",
+    "tr": "to inform, tell"
+  },
+  {
+    "de": "nachdenken",
+    "tr": "to think (about)"
+  },
+  {
+    "de": "nachschlagen",
+    "tr": "to look up"
+  },
+  {
+    "de": "nutzen",
+    "tr": "to use"
+  },
+  {
+    "de": "nähen",
+    "tr": "to sew"
+  },
+  {
+    "de": "sich nähern",
+    "tr": "to approach"
+  },
+  {
+    "de": "nützen",
+    "tr": "to be of use"
+  },
+  {
+    "de": "operieren",
+    "tr": "to operate"
+  },
+  {
+    "de": "ordnen",
+    "tr": "to sort, arrange"
+  },
+  {
+    "de": "pflanzen",
+    "tr": "to plant"
+  },
+  {
+    "de": "pflegen",
+    "tr": "to care for"
+  },
+  {
+    "de": "produzieren",
+    "tr": "to produce"
+  },
+  {
+    "de": "protestieren",
+    "tr": "to protest"
+  },
+  {
+    "de": "präsentieren",
+    "tr": "to present"
+  },
+  {
+    "de": "rasieren",
+    "tr": "to shave"
+  },
+  {
+    "de": "reagieren",
+    "tr": "to react"
+  },
+  {
+    "de": "realisieren",
+    "tr": "to realise"
+  },
+  {
+    "de": "reduzieren",
+    "tr": "to reduce"
+  },
+  {
+    "de": "regeln",
+    "tr": "to regulate, arrange"
+  },
+  {
+    "de": "reichen",
+    "tr": "to be enough; to pass"
+  },
+  {
+    "de": "reinigen",
+    "tr": "to clean"
+  },
+  {
+    "de": "rennen",
+    "tr": "to run"
+  },
+  {
+    "de": "retten",
+    "tr": "to rescue, save"
+  },
+  {
+    "de": "runterwerfen",
+    "tr": "to throw down"
+  },
+  {
+    "de": "schaden",
+    "tr": "to harm"
+  },
+  {
+    "de": "schalten",
+    "tr": "to switch"
+  },
+  {
+    "de": "schauen",
+    "tr": "to look"
+  },
+  {
+    "de": "schieben",
+    "tr": "to push"
+  },
+  {
+    "de": "schießen",
+    "tr": "to shoot"
+  },
+  {
+    "de": "schlagen",
+    "tr": "to hit"
+  },
+  {
+    "de": "schreien",
+    "tr": "to scream"
+  },
+  {
+    "de": "schweigen",
+    "tr": "to be silent"
+  },
+  {
+    "de": "schwitzen",
+    "tr": "to sweat"
+  },
+  {
+    "de": "schätzen",
+    "tr": "to estimate; to value"
+  },
+  {
+    "de": "schütteln",
+    "tr": "to shake"
+  },
+  {
+    "de": "schützen",
+    "tr": "to protect"
+  },
+  {
+    "de": "senden",
+    "tr": "to send; to broadcast"
+  },
+  {
+    "de": "sichern",
+    "tr": "to save; to secure"
+  },
+  {
+    "de": "siegen",
+    "tr": "to win"
+  },
+  {
+    "de": "siezen",
+    "tr": "to say «Sie» to someone"
+  },
+  {
+    "de": "sinken",
+    "tr": "to sink, fall"
+  },
+  {
+    "de": "sorgen",
+    "tr": "to take care"
+  },
+  {
+    "de": "springen",
+    "tr": "to jump"
+  },
+  {
+    "de": "spülen",
+    "tr": "to wash up; to rinse"
+  },
+  {
+    "de": "spüren",
+    "tr": "to feel"
+  },
+  {
+    "de": "stammen",
+    "tr": "to come from"
+  },
+  {
+    "de": "starten",
+    "tr": "to start, take off"
+  },
+  {
+    "de": "staubsaugen",
+    "tr": "to vacuum"
+  },
+  {
+    "de": "stechen",
+    "tr": "to sting, prick"
+  },
+  {
+    "de": "stecken",
+    "tr": "to put; to be stuck"
+  },
+  {
+    "de": "stehen bleiben",
+    "tr": "to stop"
+  },
+  {
+    "de": "stehlen",
+    "tr": "to steal"
+  },
+  {
+    "de": "steigen",
+    "tr": "to climb, rise"
+  },
+  {
+    "de": "stimmen",
+    "tr": "to be right; to vote"
+  },
+  {
+    "de": "stinken",
+    "tr": "to stink"
+  },
+  {
+    "de": "stoppen",
+    "tr": "to stop"
+  },
+  {
+    "de": "stoßen",
+    "tr": "to push; to bump"
+  },
+  {
+    "de": "streiken",
+    "tr": "to strike"
+  },
+  {
+    "de": "stürzen",
+    "tr": "to fall"
+  },
+  {
+    "de": "tanken",
+    "tr": "to fill up (fuel)"
+  },
+  {
+    "de": "tauchen",
+    "tr": "to dive"
+  },
+  {
+    "de": "tauschen",
+    "tr": "to swap"
+  },
+  {
+    "de": "testen",
+    "tr": "to test"
+  },
+  {
+    "de": "tippen",
+    "tr": "to type; to guess"
+  },
+  {
+    "de": "transportieren",
+    "tr": "to transport"
+  },
+  {
+    "de": "treiben",
+    "tr": "to do (sport); to drive"
+  },
+  {
+    "de": "trennen",
+    "tr": "to separate"
+  },
+  {
+    "de": "treten",
+    "tr": "to step; to kick"
+  },
+  {
+    "de": "trocknen",
+    "tr": "to dry"
+  },
+  {
+    "de": "twittern",
+    "tr": "to tweet"
+  },
+  {
+    "de": "umarmen",
+    "tr": "to hug"
+  },
+  {
+    "de": "umdrehen",
+    "tr": "to turn round"
+  },
+  {
+    "de": "umgehen",
+    "tr": "to handle, deal with"
+  },
+  {
+    "de": "umtauschen",
+    "tr": "to exchange"
+  },
+  {
+    "de": "unterbrechen",
+    "tr": "to interrupt"
+  },
+  {
+    "de": "unterlassen",
+    "tr": "to refrain from"
+  },
+  {
+    "de": "unterrichten",
+    "tr": "to teach"
+  },
+  {
+    "de": "unterscheiden",
+    "tr": "to distinguish"
+  },
+  {
+    "de": "unterstreichen",
+    "tr": "to underline"
+  },
+  {
+    "de": "unterstützen",
+    "tr": "to support"
+  },
+  {
+    "de": "verabreden",
+    "tr": "to arrange to meet"
+  },
+  {
+    "de": "verabschieden",
+    "tr": "to say goodbye"
+  },
+  {
+    "de": "verbessern",
+    "tr": "to improve; to correct"
+  },
+  {
+    "de": "verbieten",
+    "tr": "to forbid"
+  },
+  {
+    "de": "verbinden",
+    "tr": "to connect; to bandage"
+  },
+  {
+    "de": "verbrauchen",
+    "tr": "to use up, consume"
+  },
+  {
+    "de": "verbrennen",
+    "tr": "to burn"
+  },
+  {
+    "de": "verbringen",
+    "tr": "to spend (time)"
+  },
+  {
+    "de": "sich vergnügen",
+    "tr": "to amuse oneself"
+  },
+  {
+    "de": "vergrößern",
+    "tr": "to enlarge"
+  },
+  {
+    "de": "verhaften",
+    "tr": "to arrest"
+  },
+  {
+    "de": "sich verhalten",
+    "tr": "to behave"
+  },
+  {
+    "de": "verhindern",
+    "tr": "to prevent"
+  },
+  {
+    "de": "verlangen",
+    "tr": "to demand"
+  },
+  {
+    "de": "verlassen",
+    "tr": "to leave"
+  },
+  {
+    "de": "sich verlaufen",
+    "tr": "to get lost"
+  },
+  {
+    "de": "verlängern",
+    "tr": "to extend"
+  },
+  {
+    "de": "vermeiden",
+    "tr": "to avoid"
+  },
+  {
+    "de": "vermissen",
+    "tr": "to miss"
+  },
+  {
+    "de": "vermuten",
+    "tr": "to suppose"
+  },
+  {
+    "de": "verpacken",
+    "tr": "to pack, wrap"
+  },
+  {
+    "de": "verpflegen",
+    "tr": "to cater for"
+  },
+  {
+    "de": "verraten",
+    "tr": "to give away, betray"
+  },
+  {
+    "de": "verschmutzen",
+    "tr": "to pollute"
+  },
+  {
+    "de": "verschreiben",
+    "tr": "to prescribe"
+  },
+  {
+    "de": "verschwinden",
+    "tr": "to disappear"
+  },
+  {
+    "de": "versichern",
+    "tr": "to insure; to assure"
+  },
+  {
+    "de": "versprechen",
+    "tr": "to promise"
+  },
+  {
+    "de": "verstecken",
+    "tr": "to hide"
+  },
+  {
+    "de": "versäumen",
+    "tr": "to miss"
+  },
+  {
+    "de": "verteilen",
+    "tr": "to distribute"
+  },
+  {
+    "de": "vertrauen",
+    "tr": "to trust"
+  },
+  {
+    "de": "vertreten",
+    "tr": "to stand in for; to represent"
+  },
+  {
+    "de": "verursachen",
+    "tr": "to cause"
+  },
+  {
+    "de": "verurteilen",
+    "tr": "to sentence"
+  },
+  {
+    "de": "verwechseln",
+    "tr": "to mix up"
+  },
+  {
+    "de": "verwenden",
+    "tr": "to use"
+  },
+  {
+    "de": "verzeihen",
+    "tr": "to forgive"
+  },
+  {
+    "de": "verzichten",
+    "tr": "to do without"
+  },
+  {
+    "de": "verändern",
+    "tr": "to change"
+  },
+  {
+    "de": "veröffentlichen",
+    "tr": "to publish"
+  },
+  {
+    "de": "vorhaben",
+    "tr": "to plan, intend"
+  },
+  {
+    "de": "vorkommen",
+    "tr": "to occur, happen"
+  },
+  {
+    "de": "vorlesen",
+    "tr": "to read aloud"
+  },
+  {
+    "de": "vorschlagen",
+    "tr": "to suggest"
+  },
+  {
+    "de": "wachsen",
+    "tr": "to grow"
+  },
+  {
+    "de": "warnen",
+    "tr": "to warn"
+  },
+  {
+    "de": "sich weigern",
+    "tr": "to refuse"
+  },
+  {
+    "de": "wenden",
+    "tr": "to turn"
+  },
+  {
+    "de": "werfen",
+    "tr": "to throw"
+  },
+  {
+    "de": "wetten",
+    "tr": "to bet"
+  },
+  {
+    "de": "widersprechen",
+    "tr": "to contradict"
+  },
+  {
+    "de": "wiegen",
+    "tr": "to weigh"
+  },
+  {
+    "de": "winken",
+    "tr": "to wave"
+  },
+  {
+    "de": "wirken",
+    "tr": "to work; to seem"
+  },
+  {
+    "de": "sich wundern",
+    "tr": "to be surprised"
+  },
+  {
+    "de": "wünschen",
+    "tr": "to wish"
+  },
+  {
+    "de": "zelten",
+    "tr": "to camp"
+  },
+  {
+    "de": "zerstören",
+    "tr": "to destroy"
+  },
+  {
+    "de": "ziehen",
+    "tr": "to pull; to move"
+  },
+  {
+    "de": "zubereiten",
+    "tr": "to prepare (food)"
+  },
+  {
+    "de": "zugehen",
+    "tr": "to approach; to go on"
+  },
+  {
+    "de": "zunehmen",
+    "tr": "to gain weight; to increase"
+  },
+  {
+    "de": "zurechtkommen",
+    "tr": "to cope"
+  },
+  {
+    "de": "zusagen",
+    "tr": "to accept, agree"
+  },
+  {
+    "de": "zusammenfassen",
+    "tr": "to sum up"
+  },
+  {
+    "de": "zuschauen",
+    "tr": "to watch"
+  },
+  {
+    "de": "zustimmen",
+    "tr": "to agree"
+  },
+  {
+    "de": "zweifeln",
+    "tr": "to doubt"
+  },
+  {
+    "de": "zwingen",
+    "tr": "to force"
+  },
+  {
+    "de": "zählen",
+    "tr": "to count"
+  },
+  {
+    "de": "überfahren",
+    "tr": "to run over"
+  },
+  {
+    "de": "überholen",
+    "tr": "to overtake"
+  },
+  {
+    "de": "überlegen",
+    "tr": "to think over"
+  },
+  {
+    "de": "übernehmen",
+    "tr": "to take over"
+  },
+  {
+    "de": "überprüfen",
+    "tr": "to check"
+  },
+  {
+    "de": "überqueren",
+    "tr": "to cross"
+  },
+  {
+    "de": "überraschen",
+    "tr": "to surprise"
+  },
+  {
+    "de": "überreden",
+    "tr": "to persuade"
+  },
+  {
+    "de": "übertreiben",
+    "tr": "to exaggerate"
+  },
+  {
+    "de": "überzeugen",
+    "tr": "to convince"
+  },
+  {
+    "de": "spazieren gehen",
+    "tr": "to go for a walk"
+  },
+  {
+    "de": "sich scheiden lassen",
+    "tr": "to get divorced"
+  },
+  {
+    "de": "bezeichnen",
+    "tr": "to call, to designate"
+  },
+  {
+    "de": "erscheinen",
+    "tr": "to appear; to be published"
+  },
+  {
+    "de": "bilden",
+    "tr": "to form"
+  },
+  {
+    "de": "erfolgen",
+    "tr": "to take place, to be carried out"
+  },
+  {
+    "de": "gebären",
+    "tr": "to give birth"
+  },
+  {
+    "de": "betragen",
+    "tr": "to amount to"
+  },
+  {
+    "de": "erzielen",
+    "tr": "to achieve, to score"
+  },
+  {
+    "de": "betreffen",
+    "tr": "to concern, to affect"
+  },
+  {
+    "de": "bestimmen",
+    "tr": "to determine, to decide"
+  },
+  {
+    "de": "ergeben",
+    "tr": "to result in, to yield"
+  },
+  {
+    "de": "entsprechen",
+    "tr": "to correspond to, to meet"
+  },
+  {
+    "de": "lauten",
+    "tr": "to read, to be (worded)"
+  },
+  {
+    "de": "sich beziehen",
+    "tr": "to refer to"
+  },
+  {
+    "de": "sich richten",
+    "tr": "to go by, to depend on"
+  },
+  {
+    "de": "gestalten",
+    "tr": "to design, to shape"
+  },
+  {
+    "de": "sich äußern",
+    "tr": "to express one's opinion"
+  },
+  {
+    "de": "verfügen",
+    "tr": "to have at one's disposal"
+  },
+  {
+    "de": "ermöglichen",
+    "tr": "to make possible, to enable"
+  },
+  {
+    "de": "verweisen",
+    "tr": "to refer to"
+  },
+  {
+    "de": "herrschen",
+    "tr": "to prevail; to rule"
+  },
+  {
+    "de": "betrachten",
+    "tr": "to look at, to consider"
+  },
+  {
+    "de": "erläutern",
+    "tr": "to explain (in detail)"
+  },
+  {
+    "de": "aufbauen",
+    "tr": "to build up, to set up"
+  },
+  {
+    "de": "durchführen",
+    "tr": "to carry out"
+  },
+  {
+    "de": "erheben",
+    "tr": "to levy; to raise"
+  },
+  {
+    "de": "verpflichten",
+    "tr": "to oblige, to commit"
+  },
+  {
+    "de": "prägen",
+    "tr": "to shape, to leave a mark on"
+  },
+  {
+    "de": "vorsehen",
+    "tr": "to provide for, to plan"
+  },
+  {
+    "de": "umfassen",
+    "tr": "to comprise, to include"
+  },
+  {
+    "de": "ermitteln",
+    "tr": "to determine; to investigate"
+  },
+  {
+    "de": "veranstalten",
+    "tr": "to organize, to host"
+  },
+  {
+    "de": "vergeben",
+    "tr": "to award; to forgive"
+  },
+  {
+    "de": "absolvieren",
+    "tr": "to complete"
+  },
+  {
+    "de": "erwerben",
+    "tr": "to acquire"
+  },
+  {
+    "de": "vermitteln",
+    "tr": "to convey; to mediate"
+  },
+  {
+    "de": "profitieren",
+    "tr": "to benefit, to profit"
+  },
+  {
+    "de": "sich widmen",
+    "tr": "to devote oneself to"
+  },
+  {
+    "de": "räumen",
+    "tr": "to clear, to vacate"
+  },
+  {
+    "de": "beitragen",
+    "tr": "to contribute"
+  },
+  {
+    "de": "aufstellen",
+    "tr": "to put up; to draw up"
+  },
+  {
+    "de": "bereiten",
+    "tr": "to cause, to give"
+  },
+  {
+    "de": "eingehen",
+    "tr": "to go into, to respond to"
+  },
+  {
+    "de": "auszeichnen",
+    "tr": "to award, to honor"
+  },
+  {
+    "de": "ausbauen",
+    "tr": "to expand, to extend"
+  },
+  {
+    "de": "verteidigen",
+    "tr": "to defend"
+  },
+  {
+    "de": "streichen",
+    "tr": "to paint; to cross out; to spread"
+  },
+  {
+    "de": "anlegen",
+    "tr": "to lay out; to invest"
+  },
+  {
+    "de": "steigern",
+    "tr": "to increase"
+  },
+  {
+    "de": "formulieren",
+    "tr": "to formulate, to word"
+  },
+  {
+    "de": "übertragen",
+    "tr": "to broadcast; to transfer"
+  },
+  {
+    "de": "begeistern",
+    "tr": "to inspire, to delight"
+  },
+  {
+    "de": "unterliegen",
+    "tr": "to be subject to; to lose"
+  },
+  {
+    "de": "berücksichtigen",
+    "tr": "to take into account"
+  },
+  {
+    "de": "gefährden",
+    "tr": "to endanger"
+  },
+  {
+    "de": "vornehmen",
+    "tr": "to carry out; to resolve to"
+  },
+  {
+    "de": "sich befassen",
+    "tr": "to deal with"
+  },
+  {
+    "de": "übergeben",
+    "tr": "to hand over"
+  },
+  {
+    "de": "zulassen",
+    "tr": "to allow, to admit"
+  },
+  {
+    "de": "füllen",
+    "tr": "to fill"
+  },
+  {
+    "de": "erarbeiten",
+    "tr": "to work out, to develop"
+  },
+  {
+    "de": "verbreiten",
+    "tr": "to spread"
+  },
+  {
+    "de": "bewerten",
+    "tr": "to evaluate, to rate"
+  },
+  {
+    "de": "verhandeln",
+    "tr": "to negotiate"
+  },
+  {
+    "de": "absehen",
+    "tr": "to refrain from; to foresee"
+  },
+  {
+    "de": "sich orientieren",
+    "tr": "to orientate oneself"
+  },
+  {
+    "de": "erzeugen",
+    "tr": "to produce, to generate"
+  },
+  {
+    "de": "aussetzen",
+    "tr": "to expose; to stop for a while"
+  },
+  {
+    "de": "schildern",
+    "tr": "to describe"
+  },
+  {
+    "de": "sich qualifizieren",
+    "tr": "to qualify"
+  },
+  {
+    "de": "versorgen",
+    "tr": "to supply; to look after"
+  },
+  {
+    "de": "empfinden",
+    "tr": "to feel, to perceive"
+  },
+  {
+    "de": "nachweisen",
+    "tr": "to prove"
+  },
+  {
+    "de": "wahrnehmen",
+    "tr": "to perceive; to take (a chance)"
+  },
+  {
+    "de": "verstärken",
+    "tr": "to strengthen, to amplify"
+  },
+  {
+    "de": "definieren",
+    "tr": "to define"
+  },
+  {
+    "de": "sich anpassen",
+    "tr": "to adapt, to adjust"
+  },
+  {
+    "de": "erfassen",
+    "tr": "to record; to grasp"
+  },
+  {
+    "de": "gelangen",
+    "tr": "to reach, to get to"
+  },
+  {
+    "de": "steuern",
+    "tr": "to steer, to control"
+  },
+  {
+    "de": "decken",
+    "tr": "to cover; to set (the table)"
+  },
+  {
+    "de": "werten",
+    "tr": "to rate, to count"
+  },
+  {
+    "de": "überlassen",
+    "tr": "to leave to"
+  },
+  {
+    "de": "ausführen",
+    "tr": "to carry out; to walk (a dog)"
+  },
+  {
+    "de": "spenden",
+    "tr": "to donate"
+  },
+  {
+    "de": "stützen",
+    "tr": "to support, to prop up"
+  },
+  {
+    "de": "einleiten",
+    "tr": "to initiate"
+  },
+  {
+    "de": "verdanken",
+    "tr": "to owe"
+  },
+  {
+    "de": "verschaffen",
+    "tr": "to get, to provide"
+  },
+  {
+    "de": "gewährleisten",
+    "tr": "to guarantee, to ensure"
+  },
+  {
+    "de": "beurteilen",
+    "tr": "to judge, to assess"
+  },
+  {
+    "de": "begreifen",
+    "tr": "to grasp, to comprehend"
+  },
+  {
+    "de": "verfassen",
+    "tr": "to write, to compose"
+  },
+  {
+    "de": "dokumentieren",
+    "tr": "to document"
+  },
+  {
+    "de": "angreifen",
+    "tr": "to attack"
+  },
+  {
+    "de": "unterzeichnen",
+    "tr": "to sign"
+  },
+  {
+    "de": "ergreifen",
+    "tr": "to seize; to take (measures)"
+  },
+  {
+    "de": "aufweisen",
+    "tr": "to show, to have"
+  },
+  {
+    "de": "bewältigen",
+    "tr": "to cope with, to manage"
+  },
+  {
+    "de": "verringern",
+    "tr": "to reduce"
+  },
+  {
+    "de": "einhalten",
+    "tr": "to keep, to comply with"
+  },
+  {
+    "de": "argumentieren",
+    "tr": "to argue"
+  },
+  {
+    "de": "beherrschen",
+    "tr": "to master; to control"
+  },
+  {
+    "de": "beseitigen",
+    "tr": "to remove, to eliminate"
+  },
+  {
+    "de": "ausdrücken",
+    "tr": "to express"
+  },
+  {
+    "de": "beeindrucken",
+    "tr": "to impress"
+  },
+  {
+    "de": "bevorzugen",
+    "tr": "to prefer"
+  },
+  {
+    "de": "abhalten",
+    "tr": "to keep from; to hold"
+  },
+  {
+    "de": "lehren",
+    "tr": "to teach"
+  },
+  {
+    "de": "verbergen",
+    "tr": "to hide, to conceal"
+  },
+  {
+    "de": "lenken",
+    "tr": "to steer, to direct"
+  },
+  {
+    "de": "vorgehen",
+    "tr": "to proceed; to be fast (clock)"
+  },
+  {
+    "de": "beinhalten",
+    "tr": "to contain, to include"
+  },
+  {
+    "de": "abschaffen",
+    "tr": "to abolish"
+  },
+  {
+    "de": "interpretieren",
+    "tr": "to interpret"
+  },
+  {
+    "de": "einschränken",
+    "tr": "to restrict, to limit"
+  },
+  {
+    "de": "entnehmen",
+    "tr": "to take from; to gather from"
+  },
+  {
+    "de": "bearbeiten",
+    "tr": "to process, to edit"
+  },
+  {
+    "de": "zuordnen",
+    "tr": "to match, to assign"
+  },
+  {
+    "de": "ansagen",
+    "tr": "to announce"
+  },
+  {
+    "de": "austauschen",
+    "tr": "to exchange; to replace"
+  },
+  {
+    "de": "erschließen",
+    "tr": "to develop; to work out"
+  },
+  {
+    "de": "sich verständigen",
+    "tr": "to communicate, to agree"
+  },
+  {
+    "de": "überarbeiten",
+    "tr": "to revise"
+  },
+  {
+    "de": "erbringen",
+    "tr": "to produce, to provide"
+  },
+  {
+    "de": "dringen",
+    "tr": "to penetrate, to get through"
+  },
+  {
+    "de": "verarbeiten",
+    "tr": "to process"
+  },
+  {
+    "de": "vortragen",
+    "tr": "to present, to recite"
+  },
+  {
+    "de": "herausgeben",
+    "tr": "to publish; to give (change)"
+  },
+  {
+    "de": "bedenken",
+    "tr": "to consider"
+  },
+  {
+    "de": "ablegen",
+    "tr": "to take (an exam); to take off"
+  },
+  {
+    "de": "ignorieren",
+    "tr": "to ignore"
+  },
+  {
+    "de": "verdoppeln",
+    "tr": "to double"
+  },
+  {
+    "de": "veranlassen",
+    "tr": "to cause; to arrange"
+  },
+  {
+    "de": "kennzeichnen",
+    "tr": "to mark, to label"
+  },
+  {
+    "de": "anhalten",
+    "tr": "to stop; to continue"
+  },
+  {
+    "de": "nachvollziehen",
+    "tr": "to understand, to follow"
+  },
+  {
+    "de": "anordnen",
+    "tr": "to order; to arrange"
+  },
+  {
+    "de": "mitwirken",
+    "tr": "to participate, to contribute"
+  },
+  {
+    "de": "ruhen",
+    "tr": "to rest"
+  },
+  {
+    "de": "sich wandeln",
+    "tr": "to change, to transform"
+  },
+  {
+    "de": "schmücken",
+    "tr": "to decorate"
+  },
+  {
+    "de": "gestatten",
+    "tr": "to permit, to allow"
+  },
+  {
+    "de": "überwachen",
+    "tr": "to monitor, to supervise"
+  },
+  {
+    "de": "verdeutlichen",
+    "tr": "to illustrate, to make clear"
+  },
+  {
+    "de": "zusammenstellen",
+    "tr": "to compile, to put together"
+  },
+  {
+    "de": "aufteilen",
+    "tr": "to divide, to split"
+  },
+  {
+    "de": "erwecken",
+    "tr": "to arouse, to awaken"
+  },
+  {
+    "de": "einschätzen",
+    "tr": "to assess, to estimate"
+  },
+  {
+    "de": "fällen",
+    "tr": "to fell; to make (a decision)"
+  },
+  {
+    "de": "zielen",
+    "tr": "to aim"
+  },
+  {
+    "de": "grenzen",
+    "tr": "to border"
+  },
+  {
+    "de": "umstellen",
+    "tr": "to rearrange; to switch"
+  },
+  {
+    "de": "schwächen",
+    "tr": "to weaken"
+  },
+  {
+    "de": "untersagen",
+    "tr": "to prohibit, to forbid"
+  },
+  {
+    "de": "täuschen",
+    "tr": "to deceive; to be mistaken"
+  },
+  {
+    "de": "vorschreiben",
+    "tr": "to prescribe, to dictate"
+  },
+  {
+    "de": "beeinträchtigen",
+    "tr": "to impair, to affect"
+  },
+  {
+    "de": "unterschätzen",
+    "tr": "to underestimate"
+  },
+  {
+    "de": "erlernen",
+    "tr": "to learn (a skill)"
+  },
+  {
+    "de": "hinzufügen",
+    "tr": "to add"
+  },
+  {
+    "de": "formen",
+    "tr": "to form, to shape"
+  },
+  {
+    "de": "voraussetzen",
+    "tr": "to require, to presuppose"
+  },
+  {
+    "de": "repräsentieren",
+    "tr": "to represent"
+  },
+  {
+    "de": "strukturieren",
+    "tr": "to structure"
+  },
+  {
+    "de": "zusammenhängen",
+    "tr": "to be connected"
+  },
+  {
+    "de": "simulieren",
+    "tr": "to simulate"
+  },
+  {
+    "de": "abwägen",
+    "tr": "to weigh up"
+  },
+  {
+    "de": "bedürfen",
+    "tr": "to require, to need"
+  },
+  {
+    "de": "verneinen",
+    "tr": "to deny, to say no to"
+  },
+  {
+    "de": "anleiten",
+    "tr": "to guide, to instruct"
+  },
+  {
+    "de": "rekonstruieren",
+    "tr": "to reconstruct"
+  },
+  {
+    "de": "zuschicken",
+    "tr": "to send (to someone)"
+  },
+  {
+    "de": "entgegenwirken",
+    "tr": "to counteract"
+  },
+  {
+    "de": "nachgeben",
+    "tr": "to give in, to give way"
+  },
+  {
+    "de": "einschlafen",
+    "tr": "to fall asleep"
+  },
+  {
+    "de": "anrechnen",
+    "tr": "to credit, to count"
+  },
+  {
+    "de": "voranbringen",
+    "tr": "to advance, to move forward"
+  },
+  {
+    "de": "benachrichtigen",
+    "tr": "to notify"
+  },
+  {
+    "de": "vorbringen",
+    "tr": "to put forward"
+  },
+  {
+    "de": "vermischen",
+    "tr": "to mix"
+  },
+  {
+    "de": "übereinstimmen",
+    "tr": "to agree, to match"
+  },
+  {
+    "de": "anfragen",
+    "tr": "to inquire"
+  },
+  {
+    "de": "schwerfallen",
+    "tr": "to be difficult for"
+  },
+  {
+    "de": "vervollständigen",
+    "tr": "to complete"
+  },
+  {
+    "de": "befolgen",
+    "tr": "to follow, to obey"
+  },
+  {
+    "de": "hinterlegen",
+    "tr": "to deposit, to leave"
+  },
+  {
+    "de": "modifizieren",
+    "tr": "to modify"
+  },
+  {
+    "de": "überfliegen",
+    "tr": "to skim"
+  },
+  {
+    "de": "abraten",
+    "tr": "to advise against"
+  },
+  {
+    "de": "heraushören",
+    "tr": "to pick out (by ear)"
+  },
+  {
+    "de": "verklagen",
+    "tr": "to sue"
+  },
+  {
+    "de": "erschaffen",
+    "tr": "to create"
+  },
+  {
+    "de": "einsammeln",
+    "tr": "to collect"
+  },
+  {
+    "de": "koppeln",
+    "tr": "to couple, to link"
+  },
+  {
+    "de": "sich wohlfühlen",
+    "tr": "to feel good, to feel at home"
+  }
+]

@@ -1,0 +1,602 @@
+[
+  {
+    "de": "Mann",
+    "tr": "man"
+  },
+  {
+    "de": "Frau",
+    "tr": "woman"
+  },
+  {
+    "de": "Kind",
+    "tr": "child"
+  },
+  {
+    "de": "Vater",
+    "tr": "father"
+  },
+  {
+    "de": "Mutter",
+    "tr": "mother"
+  },
+  {
+    "de": "Bruder",
+    "tr": "brother"
+  },
+  {
+    "de": "Schwester",
+    "tr": "sister"
+  },
+  {
+    "de": "Sohn",
+    "tr": "son"
+  },
+  {
+    "de": "Tochter",
+    "tr": "daughter"
+  },
+  {
+    "de": "Freund",
+    "tr": "friend"
+  },
+  {
+    "de": "Haus",
+    "tr": "house"
+  },
+  {
+    "de": "Wohnung",
+    "tr": "flat"
+  },
+  {
+    "de": "Zimmer",
+    "tr": "room"
+  },
+  {
+    "de": "Küche",
+    "tr": "kitchen"
+  },
+  {
+    "de": "Bad",
+    "tr": "bathroom"
+  },
+  {
+    "de": "Tisch",
+    "tr": "table"
+  },
+  {
+    "de": "Stuhl",
+    "tr": "chair"
+  },
+  {
+    "de": "Bett",
+    "tr": "bed"
+  },
+  {
+    "de": "Tür",
+    "tr": "door"
+  },
+  {
+    "de": "Fenster",
+    "tr": "window"
+  },
+  {
+    "de": "Apfel",
+    "tr": "apple"
+  },
+  {
+    "de": "Banane",
+    "tr": "banana"
+  },
+  {
+    "de": "Ei",
+    "tr": "egg"
+  },
+  {
+    "de": "Kuchen",
+    "tr": "cake"
+  },
+  {
+    "de": "Tomate",
+    "tr": "tomato"
+  },
+  {
+    "de": "Kartoffel",
+    "tr": "potato"
+  },
+  {
+    "de": "Brot",
+    "tr": "bread"
+  },
+  {
+    "de": "Fisch",
+    "tr": "fish"
+  },
+  {
+    "de": "Suppe",
+    "tr": "soup"
+  },
+  {
+    "de": "Getränk",
+    "tr": "drink"
+  },
+  {
+    "de": "Stadt",
+    "tr": "city"
+  },
+  {
+    "de": "Straße",
+    "tr": "street"
+  },
+  {
+    "de": "Bahnhof",
+    "tr": "station"
+  },
+  {
+    "de": "Platz",
+    "tr": "square, seat"
+  },
+  {
+    "de": "Kirche",
+    "tr": "church"
+  },
+  {
+    "de": "Geschäft",
+    "tr": "shop"
+  },
+  {
+    "de": "Bank",
+    "tr": "bank"
+  },
+  {
+    "de": "Apotheke",
+    "tr": "pharmacy"
+  },
+  {
+    "de": "Hotel",
+    "tr": "hotel"
+  },
+  {
+    "de": "Park",
+    "tr": "park"
+  },
+  {
+    "de": "Auto",
+    "tr": "car"
+  },
+  {
+    "de": "Bus",
+    "tr": "bus"
+  },
+  {
+    "de": "Zug",
+    "tr": "train"
+  },
+  {
+    "de": "Fahrrad",
+    "tr": "bike"
+  },
+  {
+    "de": "Flugzeug",
+    "tr": "plane"
+  },
+  {
+    "de": "Taxi",
+    "tr": "taxi"
+  },
+  {
+    "de": "Fahrkarte",
+    "tr": "ticket"
+  },
+  {
+    "de": "Haltestelle",
+    "tr": "stop"
+  },
+  {
+    "de": "Weg",
+    "tr": "way"
+  },
+  {
+    "de": "Reise",
+    "tr": "trip"
+  },
+  {
+    "de": "Tag",
+    "tr": "day"
+  },
+  {
+    "de": "Woche",
+    "tr": "week"
+  },
+  {
+    "de": "Monat",
+    "tr": "month"
+  },
+  {
+    "de": "Jahr",
+    "tr": "year"
+  },
+  {
+    "de": "Stunde",
+    "tr": "hour"
+  },
+  {
+    "de": "Minute",
+    "tr": "minute"
+  },
+  {
+    "de": "Morgen",
+    "tr": "morning"
+  },
+  {
+    "de": "Abend",
+    "tr": "evening"
+  },
+  {
+    "de": "Nacht",
+    "tr": "night"
+  },
+  {
+    "de": "Uhr",
+    "tr": "clock, watch"
+  },
+  {
+    "de": "Büro",
+    "tr": "office"
+  },
+  {
+    "de": "Beruf",
+    "tr": "job"
+  },
+  {
+    "de": "Firma",
+    "tr": "company"
+  },
+  {
+    "de": "Chef",
+    "tr": "boss"
+  },
+  {
+    "de": "Kollege",
+    "tr": "colleague"
+  },
+  {
+    "de": "Schule",
+    "tr": "school"
+  },
+  {
+    "de": "Lehrer",
+    "tr": "teacher"
+  },
+  {
+    "de": "Kurs",
+    "tr": "course"
+  },
+  {
+    "de": "Prüfung",
+    "tr": "exam"
+  },
+  {
+    "de": "Buch",
+    "tr": "book"
+  },
+  {
+    "de": "Kopf",
+    "tr": "head"
+  },
+  {
+    "de": "Auge",
+    "tr": "eye"
+  },
+  {
+    "de": "Hand",
+    "tr": "hand"
+  },
+  {
+    "de": "Fuß",
+    "tr": "foot"
+  },
+  {
+    "de": "Bein",
+    "tr": "leg"
+  },
+  {
+    "de": "Bauch",
+    "tr": "belly"
+  },
+  {
+    "de": "Arzt",
+    "tr": "doctor"
+  },
+  {
+    "de": "Krankenhaus",
+    "tr": "hospital"
+  },
+  {
+    "de": "Tablette",
+    "tr": "pill"
+  },
+  {
+    "de": "Termin",
+    "tr": "appointment"
+  },
+  {
+    "de": "Hose",
+    "tr": "trousers"
+  },
+  {
+    "de": "Hemd",
+    "tr": "shirt"
+  },
+  {
+    "de": "Rock",
+    "tr": "skirt"
+  },
+  {
+    "de": "Kleid",
+    "tr": "dress"
+  },
+  {
+    "de": "Jacke",
+    "tr": "jacket"
+  },
+  {
+    "de": "Schuh",
+    "tr": "shoe"
+  },
+  {
+    "de": "Tasche",
+    "tr": "bag"
+  },
+  {
+    "de": "Preis",
+    "tr": "price"
+  },
+  {
+    "de": "Supermarkt",
+    "tr": "supermarket"
+  },
+  {
+    "de": "Größe",
+    "tr": "size"
+  },
+  {
+    "de": "Baum",
+    "tr": "tree"
+  },
+  {
+    "de": "Blume",
+    "tr": "flower"
+  },
+  {
+    "de": "Berg",
+    "tr": "mountain"
+  },
+  {
+    "de": "See",
+    "tr": "lake"
+  },
+  {
+    "de": "Meer",
+    "tr": "sea"
+  },
+  {
+    "de": "Fluss",
+    "tr": "river"
+  },
+  {
+    "de": "Garten",
+    "tr": "garden"
+  },
+  {
+    "de": "Tier",
+    "tr": "animal"
+  },
+  {
+    "de": "Hund",
+    "tr": "dog"
+  },
+  {
+    "de": "Katze",
+    "tr": "cat"
+  },
+  {
+    "de": "Teller",
+    "tr": "plate"
+  },
+  {
+    "de": "Tasse",
+    "tr": "cup"
+  },
+  {
+    "de": "Glas",
+    "tr": "glass"
+  },
+  {
+    "de": "Flasche",
+    "tr": "bottle"
+  },
+  {
+    "de": "Löffel",
+    "tr": "spoon"
+  },
+  {
+    "de": "Messer",
+    "tr": "knife"
+  },
+  {
+    "de": "Gabel",
+    "tr": "fork"
+  },
+  {
+    "de": "Restaurant",
+    "tr": "restaurant"
+  },
+  {
+    "de": "Rechnung",
+    "tr": "bill"
+  },
+  {
+    "de": "Speisekarte",
+    "tr": "menu"
+  },
+  {
+    "de": "Handy",
+    "tr": "mobile phone"
+  },
+  {
+    "de": "Computer",
+    "tr": "computer"
+  },
+  {
+    "de": "Brief",
+    "tr": "letter"
+  },
+  {
+    "de": "E-Mail",
+    "tr": "email"
+  },
+  {
+    "de": "Telefon",
+    "tr": "telephone"
+  },
+  {
+    "de": "Nachricht",
+    "tr": "message"
+  },
+  {
+    "de": "Adresse",
+    "tr": "address"
+  },
+  {
+    "de": "Nummer",
+    "tr": "number"
+  },
+  {
+    "de": "Wort",
+    "tr": "word"
+  },
+  {
+    "de": "Frage",
+    "tr": "question"
+  },
+  {
+    "de": "Hobby",
+    "tr": "hobby"
+  },
+  {
+    "de": "Film",
+    "tr": "film"
+  },
+  {
+    "de": "Kino",
+    "tr": "cinema"
+  },
+  {
+    "de": "Lied",
+    "tr": "song"
+  },
+  {
+    "de": "Spiel",
+    "tr": "game"
+  },
+  {
+    "de": "Fest",
+    "tr": "celebration"
+  },
+  {
+    "de": "Urlaub",
+    "tr": "holiday"
+  },
+  {
+    "de": "Party",
+    "tr": "party"
+  },
+  {
+    "de": "Foto",
+    "tr": "photo"
+  },
+  {
+    "de": "Ausflug",
+    "tr": "excursion"
+  },
+  {
+    "de": "Mensch",
+    "tr": "person"
+  },
+  {
+    "de": "Nachbar",
+    "tr": "neighbour"
+  },
+  {
+    "de": "Gast",
+    "tr": "guest"
+  },
+  {
+    "de": "Baby",
+    "tr": "baby"
+  },
+  {
+    "de": "Junge",
+    "tr": "boy"
+  },
+  {
+    "de": "Mädchen",
+    "tr": "girl"
+  },
+  {
+    "de": "Familie",
+    "tr": "family"
+  },
+  {
+    "de": "Name",
+    "tr": "name"
+  },
+  {
+    "de": "Land",
+    "tr": "country"
+  },
+  {
+    "de": "Sprache",
+    "tr": "language"
+  },
+  {
+    "de": "Schlüssel",
+    "tr": "key"
+  },
+  {
+    "de": "Lampe",
+    "tr": "lamp"
+  },
+  {
+    "de": "Sofa",
+    "tr": "sofa"
+  },
+  {
+    "de": "Schrank",
+    "tr": "cupboard"
+  },
+  {
+    "de": "Kühlschrank",
+    "tr": "fridge"
+  },
+  {
+    "de": "Treppe",
+    "tr": "stairs"
+  },
+  {
+    "de": "Balkon",
+    "tr": "balcony"
+  },
+  {
+    "de": "Wand",
+    "tr": "wall"
+  },
+  {
+    "de": "Boden",
+    "tr": "floor"
+  },
+  {
+    "de": "Problem",
+    "tr": "problem"
+  }
+]

@@ -2,1274 +2,974 @@
   {
     "de": "gut",
     "level": "A1",
-    "ru": "хороший",
-    "en": "good",
     "pic": "👍",
     "comp": "besser",
     "sup": "besten",
     "example": {
-      "de": "Das Essen ist sehr gut.",
-      "ru": "Еда очень хорошая."
+      "de": "Das Essen ist sehr gut."
     }
   },
   {
     "de": "schlecht",
     "level": "A1",
-    "ru": "плохой",
-    "en": "bad",
     "pic": "👎",
     "comp": "schlechter",
     "sup": "schlechtesten",
     "example": {
-      "de": "Das Wetter ist schlecht.",
-      "ru": "Погода плохая."
+      "de": "Das Wetter ist schlecht."
     }
   },
   {
     "de": "groß",
     "level": "A1",
-    "ru": "большой",
-    "en": "big",
     "pic": "🐘",
     "comp": "größer",
     "sup": "größten",
     "example": {
-      "de": "Unser Haus ist groß.",
-      "ru": "Наш дом большой."
+      "de": "Unser Haus ist groß."
     }
   },
   {
     "de": "klein",
     "level": "A1",
-    "ru": "маленький",
-    "en": "small",
     "pic": "🐭",
     "comp": "kleiner",
     "sup": "kleinsten",
     "example": {
-      "de": "Die Wohnung ist klein.",
-      "ru": "Квартира маленькая."
+      "de": "Die Wohnung ist klein."
     }
   },
   {
     "de": "alt",
     "level": "A1",
-    "ru": "старый",
-    "en": "old",
     "pic": "👴",
     "comp": "älter",
     "sup": "ältesten",
     "example": {
-      "de": "Mein Auto ist alt.",
-      "ru": "Моя машина старая."
+      "de": "Mein Auto ist alt."
     }
   },
   {
     "de": "neu",
     "level": "A1",
-    "ru": "новый",
-    "en": "new",
     "pic": "✨",
     "comp": "neuer",
     "sup": "neuesten",
     "example": {
-      "de": "Das Handy ist neu.",
-      "ru": "Телефон новый."
+      "de": "Das Handy ist neu."
     }
   },
   {
     "de": "jung",
     "level": "A1",
-    "ru": "молодой",
-    "en": "young",
     "pic": "🧒",
     "comp": "jünger",
     "sup": "jüngsten",
     "example": {
-      "de": "Meine Schwester ist jung.",
-      "ru": "Моя сестра молодая."
+      "de": "Meine Schwester ist jung."
     }
   },
   {
     "de": "lang",
     "level": "A1",
-    "ru": "длинный",
-    "en": "long",
     "pic": "📏",
     "comp": "länger",
     "sup": "längsten",
     "example": {
-      "de": "Der Weg ist lang.",
-      "ru": "Путь длинный."
+      "de": "Der Weg ist lang."
     }
   },
   {
     "de": "kurz",
     "level": "A1",
-    "ru": "короткий",
-    "en": "short",
     "pic": "✂️",
     "comp": "kürzer",
     "sup": "kürzesten",
     "example": {
-      "de": "Der Film ist kurz.",
-      "ru": "Фильм короткий."
+      "de": "Der Film ist kurz."
     }
   },
   {
     "de": "schön",
     "level": "A1",
-    "ru": "красивый",
-    "en": "beautiful",
     "pic": "🌸",
     "comp": "schöner",
     "sup": "schönsten",
     "example": {
-      "de": "Die Stadt ist schön.",
-      "ru": "Город красивый."
+      "de": "Die Stadt ist schön."
     }
   },
   {
     "de": "hoch",
     "level": "A1",
-    "ru": "высокий",
-    "en": "high",
     "pic": "🏔️",
     "comp": "höher",
     "sup": "höchsten",
     "example": {
-      "de": "Der Berg ist sehr hoch.",
-      "ru": "Гора очень высокая."
+      "de": "Der Berg ist sehr hoch."
     }
   },
   {
     "de": "niedrig",
     "level": "B1",
-    "ru": "низкий",
-    "en": "low",
     "pic": "⬇️",
     "comp": "niedriger",
     "sup": "niedrigsten",
     "example": {
-      "de": "Der Tisch ist zu niedrig.",
-      "ru": "Стол слишком низкий."
+      "de": "Der Tisch ist zu niedrig."
     }
   },
   {
     "de": "breit",
     "level": "A1",
-    "ru": "широкий",
-    "en": "wide",
     "pic": "↔️",
     "comp": "breiter",
     "sup": "breitesten",
     "example": {
-      "de": "Die Straße ist breit.",
-      "ru": "Улица широкая."
+      "de": "Die Straße ist breit."
     }
   },
   {
     "de": "schmal",
     "level": "B1",
-    "ru": "узкий",
-    "en": "narrow",
     "pic": "🚪",
     "comp": "schmaler",
     "sup": "schmalsten",
     "example": {
-      "de": "Der Weg ist schmal.",
-      "ru": "Дорожка узкая."
+      "de": "Der Weg ist schmal."
     },
     "compAlso": ["schmäler"]
   },
   {
     "de": "dick",
     "level": "A2",
-    "ru": "толстый",
-    "en": "thick, fat",
     "pic": "🍔",
     "comp": "dicker",
     "sup": "dicksten",
     "example": {
-      "de": "Das Buch ist dick.",
-      "ru": "Книга толстая."
+      "de": "Das Buch ist dick."
     }
   },
   {
     "de": "dünn",
     "level": "A2",
-    "ru": "тонкий, худой",
-    "en": "thin",
     "pic": "🥢",
     "comp": "dünner",
     "sup": "dünnsten",
     "example": {
-      "de": "Er ist sehr dünn.",
-      "ru": "Он очень худой."
+      "de": "Er ist sehr dünn."
     }
   },
   {
     "de": "schwer",
     "level": "A1",
-    "ru": "тяжёлый",
-    "en": "heavy",
     "pic": "🏋️",
     "comp": "schwerer",
     "sup": "schwersten",
     "example": {
-      "de": "Der Koffer ist schwer.",
-      "ru": "Чемодан тяжёлый."
+      "de": "Der Koffer ist schwer."
     }
   },
   {
     "de": "leicht",
     "level": "A1",
-    "ru": "лёгкий",
-    "en": "light, easy",
     "pic": "🪶",
     "comp": "leichter",
     "sup": "leichtesten",
     "example": {
-      "de": "Die Tasche ist leicht.",
-      "ru": "Сумка лёгкая."
+      "de": "Die Tasche ist leicht."
     }
   },
   {
     "de": "stark",
     "level": "A2",
-    "ru": "сильный",
-    "en": "strong",
     "pic": "💪",
     "comp": "stärker",
     "sup": "stärksten",
     "example": {
-      "de": "Mein Bruder ist stark.",
-      "ru": "Мой брат сильный."
+      "de": "Mein Bruder ist stark."
     }
   },
   {
     "de": "schwach",
     "level": "A2",
-    "ru": "слабый",
-    "en": "weak",
     "pic": "🥀",
     "comp": "schwächer",
     "sup": "schwächsten",
     "example": {
-      "de": "Ich fühle mich schwach.",
-      "ru": "Я чувствую себя слабым."
+      "de": "Ich fühle mich schwach."
     }
   },
   {
     "de": "warm",
     "level": "A2",
-    "ru": "тёплый",
-    "en": "warm",
     "pic": "🧣",
     "comp": "wärmer",
     "sup": "wärmsten",
     "example": {
-      "de": "Heute ist es warm.",
-      "ru": "Сегодня тепло."
+      "de": "Heute ist es warm."
     }
   },
   {
     "de": "kalt",
     "level": "A2",
-    "ru": "холодный",
-    "en": "cold",
     "pic": "🥶",
     "comp": "kälter",
     "sup": "kältesten",
     "example": {
-      "de": "Das Wasser ist kalt.",
-      "ru": "Вода холодная."
+      "de": "Das Wasser ist kalt."
     }
   },
   {
     "de": "heiß",
     "level": "A2",
-    "ru": "горячий, жаркий",
-    "en": "hot",
     "pic": "🔥",
     "comp": "heißer",
     "sup": "heißesten",
     "example": {
-      "de": "Der Tee ist heiß.",
-      "ru": "Чай горячий."
+      "de": "Der Tee ist heiß."
     }
   },
   {
     "de": "kühl",
     "level": "A2",
-    "ru": "прохладный",
-    "en": "cool",
     "pic": "🍃",
     "comp": "kühler",
     "sup": "kühlsten",
     "example": {
-      "de": "Der Abend ist kühl.",
-      "ru": "Вечер прохладный."
+      "de": "Der Abend ist kühl."
     }
   },
   {
     "de": "nass",
     "level": "A2",
-    "ru": "мокрый",
-    "en": "wet",
     "pic": "💧",
     "comp": "nasser",
     "sup": "nassesten",
     "example": {
-      "de": "Meine Schuhe sind nass.",
-      "ru": "Мои ботинки мокрые."
+      "de": "Meine Schuhe sind nass."
     },
     "compAlso": ["nässer"]
   },
   {
     "de": "trocken",
     "level": "A2",
-    "ru": "сухой",
-    "en": "dry",
     "pic": "🏜️",
     "comp": "trockener",
     "sup": "trockensten",
     "example": {
-      "de": "Die Wäsche ist trocken.",
-      "ru": "Бельё сухое."
+      "de": "Die Wäsche ist trocken."
     }
   },
   {
     "de": "hell",
     "level": "A1",
-    "ru": "светлый",
-    "en": "bright",
     "pic": "💡",
     "comp": "heller",
     "sup": "hellsten",
     "example": {
-      "de": "Das Zimmer ist hell.",
-      "ru": "Комната светлая."
+      "de": "Das Zimmer ist hell."
     }
   },
   {
     "de": "dunkel",
     "level": "A2",
-    "ru": "тёмный",
-    "en": "dark",
     "pic": "🌑",
     "comp": "dunkler",
     "sup": "dunkelsten",
     "example": {
-      "de": "Im Winter ist es früh dunkel.",
-      "ru": "Зимой рано темнеет."
+      "de": "Im Winter ist es früh dunkel."
     }
   },
   {
     "de": "laut",
     "level": "A1",
-    "ru": "громкий",
-    "en": "loud",
     "pic": "📢",
     "comp": "lauter",
     "sup": "lautesten",
     "example": {
-      "de": "Die Musik ist zu laut.",
-      "ru": "Музыка слишком громкая."
+      "de": "Die Musik ist zu laut."
     }
   },
   {
     "de": "leise",
     "level": "A1",
-    "ru": "тихий (о звуке)",
-    "en": "quiet",
     "pic": "🤫",
     "comp": "leiser",
     "sup": "leisesten",
     "example": {
-      "de": "Sprich bitte leise!",
-      "ru": "Говори, пожалуйста, тихо!"
+      "de": "Sprich bitte leise!"
     }
   },
   {
     "de": "schnell",
     "level": "A1",
-    "ru": "быстрый",
-    "en": "fast",
     "pic": "🏎️",
     "comp": "schneller",
     "sup": "schnellsten",
     "example": {
-      "de": "Der Zug ist schnell.",
-      "ru": "Поезд быстрый."
+      "de": "Der Zug ist schnell."
     }
   },
   {
     "de": "langsam",
     "level": "A1",
-    "ru": "медленный",
-    "en": "slow",
     "pic": "🐢",
     "comp": "langsamer",
     "sup": "langsamsten",
     "example": {
-      "de": "Bitte sprechen Sie langsam.",
-      "ru": "Пожалуйста, говорите медленно."
+      "de": "Bitte sprechen Sie langsam."
     }
   },
   {
     "de": "früh",
     "level": "A2",
-    "ru": "ранний, рано",
-    "en": "early",
     "pic": "🌅",
     "comp": "früher",
     "sup": "frühesten",
     "example": {
-      "de": "Ich stehe früh auf.",
-      "ru": "Я рано встаю."
+      "de": "Ich stehe früh auf."
     }
   },
   {
     "de": "spät",
     "level": "A1",
-    "ru": "поздний, поздно",
-    "en": "late",
     "pic": "🌙",
     "comp": "später",
     "sup": "spätesten",
     "example": {
-      "de": "Es ist schon spät.",
-      "ru": "Уже поздно."
+      "de": "Es ist schon spät."
     }
   },
   {
     "de": "nah",
     "level": "B1",
-    "ru": "близкий, близко",
-    "en": "near",
     "pic": "📍",
     "comp": "näher",
     "sup": "nächsten",
     "example": {
-      "de": "Der Bahnhof ist nah.",
-      "ru": "Вокзал близко."
+      "de": "Der Bahnhof ist nah."
     }
   },
   {
     "de": "weit",
     "level": "A1",
-    "ru": "далёкий, далеко",
-    "en": "far",
     "pic": "🔭",
     "comp": "weiter",
     "sup": "weitesten",
     "example": {
-      "de": "Die Schule ist weit.",
-      "ru": "Школа далеко."
+      "de": "Die Schule ist weit."
     }
   },
   {
     "de": "viel",
     "level": "A1",
-    "ru": "много",
-    "en": "much, many",
     "pic": "🧺",
     "comp": "mehr",
     "sup": "meisten",
     "example": {
-      "de": "Ich habe viel Arbeit.",
-      "ru": "У меня много работы."
+      "de": "Ich habe viel Arbeit."
     }
   },
   {
     "de": "wenig",
     "level": "A1",
-    "ru": "мало",
-    "en": "little, few",
     "pic": "🤏",
     "comp": "weniger",
     "sup": "wenigsten",
     "example": {
-      "de": "Wir haben wenig Zeit.",
-      "ru": "У нас мало времени."
+      "de": "Wir haben wenig Zeit."
     }
   },
   {
     "de": "voll",
     "level": "A2",
-    "ru": "полный",
-    "en": "full",
     "pic": "🈵",
     "comp": "voller",
     "sup": "vollsten",
     "example": {
-      "de": "Der Bus ist voll.",
-      "ru": "Автобус полный."
+      "de": "Der Bus ist voll."
     }
   },
   {
     "de": "leer",
     "level": "A2",
-    "ru": "пустой",
-    "en": "empty",
     "pic": "🫙",
     "comp": "leerer",
     "sup": "leersten",
     "example": {
-      "de": "Der Kühlschrank ist leer.",
-      "ru": "Холодильник пустой."
+      "de": "Der Kühlschrank ist leer."
     }
   },
   {
     "de": "teuer",
     "level": "A1",
-    "ru": "дорогой",
-    "en": "expensive",
     "pic": "💎",
     "comp": "teurer",
     "sup": "teuersten",
     "example": {
-      "de": "Das Hotel ist teuer.",
-      "ru": "Гостиница дорогая."
+      "de": "Das Hotel ist teuer."
     }
   },
   {
     "de": "billig",
     "level": "A1",
-    "ru": "дешёвый",
-    "en": "cheap",
     "pic": "🏷️",
     "comp": "billiger",
     "sup": "billigsten",
     "example": {
-      "de": "Das T-Shirt ist billig.",
-      "ru": "Футболка дешёвая."
+      "de": "Das T-Shirt ist billig."
     }
   },
   {
     "de": "reich",
     "level": "A2",
-    "ru": "богатый",
-    "en": "rich",
     "pic": "💰",
     "comp": "reicher",
     "sup": "reichsten",
     "example": {
-      "de": "Er ist sehr reich.",
-      "ru": "Он очень богатый."
+      "de": "Er ist sehr reich."
     }
   },
   {
     "de": "arm",
     "level": "A2",
-    "ru": "бедный",
-    "en": "poor",
     "pic": "🪙",
     "comp": "ärmer",
     "sup": "ärmsten",
     "example": {
-      "de": "Die Familie ist arm.",
-      "ru": "Семья бедная."
+      "de": "Die Familie ist arm."
     }
   },
   {
     "de": "richtig",
     "level": "A1",
-    "ru": "правильный",
-    "en": "right",
     "pic": "✅",
     "example": {
-      "de": "Die Antwort ist richtig.",
-      "ru": "Ответ правильный."
+      "de": "Die Antwort ist richtig."
     }
   },
   {
     "de": "falsch",
     "level": "A1",
-    "ru": "неправильный",
-    "en": "wrong",
     "pic": "❌",
     "example": {
-      "de": "Das ist falsch.",
-      "ru": "Это неправильно."
+      "de": "Das ist falsch."
     }
   },
   {
     "de": "einfach",
     "level": "A1",
-    "ru": "простой",
-    "en": "simple",
     "pic": "🙂",
     "comp": "einfacher",
     "sup": "einfachsten",
     "example": {
-      "de": "Die Aufgabe ist einfach.",
-      "ru": "Задание простое."
+      "de": "Die Aufgabe ist einfach."
     }
   },
   {
     "de": "schwierig",
     "level": "A2",
-    "ru": "трудный",
-    "en": "difficult",
     "pic": "🧩",
     "comp": "schwieriger",
     "sup": "schwierigsten",
     "example": {
-      "de": "Deutsch ist schwierig.",
-      "ru": "Немецкий трудный."
+      "de": "Deutsch ist schwierig."
     }
   },
   {
     "de": "wichtig",
     "level": "A1",
-    "ru": "важный",
-    "en": "important",
     "pic": "❗",
     "comp": "wichtiger",
     "sup": "wichtigsten",
     "example": {
-      "de": "Der Termin ist wichtig.",
-      "ru": "Встреча важная."
+      "de": "Der Termin ist wichtig."
     }
   },
   {
     "de": "sicher",
     "level": "A2",
-    "ru": "безопасный; уверенный",
-    "en": "safe, sure",
     "pic": "🛡️",
     "comp": "sicherer",
     "sup": "sichersten",
     "example": {
-      "de": "Bist du sicher?",
-      "ru": "Ты уверен?"
+      "de": "Bist du sicher?"
     }
   },
   {
     "de": "glücklich",
     "level": "A1",
-    "ru": "счастливый",
-    "en": "happy",
     "pic": "😊",
     "comp": "glücklicher",
     "sup": "glücklichsten",
     "example": {
-      "de": "Ich bin sehr glücklich.",
-      "ru": "Я очень счастлив."
+      "de": "Ich bin sehr glücklich."
     }
   },
   {
     "de": "traurig",
     "level": "A2",
-    "ru": "грустный",
-    "en": "sad",
     "pic": "😢",
     "comp": "trauriger",
     "sup": "traurigsten",
     "example": {
-      "de": "Warum bist du traurig?",
-      "ru": "Почему ты грустный?"
+      "de": "Warum bist du traurig?"
     }
   },
   {
     "de": "müde",
     "level": "A1",
-    "ru": "уставший",
-    "en": "tired",
     "pic": "😴",
     "comp": "müder",
     "sup": "müdesten",
     "example": {
-      "de": "Ich bin heute müde.",
-      "ru": "Я сегодня устал."
+      "de": "Ich bin heute müde."
     }
   },
   {
     "de": "wach",
     "level": "A2",
-    "ru": "не спящий, бодрый",
-    "en": "awake",
     "pic": "👀",
     "comp": "wacher",
     "sup": "wachsten",
     "example": {
-      "de": "Bist du schon wach?",
-      "ru": "Ты уже проснулся?"
+      "de": "Bist du schon wach?"
     }
   },
   {
     "de": "krank",
     "level": "A1",
-    "ru": "больной",
-    "en": "ill",
     "pic": "🤒",
     "comp": "kränker",
     "sup": "kränksten",
     "example": {
-      "de": "Mein Kind ist krank.",
-      "ru": "Мой ребёнок болен."
+      "de": "Mein Kind ist krank."
     }
   },
   {
     "de": "gesund",
     "level": "A2",
-    "ru": "здоровый",
-    "en": "healthy",
     "pic": "🥦",
     "comp": "gesünder",
     "sup": "gesündesten",
     "example": {
-      "de": "Obst ist gesund.",
-      "ru": "Фрукты полезны."
+      "de": "Obst ist gesund."
     },
     "compAlso": ["gesunder"]
   },
   {
     "de": "ruhig",
     "level": "A1",
-    "ru": "спокойный",
-    "en": "calm",
     "pic": "🧘",
     "comp": "ruhiger",
     "sup": "ruhigsten",
     "example": {
-      "de": "Die Straße ist ruhig.",
-      "ru": "Улица спокойная."
+      "de": "Die Straße ist ruhig."
     }
   },
   {
     "de": "nervös",
     "level": "A2",
-    "ru": "нервный",
-    "en": "nervous",
     "pic": "😬",
     "comp": "nervöser",
     "sup": "nervösesten",
     "example": {
-      "de": "Vor der Prüfung bin ich nervös.",
-      "ru": "Перед экзаменом я нервничаю."
+      "de": "Vor der Prüfung bin ich nervös."
     }
   },
   {
     "de": "froh",
     "level": "A2",
-    "ru": "радостный, довольный",
-    "en": "glad",
     "pic": "😄",
     "comp": "froher",
     "sup": "frohesten",
     "example": {
-      "de": "Ich bin froh, dass du da bist.",
-      "ru": "Я рад, что ты здесь."
+      "de": "Ich bin froh, dass du da bist."
     }
   },
   {
     "de": "böse",
     "level": "A1",
-    "ru": "злой, сердитый",
-    "en": "angry",
     "pic": "😠",
     "comp": "böser",
     "sup": "bösesten",
     "example": {
-      "de": "Bist du böse auf mich?",
-      "ru": "Ты на меня сердишься?"
+      "de": "Bist du böse auf mich?"
     }
   },
   {
     "de": "nett",
     "level": "A2",
-    "ru": "милый, приятный",
-    "en": "nice",
     "pic": "🥰",
     "comp": "netter",
     "sup": "nettesten",
     "example": {
-      "de": "Die Nachbarin ist nett.",
-      "ru": "Соседка милая."
+      "de": "Die Nachbarin ist nett."
     }
   },
   {
     "de": "freundlich",
     "level": "A2",
-    "ru": "дружелюбный",
-    "en": "friendly",
     "pic": "🤗",
     "comp": "freundlicher",
     "sup": "freundlichsten",
     "example": {
-      "de": "Der Verkäufer ist freundlich.",
-      "ru": "Продавец дружелюбный."
+      "de": "Der Verkäufer ist freundlich."
     }
   },
   {
     "de": "lustig",
     "level": "A1",
-    "ru": "весёлый, смешной",
-    "en": "funny",
     "pic": "😂",
     "comp": "lustiger",
     "sup": "lustigsten",
     "example": {
-      "de": "Der Film ist lustig.",
-      "ru": "Фильм смешной."
+      "de": "Der Film ist lustig."
     }
   },
   {
     "de": "ernst",
     "level": "B1",
-    "ru": "серьёзный",
-    "en": "serious",
     "pic": "😐",
     "comp": "ernster",
     "sup": "ernstesten",
     "example": {
-      "de": "Das ist ein ernstes Problem.",
-      "ru": "Это серьёзная проблема."
+      "de": "Das ist ein ernstes Problem."
     }
   },
   {
     "de": "klug",
     "level": "A2",
-    "ru": "умный",
-    "en": "clever",
     "pic": "🧠",
     "comp": "klüger",
     "sup": "klügsten",
     "example": {
-      "de": "Sie ist sehr klug.",
-      "ru": "Она очень умная."
+      "de": "Sie ist sehr klug."
     }
   },
   {
     "de": "dumm",
     "level": "A2",
-    "ru": "глупый",
-    "en": "stupid",
     "pic": "🤪",
     "comp": "dümmer",
     "sup": "dümmsten",
     "example": {
-      "de": "Das war eine dumme Idee.",
-      "ru": "Это была глупая идея."
+      "de": "Das war eine dumme Idee."
     }
   },
   {
     "de": "fleißig",
     "level": "A2",
-    "ru": "прилежный",
-    "en": "hard-working",
     "pic": "🐝",
     "comp": "fleißiger",
     "sup": "fleißigsten",
     "example": {
-      "de": "Er ist ein fleißiger Schüler.",
-      "ru": "Он прилежный ученик."
+      "de": "Er ist ein fleißiger Schüler."
     }
   },
   {
     "de": "faul",
     "level": "A2",
-    "ru": "ленивый",
-    "en": "lazy",
     "pic": "🦥",
     "comp": "fauler",
     "sup": "faulsten",
     "example": {
-      "de": "Am Sonntag bin ich faul.",
-      "ru": "В воскресенье я ленюсь."
+      "de": "Am Sonntag bin ich faul."
     }
   },
   {
     "de": "höflich",
     "level": "B1",
-    "ru": "вежливый",
-    "en": "polite",
     "pic": "🎩",
     "comp": "höflicher",
     "sup": "höflichsten",
     "example": {
-      "de": "Das Kind ist höflich.",
-      "ru": "Ребёнок вежливый."
+      "de": "Das Kind ist höflich."
     }
   },
   {
     "de": "ehrlich",
     "level": "B1",
-    "ru": "честный",
-    "en": "honest",
     "pic": "🤞",
     "comp": "ehrlicher",
     "sup": "ehrlichsten",
     "example": {
-      "de": "Sei bitte ehrlich!",
-      "ru": "Будь, пожалуйста, честным!"
+      "de": "Sei bitte ehrlich!"
     }
   },
   {
     "de": "frisch",
     "level": "A2",
-    "ru": "свежий",
-    "en": "fresh",
     "pic": "🥬",
     "comp": "frischer",
     "sup": "frischesten",
     "example": {
-      "de": "Das Brot ist frisch.",
-      "ru": "Хлеб свежий."
+      "de": "Das Brot ist frisch."
     }
   },
   {
     "de": "süß",
     "level": "A2",
-    "ru": "сладкий",
-    "en": "sweet",
     "pic": "🍬",
     "comp": "süßer",
     "sup": "süßesten",
     "example": {
-      "de": "Der Kuchen ist sehr süß.",
-      "ru": "Торт очень сладкий."
+      "de": "Der Kuchen ist sehr süß."
     }
   },
   {
     "de": "sauer",
     "level": "A2",
-    "ru": "кислый",
-    "en": "sour",
     "pic": "🍋",
     "comp": "saurer",
     "sup": "sauersten",
     "example": {
-      "de": "Die Zitrone ist sauer.",
-      "ru": "Лимон кислый."
+      "de": "Die Zitrone ist sauer."
     }
   },
   {
     "de": "salzig",
     "level": "B1",
-    "ru": "солёный",
-    "en": "salty",
     "pic": "🧂",
     "comp": "salziger",
     "sup": "salzigsten",
     "example": {
-      "de": "Die Suppe ist zu salzig.",
-      "ru": "Суп слишком солёный."
+      "de": "Die Suppe ist zu salzig."
     }
   },
   {
     "de": "scharf",
     "level": "A2",
-    "ru": "острый",
-    "en": "spicy, sharp",
     "pic": "🌶️",
     "comp": "schärfer",
     "sup": "schärfsten",
     "example": {
-      "de": "Das Essen ist scharf.",
-      "ru": "Еда острая."
+      "de": "Das Essen ist scharf."
     }
   },
   {
     "de": "lecker",
     "level": "B1",
-    "ru": "вкусный",
-    "en": "tasty",
     "pic": "😋",
     "comp": "leckerer",
     "sup": "leckersten",
     "example": {
-      "de": "Die Pizza ist lecker.",
-      "ru": "Пицца вкусная."
+      "de": "Die Pizza ist lecker."
     }
   },
   {
     "de": "sauber",
     "level": "A2",
-    "ru": "чистый",
-    "en": "clean",
     "pic": "🧼",
     "comp": "sauberer",
     "sup": "saubersten",
     "example": {
-      "de": "Die Küche ist sauber.",
-      "ru": "Кухня чистая."
+      "de": "Die Küche ist sauber."
     }
   },
   {
     "de": "schmutzig",
     "level": "A2",
-    "ru": "грязный",
-    "en": "dirty",
     "pic": "🐷",
     "comp": "schmutziger",
     "sup": "schmutzigsten",
     "example": {
-      "de": "Die Hose ist schmutzig.",
-      "ru": "Брюки грязные."
+      "de": "Die Hose ist schmutzig."
     }
   },
   {
     "de": "bequem",
     "level": "A2",
-    "ru": "удобный",
-    "en": "comfortable",
     "pic": "🛋️",
     "comp": "bequemer",
     "sup": "bequemsten",
     "example": {
-      "de": "Das Sofa ist bequem.",
-      "ru": "Диван удобный."
+      "de": "Das Sofa ist bequem."
     }
   },
   {
     "de": "praktisch",
     "level": "A2",
-    "ru": "практичный",
-    "en": "practical",
     "pic": "🧰",
     "comp": "praktischer",
     "sup": "praktischsten",
     "example": {
-      "de": "Die Tasche ist praktisch.",
-      "ru": "Сумка практичная."
+      "de": "Die Tasche ist praktisch."
     }
   },
   {
     "de": "rot",
     "level": "A1",
-    "ru": "красный",
-    "en": "red",
     "pic": "🔴",
     "example": {
-      "de": "Die Tomate ist rot.",
-      "ru": "Помидор красный."
+      "de": "Die Tomate ist rot."
     }
   },
   {
     "de": "blau",
     "level": "A1",
-    "ru": "синий",
-    "en": "blue",
     "pic": "🔵",
     "example": {
-      "de": "Der Himmel ist blau.",
-      "ru": "Небо синее."
+      "de": "Der Himmel ist blau."
     }
   },
   {
     "de": "grün",
     "level": "A1",
-    "ru": "зелёный",
-    "en": "green",
     "pic": "🟢",
     "example": {
-      "de": "Das Gras ist grün.",
-      "ru": "Трава зелёная."
+      "de": "Das Gras ist grün."
     }
   },
   {
     "de": "gelb",
     "level": "A1",
-    "ru": "жёлтый",
-    "en": "yellow",
     "pic": "🟡",
     "example": {
-      "de": "Die Banane ist gelb.",
-      "ru": "Банан жёлтый."
+      "de": "Die Banane ist gelb."
     }
   },
   {
     "de": "schwarz",
     "level": "A1",
-    "ru": "чёрный",
-    "en": "black",
     "pic": "⚫",
     "example": {
-      "de": "Meine Katze ist schwarz.",
-      "ru": "Моя кошка чёрная."
+      "de": "Meine Katze ist schwarz."
     }
   },
   {
     "de": "weiß",
     "level": "A1",
-    "ru": "белый",
-    "en": "white",
     "pic": "⚪",
     "example": {
-      "de": "Der Schnee ist weiß.",
-      "ru": "Снег белый."
+      "de": "Der Schnee ist weiß."
     }
   },
   {
     "de": "grau",
     "level": "A1",
-    "ru": "серый",
-    "en": "grey",
     "pic": "🩶",
     "example": {
-      "de": "Der Himmel ist heute grau.",
-      "ru": "Небо сегодня серое."
+      "de": "Der Himmel ist heute grau."
     }
   },
   {
     "de": "braun",
     "level": "A1",
-    "ru": "коричневый",
-    "en": "brown",
     "pic": "🟤",
     "example": {
-      "de": "Der Tisch ist braun.",
-      "ru": "Стол коричневый."
+      "de": "Der Tisch ist braun."
     }
   },
   {
     "de": "bunt",
     "level": "A2",
-    "ru": "разноцветный",
-    "en": "colourful",
     "pic": "🌈",
     "example": {
-      "de": "Das Kleid ist bunt.",
-      "ru": "Платье разноцветное."
+      "de": "Das Kleid ist bunt."
     }
   },
   {
     "de": "rosa",
     "level": "A2",
-    "ru": "розовый",
-    "en": "pink",
     "pic": "🩷",
     "example": {
-      "de": "Sie trägt eine rosa Jacke.",
-      "ru": "Она носит розовую куртку."
+      "de": "Sie trägt eine rosa Jacke."
     }
   },
   {
     "de": "interessant",
     "level": "A2",
-    "ru": "интересный",
-    "en": "interesting",
     "pic": "🤔",
     "comp": "interessanter",
     "sup": "interessantesten",
     "example": {
-      "de": "Das Buch ist interessant.",
-      "ru": "Книга интересная."
+      "de": "Das Buch ist interessant."
     }
   },
   {
     "de": "langweilig",
     "level": "A2",
-    "ru": "скучный",
-    "en": "boring",
     "pic": "🥱",
     "comp": "langweiliger",
     "sup": "langweiligsten",
     "example": {
-      "de": "Der Film war langweilig.",
-      "ru": "Фильм был скучным."
+      "de": "Der Film war langweilig."
     }
   },
   {
     "de": "modern",
     "level": "A2",
-    "ru": "современный",
-    "en": "modern",
     "pic": "🏙️",
     "comp": "moderner",
     "sup": "modernsten",
     "example": {
-      "de": "Die Küche ist modern.",
-      "ru": "Кухня современная."
+      "de": "Die Küche ist modern."
     }
   },
   {
     "de": "fremd",
     "level": "A1",
-    "ru": "чужой, незнакомый",
-    "en": "foreign, strange",
     "pic": "🧳",
     "comp": "fremder",
     "sup": "fremdesten",
     "example": {
-      "de": "Ich bin hier fremd.",
-      "ru": "Я здесь чужой."
+      "de": "Ich bin hier fremd."
     }
   },
   {
     "de": "bekannt",
     "level": "A1",
-    "ru": "известный, знакомый",
-    "en": "known",
     "pic": "📰",
     "comp": "bekannter",
     "sup": "bekanntesten",
     "example": {
-      "de": "Das Lied ist sehr bekannt.",
-      "ru": "Песня очень известная."
+      "de": "Das Lied ist sehr bekannt."
     }
   },
   {
     "de": "berühmt",
     "level": "A2",
-    "ru": "знаменитый",
-    "en": "famous",
     "pic": "⭐",
     "comp": "berühmter",
     "sup": "berühmtesten",
     "example": {
-      "de": "Er ist ein berühmter Sänger.",
-      "ru": "Он знаменитый певец."
+      "de": "Er ist ein berühmter Sänger."
     }
   },
   {
     "de": "gefährlich",
     "level": "A2",
-    "ru": "опасный",
-    "en": "dangerous",
     "pic": "⚠️",
     "comp": "gefährlicher",
     "sup": "gefährlichsten",
     "example": {
-      "de": "Die Straße ist gefährlich.",
-      "ru": "Улица опасная."
+      "de": "Die Straße ist gefährlich."
     }
   },
   {
     "de": "ledig",
     "level": "A1",
-    "ru": "холостой, незамужняя",
-    "en": "single",
     "pic": "🙋",
     "example": {
-      "de": "Ich bin ledig.",
-      "ru": "Я не в браке."
+      "de": "Ich bin ledig."
     }
   },
   {
     "de": "verheiratet",
     "level": "A1",
-    "ru": "женатый, замужняя",
-    "en": "married",
     "pic": "💍",
     "example": {
-      "de": "Meine Eltern sind verheiratet.",
-      "ru": "Мои родители женаты."
+      "de": "Meine Eltern sind verheiratet."
     }
   },
   {
     "de": "kaputt",
     "level": "A1",
-    "ru": "сломанный",
-    "en": "broken",
     "pic": "🔨",
     "example": {
-      "de": "Mein Handy ist kaputt.",
-      "ru": "Мой телефон сломан."
+      "de": "Mein Handy ist kaputt."
     }
   }
 ]

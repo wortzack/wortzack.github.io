@@ -1,0 +1,116 @@
+[
+  {
+    "de": "wer",
+    "tr": "кто?",
+    "note": "кто делает: Nominativ",
+    "example": "Кто это?"
+  },
+  {
+    "de": "was",
+    "tr": "что?",
+    "example": "Что ты делаешь сегодня?"
+  },
+  {
+    "de": "wo",
+    "tr": "где?",
+    "note": "место: wo? — in der Stadt",
+    "example": "Где ты живёшь?"
+  },
+  {
+    "de": "wohin",
+    "tr": "куда?",
+    "note": "направление: wohin? — in die Stadt",
+    "example": "Куда ты едешь?"
+  },
+  {
+    "de": "woher",
+    "tr": "откуда?",
+    "note": "Woher kommst du? — Aus …",
+    "example": "Откуда вы?"
+  },
+  {
+    "de": "wann",
+    "tr": "когда?",
+    "example": "Когда начинается курс?"
+  },
+  {
+    "de": "warum",
+    "tr": "почему?",
+    "note": "глагол — в конце ответа с weil",
+    "example": "Почему ты учишь немецкий?"
+  },
+  {
+    "de": "wie",
+    "tr": "как?",
+    "example": "Как тебя зовут?"
+  },
+  {
+    "de": "wie viel",
+    "tr": "сколько? (денег, времени)",
+    "note": "wie viel + Geld, Zeit, Wasser",
+    "example": "Сколько это стоит?"
+  },
+  {
+    "de": "wie viele",
+    "tr": "сколько? (штук)",
+    "note": "wie viele + мн. ч.: Kinder, Tage",
+    "example": "Сколько у тебя детей?"
+  },
+  {
+    "de": "wen",
+    "tr": "кого?",
+    "note": "Akkusativ от wer",
+    "example": "Кого ты навещаешь на выходных?"
+  },
+  {
+    "de": "wem",
+    "tr": "кому?",
+    "note": "Dativ от wer",
+    "example": "Кому принадлежит сумка?"
+  },
+  {
+    "de": "welcher",
+    "tr": "который? какой (из)?",
+    "note": "как der: welcher / welche / welches",
+    "example": "Какой автобус идёт до вокзала?"
+  },
+  {
+    "de": "was für ein",
+    "tr": "что за? какой (по типу)?",
+    "note": "was für ein / eine + существительное",
+    "example": "Какая у тебя машина?"
+  },
+  {
+    "de": "wie alt",
+    "tr": "сколько лет?",
+    "note": "Wie alt bist du? — Ich bin 30.",
+    "example": "Сколько лет твоему сыну?"
+  },
+  {
+    "de": "wie lange",
+    "tr": "как долго?",
+    "example": "Как долго идёт фильм?"
+  },
+  {
+    "de": "wie oft",
+    "tr": "как часто?",
+    "example": "Как часто ты занимаешься спортом?"
+  },
+  {
+    "de": "um wie viel Uhr",
+    "tr": "во сколько? (в котором часу)",
+    "note": "ответ: um acht Uhr",
+    "example": "Во сколько ты придёшь?"
+  },
+  {
+    "de": "seit wann",
+    "tr": "с каких пор?",
+    "note": "ответ: seit + Dativ",
+    "example": "С каких пор ты здесь живёшь?"
+  },
+  {
+    "de": "bis wann",
+    "tr": "до какого времени?",
+    "example": "До которого часа ты сегодня работаешь?"
+  }
+]

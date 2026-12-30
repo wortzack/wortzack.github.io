@@ -2,362 +2,272 @@
   {
     "de": "in",
     "level": "A1",
-    "ru": "в (внутри)",
-    "en": "in",
     "case": "W",
     "pic": "📦",
     "example": {
-      "de": "Das Handy ist in der Tasche.",
-      "ru": "Телефон в сумке."
+      "de": "Das Handy ist in der Tasche."
     }
   },
   {
     "de": "auf",
     "level": "A1",
-    "ru": "на (сверху)",
-    "en": "on",
     "case": "W",
     "pic": "📖",
     "example": {
-      "de": "Das Buch liegt auf dem Tisch.",
-      "ru": "Книга лежит на столе."
+      "de": "Das Buch liegt auf dem Tisch."
     }
   },
   {
     "de": "an",
     "level": "A1",
-    "ru": "на, у (сбоку)",
-    "en": "at, on",
     "case": "W",
     "pic": "🖼️",
     "example": {
-      "de": "Das Bild hängt an der Wand.",
-      "ru": "Картина висит на стене."
+      "de": "Das Bild hängt an der Wand."
     }
   },
   {
     "de": "mit",
     "level": "A1",
-    "ru": "с (вместе с)",
-    "en": "with",
     "case": "D",
     "pic": "🤝",
     "example": {
-      "de": "Ich fahre mit dem Bus.",
-      "ru": "Я еду на автобусе."
+      "de": "Ich fahre mit dem Bus."
     }
   },
   {
     "de": "von",
     "level": "A1",
-    "ru": "от",
-    "en": "from, of",
     "case": "D",
     "pic": "📨",
     "example": {
-      "de": "Das ist ein Brief von meiner Mutter.",
-      "ru": "Это письмо от моей мамы."
+      "de": "Das ist ein Brief von meiner Mutter."
     }
   },
   {
     "de": "zu",
     "level": "A1",
-    "ru": "к (к кому-то, куда-то)",
-    "en": "to",
     "case": "D",
     "pic": "🚶",
     "example": {
-      "de": "Ich gehe zum Arzt.",
-      "ru": "Я иду к врачу."
+      "de": "Ich gehe zum Arzt."
     }
   },
   {
     "de": "nach",
     "level": "A1",
-    "ru": "в (город, страну); после",
-    "en": "to, after",
     "case": "D",
     "pic": "✈️",
     "example": {
-      "de": "Wir fliegen nach Spanien.",
-      "ru": "Мы летим в Испанию."
+      "de": "Wir fliegen nach Spanien."
     }
   },
   {
     "de": "aus",
     "level": "A1",
-    "ru": "из",
-    "en": "out of, from",
     "case": "D",
     "pic": "🚪",
     "example": {
-      "de": "Er kommt aus Italien.",
-      "ru": "Он из Италии."
+      "de": "Er kommt aus Italien."
     }
   },
   {
     "de": "bei",
     "level": "A1",
-    "ru": "у (кого-то), при",
-    "en": "at, near",
     "case": "D",
     "pic": "🏠",
     "example": {
-      "de": "Ich wohne bei meinen Eltern.",
-      "ru": "Я живу у родителей."
+      "de": "Ich wohne bei meinen Eltern."
     }
   },
   {
     "de": "für",
     "level": "A1",
-    "ru": "для",
-    "en": "for",
     "case": "A",
     "pic": "🎁",
     "example": {
-      "de": "Das Geschenk ist für dich.",
-      "ru": "Этот подарок для тебя."
+      "de": "Das Geschenk ist für dich."
     }
   },
   {
     "de": "um",
     "level": "A1",
-    "ru": "в (о часах); вокруг",
-    "en": "at, around",
     "case": "A",
     "pic": "🕗",
     "example": {
-      "de": "Der Kurs beginnt um acht Uhr.",
-      "ru": "Курс начинается в восемь часов."
+      "de": "Der Kurs beginnt um acht Uhr."
     }
   },
   {
     "de": "bis",
     "level": "A1",
-    "ru": "до",
-    "en": "until, up to",
     "case": "A",
     "pic": "🏁",
     "example": {
-      "de": "Der Laden ist bis 20 Uhr offen.",
-      "ru": "Магазин открыт до 20 часов."
+      "de": "Der Laden ist bis 20 Uhr offen."
     }
   },
   {
     "de": "ohne",
     "level": "A1",
-    "ru": "без",
-    "en": "without",
     "case": "A",
     "pic": "🚫",
     "example": {
-      "de": "Ich trinke Kaffee ohne Zucker.",
-      "ru": "Я пью кофе без сахара."
+      "de": "Ich trinke Kaffee ohne Zucker."
     }
   },
   {
     "de": "gegen",
     "level": "A1",
-    "ru": "против; около (о времени)",
-    "en": "against",
     "case": "A",
     "pic": "⚔️",
     "example": {
-      "de": "Ich bin gegen diese Idee.",
-      "ru": "Я против этой идеи."
+      "de": "Ich bin gegen diese Idee."
     }
   },
   {
     "de": "durch",
     "level": "A1",
-    "ru": "через, сквозь",
-    "en": "through",
     "case": "A",
     "pic": "🚇",
     "example": {
-      "de": "Wir gehen durch den Park.",
-      "ru": "Мы идём через парк."
+      "de": "Wir gehen durch den Park."
     }
   },
   {
     "de": "seit",
     "level": "A1",
-    "ru": "с (какого-то времени), уже",
-    "en": "since, for",
     "case": "D",
     "pic": "⏳",
     "example": {
-      "de": "Ich lerne seit einem Jahr Deutsch.",
-      "ru": "Я учу немецкий уже год."
+      "de": "Ich lerne seit einem Jahr Deutsch."
     }
   },
   {
     "de": "ab",
     "level": "A1",
-    "ru": "с (с этого момента, места)",
-    "en": "from (on)",
     "case": "D",
     "pic": "🚉",
     "example": {
-      "de": "Ab Montag arbeite ich wieder.",
-      "ru": "С понедельника я снова работаю."
+      "de": "Ab Montag arbeite ich wieder."
     }
   },
   {
     "de": "unter",
     "level": "A1",
-    "ru": "под",
-    "en": "under",
     "case": "W",
     "pic": "🐈",
     "example": {
-      "de": "Die Katze schläft unter dem Bett.",
-      "ru": "Кошка спит под кроватью."
+      "de": "Die Katze schläft unter dem Bett."
     }
   },
   {
     "de": "über",
     "level": "A1",
-    "ru": "над; о (чём-то)",
-    "en": "over, about",
     "case": "W",
     "pic": "💡",
     "example": {
-      "de": "Die Lampe hängt über dem Tisch.",
-      "ru": "Лампа висит над столом."
+      "de": "Die Lampe hängt über dem Tisch."
     }
   },
   {
     "de": "vor",
     "level": "A1",
-    "ru": "перед; (столько-то) назад",
-    "en": "in front of, ago",
     "case": "W",
     "pic": "🎬",
     "example": {
-      "de": "Ich warte vor dem Kino.",
-      "ru": "Я жду перед кинотеатром."
+      "de": "Ich warte vor dem Kino."
     }
   },
   {
     "de": "hinter",
     "level": "A2",
-    "ru": "за, позади",
-    "en": "behind",
     "case": "W",
     "pic": "🏡",
     "example": {
-      "de": "Der Garten ist hinter dem Haus.",
-      "ru": "Сад за домом."
+      "de": "Der Garten ist hinter dem Haus."
     }
   },
   {
     "de": "neben",
     "level": "A2",
-    "ru": "рядом с",
-    "en": "next to",
     "case": "W",
     "pic": "👫",
     "example": {
-      "de": "Er sitzt neben mir.",
-      "ru": "Он сидит рядом со мной."
+      "de": "Er sitzt neben mir."
     }
   },
   {
     "de": "zwischen",
     "level": "A1",
-    "ru": "между",
-    "en": "between",
     "case": "W",
     "pic": "↔️",
     "example": {
-      "de": "Die Bank ist zwischen der Post und dem Café.",
-      "ru": "Банк между почтой и кафе."
+      "de": "Die Bank ist zwischen der Post und dem Café."
     }
   },
   {
     "de": "gegenüber",
     "level": "A2",
-    "ru": "напротив",
-    "en": "opposite",
     "case": "D",
     "pic": "🪞",
     "example": {
-      "de": "Die Apotheke ist gegenüber dem Bahnhof.",
-      "ru": "Аптека напротив вокзала."
+      "de": "Die Apotheke ist gegenüber dem Bahnhof."
     }
   },
   {
     "de": "außer",
     "level": "A2",
-    "ru": "кроме",
-    "en": "except",
     "case": "D",
     "pic": "➖",
     "example": {
-      "de": "Alle kommen außer meinem Bruder.",
-      "ru": "Придут все, кроме моего брата."
+      "de": "Alle kommen außer meinem Bruder."
     }
   },
   {
     "de": "pro",
     "level": "A2",
-    "ru": "за каждый, на каждого",
-    "en": "per",
     "case": "A",
     "pic": "💶",
     "example": {
-      "de": "Das Zimmer kostet 50 Euro pro Nacht.",
-      "ru": "Номер стоит 50 евро за ночь."
+      "de": "Das Zimmer kostet 50 Euro pro Nacht."
     }
   },
   {
     "de": "während",
     "level": "B1",
-    "ru": "во время",
-    "en": "during",
     "case": "G",
     "pic": "🍽️",
     "example": {
-      "de": "Während des Essens sehen wir nicht fern.",
-      "ru": "Во время еды мы не смотрим телевизор."
+      "de": "Während des Essens sehen wir nicht fern."
     }
   },
   {
     "de": "wegen",
     "level": "A2",
-    "ru": "из-за",
-    "en": "because of",
     "case": "G",
     "pic": "🌧️",
     "example": {
-      "de": "Wegen des Regens bleiben wir zu Hause.",
-      "ru": "Из-за дождя мы остаёмся дома."
+      "de": "Wegen des Regens bleiben wir zu Hause."
     }
   },
   {
     "de": "trotz",
     "level": "B1",
-    "ru": "несмотря на",
-    "en": "despite",
     "case": "G",
     "pic": "☔",
     "example": {
-      "de": "Trotz des Regens gehen wir spazieren.",
-      "ru": "Несмотря на дождь, мы идём гулять."
+      "de": "Trotz des Regens gehen wir spazieren."
     }
   },
   {
     "de": "statt",
     "level": "B1",
-    "ru": "вместо",
-    "en": "instead of",
     "case": "G",
     "pic": "🔄",
     "also": ["anstatt"],
     "example": {
-      "de": "Statt des Autos nehme ich das Fahrrad.",
-      "ru": "Вместо машины я беру велосипед."
+      "de": "Statt des Autos nehme ich das Fahrrad."
     }
   }
 ]

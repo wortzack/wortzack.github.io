@@ -1,9 +1,11 @@
 // The word lists (data/*.json) and the items every section asks about.
 
 import { PERSONS, PREP_CASE, levelOpen } from "./config.js";
-import { showLoadFail, tr } from "./i18n.js";
+import { LANG, showLoadFail, tr } from "./i18n.js";
 
-// ---- word lists: data/*.json, loaded before anything else (a module may wait at the top level)
+// ---- word lists, loaded before anything else (a module may wait at the top level): data/<list>.json holds
+// the German, the same for everyone; data/<language>/<list>.json the translations, one record a word in the
+// same order, each with the German word it belongs to
 // no-cache: always ask the server whether the file changed, so new words never meet an old page
 // every word must have its level: a list without them is an old copy, so it is fetched once more past every cache
 const LEVEL_OK = (l) => Array.isArray(l) && l.every((d) => ["A1", "A2", "B1", "B2"].includes(d.level));
@@ -19,21 +21,39 @@ const loadJson = (f) =>
       if (!LEVEL_OK(l)) throw new Error(f + ": a word without a level");
       return l;
     });
+// the translations have to be of these very words: else one of the two files is an old copy
+const sameWords = (list, words) =>
+  Array.isArray(words) && words.length === list.length && words.every((t, i) => t.de === list[i].de);
+// a word with its translation: mean, note, and mean in each example
+function withMeaning(d, t) {
+  const out = { ...d, mean: t.tr };
+  if (t.note) out.note = t.note;
+  if (d.example) out.example = { ...d.example, mean: t.example };
+  if (d.perfekt)
+    out.perfekt = {
+      ...d.perfekt,
+      note: t.perfektNote,
+      example: { ...d.perfekt.example, mean: t.perfektExample },
+    };
+  return out;
+}
+async function loadList(name) {
+  const file = "data/" + name + ".json",
+    trFile = "data/" + LANG + "/" + name + ".json";
+  let [list, words] = await Promise.all([loadJson(file), getJson(trFile, "no-cache")]);
+  if (!sameWords(list, words)) {
+    [list, words] = await Promise.all([getJson(file, "reload"), getJson(trFile, "reload")]);
+    if (!LEVEL_OK(list) || !sameWords(list, words)) throw new Error(trFile + ": not of the words of " + file);
+  }
+  return list.map((d, i) => withMeaning(d, words[i]));
+}
 let VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA, MODAL_DATA, NUM_DATA, ADV_DATA, CONJ_DATA;
 try {
   [VERB_DATA, PREP_DATA, NOUN_DATA, ADJ_DATA, Q_DATA, MODAL_DATA, NUM_DATA, ADV_DATA, CONJ_DATA] =
     await Promise.all(
-      [
-        "data/verbs.json",
-        "data/preps.json",
-        "data/nouns.json",
-        "data/adjs.json",
-        "data/questions.json",
-        "data/modals.json",
-        "data/numbers.json",
-        "data/adverbs.json",
-        "data/conjunctions.json",
-      ].map(loadJson),
+      ["verbs", "preps", "nouns", "adjs", "questions", "modals", "numbers", "adverbs", "conjunctions"].map(
+        loadList,
+      ),
     );
 } catch (e) {
   showLoadFail();
@@ -50,7 +70,7 @@ export const RAW = {
   advs: ADV_DATA,
   conjs: CONJ_DATA,
 };
-// a word of a simple list (question words, numbers, adverbs, conjunctions): the Russian asks for the German
+// a word of a simple list (question words, numbers, adverbs, conjunctions): the translation asks for the German
 // word; a note on its use comes with the answer. Only the levels open for the topic
 const simpleItems = (sec, list) =>
   list
@@ -60,14 +80,13 @@ const simpleItems = (sec, list) =>
       key: i + 1,
       de: d.de,
       level: d.level,
-      ru: d.ru,
-      en: d.en,
-      q: d.ru,
+      mean: d.mean,
+      q: d.mean,
       sub: "",
       show: d.de,
       ex: d.note || "",
       sde: d.example.de,
-      sru: d.example.ru,
+      smean: d.example.mean,
       pic: d.pic,
       alt: [],
       // other right answers (dort for da): not offered as wrong ones either
@@ -79,8 +98,7 @@ export const VERBS = VERB_DATA.map((d, i) => ({
   n: i + 1,
   de: d.de,
   level: d.level,
-  ru: d.ru,
-  en: d.en,
+  mean: d.mean,
   ex: d.example.de,
   ipa: d.ipa || "",
 }));
@@ -88,9 +106,9 @@ const byVerb = (f) => Object.fromEntries(VERB_DATA.map((d) => [d.de, f(d)]));
 export const CONJ = byVerb((d) => d.present);
 const PIC = byVerb((d) => d.pic);
 const EXS = byVerb((d) => ({
-  pru: d.example.ru,
+  pmean: d.example.mean,
   fde: d.perfekt.example.de,
-  fru: d.perfekt.example.ru,
+  fmean: d.perfekt.example.mean,
 }));
 // close synonyms: typing one of them is not counted as a mistake
 const ALT = Object.fromEntries(VERB_DATA.filter((d) => d.synonyms).map((d) => [d.de, d.synonyms]));
@@ -102,33 +120,32 @@ export const ITEMS = {
     sec: "inf",
     key: v.n,
     vn: v.n,
-    q: v.ru,
+    q: v.mean,
     sub: "",
     show: v.de,
     ex: "",
     sde: v.ex,
-    sru: EXS[v.de].pru,
+    smean: EXS[v.de].pmean,
     pic: PIC[v.de] || "🙂",
     alt: ALT[v.de] || [],
   })),
   per: [],
   prat: [],
   perf: [],
-  // prepositions: the Russian meaning asks for the German word; the case comes with the answer
+  // prepositions: the translation asks for the German word; the case comes with the answer
   prep: PREP_DATA.map((d, i) => ({
     sec: "prep",
     n: i + 1,
     key: i + 1,
     de: d.de,
     level: d.level,
-    ru: d.ru,
-    en: d.en,
-    q: d.ru,
+    mean: d.mean,
+    q: d.mean,
     sub: "",
     show: d.de,
     ex: PREP_CASE[d.case],
     sde: d.example.de,
-    sru: d.example.ru,
+    smean: d.example.mean,
     pic: d.pic,
     alt: [],
     also: d.also || [],
@@ -151,13 +168,12 @@ export const ITEMS = {
       p: d.person,
       de: d.answer,
       show: d.de.replace("___", form),
-      ru: d.ru,
-      en: "",
+      mean: d.mean,
       q: d.de,
-      sub: d.verb + " · " + d.ru,
+      sub: d.verb + " · " + d.mean,
       ex: PERSONS[d.person][0] + " → " + d.answer,
       sde: "",
-      sru: "",
+      smean: "",
       pic: PIC[d.verb] || "🙂",
       alt: [],
       also: [],
@@ -166,7 +182,7 @@ export const ITEMS = {
   // planned topics, no words yet
   ppers: [],
   pposs: [],
-  // question words: the Russian question asks for the German word; a note on its use comes with the answer
+  // question words: the translated question asks for the German word; a note on its use comes with the answer
   wfrag: simpleItems("wfrag", Q_DATA),
   num: simpleItems("num", NUM_DATA),
   adv: simpleItems("adv", ADV_DATA),
@@ -174,8 +190,8 @@ export const ITEMS = {
 };
 // adjectives: "Слова" asks for the German word, "Сравнение" for the comparative (not every adjective has one)
 ADJ_DATA.forEach((d, i) => {
-  const base = { n: i + 1, key: i + 1, word: d.de, level: d.level, ru: d.ru, en: d.en, pic: d.pic };
-  const ex = { sde: d.example.de, sru: d.example.ru, alt: [] };
+  const base = { n: i + 1, key: i + 1, word: d.de, level: d.level, mean: d.mean, pic: d.pic };
+  const ex = { sde: d.example.de, smean: d.example.mean, alt: [] };
   const forms = d.comp ? d.comp + " · am " + d.sup : "";
   if (levelOpen("adj", d.level))
     ITEMS.adj.push({
@@ -184,7 +200,7 @@ ADJ_DATA.forEach((d, i) => {
       sec: "adj",
       de: d.de,
       show: d.de,
-      q: d.ru,
+      q: d.mean,
       sub: "",
       ex: forms,
       also: [],
@@ -198,7 +214,7 @@ ADJ_DATA.forEach((d, i) => {
       show: d.comp,
       sup: d.sup,
       q: d.de,
-      sub: d.ru,
+      sub: d.mean,
       ex: tr("adj.sup", { sup: "am " + d.sup }),
       also: d.compAlso || [],
     });
@@ -215,18 +231,17 @@ NOUN_DATA.forEach((d, i) => {
       level: d.level,
       art: d.art,
       pl: d.pl,
-      ru: d.ru,
-      en: d.en,
+      mean: d.mean,
       pic: d.pic,
     };
-  const ex = { sde: d.example.de, sru: d.example.ru, alt: [] };
+  const ex = { sde: d.example.de, smean: d.example.mean, alt: [] };
   ITEMS.noun.push({
     ...base,
     ...ex,
     sec: "noun",
     de: one,
     show: one,
-    q: d.ru,
+    q: d.mean,
     sub: "",
     ex: tr("noun.plural", { pl: many }),
     also: [],
@@ -238,7 +253,7 @@ NOUN_DATA.forEach((d, i) => {
     de: many,
     show: many,
     q: one,
-    sub: d.ru,
+    sub: d.mean,
     ex: tr("noun.singular", { one }),
     also: (d.plAlso || []).map((x) => "die " + x),
   });
@@ -259,13 +274,12 @@ for (const v of VERBS) {
       de: x,
       show: PERSONS[p][0] + " " + x,
       pic: PIC[v.de] || "🙂",
-      ru: v.ru,
-      en: v.en,
+      mean: v.mean,
       q: PERSONS[p][0] + " · " + v.de,
-      sub: PERSONS[p][1] + " · " + v.ru,
+      sub: PERSONS[p][1] + " · " + v.mean,
       ex: line,
       sde: v.ex,
-      sru: EXS[v.de].pru,
+      smean: EXS[v.de].pmean,
       alt: [],
     });
   });
@@ -301,13 +315,12 @@ VERB_DATA.forEach((d, i) => {
     mid,
     de: aux + " " + mid + part,
     show: "er " + aux + " " + mid + part,
-    ru: v.ru,
-    en: v.en,
+    mean: v.mean,
     q: "Perfekt: " + v.de,
-    sub: v.ru + " · er/sie/es",
+    sub: v.mean + " · er/sie/es",
     ex: refl ? tr("perf.explain.refl", { aux, why, part }) : tr("perf.explain", { aux, why, part }),
     sde: EXS[v.de].fde,
-    sru: EXS[v.de].fru,
+    smean: EXS[v.de].fmean,
     pic: PIC[v.de] || "🙂",
     alt: [],
     also: alsoAux ? [alsoAux + " " + mid + part] : [],
@@ -345,13 +358,12 @@ VERB_DATA.forEach((d, i) => {
     mid: tail,
     de: er,
     show: "er " + er,
-    ru: v.ru,
-    en: v.en,
+    mean: v.mean,
     q: "Präteritum: " + v.de,
-    sub: v.ru + " · er/sie/es",
+    sub: v.mean + " · er/sie/es",
     ex: tr("prat.explain", { forms: v.de + " – " + er + " – " + f.aux + " " + mid + f.participle, kind }),
     sde: "",
-    sru: "",
+    smean: "",
     pic: PIC[v.de] || "🙂",
     alt: [],
     also: [],

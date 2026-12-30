@@ -77,7 +77,7 @@ function wordSquare(sec, v, s) {
   const x = s[v.n],
     k = state(x),
     fav = favLevel(v.n, sec),
-    word = { de: v.de, tr: v.ru, state: STAT_WORD[k], ok: x.ok, seen: x.seen },
+    word = { de: v.de, tr: v.mean, state: STAT_WORD[k], ok: x.ok, seen: x.seen },
     about = x.seen ? tr("stats.word.seen", word) : tr("stats.word", word);
   const q = btn(
     ["", "★", "★★"][fav],
@@ -98,7 +98,7 @@ function pickNote(v, s) {
     "div",
     { className: "pick" },
     el("b", { lang: "de", textContent: v.de }),
-    " — " + v.ru,
+    " — " + v.mean,
     el("small", {
       textContent: x.seen
         ? tr("stats.pick.seen", { state: STAT_WORD[state(x)], ok: x.ok, seen: x.seen })

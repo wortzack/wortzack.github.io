@@ -2,238 +2,164 @@
   {
     "de": "wer",
     "level": "A1",
-    "ru": "кто?",
-    "en": "who",
     "pic": "🧑",
-    "note": "кто делает: Nominativ",
     "example": {
-      "de": "Wer ist das?",
-      "ru": "Кто это?"
+      "de": "Wer ist das?"
     }
   },
   {
     "de": "was",
     "level": "A1",
-    "ru": "что?",
-    "en": "what",
     "pic": "❓",
     "example": {
-      "de": "Was machst du heute?",
-      "ru": "Что ты делаешь сегодня?"
+      "de": "Was machst du heute?"
     }
   },
   {
     "de": "wo",
     "level": "A1",
-    "ru": "где?",
-    "en": "where",
     "pic": "📍",
-    "note": "место: wo? — in der Stadt",
     "example": {
-      "de": "Wo wohnst du?",
-      "ru": "Где ты живёшь?"
+      "de": "Wo wohnst du?"
     }
   },
   {
     "de": "wohin",
     "level": "A1",
-    "ru": "куда?",
-    "en": "where to",
     "pic": "➡️",
-    "note": "направление: wohin? — in die Stadt",
     "example": {
-      "de": "Wohin fährst du?",
-      "ru": "Куда ты едешь?"
+      "de": "Wohin fährst du?"
     }
   },
   {
     "de": "woher",
     "level": "A1",
-    "ru": "откуда?",
-    "en": "where from",
     "pic": "⬅️",
-    "note": "Woher kommst du? — Aus …",
     "example": {
-      "de": "Woher kommen Sie?",
-      "ru": "Откуда вы?"
+      "de": "Woher kommen Sie?"
     }
   },
   {
     "de": "wann",
     "level": "A1",
-    "ru": "когда?",
-    "en": "when",
     "pic": "📅",
     "example": {
-      "de": "Wann beginnt der Kurs?",
-      "ru": "Когда начинается курс?"
+      "de": "Wann beginnt der Kurs?"
     }
   },
   {
     "de": "warum",
     "level": "A1",
-    "ru": "почему?",
-    "en": "why",
     "pic": "🤷",
-    "note": "глагол — в конце ответа с weil",
     "example": {
-      "de": "Warum lernst du Deutsch?",
-      "ru": "Почему ты учишь немецкий?"
+      "de": "Warum lernst du Deutsch?"
     },
     "also": ["wieso", "weshalb"]
   },
   {
     "de": "wie",
     "level": "A1",
-    "ru": "как?",
-    "en": "how",
     "pic": "🛠️",
     "example": {
-      "de": "Wie heißt du?",
-      "ru": "Как тебя зовут?"
+      "de": "Wie heißt du?"
     }
   },
   {
     "de": "wie viel",
     "level": "A1",
-    "ru": "сколько? (денег, времени)",
-    "en": "how much",
     "pic": "💶",
-    "note": "wie viel + Geld, Zeit, Wasser",
     "example": {
-      "de": "Wie viel kostet das?",
-      "ru": "Сколько это стоит?"
+      "de": "Wie viel kostet das?"
     }
   },
   {
     "de": "wie viele",
     "level": "A1",
-    "ru": "сколько? (штук)",
-    "en": "how many",
     "pic": "🔢",
-    "note": "wie viele + мн. ч.: Kinder, Tage",
     "example": {
-      "de": "Wie viele Kinder hast du?",
-      "ru": "Сколько у тебя детей?"
+      "de": "Wie viele Kinder hast du?"
     }
   },
   {
     "de": "wen",
     "level": "A1",
-    "ru": "кого?",
-    "en": "whom",
     "pic": "👉",
-    "note": "Akkusativ от wer",
     "example": {
-      "de": "Wen besuchst du am Wochenende?",
-      "ru": "Кого ты навещаешь на выходных?"
+      "de": "Wen besuchst du am Wochenende?"
     }
   },
   {
     "de": "wem",
     "level": "A1",
-    "ru": "кому?",
-    "en": "to whom",
     "pic": "🎁",
-    "note": "Dativ от wer",
     "example": {
-      "de": "Wem gehört die Tasche?",
-      "ru": "Кому принадлежит сумка?"
+      "de": "Wem gehört die Tasche?"
     }
   },
   {
     "de": "welcher",
     "level": "A2",
-    "ru": "который? какой (из)?",
-    "en": "which",
     "pic": "☝️",
-    "note": "как der: welcher / welche / welches",
     "example": {
-      "de": "Welcher Bus fährt zum Bahnhof?",
-      "ru": "Какой автобус идёт до вокзала?"
+      "de": "Welcher Bus fährt zum Bahnhof?"
     },
     "also": ["welche", "welches", "welchen", "welchem"]
   },
   {
     "de": "was für ein",
     "level": "A1",
-    "ru": "что за? какой (по типу)?",
-    "en": "what kind of",
     "pic": "🧐",
-    "note": "was für ein / eine + существительное",
     "example": {
-      "de": "Was für ein Auto hast du?",
-      "ru": "Какая у тебя машина?"
+      "de": "Was für ein Auto hast du?"
     },
     "also": ["was für eine", "was für"]
   },
   {
     "de": "wie alt",
     "level": "A1",
-    "ru": "сколько лет?",
-    "en": "how old",
     "pic": "🎂",
-    "note": "Wie alt bist du? — Ich bin 30.",
     "example": {
-      "de": "Wie alt ist dein Sohn?",
-      "ru": "Сколько лет твоему сыну?"
+      "de": "Wie alt ist dein Sohn?"
     }
   },
   {
     "de": "wie lange",
     "level": "A1",
-    "ru": "как долго?",
-    "en": "how long",
     "pic": "⏳",
     "example": {
-      "de": "Wie lange dauert der Film?",
-      "ru": "Как долго идёт фильм?"
+      "de": "Wie lange dauert der Film?"
     }
   },
   {
     "de": "wie oft",
     "level": "A1",
-    "ru": "как часто?",
-    "en": "how often",
     "pic": "🔁",
     "example": {
-      "de": "Wie oft machst du Sport?",
-      "ru": "Как часто ты занимаешься спортом?"
+      "de": "Wie oft machst du Sport?"
     }
   },
   {
     "de": "um wie viel Uhr",
     "level": "A1",
-    "ru": "во сколько? (в котором часу)",
-    "en": "at what time",
     "pic": "🕗",
-    "note": "ответ: um acht Uhr",
     "example": {
-      "de": "Um wie viel Uhr kommst du?",
-      "ru": "Во сколько ты придёшь?"
+      "de": "Um wie viel Uhr kommst du?"
     }
   },
   {
     "de": "seit wann",
     "level": "A1",
-    "ru": "с каких пор?",
-    "en": "since when",
     "pic": "🗓️",
-    "note": "ответ: seit + Dativ",
     "example": {
-      "de": "Seit wann wohnst du hier?",
-      "ru": "С каких пор ты здесь живёшь?"
+      "de": "Seit wann wohnst du hier?"
     }
   },
   {
     "de": "bis wann",
     "level": "A1",
-    "ru": "до какого времени?",
-    "en": "until when",
     "pic": "🏁",
     "example": {
-      "de": "Bis wann arbeitest du heute?",
-      "ru": "До которого часа ты сегодня работаешь?"
+      "de": "Bis wann arbeitest du heute?"
     }
   }
 ]

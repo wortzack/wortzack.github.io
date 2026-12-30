@@ -232,7 +232,7 @@ test("words added to A1 move the A2 block numbers; an earlier pass stays with it
   };
   // 20 more A1 verbs at the end of the list: two more A1 blocks before the first A2 one
   const more = (file, data) =>
-    file === "data/verbs.json"
+    file.endsWith("verbs.json") // the words and their translations grow together
       ? [...data, ...data.slice(0, 20).map((v, i) => ({ ...v, de: v.de + "x" + i, level: "A1" }))]
       : data;
   const after = await loadApp({ serve: more });
@@ -296,10 +296,10 @@ test("recog: the German word asks, four Russian meanings answer, none of them sh
       assert.equal(o.length, 4, v.de);
       assert.equal(o.filter((x) => x.key === v.key).length, 1, v.de + ": one right answer");
       assert.equal(new Set(o.map((x) => x.label)).size, 4, v.de + ": four different meanings");
-      const mine = new Set(words(v.ru));
+      const mine = new Set(words(v.mean));
       for (const x of o.filter((y) => y.key !== v.key)) {
         assert.ok(
-          !words(s.ITEMS[sec].find((w) => w.key === x.key).ru).some((w) => mine.has(w)),
+          !words(s.ITEMS[sec].find((w) => w.key === x.key).mean).some((w) => mine.has(w)),
           v.de + " / " + x.de,
         );
         assert.ok(!v.alt.includes(x.de), v.de + ": not a synonym");
@@ -337,7 +337,7 @@ test("recog: first in the block of a translation topic, counted, but not needed 
   assert.ok(app.text().includes(v.de));
   const opts = app.nodes().find((e) => /^opts\b/.test(e.className)).kids;
   const right = s.round.options.findIndex((o) => o.key === v.key);
-  assert.ok(opts[right].textContent.startsWith(s.firstMeaning(v.ru).replace(/\s*\(.*$/, "")));
+  assert.ok(opts[right].textContent.startsWith(s.firstMeaning(v.mean).replace(/\s*\(.*$/, "")));
   assert.ok(!opts.some((b) => b.textContent === v.de), "no German options");
   opts[right].click();
   assert.equal(s.round.result.ok, true);
@@ -474,7 +474,7 @@ test("cards: with the answer a Пример link opens the example sentence; the
   assert.ok(!app.text().includes(words[0].sde), "closed at first");
   link().click();
   assert.ok(
-    app.text().includes(words[0].sde) && app.text().includes(words[0].sru),
+    app.text().includes(words[0].sde) && app.text().includes(words[0].smean),
     "the sentence and its translation",
   );
   assert.equal(link().textContent, "Скрыть пример");
