@@ -21,13 +21,13 @@ const sources = fs
   .readdirSync(path.join(root, "js"))
   .filter((f) => f.endsWith(".js"))
   .map((f) => ({ f, text: fs.readFileSync(path.join(root, "js", f), "utf8") }));
-/** the keys the code asks for: tr("…") gives a text, trn("…", n) a text by a number */
+/** the keys the code asks for: tr("…") and trNodes("…", {…}) give a text, trn("…", n) a text by a number */
 function usedKeys() {
   const plain = new Set(),
     counted = new Set();
   for (const { f, text } of sources) {
     if (f === "i18n.js") continue;
-    for (const m of text.matchAll(/\btrn?\(\s*([^,)]*)/g)) {
+    for (const m of text.matchAll(/\btr(?:n|Nodes)?\(\s*([^,)]*)/g)) {
       const lit = m[1].match(/^"([\w.-]+)"$/);
       assert.ok(lit, `js/${f}: the key is written out in full, not built: ${m[0]}`);
       (m[0].startsWith("trn") ? counted : plain).add(lit[1]);
@@ -87,6 +87,18 @@ test("tr fills in the params, trn takes the form for the number", async () => {
     "111 блоков",
     "1.5 блока",
   ]);
+  // a text with elements in it: the pieces in order, the elements themselves in their places
+  const wiki = { link: "wiki" },
+    license = { link: "license" },
+    all = { link: "all" };
+  const parts = s.trNodes("source.note", { wiki, license, all });
+  assert.deepEqual(
+    parts.filter((p) => typeof p !== "string"),
+    [wiki, license, all],
+  );
+  assert.ok(parts[0].startsWith("Слова и уровни сверены"));
+  assert.equal(parts.at(-1), ".");
+  assert.deepEqual(s.trNodes("no.such.key", {}), ["no.such.key"]);
   assert.equal(s.SECS.inf, "Инфинитив", "the names in config.js come from lang/ru.json");
   assert.deepEqual(s.PERSONS[2], ["er/sie/es", "он, она, оно"]);
 });

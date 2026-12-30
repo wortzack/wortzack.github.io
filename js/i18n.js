@@ -60,3 +60,22 @@ export function trn(key, n, params) {
   if (!forms || typeof forms !== "object") return key;
   return fillParams(forms[plurals.select(n)] ?? forms.other, { n, ...params });
 }
+
+/**
+ * A text with elements in it, such as links: "Транскрипция — из {wiki}." with params.wiki a link.
+ * Returns the pieces in order, texts and elements, for el() or append().
+ * @param {string} key
+ * @param {Record<string, unknown>} params
+ * @returns {any[]}
+ */
+export function trNodes(key, params) {
+  const s = TEXTS[key];
+  if (typeof s !== "string") return [key];
+  return s
+    .split(/(\{\w+\})/)
+    .filter(Boolean)
+    .map((part) => {
+      const m = part.match(/^\{(\w+)\}$/);
+      return m && m[1] in params ? params[m[1]] : part;
+    });
+}
