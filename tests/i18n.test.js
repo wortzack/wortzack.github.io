@@ -48,11 +48,12 @@ test("every key the code asks for is in lang/ru.json, of the right kind, and eve
     assert.ok(plain.has(k) || counted.has(k), `lang/ru.json: ${k} is not used`);
 });
 
-test("lang/: each language is in LANGS, with the keys and the {params} of Russian", () => {
+// a file not in LANGS yet is a draft: the app does not offer it, but it is held to the same
+test("lang/: every language in LANGS has its file; every file has the keys and the {params} of Russian", () => {
   const LANGS = JSON.parse(
     fs.readFileSync(path.join(root, "js", "i18n.js"), "utf8").match(/export const LANGS = (\[[^\]]*\])/)[1],
   );
-  assert.deepEqual([...LANGS].sort(cmp), langs, "the files in lang/ and LANGS in js/i18n.js");
+  for (const code of LANGS) assert.ok(langs.includes(code), `LANGS has ${code}: lang/${code}.json`);
   assert.equal(LANGS[0], "ru", "the first one is the default");
   for (const code of langs) {
     const t = texts(code);
