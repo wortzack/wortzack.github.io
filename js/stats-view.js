@@ -4,6 +4,7 @@ import { blockRange, blockWords, blocksOf, nBlocks } from "./blocks.js";
 import { LEARN_RULE, LOCKED, PERSONS, SECS } from "./config.js";
 import { BYKEY, ITEMS, VERBS } from "./data.js";
 import { pageTop, secLabel } from "./home.js";
+import { tr } from "./i18n.js";
 import { render } from "./main.js";
 import { favLevel, state, stats } from "./progress.js";
 import { backName } from "./settings.js";
@@ -46,34 +47,38 @@ function statSummary(all, N) {
     el(
       "div",
       { className: "nums3" },
-      num3("выучено", [String(cg), el("small", { textContent: " из " + N })]),
-      num3("верных", [seen ? Math.round((ok / seen) * 100) + "%" : "—"]),
-      num3("ответов", [String(seen)]),
+      num3(tr("stats.learned"), [
+        String(cg),
+        el("small", { textContent: " " + tr("result.of", { all: N }) }),
+      ]),
+      num3(tr("stats.right"), [seen ? Math.round((ok / seen) * 100) + "%" : "—"]),
+      num3(tr("stats.answers"), [String(seen)]),
     ),
     el("div", { className: "pb split" }, seg1(cg, "good"), seg1(cm, "mid-line"), seg1(cb, "bad")),
     el(
       "div",
       { className: "legend" },
-      el("span", { style: "--c:var(--st-good)", textContent: "выучено " + cg }),
-      el("span", { style: "--c:var(--st-mid-line)", textContent: "в процессе " + cm }),
-      el("span", { style: "--c:var(--st-bad)", textContent: "ошибки " + cb }),
-      el("span", { style: "--c:var(--line)", textContent: "новые " + cn }),
+      el("span", { style: "--c:var(--st-good)", textContent: tr("stats.legend.good", { n: cg }) }),
+      el("span", { style: "--c:var(--st-mid-line)", textContent: tr("stats.legend.mid", { n: cm }) }),
+      el("span", { style: "--c:var(--st-bad)", textContent: tr("stats.legend.bad", { n: cb }) }),
+      el("span", { style: "--c:var(--line)", textContent: tr("stats.legend.new", { n: cn }) }),
     ),
   ];
 }
 
 const STAT_WORD = {
-  good: "выучено",
-  mid: "в процессе",
-  bad: "последний ответ неверный",
-  new: "ещё не было",
+  good: tr("stats.state.good"),
+  mid: tr("stats.state.mid"),
+  bad: tr("stats.state.bad"),
+  new: tr("stats.state.new"),
 };
 // one square of a word; a tap shows the word under its row
 function wordSquare(sec, v, s) {
   const x = s[v.n],
     k = state(x),
     fav = favLevel(v.n, sec),
-    about = v.de + " — " + v.ru + ": " + STAT_WORD[k] + (x.seen ? ", верно " + x.ok + " из " + x.seen : "");
+    word = { de: v.de, tr: v.ru, state: STAT_WORD[k], ok: x.ok, seen: x.seen },
+    about = x.seen ? tr("stats.word.seen", word) : tr("stats.word", word);
   const q = btn(
     ["", "★", "★★"][fav],
     () => {
@@ -95,7 +100,9 @@ function pickNote(v, s) {
     el("b", { lang: "de", textContent: v.de }),
     " — " + v.ru,
     el("small", {
-      textContent: STAT_WORD[state(x)] + (x.seen ? " · верно " + x.ok + " из " + x.seen : ""),
+      textContent: x.seen
+        ? tr("stats.pick.seen", { state: STAT_WORD[state(x)], ok: x.ok, seen: x.seen })
+        : STAT_WORD[state(x)],
     }),
   );
 }
@@ -131,7 +138,7 @@ function statBlocks(sec, s) {
 function statPersons(sec, s) {
   const g = el("div", { className: "pers" });
   g.append(
-    el("div", { className: "mute", textContent: "глагол" }),
+    el("div", { className: "mute", textContent: tr("stats.persons.verb") }),
     ...PERSONS.map((p) => el("div", { className: "mute", textContent: p[0] })),
   );
   for (const v of VERBS.filter((x) => BYKEY.per[x.n * 10])) {
@@ -148,7 +155,7 @@ function statPersons(sec, s) {
       g.append(
         el("div", {
           className: "cell " + k,
-          title: it.q + ": верно " + x.ok + " из " + x.seen,
+          title: tr("stats.form", { q: it.q, ok: x.ok, seen: x.seen }),
           textContent: k === "new" ? "?" : it.de,
         }),
       );
@@ -166,7 +173,7 @@ function statErrors(s, errs) {
       el(
         "div",
         { className: "err" },
-        el("span", {}, v.q, el("small", { textContent: "ошибок: " + w.length })),
+        el("span", {}, v.q, el("small", { textContent: tr("stats.errors.count", { n: w.length }) })),
         el(
           "span",
           {},
@@ -181,27 +188,27 @@ function statErrors(s, errs) {
 
 export function renderStats(view) {
   if (LOCKED[statSec]) setStatSec("inf");
-  view.append(pageTop("Статистика", "", backFromStats, backName(backFromStats)));
+  view.append(pageTop(tr("stats.title"), "", backFromStats, backName(backFromStats)));
   const sec = statSec,
     s = stats(sec),
     items = ITEMS[sec];
   view.append(topicSwitch(sec), ...statSummary(Object.values(s), items.length));
   view.append(
-    el("div", { className: "sec", textContent: sec === "per" ? "Все формы" : "Все глаголы" }),
+    el("div", {
+      className: "sec",
+      textContent: sec === "per" ? tr("stats.all.forms") : tr("stats.all.verbs"),
+    }),
     sec === "per" ? statPersons(sec, s) : statBlocks(sec, s),
     el("p", {
       className: "mute foot",
-      textContent:
-        "Синий: " +
-        LEARN_RULE +
-        ". Светло-синий: в процессе. Красная рамка: последний ответ неверный. Пустые: ещё не было.",
+      textContent: tr("stats.legend.note", { rule: LEARN_RULE }),
     }),
-    el("div", { className: "sec", textContent: "Ошибки" }),
+    el("div", { className: "sec", textContent: tr("stats.errors") }),
   );
   const errs = items
     .filter((v) => s[v.key].wrong.length)
     .sort((a, b) => s[b.key].wrong.length - s[a.key].wrong.length);
   view.append(
-    errs.length ? statErrors(s, errs) : el("p", { className: "mute", textContent: "Пока ошибок нет." }),
+    errs.length ? statErrors(s, errs) : el("p", { className: "mute", textContent: tr("stats.errors.none") }),
   );
 }

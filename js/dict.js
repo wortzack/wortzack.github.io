@@ -5,7 +5,7 @@ import { cardSpeak, exSpeak } from "./audio.js";
 import { PERSONS, PREP_CASE } from "./config.js";
 import { ITEMS, RAW, SEIN_REASON } from "./data.js";
 import { pageTop } from "./home.js";
-import { trn } from "./i18n.js";
+import { LANG, tr, trn } from "./i18n.js";
 import { go, render } from "./main.js";
 import { ipaOf } from "./prefs.js";
 import { starBtn } from "./progress.js";
@@ -24,19 +24,22 @@ export const fold = (s) =>
     .replace(/[^\p{L}\p{N} -]+/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
+// the Wiktionary in the language of the page, for the second link of a word's page (none: no link)
+/** @type {Record<string, string>} */
+const WIKT = { ru: "https://ru.wiktionary.org/wiki/" };
 // the word without its article or sich: what the search and the links go by
 const bare = (de) => de.replace(/^(der|die|das|sich) /, "");
 const POS_NAME = {
-  verb: "глагол",
-  noun: "существительное",
-  adj: "прилагательное",
-  prep: "предлог",
-  wfrag: "вопросительное слово",
-  num: "числительное",
-  adv: "наречие",
-  conj: "союз",
+  verb: tr("dict.pos.verb"),
+  noun: tr("dict.pos.noun"),
+  adj: tr("dict.pos.adj"),
+  prep: tr("dict.pos.prep"),
+  wfrag: tr("dict.pos.wfrag"),
+  num: tr("dict.pos.num"),
+  adv: tr("dict.pos.adv"),
+  conj: tr("dict.pos.conj"),
 };
-const GENDER = { der: "мужской род", die: "женский род", das: "средний род" };
+const GENDER = { der: tr("dict.gender.der"), die: tr("dict.gender.die"), das: tr("dict.gender.das") };
 /**
  * @typedef {{ id: string, pos: string, sec: string, n: number, head: string, word: string, level: string,
  *   ru: string, ipa: string, pic: string, sde: string, sru: string, forms: string[],
@@ -77,7 +80,7 @@ function allEntries() {
     e.whole = [...d.present, ...d.praeteritum];
     e.rows = [
       // the three forms everybody learns: gehen – ging – ist gegangen
-      ["Три формы", d.de + " – " + d.praeteritum[2] + " – " + f.aux + " " + mid + f.participle],
+      [tr("dict.row.forms"), d.de + " – " + d.praeteritum[2] + " – " + f.aux + " " + mid + f.participle],
       ["Präsens", d.present.map((x, p) => PERSONS[p][0] + " " + x).join("\n")],
       ["Präteritum", d.praeteritum.map((x, p) => PERSONS[p][0] + " " + x).join("\n")],
       [
@@ -88,11 +91,13 @@ function allEntries() {
           mid +
           f.participle +
           (f.aux === "ist" ? " — " + (SEIN_REASON[f.reason] ?? "sein") : "") +
-          (f.alsoAux ? "\nтакже: er " + f.alsoAux + " " + mid + f.participle : "") +
+          (f.alsoAux
+            ? "\n" + tr("dict.perf.also", { form: "er " + f.alsoAux + " " + mid + f.participle })
+            : "") +
           (f.note ? "\n" + f.note : ""),
       ],
     ];
-    if (d.synonyms?.length) e.rows.push(["Похожие", d.synonyms.join(", ")]);
+    if (d.synonyms?.length) e.rows.push([tr("dict.row.synonyms"), d.synonyms.join(", ")]);
     out.push(e);
   });
   RAW.nouns.forEach((d, i) => {
@@ -100,8 +105,8 @@ function allEntries() {
     e.head = d.art + " " + d.de;
     e.forms = [d.pl, ...(d.plAlso || [])];
     e.rows = [
-      ["Род", d.art + " — " + GENDER[d.art]],
-      ["Мн. число", "die " + [d.pl, ...(d.plAlso || [])].join(" / die ")],
+      [tr("dict.row.gender"), d.art + " — " + GENDER[d.art]],
+      [tr("dict.row.plural"), "die " + [d.pl, ...(d.plAlso || [])].join(" / die ")],
     ];
     out.push(e);
   });
@@ -110,15 +115,15 @@ function allEntries() {
     if (d.comp) {
       e.forms = [d.comp, d.sup];
       e.rows = [
-        ["Сравнительная", d.comp],
-        ["Превосходная", "am " + d.sup],
+        [tr("dict.row.comp"), d.comp],
+        [tr("dict.row.sup"), "am " + d.sup],
       ];
     }
     out.push(e);
   });
   RAW.preps.forEach((d, i) => {
     const e = base("prep", "prep", d, i);
-    e.rows = [["Падеж", PREP_CASE[d.case]]];
+    e.rows = [[tr("dict.row.case"), PREP_CASE[d.case]]];
     out.push(e);
   });
   RAW.qs.forEach((d, i) => {
@@ -239,17 +244,13 @@ function results(box) {
     box.append(
       el("p", {
         className: "dhint mute",
-        textContent:
-          "Ищите по-немецки или по-русски: gehen, Haus, идти. Умлауты можно не набирать: schon найдёт schön. " +
-          "Находятся и формы: geht, ging, Väter, größer.",
+        textContent: tr("dict.hint"),
       }),
     );
     return;
   }
   if (!found.length) {
-    box.append(
-      el("p", { className: "dhint mute", textContent: "Ничего не нашлось. Попробуйте начало слова." }),
-    );
+    box.append(el("p", { className: "dhint mute", textContent: tr("dict.none") }));
     return;
   }
   const list = el("div", { className: "card lst dlist" }, ...found.slice(0, SHOWN).map(resultRow));
@@ -258,7 +259,7 @@ function results(box) {
     box.append(
       el("p", {
         className: "dhint mute",
-        textContent: "Показаны первые " + SHOWN + " из " + found.length + ". Уточните запрос.",
+        textContent: tr("dict.tooMany", { shown: SHOWN, all: found.length }),
       }),
     );
 }
@@ -267,17 +268,17 @@ export function renderDict(view) {
   if (e) return renderEntry(view, e);
   picked = null;
   const all = allEntries();
-  view.append(pageTop("Словарик", trn("count.word", all.length) + " A1–B2", backTo, "назад"));
+  view.append(pageTop(tr("dict.title"), trn("count.word", all.length) + " A1–B2", backTo, tr("nav.back")));
   const input = el("input", {
     type: "search",
     id: "dq",
     className: "dq",
     value: query,
-    placeholder: "Слово по-немецки или по-русски",
+    placeholder: tr("dict.field"),
     autocomplete: "off",
     spellcheck: false,
   });
-  input.setAttribute("aria-label", "Поиск слова");
+  input.setAttribute("aria-label", tr("dict.field.label"));
   input.setAttribute("enterkeyhint", "search");
   const box = el("div", { className: "dres" });
   box.setAttribute("aria-live", "polite");
@@ -291,7 +292,7 @@ export function renderDict(view) {
 // a noun's head (der Tisch) in the colour of its gender
 const headGender = (e) => (e.pos === "noun" ? genderClass(e.head.split(" ")[0]) : "");
 function renderEntry(view, e) {
-  const top = pageTop("Словарик", e.level + " · " + POS_NAME[e.pos], () => {
+  const top = pageTop(tr("dict.title"), e.level + " · " + POS_NAME[e.pos], () => {
     picked = null;
     if (outside) {
       outside = false;
@@ -381,13 +382,13 @@ function renderEntry(view, e) {
       lineIcon("external", 18),
     );
   view.append(
-    el("h2", { className: "hsec", textContent: "Подробнее" }),
+    el("h2", { className: "hsec", textContent: tr("dict.links") }),
     el(
       "div",
       { className: "card lst" },
-      link("Викисловарь, по-немецки", "https://de.wiktionary.org/wiki/" + w),
-      link("Викисловарь, по-русски", "https://ru.wiktionary.org/wiki/" + w),
-      link("DWDS, толковый словарь", "https://www.dwds.de/wb/" + w),
+      link(tr("dict.link.wiktDe"), "https://de.wiktionary.org/wiki/" + w),
+      WIKT[LANG] ? link(tr("dict.link.wikt"), WIKT[LANG] + w) : null,
+      link(tr("dict.link.dwds"), "https://www.dwds.de/wb/" + w),
     ),
   );
 }
