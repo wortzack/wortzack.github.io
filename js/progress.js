@@ -1,6 +1,6 @@
 // Statistics of a word and of a section, the favourites.
 
-import { tr } from "./i18n.js";
+import { LANG, tr } from "./i18n.js";
 import { pool } from "./blocks.js";
 import { cloudUser } from "./cloud.js";
 import { HINT_MAX, LEARN } from "./config.js";
@@ -72,8 +72,10 @@ export const favWords = (sec = "inf", two = false) => {
 };
 // "My hint": the learner's own cue for a word (an association, a sound-alike), one record a word, kept
 // under the name of its favourites list (favDoc), so a verb has one cue in all its sections. A cue taken away
-// stays as an empty text with its time: the other devices learn of it as of any later edit
-const hintId = (n, sec) => favDoc(sec) + "_h" + n;
+// stays as an empty text with its time: the other devices learn of it as of any later edit.
+// Every language has cues of its own (a sound-alike works in one language only): the name ends with the
+// language, except for Russian, the first one, whose records keep the names they have had
+export const hintId = (n, sec, lang = LANG) => favDoc(sec) + "_h" + n + (lang === "ru" ? "" : "_" + lang);
 export const ownHint = (n, sec = "inf") => {
   const r = rounds[hintId(n, sec)];
   return (r && typeof r.text === "string" && r.text) || "";

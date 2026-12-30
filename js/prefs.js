@@ -1,6 +1,6 @@
 // Display and behaviour settings (saved in localStorage) and their cards in the settings.
 
-import { tr } from "./i18n.js";
+import { LANG, LANGS, LANG_KEY, tr } from "./i18n.js";
 import { render } from "./main.js";
 import { btn, el } from "./util.js";
 
@@ -105,10 +105,34 @@ function sizeSetting() {
     row,
   );
 }
+// the language of the interface and of the translations, each named in itself; the page loads anew in it
+export function langCard(langs = LANGS) {
+  const row = el("div", { className: "segc" });
+  for (const code of langs) {
+    const name = new Intl.DisplayNames([code], { type: "language" }).of(code) ?? code;
+    const x = btn(name.charAt(0).toLocaleUpperCase(code) + name.slice(1), () => {
+      if (code === LANG) return;
+      try {
+        localStorage.setItem(LANG_KEY, code);
+      } catch {
+        return; // nothing can be saved: the page would come back as it is
+      }
+      location.reload();
+    });
+    x.lang = code;
+    x.setAttribute("aria-pressed", String(code === LANG));
+    row.append(x);
+  }
+  return el("div", { className: "card lst" }, el("div", { className: "sizes" }, row));
+}
 export const toggles = () =>
   el(
     "div",
     { className: "setts" },
+    // only when there is a language to choose
+    ...(LANGS.length > 1
+      ? [el("div", { className: "sec", textContent: tr("prefs.language") }), langCard()]
+      : []),
     el("div", { className: "sec", textContent: tr("prefs.text") }),
     el("div", { className: "card lst" }, sizeSetting()),
     el("div", { className: "sec", textContent: tr("prefs.training") }),

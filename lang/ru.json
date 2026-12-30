@@ -256,6 +256,7 @@
   "prefs.size.sample": "Аа",
   "prefs.size": "Размер текста в упражнениях",
   "prefs.size.px": "{name}: слово {word} px, ответы {answer} px",
+  "prefs.language": "Язык · Language",
   "prefs.text": "Текст",
   "prefs.training": "Тренировка",
   "cloud.signIn.domain": "Этот адрес не разрешён в настройках Firebase.",

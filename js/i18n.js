@@ -1,14 +1,50 @@
 // The words of the interface: lang/<code>.json, one file a language, loaded before anything is drawn.
-// The language is the page's own (<html lang>): every language gets a page of its own, so search engines
-// find each one. The code asks for a text by its key, never writes one itself:
+// One page serves every language: which one, pickLang says before the first screen, and the page takes it
+// (<html lang>). The code asks for a text by its key, never writes one itself:
 //   tr("quiz.streak", { n: 5 })  →  "5 in a row"
 //   trn("count.block", 5)        →  "5 blocks" (the form for the number, by Intl.PluralRules)
 // Keys are written out in full where they are used (no "sec." + k): tests/i18n.test.js finds them so.
 // This module imports nothing, so any module may call tr at its top level.
 
 export const LANGS = ["ru"];
-const pageLang = globalThis.document?.documentElement?.lang?.slice(0, 2);
-export const LANG = LANGS.includes(pageLang) ? pageLang : LANGS[0];
+/** where the chosen language is saved, on this device only */
+export const LANG_KEY = "lang";
+
+/**
+ * The language of the app: the chosen one; else Russian for who has progress here (the app spoke only
+ * Russian when they started) or has Russian among the languages of the device; else the first of those
+ * languages the app knows, else English.
+ * @param {string[]} langs the languages the app has, Russian first
+ * @param {string | null} saved
+ * @param {boolean} played there is progress on this device
+ * @param {readonly string[]} wanted navigator.languages
+ */
+export function pickLang(langs, saved, played, wanted) {
+  if (saved && langs.includes(saved)) return saved;
+  const codes = wanted.map((l) => l.slice(0, 2).toLowerCase());
+  if (played || codes.includes("ru")) return "ru";
+  return codes.find((l) => langs.includes(l)) ?? (langs.includes("en") ? "en" : "ru");
+}
+
+function startLang() {
+  /** @type {string | null} */
+  let saved = null;
+  let played = false;
+  try {
+    saved = localStorage.getItem(LANG_KEY);
+    // the key of the progress (state.js, LSKEY)
+    played = (localStorage.getItem("wortzack.rounds.v1") ?? "{}") !== "{}";
+  } catch {}
+  const lang = pickLang(LANGS, saved, played, globalThis.navigator?.languages ?? []);
+  // kept, so that progress made from now on does not turn a new learner's language into Russian
+  if (LANGS.length > 1 && lang !== saved)
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {}
+  return lang;
+}
+export const LANG = startLang();
+if (globalThis.document?.documentElement) globalThis.document.documentElement.lang = LANG;
 
 /** @type {Record<string, string | Record<string, string>>} */
 let TEXTS;
