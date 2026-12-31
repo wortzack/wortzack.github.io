@@ -62,11 +62,11 @@ New words are recorded with `python3 tools/make-audio.py <model.onnx> --only-new
 
 ## Languages
 
-The language is the one chosen in the settings (shown once there are two), saved on the device; else Russian for who already has progress or has Russian among the device languages, else English (`pickLang`). "My hint" is kept for each language apart.
+The language is the one chosen in the settings, saved on the device; else Russian for who already has progress or has Russian among the device languages, else English (`pickLang`). A language in `UNFINISHED` (now English) is never picked by itself, and what it has not translated shows in Russian. "My hint" is kept for each language apart.
 
 The code takes texts by key: `tr("quiz.streak", { n })`, `trn("count.block", n)` for plurals, `trNodes` for texts with links. Write the whole key literally and translate whole phrases; the tests check keys, parameters and plural forms.
 
-A new language needs `lang/<code>.json`, a complete `data/<code>/`, `site/<code>.json`, the code in `LANGS` (`js/i18n.js`), `data/<code>` in `tools/build-sw.js`, and its own `privacy.html`, `licenses.html`, `llms.txt` (English ones are ready in `en/`, not linked yet). The site builders still build Russian only (`tools/site-texts.js`). `lang/en.json` is ready and `data/en/` has the A1 verbs in full and short meanings for much of the rest; English is not in `LANGS` yet.
+A new language needs `lang/<code>.json`, a complete `data/<code>/`, `site/<code>.json`, the code in `LANGS` (`js/i18n.js`), `data/<code>` in `tools/build-sw.js`, and its own `privacy.html`, `licenses.html`, `llms.txt` (the English ones are in `en/`). The site builders still build Russian only (`tools/site-texts.js`). English: `lang/en.json` is ready, `data/en/` has the A1 verbs in full and short meanings for much of the rest.
 
 ## Licence
 

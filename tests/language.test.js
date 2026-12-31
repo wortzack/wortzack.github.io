@@ -23,13 +23,14 @@ test("the progress pickLang looks for is where the app keeps it", async () => {
   assert.equal(s.LSKEY, "wortzack.rounds.v1");
 });
 
-test("the settings: no switch with one language; with two, a button each, the other one reloads", async () => {
+test("English is offered but not finished: Russian until it is chosen, the switch in the settings", async () => {
   const storage = new MemoryStorage();
   const app = await loadApp({ storage });
   const s = app.scope;
-  assert.equal(storage.getItem("lang"), null, "nothing is chosen while there is nothing to choose");
+  assert.equal(s.LANG, "ru", "whatever the languages of the device");
+  assert.equal(storage.getItem("lang"), null, "nothing is chosen for the learner");
   s.go("set");
-  assert.ok(!app.text().includes("Language"));
+  assert.ok(app.text().includes("Language"));
   let reloads = 0;
   globalThis.location = { reload: () => reloads++ };
   try {
@@ -56,4 +57,23 @@ test("every language has cues of its own; the Russian ones keep their names", as
   const en = { section: "hint", list: [5], text: "cat", u: 2 };
   assert.equal(s.importData(JSON.stringify({ rounds: { favorites_h5_en: en } })), 1);
   assert.equal(s.ownHint(5), "кот");
+});
+
+test("English: the A1 verbs in English, what is not translated yet in Russian", async () => {
+  const storage = new MemoryStorage();
+  storage.setItem("lang", "en");
+  const app = await loadApp({ storage });
+  const s = app.scope;
+  assert.equal(s.LANG, "en");
+  assert.equal(s.tr("mode.cards"), "Cards");
+  const word = (sec, de) => s.ITEMS[sec].find((x) => x.de === de);
+  assert.equal(word("inf", "gehen").mean, "to go, to walk");
+  assert.equal(word("inf", "gehen").smean, "I'm going home.");
+  const b2 = s.ITEMS.inf.find((x) => x.level === "B2");
+  assert.ok(b2.mean && b2.smean, "a short meaning, the example still in Russian");
+  assert.ok(
+    s.ITEMS.num.every((x) => x.mean),
+    "a list with no English file at all",
+  );
+  assert.equal(s.docPage("privacy.html"), "en/privacy.html");
 });

@@ -17,6 +17,13 @@ const LANGS = JSON.parse(
     .readFileSync(path.join(DATA, "..", "js", "i18n.js"), "utf8")
     .match(/export const LANGS = (\[[^\]]*\])/)[1],
 );
+// the languages offered before their translation is finished
+const UNFINISHED = JSON.parse(
+  fs
+    .readFileSync(path.join(DATA, "..", "js", "i18n.js"), "utf8")
+    .match(/export const UNFINISHED = (\[[^\]]*\])/)[1],
+);
+const FINISHED = LANGS.filter((c) => !UNFINISHED.includes(c));
 const translated = fs.readdirSync(DATA).filter((d) => fs.statSync(path.join(DATA, d)).isDirectory());
 
 test("data/<language>/: the records are of the words of data/, in their order", () => {
@@ -30,7 +37,7 @@ test("data/<language>/: the records are of the words of data/, in their order", 
 });
 
 test("data/<language>/: a language of the app has every list, with every text of its words", () => {
-  for (const code of LANGS)
+  for (const code of FINISHED)
     for (const f of LISTS) {
       const words = readData(f),
         texts = readData(`${code}/${f}`);
@@ -47,9 +54,9 @@ test("data/<language>/: a language of the app has every list, with every text of
     }
 });
 
-// a language not offered yet is filled word by word: a word has its short meaning, or all its texts
+// a language not finished yet is filled word by word: a word has its short meaning, or all its texts
 test("data/<language>/: a word of a draft is a bare meaning or whole", () => {
-  for (const code of translated.filter((c) => !LANGS.includes(c)))
+  for (const code of translated.filter((c) => !FINISHED.includes(c)))
     for (const f of fs.readdirSync(path.join(DATA, code))) {
       const words = readData(f);
       readData(`${code}/${f}`).forEach((t, i) => {

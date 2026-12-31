@@ -27,7 +27,7 @@ export const fold = (s) =>
     .trim();
 // the Wiktionary in the language of the page, for the second link of a word's page (none: no link)
 /** @type {Record<string, string>} */
-const WIKT = { ru: "https://ru.wiktionary.org/wiki/" };
+const WIKT = { ru: "https://ru.wiktionary.org/wiki/", en: "https://en.wiktionary.org/wiki/" };
 // the word without its article or sich: what the search and the links go by
 const bare = (de) => de.replace(/^(der|die|das|sich) /, "");
 const POS_NAME = {

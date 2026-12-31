@@ -1,7 +1,7 @@
 // Google Analytics 4, only with consent, and the screen names it gets.
 
 import { MODES } from "./config.js";
-import { tr } from "./i18n.js";
+import { tr, docPage } from "./i18n.js";
 import { POS, secLabel } from "./home.js";
 import { render } from "./main.js";
 import { round, tab } from "./state.js";
@@ -100,13 +100,13 @@ export function renderConsent(inRound) {
       btn(tr("ga.no"), () => setConsent(false)),
       btn(tr("ga.yes"), () => setConsent(true)),
     ),
-    el("a", { href: "privacy.html", textContent: tr("ga.privacy") }),
+    el("a", { href: docPage("privacy.html"), textContent: tr("ga.privacy") }),
   );
 }
 export function statsToggle() {
   const box = el("input", { type: "checkbox", id: "gastats", checked: consent() === "1" });
   box.onchange = () => setConsent(box.checked);
-  const more = el("a", { href: "privacy.html", textContent: tr("ga.more") });
+  const more = el("a", { href: docPage("privacy.html"), textContent: tr("ga.more") });
   return el(
     "label",
     { className: "auto" },

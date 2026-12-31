@@ -6,7 +6,10 @@
 // Keys are written out in full where they are used (no "sec." + k): tests/i18n.test.js finds them so.
 // This module imports nothing, so any module may call tr at its top level.
 
-export const LANGS = ["ru"];
+export const LANGS = ["ru", "en"];
+// offered in the settings, but not translated to the end: nobody gets it without choosing it, and what has
+// no translation yet is shown in Russian (data.js)
+export const UNFINISHED = ["en"];
 /** where the chosen language is saved, on this device only */
 export const LANG_KEY = "lang";
 
@@ -35,9 +38,13 @@ function startLang() {
     // the key of the progress (state.js, LSKEY)
     played = (localStorage.getItem("wortzack.rounds.v1") ?? "{}") !== "{}";
   } catch {}
-  const lang = pickLang(LANGS, saved, played, globalThis.navigator?.languages ?? []);
+  const finished = LANGS.filter((l) => !UNFINISHED.includes(l));
+  const lang =
+    saved && LANGS.includes(saved)
+      ? saved
+      : pickLang(finished, null, played, globalThis.navigator?.languages ?? []);
   // kept, so that progress made from now on does not turn a new learner's language into Russian
-  if (LANGS.length > 1 && lang !== saved)
+  if (finished.length > 1 && lang !== saved)
     try {
       localStorage.setItem(LANG_KEY, lang);
     } catch {}
@@ -56,6 +63,9 @@ try {
   showLoadFail();
   throw e;
 }
+
+/** the address of a document of the site (privacy.html, licenses.html): Russian at the root, others by folder */
+export const docPage = (name) => (LANG === "ru" ? "" : LANG + "/") + name;
 
 /** the page says, in its own language, that the app could not load (the words, or the texts themselves) */
 export function showLoadFail() {

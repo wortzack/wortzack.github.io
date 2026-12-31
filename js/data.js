@@ -1,7 +1,7 @@
 // The word lists (data/*.json) and the items every section asks about.
 
 import { PERSONS, PREP_CASE, levelOpen } from "./config.js";
-import { LANG, showLoadFail, tr } from "./i18n.js";
+import { LANG, UNFINISHED, showLoadFail, tr } from "./i18n.js";
 
 // ---- word lists, loaded before anything else (a module may wait at the top level): data/<list>.json holds
 // the German, the same for everyone; data/<language>/<list>.json the translations, one record a word in the
@@ -37,12 +37,24 @@ function withMeaning(d, t) {
     };
   return out;
 }
+// The translations of a list. A language not finished yet may have a word whole, a short meaning only (the
+// rest stays Russian), or nothing, not even the file
+async function getWords(name, cache) {
+  const get = (lang) => getJson("data/" + lang + "/" + name + ".json", cache);
+  if (!UNFINISHED.includes(LANG)) return get(LANG);
+  const [ru, draft] = await Promise.all([get("ru"), get(LANG).catch(() => [])]);
+  return ru.map((r, i) => {
+    const t = draft[i];
+    if (t?.de !== r.de) return r;
+    return Object.keys(t).length > 2 ? t : { ...r, tr: t.tr };
+  });
+}
 async function loadList(name) {
   const file = "data/" + name + ".json",
     trFile = "data/" + LANG + "/" + name + ".json";
-  let [list, words] = await Promise.all([loadJson(file), getJson(trFile, "no-cache")]);
+  let [list, words] = await Promise.all([loadJson(file), getWords(name, "no-cache")]);
   if (!sameWords(list, words)) {
-    [list, words] = await Promise.all([getJson(file, "reload"), getJson(trFile, "reload")]);
+    [list, words] = await Promise.all([getJson(file, "reload"), getWords(name, "reload")]);
     if (!LEVEL_OK(list) || !sameWords(list, words)) throw new Error(trFile + ": not of the words of " + file);
   }
   return list.map((d, i) => withMeaning(d, words[i]));

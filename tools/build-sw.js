@@ -14,9 +14,11 @@ const ROOT_FILES = ["index.html", "styles.css", "privacy.html", "licenses.html",
 const DIRS = [
   ["js", /\.js$/],
   ["data", /\.json$/],
-  // the translations of the languages of LANGS (js/i18n.js); data/en/ is not one yet
+  // the translations of the languages of LANGS (js/i18n.js)
   ["data/ru", /\.json$/],
+  ["data/en", /\.json$/],
   ["lang", /\.json$/],
+  ["en", /\.html$/],
   ["fonts", /\.woff2$/],
   // the app's icons; the big picture for link previews (og-image.png) is not needed offline
   ["icons", /^(icon\.svg|icon-.*\.png|apple-touch-icon\.png|favicon-.*\.png)$/],

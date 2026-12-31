@@ -3,7 +3,7 @@
 import { gaOn, statsToggle } from "./analytics.js";
 import { accountCard, cloudUser } from "./cloud.js";
 import { POS, pageTop } from "./home.js";
-import { LANG, tr, trNodes } from "./i18n.js";
+import { LANG, tr, trNodes, docPage } from "./i18n.js";
 import { go, render } from "./main.js";
 import { toggles } from "./prefs.js";
 import { backFromSet, local, round, rounds } from "./state.js";
@@ -234,7 +234,7 @@ function sourcesCard() {
           },
           "CC BY-SA 4.0",
         ),
-        all: el("a", { href: "licenses.html" }, tr("source.all")),
+        all: el("a", { href: docPage("licenses.html") }, tr("source.all")),
       }),
     ),
   );
