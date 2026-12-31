@@ -1,91 +1,135 @@
 [
   {
     "de": "sein",
-    "tr": "to be"
+    "tr": "to be",
+    "example": "I am tired.",
+    "perfektExample": "He has been to Berlin before."
   },
   {
     "de": "haben",
-    "tr": "to have"
+    "tr": "to have",
+    "example": "I have a dog.",
+    "perfektExample": "She didn't have time yesterday."
   },
   {
     "de": "werden",
-    "tr": "to become"
+    "tr": "to become",
+    "example": "It's getting cold.",
+    "perfektExample": "It has got late."
   },
   {
     "de": "können",
-    "tr": "can"
+    "tr": "can, to be able to",
+    "example": "I can swim.",
+    "perfektExample": "He has never been able to do that."
   },
   {
     "de": "müssen",
-    "tr": "must, have to"
+    "tr": "must, to have to",
+    "example": "I have to work today.",
+    "perfektExample": "He had to go to the doctor yesterday."
   },
   {
     "de": "wollen",
-    "tr": "to want"
+    "tr": "to want",
+    "example": "We want to go to Italy.",
+    "perfektExample": "She didn't mean to do that."
   },
   {
     "de": "sollen",
-    "tr": "should, be supposed to"
+    "tr": "should, to be supposed to",
+    "example": "You should sleep more.",
+    "perfektExample": "He wasn't supposed to do that."
   },
   {
     "de": "dürfen",
-    "tr": "may, be allowed to"
+    "tr": "may, to be allowed to",
+    "example": "You're not allowed to smoke here.",
+    "perfektExample": "He was never allowed to do that."
   },
   {
     "de": "mögen",
-    "tr": "to like"
+    "tr": "to like",
+    "example": "I like coffee.",
+    "perfektExample": "She never liked coffee."
   },
   {
     "de": "machen",
-    "tr": "to do, make"
+    "tr": "to do, to make",
+    "example": "What are you doing today?",
+    "perfektExample": "He has done his homework."
   },
   {
     "de": "gehen",
-    "tr": "to go"
+    "tr": "to go, to walk",
+    "example": "I'm going home.",
+    "perfektExample": "She has already gone home."
   },
   {
     "de": "kommen",
-    "tr": "to come"
+    "tr": "to come",
+    "example": "Where do you come from?",
+    "perfektExample": "He came too late."
   },
   {
     "de": "sagen",
-    "tr": "to say"
+    "tr": "to say",
+    "example": "Tell me the truth.",
+    "perfektExample": "She didn't say anything."
   },
   {
     "de": "geben",
-    "tr": "to give"
+    "tr": "to give",
+    "example": "Pass me the salt, please.",
+    "perfektExample": "He gave me the key."
   },
   {
     "de": "sehen",
-    "tr": "to see"
+    "tr": "to see",
+    "example": "I can't see you.",
+    "perfektExample": "She has already seen the film."
   },
   {
     "de": "wissen",
-    "tr": "to know (a fact)"
+    "tr": "to know (a fact)",
+    "example": "I don't know.",
+    "perfektExample": "He didn't know the answer."
   },
   {
     "de": "kennen",
-    "tr": "to know (be familiar)"
+    "tr": "to know (be familiar with)",
+    "example": "Do you know Anna?",
+    "perfektExample": "She had known him for a long time."
   },
   {
     "de": "nehmen",
-    "tr": "to take"
+    "tr": "to take",
+    "example": "I'm taking the bus.",
+    "perfektExample": "He took a taxi."
   },
   {
     "de": "finden",
-    "tr": "to find"
+    "tr": "to find",
+    "example": "I can't find my key.",
+    "perfektExample": "She has found the bag."
   },
   {
     "de": "stehen",
-    "tr": "to stand"
+    "tr": "to stand",
+    "example": "The car is in front of the house.",
+    "perfektExample": "The car was in front of the house."
   },
   {
     "de": "liegen",
-    "tr": "to lie"
+    "tr": "to lie (be lying)",
+    "example": "The book is on the table.",
+    "perfektExample": "The book was lying on the table."
   },
   {
     "de": "bleiben",
-    "tr": "to stay"
+    "tr": "to stay, to remain",
+    "example": "I'm staying at home today.",
+    "perfektExample": "He stayed at home."
   },
   {
     "de": "lassen",
@@ -93,7 +137,9 @@
   },
   {
     "de": "heißen",
-    "tr": "to be called"
+    "tr": "to be called",
+    "example": "My name is Peter.",
+    "perfektExample": "The dog was called Max."
   },
   {
     "de": "denken",
@@ -101,111 +147,166 @@
   },
   {
     "de": "fahren",
-    "tr": "to drive, go"
+    "tr": "to drive, to go (by vehicle)",
+    "example": "He goes by train.",
+    "perfektExample": "She went by bus."
   },
   {
     "de": "sprechen",
-    "tr": "to speak"
+    "tr": "to speak",
+    "example": "Do you speak English?",
+    "perfektExample": "He spoke with her for a long time."
   },
   {
     "de": "bringen",
-    "tr": "to bring"
+    "tr": "to bring",
+    "example": "Will you bring some bread?",
+    "perfektExample": "She has brought bread."
   },
   {
     "de": "leben",
-    "tr": "to live"
+    "tr": "to live (be alive, in a country)",
+    "example": "My parents live in Spain.",
+    "perfektExample": "He lived in Spain for a long time."
   },
   {
     "de": "wohnen",
-    "tr": "to reside, live"
+    "tr": "to live (at an address), to reside",
+    "example": "I live in Berlin.",
+    "perfektExample": "She lived in Munich."
   },
   {
     "de": "arbeiten",
-    "tr": "to work"
+    "tr": "to work",
+    "example": "She works at a bank.",
+    "perfektExample": "He worked late yesterday."
   },
   {
     "de": "lernen",
-    "tr": "to learn"
+    "tr": "to learn, to study",
+    "example": "I'm learning German.",
+    "perfektExample": "She has learned a lot."
   },
   {
     "de": "fragen",
-    "tr": "to ask"
+    "tr": "to ask (a question)",
+    "example": "May I ask something?",
+    "perfektExample": "He asked the way."
   },
   {
     "de": "brauchen",
-    "tr": "to need"
+    "tr": "to need",
+    "example": "I need help.",
+    "perfektExample": "She needed help."
   },
   {
     "de": "spielen",
-    "tr": "to play"
+    "tr": "to play",
+    "example": "The children are playing in the park.",
+    "perfektExample": "He played football."
   },
   {
     "de": "kaufen",
-    "tr": "to buy"
+    "tr": "to buy",
+    "example": "I'm buying milk.",
+    "perfektExample": "She bought a loaf of bread."
   },
   {
     "de": "bezahlen",
-    "tr": "to pay"
+    "tr": "to pay (a bill, a price)",
+    "example": "Can I pay by card?",
+    "perfektExample": "He has paid the bill."
   },
   {
     "de": "suchen",
-    "tr": "to look for"
+    "tr": "to look for",
+    "example": "I'm looking for a flat.",
+    "perfektExample": "She looked for a job for a long time."
   },
   {
     "de": "essen",
-    "tr": "to eat"
+    "tr": "to eat",
+    "example": "He is eating an apple.",
+    "perfektExample": "He hasn't eaten anything."
   },
   {
     "de": "trinken",
-    "tr": "to drink"
+    "tr": "to drink",
+    "example": "We drink tea.",
+    "perfektExample": "She drank tea."
   },
   {
     "de": "schlafen",
-    "tr": "to sleep"
+    "tr": "to sleep",
+    "example": "The baby is sleeping.",
+    "perfektExample": "He slept well."
   },
   {
     "de": "lesen",
-    "tr": "to read"
+    "tr": "to read",
+    "example": "She is reading the newspaper.",
+    "perfektExample": "She has read the book."
   },
   {
     "de": "schreiben",
-    "tr": "to write"
+    "tr": "to write",
+    "example": "I'm writing an email.",
+    "perfektExample": "He has written a card."
   },
   {
     "de": "hören",
-    "tr": "to hear, listen"
+    "tr": "to hear, to listen",
+    "example": "I like listening to music.",
+    "perfektExample": "She heard a noise."
   },
   {
     "de": "verstehen",
-    "tr": "to understand"
+    "tr": "to understand",
+    "example": "I don't understand that.",
+    "perfektExample": "He didn't understand the question."
   },
   {
     "de": "helfen",
-    "tr": "to help"
+    "tr": "to help (+ Dativ)",
+    "example": "Can you help me?",
+    "perfektExample": "She helped me a lot."
   },
   {
     "de": "beginnen",
-    "tr": "to begin"
+    "tr": "to begin",
+    "example": "The course begins at nine o'clock.",
+    "perfektExample": "The film began at eight."
   },
   {
     "de": "treffen",
-    "tr": "to meet"
+    "tr": "to meet (see someone)",
+    "example": "I'm meeting friends today.",
+    "perfektExample": "He met his friends yesterday."
   },
   {
     "de": "anrufen",
-    "tr": "to call"
+    "tr": "to phone, to ring up",
+    "example": "I'll ring you tomorrow.",
+    "perfektExample": "She rang her mother."
   },
   {
     "de": "aufstehen",
-    "tr": "to get up"
+    "tr": "to get up",
+    "example": "I get up at seven o'clock.",
+    "perfektExample": "He got up early."
   },
   {
     "de": "schwimmen",
-    "tr": "to swim"
+    "tr": "to swim",
+    "example": "We're swimming in the lake.",
+    "perfektExample": "She swam across the lake.",
+    "perfektNote": "swimming as an activity also takes haben"
   },
   {
     "de": "laufen",
-    "tr": "to run, walk"
+    "tr": "to run; to walk",
+    "example": "He runs every morning.",
+    "perfektExample": "He walked home."
   },
   {
     "de": "tragen",
@@ -213,11 +314,15 @@
   },
   {
     "de": "halten",
-    "tr": "to hold, stop"
+    "tr": "to hold; to stop (of a bus)",
+    "example": "The bus stops here.",
+    "perfektExample": "The bus stopped in front of the house."
   },
   {
     "de": "waschen",
-    "tr": "to wash"
+    "tr": "to wash",
+    "example": "He is washing the car.",
+    "perfektExample": "She has done the washing."
   },
   {
     "de": "fallen",
@@ -225,15 +330,21 @@
   },
   {
     "de": "einladen",
-    "tr": "to invite"
+    "tr": "to invite",
+    "example": "I'm inviting you for a meal.",
+    "perfektExample": "He invited us to the party."
   },
   {
     "de": "fernsehen",
-    "tr": "to watch TV"
+    "tr": "to watch TV",
+    "example": "I watch TV in the evenings.",
+    "perfektExample": "She watched TV all evening."
   },
   {
     "de": "einkaufen",
-    "tr": "to go shopping"
+    "tr": "to do the shopping",
+    "example": "I do the shopping on Saturdays.",
+    "perfektExample": "He did his shopping at the supermarket."
   },
   {
     "de": "aufmachen",
@@ -245,31 +356,45 @@
   },
   {
     "de": "anfangen",
-    "tr": "to start"
+    "tr": "to start",
+    "example": "The film starts at eight.",
+    "perfektExample": "The course started yesterday."
   },
   {
     "de": "mitkommen",
-    "tr": "to come along"
+    "tr": "to come along",
+    "example": "Are you coming along?",
+    "perfektExample": "She came along to the cinema."
   },
   {
     "de": "ankommen",
-    "tr": "to arrive"
+    "tr": "to arrive",
+    "example": "The train arrives at ten.",
+    "perfektExample": "He arrived on time."
   },
   {
     "de": "abfahren",
-    "tr": "to depart"
+    "tr": "to depart, to leave (of transport)",
+    "example": "The bus is about to leave.",
+    "perfektExample": "The train has already left."
   },
   {
     "de": "einsteigen",
-    "tr": "to get on"
+    "tr": "to get on (a vehicle)",
+    "example": "Please get on.",
+    "perfektExample": "She got on the bus."
   },
   {
     "de": "aussteigen",
-    "tr": "to get off"
+    "tr": "to get off (a vehicle)",
+    "example": "I'm getting off here.",
+    "perfektExample": "He got off at the stop."
   },
   {
     "de": "umziehen",
-    "tr": "to move (house)"
+    "tr": "to move house",
+    "example": "We're moving next month.",
+    "perfektExample": "She has moved to Berlin."
   },
   {
     "de": "aufräumen",
@@ -277,7 +402,9 @@
   },
   {
     "de": "kochen",
-    "tr": "to cook"
+    "tr": "to cook",
+    "example": "He is cooking a soup.",
+    "perfektExample": "He cooked noodles."
   },
   {
     "de": "putzen",
@@ -285,39 +412,57 @@
   },
   {
     "de": "öffnen",
-    "tr": "to open"
+    "tr": "to open (of a bank or shop)",
+    "example": "The bank opens at nine o'clock.",
+    "perfektExample": "The shop opened at eight."
   },
   {
     "de": "schließen",
-    "tr": "to close"
+    "tr": "to close (a shop, a bank)",
+    "example": "The shop closes at 8 pm.",
+    "perfektExample": "The bank closed early."
   },
   {
     "de": "warten",
-    "tr": "to wait"
+    "tr": "to wait",
+    "example": "I'm waiting for the bus.",
+    "perfektExample": "He waited for a long time."
   },
   {
     "de": "antworten",
-    "tr": "to answer"
+    "tr": "to answer, to reply",
+    "example": "He doesn't answer.",
+    "perfektExample": "She answered at once."
   },
   {
     "de": "erzählen",
-    "tr": "to tell"
+    "tr": "to tell (a story)",
+    "example": "Tell me about your holiday.",
+    "perfektExample": "He told a story."
   },
   {
     "de": "erklären",
-    "tr": "to explain"
+    "tr": "to explain",
+    "example": "The teacher is explaining the grammar.",
+    "perfektExample": "She explained everything to me."
   },
   {
     "de": "bestellen",
-    "tr": "to order"
+    "tr": "to order",
+    "example": "I'll order a pizza.",
+    "perfektExample": "He ordered a coffee."
   },
   {
     "de": "besuchen",
-    "tr": "to visit"
+    "tr": "to visit",
+    "example": "We're visiting our grandma.",
+    "perfektExample": "She visited her grandma."
   },
   {
     "de": "bekommen",
-    "tr": "to get, receive"
+    "tr": "to get, to receive",
+    "example": "I'm getting a parcel tomorrow.",
+    "perfektExample": "He has received an invitation."
   },
   {
     "de": "vergessen",
@@ -329,35 +474,51 @@
   },
   {
     "de": "gewinnen",
-    "tr": "to win"
+    "tr": "to win",
+    "example": "Our team is winning.",
+    "perfektExample": "He has won the game."
   },
   {
     "de": "verkaufen",
-    "tr": "to sell"
+    "tr": "to sell",
+    "example": "He is selling his bicycle.",
+    "perfektExample": "She has sold her car."
   },
   {
     "de": "mieten",
-    "tr": "to rent"
+    "tr": "to rent (from someone)",
+    "example": "We're renting a flat.",
+    "perfektExample": "He has rented a room."
   },
   {
     "de": "reisen",
-    "tr": "to travel"
+    "tr": "to travel",
+    "example": "She likes travelling.",
+    "perfektExample": "He travelled through Italy."
   },
   {
     "de": "fliegen",
-    "tr": "to fly"
+    "tr": "to fly",
+    "example": "We're flying to Spain.",
+    "perfektExample": "She flew to Rome."
   },
   {
     "de": "sitzen",
-    "tr": "to sit"
+    "tr": "to sit",
+    "example": "I'm sitting by the window.",
+    "perfektExample": "He sat in the garden."
   },
   {
     "de": "stellen",
-    "tr": "to put (upright)"
+    "tr": "to put (standing up)",
+    "example": "I put the bottle on the table.",
+    "perfektExample": "She put the vase on the table."
   },
   {
     "de": "legen",
-    "tr": "to put, lay"
+    "tr": "to put (lying down), to lay",
+    "example": "Put the book on the table.",
+    "perfektExample": "He put the jacket on the bed."
   },
   {
     "de": "zeigen",
@@ -365,15 +526,21 @@
   },
   {
     "de": "lieben",
-    "tr": "to love"
+    "tr": "to love",
+    "example": "I love my family.",
+    "perfektExample": "He loved her very much."
   },
   {
     "de": "lachen",
-    "tr": "to laugh"
+    "tr": "to laugh",
+    "example": "The children are laughing.",
+    "perfektExample": "She laughed out loud."
   },
   {
     "de": "tanzen",
-    "tr": "to dance"
+    "tr": "to dance",
+    "example": "We dance all night.",
+    "perfektExample": "He danced with her."
   },
   {
     "de": "singen",
@@ -381,7 +548,9 @@
   },
   {
     "de": "glauben",
-    "tr": "to believe"
+    "tr": "to believe, to think",
+    "example": "I think he's coming later.",
+    "perfektExample": "She didn't believe him."
   },
   {
     "de": "hoffen",
@@ -389,11 +558,15 @@
   },
   {
     "de": "studieren",
-    "tr": "to study"
+    "tr": "to study (at university)",
+    "example": "He is studying in Munich.",
+    "perfektExample": "She studied medicine."
   },
   {
     "de": "gefallen",
-    "tr": "to please, to like"
+    "tr": "to appeal to, to be liked (+ Dativ)",
+    "example": "I like the dress.",
+    "perfektExample": "I really liked the film."
   },
   {
     "de": "weinen",
@@ -401,19 +574,27 @@
   },
   {
     "de": "holen",
-    "tr": "to fetch, get"
+    "tr": "to fetch, to go and get",
+    "example": "I'll get some bread from the bakery.",
+    "perfektExample": "She has fetched some water."
   },
   {
     "de": "abholen",
-    "tr": "to pick up"
+    "tr": "to pick up (someone, something)",
+    "example": "I'll pick you up from the station.",
+    "perfektExample": "He has picked up the parcel."
   },
   {
     "de": "mitbringen",
-    "tr": "to bring along"
+    "tr": "to bring along",
+    "example": "I'm bringing my brother to the party.",
+    "perfektExample": "She has brought flowers."
   },
   {
     "de": "schicken",
-    "tr": "to send"
+    "tr": "to send",
+    "example": "I'll send you a message.",
+    "perfektExample": "He sent me a photo."
   },
   {
     "de": "schenken",
@@ -429,19 +610,27 @@
   },
   {
     "de": "anbieten",
-    "tr": "to offer"
+    "tr": "to offer",
+    "example": "May I offer you a coffee?",
+    "perfektExample": "She offered me her help."
   },
   {
     "de": "kosten",
-    "tr": "to cost"
+    "tr": "to cost",
+    "example": "How much is the ticket?",
+    "perfektExample": "The hotel cost a lot."
   },
   {
     "de": "verdienen",
-    "tr": "to earn"
+    "tr": "to earn",
+    "example": "She earns well.",
+    "perfektExample": "He earned a lot of money in the summer."
   },
   {
     "de": "telefonieren",
-    "tr": "to phone"
+    "tr": "to talk on the phone",
+    "example": "I'm on the phone to my mother.",
+    "perfektExample": "She was on the phone for a long time."
   },
   {
     "de": "zuhören",
@@ -449,7 +638,9 @@
   },
   {
     "de": "wiederholen",
-    "tr": "to repeat"
+    "tr": "to repeat",
+    "example": "Could you repeat that, please?",
+    "perfektExample": "She has repeated the words."
   },
   {
     "de": "vorbereiten",
@@ -457,7 +648,9 @@
   },
   {
     "de": "benutzen",
-    "tr": "to use"
+    "tr": "to use",
+    "example": "May I use your mobile?",
+    "perfektExample": "She used the computer."
   },
   {
     "de": "buchen",
@@ -473,23 +666,33 @@
   },
   {
     "de": "ausfüllen",
-    "tr": "to fill in"
+    "tr": "to fill in (a form)",
+    "example": "Please fill in the form.",
+    "perfektExample": "She has filled in the application."
   },
   {
     "de": "unterschreiben",
-    "tr": "to sign"
+    "tr": "to sign",
+    "example": "You have to sign here.",
+    "perfektExample": "He has signed the contract."
   },
   {
     "de": "feiern",
-    "tr": "to celebrate"
+    "tr": "to celebrate",
+    "example": "We're celebrating my birthday.",
+    "perfektExample": "She celebrated until late."
   },
   {
     "de": "gratulieren",
-    "tr": "to congratulate"
+    "tr": "to congratulate (+ Dativ)",
+    "example": "Happy birthday to you!",
+    "perfektExample": "He congratulated me."
   },
   {
     "de": "übernachten",
-    "tr": "to stay overnight"
+    "tr": "to stay overnight",
+    "example": "We're staying overnight at a hotel.",
+    "perfektExample": "She stayed overnight with friends."
   },
   {
     "de": "fotografieren",
@@ -497,7 +700,9 @@
   },
   {
     "de": "rauchen",
-    "tr": "to smoke"
+    "tr": "to smoke",
+    "example": "Do you smoke?",
+    "perfektExample": "She used to smoke."
   },
   {
     "de": "funktionieren",
@@ -505,7 +710,9 @@
   },
   {
     "de": "reparieren",
-    "tr": "to repair"
+    "tr": "to repair, to fix",
+    "example": "He is repairing the bicycle.",
+    "perfektExample": "She has repaired the washing machine."
   },
   {
     "de": "bauen",
@@ -513,11 +720,15 @@
   },
   {
     "de": "bedeuten",
-    "tr": "to mean"
+    "tr": "to mean (signify)",
+    "example": "What does the word mean?",
+    "perfektExample": "That didn't mean anything."
   },
   {
     "de": "aussehen",
-    "tr": "to look (like)"
+    "tr": "to look (of appearance)",
+    "example": "You look tired.",
+    "perfektExample": "He looked good."
   },
   {
     "de": "passieren",
@@ -533,7 +744,9 @@
   },
   {
     "de": "aufhören",
-    "tr": "to stop"
+    "tr": "to stop (doing something)",
+    "example": "Please stop it!",
+    "perfektExample": "It has stopped raining."
   },
   {
     "de": "teilnehmen",
@@ -549,19 +762,27 @@
   },
   {
     "de": "erlauben",
-    "tr": "to allow"
+    "tr": "to allow, to permit",
+    "example": "My boss doesn't allow that.",
+    "perfektExample": "She allowed me to do it."
   },
   {
     "de": "fehlen",
-    "tr": "to be missing"
+    "tr": "to be missing, to be absent (+ Dativ)",
+    "example": "I don't have the time.",
+    "perfektExample": "He was absent from school yesterday."
   },
   {
     "de": "gehören",
-    "tr": "to belong to"
+    "tr": "to belong to (+ Dativ)",
+    "example": "The car belongs to my father.",
+    "perfektExample": "The book belonged to her."
   },
   {
     "de": "sich freuen",
-    "tr": "to be glad"
+    "tr": "to be glad, to look forward",
+    "example": "I'm looking forward to the holiday.",
+    "perfektExample": "She was pleased with the present."
   },
   {
     "de": "sich setzen",
@@ -597,159 +818,239 @@
   },
   {
     "de": "schmecken",
-    "tr": "to taste"
+    "tr": "to taste good (+ Dativ)",
+    "example": "The soup tastes good.",
+    "perfektExample": "I enjoyed the food."
   },
   {
     "de": "abfliegen",
-    "tr": "to take off, to depart by plane"
+    "tr": "to take off (of a plane)",
+    "example": "The plane takes off at ten o'clock.",
+    "perfektExample": "We took off for Berlin on time."
   },
   {
     "de": "abgeben",
-    "tr": "to hand in"
+    "tr": "to hand in",
+    "example": "Please hand in the form here.",
+    "perfektExample": "I have already handed in the test."
   },
   {
     "de": "anklicken",
-    "tr": "to click on"
+    "tr": "to click on",
+    "example": "Please click on the picture.",
+    "perfektExample": "I have clicked on the link."
   },
   {
     "de": "ankreuzen",
-    "tr": "to tick, to mark with a cross"
+    "tr": "to tick, to mark with a cross",
+    "example": "Tick the right answer.",
+    "perfektExample": "Have you ticked everything?"
   },
   {
     "de": "anmachen",
-    "tr": "to switch on"
+    "tr": "to switch on",
+    "example": "Switch the light on, please.",
+    "perfektExample": "Who switched the television on?"
   },
   {
     "de": "anmelden",
-    "tr": "to register, to sign up"
+    "tr": "to register, to sign up",
+    "example": "I'm signing my daughter up for the course.",
+    "perfektExample": "Have you registered the car yet?"
   },
   {
     "de": "anziehen",
-    "tr": "to put on"
+    "tr": "to put on (clothes)",
+    "example": "Put your jacket on, it's cold.",
+    "perfektExample": "He has put his coat on."
   },
   {
     "de": "ausmachen",
-    "tr": "to switch off"
+    "tr": "to switch off",
+    "example": "Switch the computer off, please.",
+    "perfektExample": "Did you switch the light off?"
   },
   {
     "de": "ausziehen",
-    "tr": "to take off; to move out"
+    "tr": "to take off (clothes); to move out",
+    "example": "Please take your shoes off.",
+    "perfektExample": "I have taken my shoes off.",
+    "perfektNote": "for moving out of a flat: ist ausgezogen (Sie ist im Mai ausgezogen)"
   },
   {
     "de": "baden",
-    "tr": "to bathe, to swim"
+    "tr": "to bathe, to have a bath",
+    "example": "The children are bathing in the lake.",
+    "perfektExample": "I had a bath yesterday evening."
   },
   {
     "de": "besichtigen",
-    "tr": "to visit, to view"
+    "tr": "to view, to go sightseeing",
+    "example": "Tomorrow we're visiting the cathedral.",
+    "perfektExample": "We have viewed the flat."
   },
   {
     "de": "bitten",
-    "tr": "to ask, to request"
+    "tr": "to ask for, to request",
+    "example": "I'm asking you for help.",
+    "perfektExample": "She asked me for advice."
   },
   {
     "de": "buchstabieren",
-    "tr": "to spell"
+    "tr": "to spell",
+    "example": "Can you spell your name?",
+    "perfektExample": "I spelled my name twice."
   },
   {
     "de": "danken",
-    "tr": "to thank"
+    "tr": "to thank (+ Dativ)",
+    "example": "Thank you for your help.",
+    "perfektExample": "Have you thanked her yet?"
   },
   {
     "de": "dauern",
-    "tr": "to last, to take (time)"
+    "tr": "to last, to take (time)",
+    "example": "The course lasts three months.",
+    "perfektExample": "The journey took six hours."
   },
   {
     "de": "drucken",
-    "tr": "to print"
+    "tr": "to print",
+    "example": "The printer isn't printing.",
+    "perfektExample": "I have already printed the ticket."
   },
   {
     "de": "drücken",
-    "tr": "to press, to push"
+    "tr": "to press, to push",
+    "example": "Please press the green button.",
+    "perfektExample": "I pressed the button."
   },
   {
     "de": "duschen",
-    "tr": "to take a shower"
+    "tr": "to have a shower",
+    "example": "I have a shower every morning.",
+    "perfektExample": "Have you had a shower yet?"
   },
   {
     "de": "empfehlen",
-    "tr": "to recommend"
+    "tr": "to recommend",
+    "example": "What do you recommend today?",
+    "perfektExample": "The doctor recommended rest."
   },
   {
     "de": "enden",
-    "tr": "to end"
+    "tr": "to end",
+    "example": "The film ends at ten o'clock.",
+    "perfektExample": "The course ended yesterday."
   },
   {
     "de": "sich entschuldigen",
-    "tr": "to apologize"
+    "tr": "to apologise",
+    "example": "I apologise for being late.",
+    "perfektExample": "He apologised to me."
   },
   {
     "de": "frühstücken",
-    "tr": "to have breakfast"
+    "tr": "to have breakfast",
+    "example": "We have breakfast at seven o'clock.",
+    "perfektExample": "Have you had breakfast yet?"
   },
   {
     "de": "grillen",
-    "tr": "to grill, to barbecue"
+    "tr": "to grill, to have a barbecue",
+    "example": "On Sunday we're having a barbecue in the garden.",
+    "perfektExample": "We had a barbecue at the weekend."
   },
   {
     "de": "heiraten",
-    "tr": "to marry"
+    "tr": "to marry, to get married",
+    "example": "My sister is getting married in May.",
+    "perfektExample": "We got married two years ago."
   },
   {
     "de": "kennenlernen",
-    "tr": "to get to know, to meet"
+    "tr": "to get to know, to meet (for the first time)",
+    "example": "I'd like to meet your family.",
+    "perfektExample": "Where did you meet?"
   },
   {
     "de": "kriegen",
-    "tr": "to get"
+    "tr": "to get (informal)",
+    "example": "Can I get another coffee?",
+    "perfektExample": "I got an email from her."
   },
   {
     "de": "mitmachen",
-    "tr": "to join in, to take part"
+    "tr": "to join in, to take part",
+    "example": "Are you joining in the game?",
+    "perfektExample": "Many children joined in."
   },
   {
     "de": "mitnehmen",
-    "tr": "to take along"
+    "tr": "to take along",
+    "example": "Take an umbrella with you!",
+    "perfektExample": "I have taken the key with me."
   },
   {
     "de": "möchten",
-    "tr": "would like"
+    "tr": "would like",
+    "example": "I'd like a coffee, please.",
+    "perfektExample": "He only wanted a coffee.",
+    "perfektNote": "möchten has no Perfekt of its own: wollen is used instead (hat gewollt)"
   },
   {
     "de": "regnen",
-    "tr": "to rain"
+    "tr": "to rain",
+    "example": "It has been raining all day.",
+    "perfektExample": "It rained a lot yesterday."
   },
   {
     "de": "riechen",
-    "tr": "to smell"
+    "tr": "to smell",
+    "example": "The soup smells good.",
+    "perfektExample": "It smelled of coffee."
   },
   {
     "de": "scheinen",
-    "tr": "to shine; to seem"
+    "tr": "to shine; to seem",
+    "example": "The sun is shining today.",
+    "perfektExample": "The sun shone all day yesterday."
   },
   {
     "de": "tun",
-    "tr": "to do"
+    "tr": "to do (act)",
+    "example": "What can I do for you?",
+    "perfektExample": "What have you done today?"
   },
   {
     "de": "vermieten",
-    "tr": "to rent out"
+    "tr": "to rent out, to let",
+    "example": "We're renting out a room.",
+    "perfektExample": "He has let his flat to students."
   },
   {
     "de": "vorstellen",
-    "tr": "to introduce"
+    "tr": "to introduce (someone)",
+    "example": "May I introduce my husband?",
+    "perfektExample": "She introduced her parents to me."
   },
   {
     "de": "wandern",
-    "tr": "to hike"
+    "tr": "to hike",
+    "example": "At the weekend we go hiking in the mountains.",
+    "perfektExample": "We hiked for five hours."
   },
   {
     "de": "zahlen",
-    "tr": "to pay"
+    "tr": "to pay, to settle up",
+    "example": "Are you paying in cash or by card?",
+    "perfektExample": "I have already paid."
   },
   {
     "de": "überweisen",
-    "tr": "to transfer (money)"
+    "tr": "to transfer (money)",
+    "example": "I'll transfer the money tomorrow.",
+    "perfektExample": "Have you transferred the rent yet?"
   },
   {
     "de": "abschließen",

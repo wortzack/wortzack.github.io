@@ -47,6 +47,22 @@ test("data/<language>/: a language of the app has every list, with every text of
     }
 });
 
+// a language not offered yet is filled word by word: a word has its short meaning, or all its texts
+test("data/<language>/: a word of a draft is a bare meaning or whole", () => {
+  for (const code of translated.filter((c) => !LANGS.includes(c)))
+    for (const f of fs.readdirSync(path.join(DATA, code))) {
+      const words = readData(f);
+      readData(`${code}/${f}`).forEach((t, i) => {
+        const d = words[i],
+          where = `data/${code}/${f}: ${d.de}`;
+        for (const k of keysOf(t)) assert.ok(nonEmpty(t[k]), `${where}: ${k}`);
+        if (keysOf(t).length === 2) return;
+        assert.ok(!d.example || t.example, `${where}: example`);
+        assert.ok(!d.perfekt || t.perfektExample, `${where}: perfektExample`);
+      });
+    }
+});
+
 // ---- the verbs-data block itself
 const VERB_DATA = readData("verbs.json");
 const nonEmpty = (x) => typeof x === "string" && x.trim() === x && x.length > 0;

@@ -66,7 +66,7 @@ The language is the one chosen in the settings (shown once there are two), saved
 
 The code takes texts by key: `tr("quiz.streak", { n })`, `trn("count.block", n)` for plurals, `trNodes` for texts with links. Write the whole key literally and translate whole phrases; the tests check keys, parameters and plural forms.
 
-A new language needs `lang/<code>.json`, a complete `data/<code>/`, `site/<code>.json`, the code in `LANGS` (`js/i18n.js`), `data/<code>` in `tools/build-sw.js`, and its own `privacy.html`, `licenses.html`, `llms.txt` (English ones are ready in `en/`, not linked yet). The site builders still build Russian only (`tools/site-texts.js`). `lang/en.json` is ready and `data/en/` is a start; English is not in `LANGS` yet.
+A new language needs `lang/<code>.json`, a complete `data/<code>/`, `site/<code>.json`, the code in `LANGS` (`js/i18n.js`), `data/<code>` in `tools/build-sw.js`, and its own `privacy.html`, `licenses.html`, `llms.txt` (English ones are ready in `en/`, not linked yet). The site builders still build Russian only (`tools/site-texts.js`). `lang/en.json` is ready and `data/en/` has the A1 verbs in full and short meanings for much of the rest; English is not in `LANGS` yet.
 
 ## Licence
 
