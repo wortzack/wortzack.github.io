@@ -1,122 +1,152 @@
 [
   {
     "de": "in",
-    "tr": "in"
+    "tr": "in",
+    "example": "The mobile phone is in the bag."
   },
   {
     "de": "auf",
-    "tr": "on"
+    "tr": "on",
+    "example": "The book is on the table."
   },
   {
     "de": "an",
-    "tr": "at, on"
+    "tr": "at, on",
+    "example": "The picture is hanging on the wall."
   },
   {
     "de": "mit",
-    "tr": "with"
+    "tr": "with",
+    "example": "I go by bus."
   },
   {
     "de": "von",
-    "tr": "from, of"
+    "tr": "from, of",
+    "example": "This is a letter from my mother."
   },
   {
     "de": "zu",
-    "tr": "to"
+    "tr": "to",
+    "example": "I'm going to the doctor."
   },
   {
     "de": "nach",
-    "tr": "to, after"
+    "tr": "to, after",
+    "example": "We're flying to Spain."
   },
   {
     "de": "aus",
-    "tr": "out of, from"
+    "tr": "out of, from",
+    "example": "He comes from Italy."
   },
   {
     "de": "bei",
-    "tr": "at, near"
+    "tr": "at, near",
+    "example": "I live with my parents."
   },
   {
     "de": "für",
-    "tr": "for"
+    "tr": "for",
+    "example": "The present is for you."
   },
   {
     "de": "um",
-    "tr": "at, around"
+    "tr": "at, around",
+    "example": "The course starts at eight o'clock."
   },
   {
     "de": "bis",
-    "tr": "until, up to"
+    "tr": "until, up to",
+    "example": "The shop is open until 8 p.m."
   },
   {
     "de": "ohne",
-    "tr": "without"
+    "tr": "without",
+    "example": "I drink coffee without sugar."
   },
   {
     "de": "gegen",
-    "tr": "against"
+    "tr": "against",
+    "example": "I'm against this idea."
   },
   {
     "de": "durch",
-    "tr": "through"
+    "tr": "through",
+    "example": "We walk through the park."
   },
   {
     "de": "seit",
-    "tr": "since, for"
+    "tr": "since, for",
+    "example": "I've been learning German for a year."
   },
   {
     "de": "ab",
-    "tr": "from (on)"
+    "tr": "from (on)",
+    "example": "I'm back at work from Monday."
   },
   {
     "de": "unter",
-    "tr": "under"
+    "tr": "under",
+    "example": "The cat sleeps under the bed."
   },
   {
     "de": "über",
-    "tr": "over, about"
+    "tr": "over, about",
+    "example": "The lamp hangs over the table."
   },
   {
     "de": "vor",
-    "tr": "in front of, ago"
+    "tr": "in front of, ago",
+    "example": "I'm waiting in front of the cinema."
   },
   {
     "de": "hinter",
-    "tr": "behind"
+    "tr": "behind",
+    "example": "The garden is behind the house."
   },
   {
     "de": "neben",
-    "tr": "next to"
+    "tr": "next to",
+    "example": "He sits next to me."
   },
   {
     "de": "zwischen",
-    "tr": "between"
+    "tr": "between",
+    "example": "The bank is between the post office and the café."
   },
   {
     "de": "gegenüber",
-    "tr": "opposite"
+    "tr": "opposite",
+    "example": "The pharmacy is opposite the station."
   },
   {
     "de": "außer",
-    "tr": "except"
+    "tr": "except",
+    "example": "Everyone is coming except my brother."
   },
   {
     "de": "pro",
-    "tr": "per"
+    "tr": "per",
+    "example": "The room costs 50 euros per night."
   },
   {
     "de": "während",
-    "tr": "during"
+    "tr": "during",
+    "example": "We don't watch TV during meals."
   },
   {
     "de": "wegen",
-    "tr": "because of"
+    "tr": "because of",
+    "example": "We're staying at home because of the rain."
   },
   {
     "de": "trotz",
-    "tr": "despite"
+    "tr": "despite",
+    "example": "We're going for a walk despite the rain."
   },
   {
     "de": "statt",
-    "tr": "instead of"
+    "tr": "instead of",
+    "example": "I'm taking the bike instead of the car."
   }
 ]

@@ -1,602 +1,752 @@
 [
   {
     "de": "Mann",
-    "tr": "man"
+    "tr": "man",
+    "example": "The man is reading the newspaper."
   },
   {
     "de": "Frau",
-    "tr": "woman"
+    "tr": "woman",
+    "example": "The woman works at a bank."
   },
   {
     "de": "Kind",
-    "tr": "child"
+    "tr": "child",
+    "example": "The child is playing in the garden."
   },
   {
     "de": "Vater",
-    "tr": "father"
+    "tr": "father",
+    "example": "My father likes cooking."
   },
   {
     "de": "Mutter",
-    "tr": "mother"
+    "tr": "mother",
+    "example": "My mother's name is Anna."
   },
   {
     "de": "Bruder",
-    "tr": "brother"
+    "tr": "brother",
+    "example": "My brother is twenty."
   },
   {
     "de": "Schwester",
-    "tr": "sister"
+    "tr": "sister",
+    "example": "My sister lives in Cologne."
   },
   {
     "de": "Sohn",
-    "tr": "son"
+    "tr": "son",
+    "example": "Our son goes to school."
   },
   {
     "de": "Tochter",
-    "tr": "daughter"
+    "tr": "daughter",
+    "example": "Her daughter is learning English."
   },
   {
     "de": "Freund",
-    "tr": "friend"
+    "tr": "friend",
+    "example": "My friend is coming today."
   },
   {
     "de": "Haus",
-    "tr": "house"
+    "tr": "house",
+    "example": "The house is very old."
   },
   {
     "de": "Wohnung",
-    "tr": "flat"
+    "tr": "flat",
+    "example": "The flat has three rooms."
   },
   {
     "de": "Zimmer",
-    "tr": "room"
+    "tr": "room",
+    "example": "My room is small."
   },
   {
     "de": "Küche",
-    "tr": "kitchen"
+    "tr": "kitchen",
+    "example": "We eat in the kitchen."
   },
   {
     "de": "Bad",
-    "tr": "bathroom"
+    "tr": "bathroom",
+    "example": "The bathroom is new."
   },
   {
     "de": "Tisch",
-    "tr": "table"
+    "tr": "table",
+    "example": "The book is on the table."
   },
   {
     "de": "Stuhl",
-    "tr": "chair"
+    "tr": "chair",
+    "example": "The chair is comfortable."
   },
   {
     "de": "Bett",
-    "tr": "bed"
+    "tr": "bed",
+    "example": "The bed is too short."
   },
   {
     "de": "Tür",
-    "tr": "door"
+    "tr": "door",
+    "example": "Please close the door!"
   },
   {
     "de": "Fenster",
-    "tr": "window"
+    "tr": "window",
+    "example": "The window is open."
   },
   {
     "de": "Apfel",
-    "tr": "apple"
+    "tr": "apple",
+    "example": "The apple is red."
   },
   {
     "de": "Banane",
-    "tr": "banana"
+    "tr": "banana",
+    "example": "I'm eating a banana."
   },
   {
     "de": "Ei",
-    "tr": "egg"
+    "tr": "egg",
+    "example": "I have an egg for breakfast."
   },
   {
     "de": "Kuchen",
-    "tr": "cake"
+    "tr": "cake",
+    "example": "The cake tastes good."
   },
   {
     "de": "Tomate",
-    "tr": "tomato"
+    "tr": "tomato",
+    "example": "The tomato is fresh."
   },
   {
     "de": "Kartoffel",
-    "tr": "potato"
+    "tr": "potato",
+    "example": "I'm cooking potatoes."
   },
   {
     "de": "Brot",
-    "tr": "bread"
+    "tr": "bread",
+    "example": "The bread is fresh."
   },
   {
     "de": "Fisch",
-    "tr": "fish"
+    "tr": "fish",
+    "example": "We're having fish today."
   },
   {
     "de": "Suppe",
-    "tr": "soup"
+    "tr": "soup",
+    "example": "The soup is hot."
   },
   {
     "de": "Getränk",
-    "tr": "drink"
+    "tr": "drink",
+    "example": "Which drink would you like?"
   },
   {
     "de": "Stadt",
-    "tr": "city"
+    "tr": "city",
+    "example": "Berlin is a big city."
   },
   {
     "de": "Straße",
-    "tr": "street"
+    "tr": "street",
+    "example": "I live on Goethestraße."
   },
   {
     "de": "Bahnhof",
-    "tr": "station"
+    "tr": "station",
+    "example": "The station is over there."
   },
   {
     "de": "Platz",
-    "tr": "square, seat"
+    "tr": "square, seat",
+    "example": "Is this seat free?"
   },
   {
     "de": "Kirche",
-    "tr": "church"
+    "tr": "church",
+    "example": "The church is very old."
   },
   {
     "de": "Geschäft",
-    "tr": "shop"
+    "tr": "shop",
+    "example": "The shop is closed today."
   },
   {
     "de": "Bank",
-    "tr": "bank"
+    "tr": "bank",
+    "example": "The bank opens at nine."
   },
   {
     "de": "Apotheke",
-    "tr": "pharmacy"
+    "tr": "pharmacy",
+    "example": "The pharmacy is on the market square."
   },
   {
     "de": "Hotel",
-    "tr": "hotel"
+    "tr": "hotel",
+    "example": "The hotel has a pool."
   },
   {
     "de": "Park",
-    "tr": "park"
+    "tr": "park",
+    "example": "We're going to the park."
   },
   {
     "de": "Auto",
-    "tr": "car"
+    "tr": "car",
+    "example": "The car is new."
   },
   {
     "de": "Bus",
-    "tr": "bus"
+    "tr": "bus",
+    "example": "The bus will be here in a moment."
   },
   {
     "de": "Zug",
-    "tr": "train"
+    "tr": "train",
+    "example": "The train is late."
   },
   {
     "de": "Fahrrad",
-    "tr": "bike"
+    "tr": "bike",
+    "example": "I go by bike."
   },
   {
     "de": "Flugzeug",
-    "tr": "plane"
+    "tr": "plane",
+    "example": "The plane lands at ten."
   },
   {
     "de": "Taxi",
-    "tr": "taxi"
+    "tr": "taxi",
+    "example": "We're taking a taxi."
   },
   {
     "de": "Fahrkarte",
-    "tr": "ticket"
+    "tr": "ticket",
+    "example": "The ticket costs three euros."
   },
   {
     "de": "Haltestelle",
-    "tr": "stop"
+    "tr": "stop",
+    "example": "The stop is just up ahead."
   },
   {
     "de": "Weg",
-    "tr": "way"
+    "tr": "way",
+    "example": "Is this the way to the station?"
   },
   {
     "de": "Reise",
-    "tr": "trip"
+    "tr": "trip",
+    "example": "The trip was lovely."
   },
   {
     "de": "Tag",
-    "tr": "day"
+    "tr": "day",
+    "example": "The day was long."
   },
   {
     "de": "Woche",
-    "tr": "week"
+    "tr": "week",
+    "example": "The week has seven days."
   },
   {
     "de": "Monat",
-    "tr": "month"
+    "tr": "month",
+    "example": "The month is nearly over."
   },
   {
     "de": "Jahr",
-    "tr": "year"
+    "tr": "year",
+    "example": "The year has twelve months."
   },
   {
     "de": "Stunde",
-    "tr": "hour"
+    "tr": "hour",
+    "example": "The course lasts an hour."
   },
   {
     "de": "Minute",
-    "tr": "minute"
+    "tr": "minute",
+    "example": "Wait a minute!"
   },
   {
     "de": "Morgen",
-    "tr": "morning"
+    "tr": "morning",
+    "example": "I drink coffee in the morning."
   },
   {
     "de": "Abend",
-    "tr": "evening"
+    "tr": "evening",
+    "example": "I watch TV in the evening."
   },
   {
     "de": "Nacht",
-    "tr": "night"
+    "tr": "night",
+    "example": "The night was cold."
   },
   {
     "de": "Uhr",
-    "tr": "clock, watch"
+    "tr": "clock, watch",
+    "example": "The clock is broken."
   },
   {
     "de": "Büro",
-    "tr": "office"
+    "tr": "office",
+    "example": "I work in an office."
   },
   {
     "de": "Beruf",
-    "tr": "job"
+    "tr": "job",
+    "example": "What is your job?"
   },
   {
     "de": "Firma",
-    "tr": "company"
+    "tr": "company",
+    "example": "The company is in Munich."
   },
   {
     "de": "Chef",
-    "tr": "boss"
+    "tr": "boss",
+    "example": "The boss isn't in today."
   },
   {
     "de": "Kollege",
-    "tr": "colleague"
+    "tr": "colleague",
+    "example": "My colleague is nice."
   },
   {
     "de": "Schule",
-    "tr": "school"
+    "tr": "school",
+    "example": "School starts at eight."
   },
   {
     "de": "Lehrer",
-    "tr": "teacher"
+    "tr": "teacher",
+    "example": "The teacher explains the rule."
   },
   {
     "de": "Kurs",
-    "tr": "course"
+    "tr": "course",
+    "example": "The course is on Monday."
   },
   {
     "de": "Prüfung",
-    "tr": "exam"
+    "tr": "exam",
+    "example": "The exam was easy."
   },
   {
     "de": "Buch",
-    "tr": "book"
+    "tr": "book",
+    "example": "The book is exciting."
   },
   {
     "de": "Kopf",
-    "tr": "head"
+    "tr": "head",
+    "example": "My head hurts."
   },
   {
     "de": "Auge",
-    "tr": "eye"
+    "tr": "eye",
+    "example": "She has blue eyes."
   },
   {
     "de": "Hand",
-    "tr": "hand"
+    "tr": "hand",
+    "example": "Wash your hands!"
   },
   {
     "de": "Fuß",
-    "tr": "foot"
+    "tr": "foot",
+    "example": "My foot hurts."
   },
   {
     "de": "Bein",
-    "tr": "leg"
+    "tr": "leg",
+    "example": "He has long legs."
   },
   {
     "de": "Bauch",
-    "tr": "belly"
+    "tr": "belly",
+    "example": "My belly hurts."
   },
   {
     "de": "Arzt",
-    "tr": "doctor"
+    "tr": "doctor",
+    "example": "I'm going to the doctor today."
   },
   {
     "de": "Krankenhaus",
-    "tr": "hospital"
+    "tr": "hospital",
+    "example": "The hospital is big."
   },
   {
     "de": "Tablette",
-    "tr": "pill"
+    "tr": "pill",
+    "example": "Take a pill!"
   },
   {
     "de": "Termin",
-    "tr": "appointment"
+    "tr": "appointment",
+    "example": "I have an appointment tomorrow."
   },
   {
     "de": "Hose",
-    "tr": "trousers"
+    "tr": "trousers",
+    "example": "The trousers are too long."
   },
   {
     "de": "Hemd",
-    "tr": "shirt"
+    "tr": "shirt",
+    "example": "The shirt is white."
   },
   {
     "de": "Rock",
-    "tr": "skirt"
+    "tr": "skirt",
+    "example": "The skirt is short."
   },
   {
     "de": "Kleid",
-    "tr": "dress"
+    "tr": "dress",
+    "example": "The dress is beautiful."
   },
   {
     "de": "Jacke",
-    "tr": "jacket"
+    "tr": "jacket",
+    "example": "Take a jacket with you!"
   },
   {
     "de": "Schuh",
-    "tr": "shoe"
+    "tr": "shoe",
+    "example": "The shoes are new."
   },
   {
     "de": "Tasche",
-    "tr": "bag"
+    "tr": "bag",
+    "example": "The bag is heavy."
   },
   {
     "de": "Preis",
-    "tr": "price"
+    "tr": "price",
+    "example": "The price is good."
   },
   {
     "de": "Supermarkt",
-    "tr": "supermarket"
+    "tr": "supermarket",
+    "example": "The supermarket is open until eight."
   },
   {
     "de": "Größe",
-    "tr": "size"
+    "tr": "size",
+    "example": "What size are you?"
   },
   {
     "de": "Baum",
-    "tr": "tree"
+    "tr": "tree",
+    "example": "The tree is very tall."
   },
   {
     "de": "Blume",
-    "tr": "flower"
+    "tr": "flower",
+    "example": "The flower smells nice."
   },
   {
     "de": "Berg",
-    "tr": "mountain"
+    "tr": "mountain",
+    "example": "The mountain is high."
   },
   {
     "de": "See",
-    "tr": "lake"
+    "tr": "lake",
+    "example": "We swim in the lake."
   },
   {
     "de": "Meer",
-    "tr": "sea"
+    "tr": "sea",
+    "example": "In summer we go to the seaside."
   },
   {
     "de": "Fluss",
-    "tr": "river"
+    "tr": "river",
+    "example": "The river is wide."
   },
   {
     "de": "Garten",
-    "tr": "garden"
+    "tr": "garden",
+    "example": "The garden is beautiful."
   },
   {
     "de": "Tier",
-    "tr": "animal"
+    "tr": "animal",
+    "example": "Do you have a pet?"
   },
   {
     "de": "Hund",
-    "tr": "dog"
+    "tr": "dog",
+    "example": "The dog is barking."
   },
   {
     "de": "Katze",
-    "tr": "cat"
+    "tr": "cat",
+    "example": "The cat is sleeping."
   },
   {
     "de": "Teller",
-    "tr": "plate"
+    "tr": "plate",
+    "example": "The plate is empty."
   },
   {
     "de": "Tasse",
-    "tr": "cup"
+    "tr": "cup",
+    "example": "A cup of coffee, please."
   },
   {
     "de": "Glas",
-    "tr": "glass"
+    "tr": "glass",
+    "example": "A glass of water, please."
   },
   {
     "de": "Flasche",
-    "tr": "bottle"
+    "tr": "bottle",
+    "example": "The bottle is empty."
   },
   {
     "de": "Löffel",
-    "tr": "spoon"
+    "tr": "spoon",
+    "example": "I need a spoon."
   },
   {
     "de": "Messer",
-    "tr": "knife"
+    "tr": "knife",
+    "example": "The knife is sharp."
   },
   {
     "de": "Gabel",
-    "tr": "fork"
+    "tr": "fork",
+    "example": "The fork is on the left."
   },
   {
     "de": "Restaurant",
-    "tr": "restaurant"
+    "tr": "restaurant",
+    "example": "The restaurant is full."
   },
   {
     "de": "Rechnung",
-    "tr": "bill"
+    "tr": "bill",
+    "example": "The bill, please!"
   },
   {
     "de": "Speisekarte",
-    "tr": "menu"
+    "tr": "menu",
+    "example": "The menu, please."
   },
   {
     "de": "Handy",
-    "tr": "mobile phone"
+    "tr": "mobile phone",
+    "example": "My mobile phone is dead."
   },
   {
     "de": "Computer",
-    "tr": "computer"
+    "tr": "computer",
+    "example": "The computer is slow."
   },
   {
     "de": "Brief",
-    "tr": "letter"
+    "tr": "letter",
+    "example": "I'm writing a letter."
   },
   {
     "de": "E-Mail",
-    "tr": "email"
+    "tr": "email",
+    "example": "I'll send you an email."
   },
   {
     "de": "Telefon",
-    "tr": "telephone"
+    "tr": "telephone",
+    "example": "The phone is ringing."
   },
   {
     "de": "Nachricht",
-    "tr": "message"
+    "tr": "message",
+    "example": "I have a message for you."
   },
   {
     "de": "Adresse",
-    "tr": "address"
+    "tr": "address",
+    "example": "What's your address?"
   },
   {
     "de": "Nummer",
-    "tr": "number"
+    "tr": "number",
+    "example": "What's your number?"
   },
   {
     "de": "Wort",
-    "tr": "word"
+    "tr": "word",
+    "example": "The word is new to me."
   },
   {
     "de": "Frage",
-    "tr": "question"
+    "tr": "question",
+    "example": "I have a question."
   },
   {
     "de": "Hobby",
-    "tr": "hobby"
+    "tr": "hobby",
+    "example": "My hobby is reading."
   },
   {
     "de": "Film",
-    "tr": "film"
+    "tr": "film",
+    "example": "The film was good."
   },
   {
     "de": "Kino",
-    "tr": "cinema"
+    "tr": "cinema",
+    "example": "Shall we go to the cinema?"
   },
   {
     "de": "Lied",
-    "tr": "song"
+    "tr": "song",
+    "example": "The song is beautiful."
   },
   {
     "de": "Spiel",
-    "tr": "game"
+    "tr": "game",
+    "example": "The game starts at three."
   },
   {
     "de": "Fest",
-    "tr": "celebration"
+    "tr": "celebration",
+    "example": "The celebration was great."
   },
   {
     "de": "Urlaub",
-    "tr": "holiday"
+    "tr": "holiday",
+    "example": "On holiday I go to the seaside."
   },
   {
     "de": "Party",
-    "tr": "party"
+    "tr": "party",
+    "example": "The party is on Saturday."
   },
   {
     "de": "Foto",
-    "tr": "photo"
+    "tr": "photo",
+    "example": "The photo is beautiful."
   },
   {
     "de": "Ausflug",
-    "tr": "excursion"
+    "tr": "excursion",
+    "example": "We're going on an excursion on Sunday."
   },
   {
     "de": "Mensch",
-    "tr": "person"
+    "tr": "person",
+    "example": "He is a nice person."
   },
   {
     "de": "Nachbar",
-    "tr": "neighbour"
+    "tr": "neighbour",
+    "example": "My neighbour is very loud."
   },
   {
     "de": "Gast",
-    "tr": "guest"
+    "tr": "guest",
+    "example": "We have guests today."
   },
   {
     "de": "Baby",
-    "tr": "baby"
+    "tr": "baby",
+    "example": "The baby is sleeping."
   },
   {
     "de": "Junge",
-    "tr": "boy"
+    "tr": "boy",
+    "example": "The boy is playing football."
   },
   {
     "de": "Mädchen",
-    "tr": "girl"
+    "tr": "girl",
+    "example": "The girl is singing."
   },
   {
     "de": "Familie",
-    "tr": "family"
+    "tr": "family",
+    "example": "My family is big."
   },
   {
     "de": "Name",
-    "tr": "name"
+    "tr": "name",
+    "example": "What is your name?"
   },
   {
     "de": "Land",
-    "tr": "country"
+    "tr": "country",
+    "example": "Germany is a beautiful country."
   },
   {
     "de": "Sprache",
-    "tr": "language"
+    "tr": "language",
+    "example": "German is a difficult language."
   },
   {
     "de": "Schlüssel",
-    "tr": "key"
+    "tr": "key",
+    "example": "Where is my key?"
   },
   {
     "de": "Lampe",
-    "tr": "lamp"
+    "tr": "lamp",
+    "example": "The lamp is broken."
   },
   {
     "de": "Sofa",
-    "tr": "sofa"
+    "tr": "sofa",
+    "example": "The sofa is comfortable."
   },
   {
     "de": "Schrank",
-    "tr": "cupboard"
+    "tr": "cupboard",
+    "example": "The cupboard is full."
   },
   {
     "de": "Kühlschrank",
-    "tr": "fridge"
+    "tr": "fridge",
+    "example": "The milk is in the fridge."
   },
   {
     "de": "Treppe",
-    "tr": "stairs"
+    "tr": "stairs",
+    "example": "The stairs are steep."
   },
   {
     "de": "Balkon",
-    "tr": "balcony"
+    "tr": "balcony",
+    "example": "We're sitting on the balcony."
   },
   {
     "de": "Wand",
-    "tr": "wall"
+    "tr": "wall",
+    "example": "The picture is hanging on the wall."
   },
   {
     "de": "Boden",
-    "tr": "floor"
+    "tr": "floor",
+    "example": "The bag is on the floor."
   },
   {
     "de": "Problem",
-    "tr": "problem"
+    "tr": "problem",
+    "example": "No problem!"
   }
 ]

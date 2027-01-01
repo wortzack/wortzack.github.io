@@ -1,0 +1,209 @@
+[
+  {
+    "de": "hier",
+    "tr": "here",
+    "example": "I live here."
+  },
+  {
+    "de": "da",
+    "tr": "there (pointing)",
+    "example": "There's the station.",
+    "note": "a place you point to or have just mentioned"
+  },
+  {
+    "de": "dort",
+    "tr": "there (over there)",
+    "example": "My house is over there."
+  },
+  {
+    "de": "heute",
+    "tr": "today",
+    "example": "Today is Monday."
+  },
+  {
+    "de": "morgen",
+    "tr": "tomorrow",
+    "example": "I have tomorrow off.",
+    "note": "morgen — tomorrow; der Morgen — morning"
+  },
+  {
+    "de": "gestern",
+    "tr": "yesterday",
+    "example": "Yesterday I was at the cinema."
+  },
+  {
+    "de": "jetzt",
+    "tr": "now",
+    "example": "I don't have time now."
+  },
+  {
+    "de": "immer",
+    "tr": "always",
+    "example": "He's always late."
+  },
+  {
+    "de": "oft",
+    "tr": "often",
+    "example": "We often go to the cinema."
+  },
+  {
+    "de": "manchmal",
+    "tr": "sometimes",
+    "example": "Sometimes I go by bike."
+  },
+  {
+    "de": "nie",
+    "tr": "never",
+    "example": "I never drink coffee.",
+    "note": "nie is already negative: no nicht is needed"
+  },
+  {
+    "de": "schon",
+    "tr": "already",
+    "example": "I'm ready already."
+  },
+  {
+    "de": "noch",
+    "tr": "still, more",
+    "example": "I have one more question."
+  },
+  {
+    "de": "bald",
+    "tr": "soon",
+    "example": "It'll soon be the weekend."
+  },
+  {
+    "de": "gleich",
+    "tr": "in a moment",
+    "example": "I'm coming in a moment."
+  },
+  {
+    "de": "sofort",
+    "tr": "immediately, at once",
+    "example": "Please come at once!"
+  },
+  {
+    "de": "später",
+    "tr": "later",
+    "example": "I'll call you later."
+  },
+  {
+    "de": "zuerst",
+    "tr": "first (of all)",
+    "example": "First I'll have a coffee.",
+    "note": "at the start of a sentence the verb comes right after it (Zuerst trinke ich)"
+  },
+  {
+    "de": "dann",
+    "tr": "then",
+    "example": "Then we'll go home."
+  },
+  {
+    "de": "danach",
+    "tr": "after that",
+    "example": "After that I'm free."
+  },
+  {
+    "de": "auch",
+    "tr": "also, too",
+    "example": "I'm coming too."
+  },
+  {
+    "de": "sehr",
+    "tr": "very",
+    "example": "The food is very good."
+  },
+  {
+    "de": "gern",
+    "tr": "with pleasure, gladly",
+    "example": "I like reading.",
+    "note": "verb + gern — to like doing something"
+  },
+  {
+    "de": "nur",
+    "tr": "only",
+    "example": "I only have ten euros."
+  },
+  {
+    "de": "zusammen",
+    "tr": "together",
+    "example": "We cook together."
+  },
+  {
+    "de": "allein",
+    "tr": "alone",
+    "example": "She lives alone."
+  },
+  {
+    "de": "links",
+    "tr": "left, on the left",
+    "example": "Turn left here."
+  },
+  {
+    "de": "rechts",
+    "tr": "right, on the right",
+    "example": "The bank is on the right."
+  },
+  {
+    "de": "geradeaus",
+    "tr": "straight on",
+    "example": "Keep going straight on."
+  },
+  {
+    "de": "oben",
+    "tr": "upstairs, at the top",
+    "example": "The bathroom is upstairs."
+  },
+  {
+    "de": "unten",
+    "tr": "downstairs, at the bottom",
+    "example": "The kitchen is downstairs."
+  },
+  {
+    "de": "vielleicht",
+    "tr": "maybe, perhaps",
+    "example": "Maybe I'll come tomorrow."
+  },
+  {
+    "de": "leider",
+    "tr": "unfortunately",
+    "example": "Unfortunately I don't have time."
+  },
+  {
+    "de": "wieder",
+    "tr": "again",
+    "example": "He is ill again."
+  },
+  {
+    "de": "genug",
+    "tr": "enough",
+    "example": "I have enough money."
+  },
+  {
+    "de": "fast",
+    "tr": "almost",
+    "example": "I'm almost ready."
+  },
+  {
+    "de": "wirklich",
+    "tr": "really",
+    "example": "That's really good."
+  },
+  {
+    "de": "morgens",
+    "tr": "in the mornings",
+    "example": "In the mornings I drink tea.",
+    "note": "-s: every time (each morning)"
+  },
+  {
+    "de": "abends",
+    "tr": "in the evenings",
+    "example": "In the evenings I watch TV.",
+    "note": "-s: every time (each evening)"
+  },
+  {
+    "de": "natürlich",
+    "tr": "of course",
+    "example": "Of course I'll help you."
+  }
+]
