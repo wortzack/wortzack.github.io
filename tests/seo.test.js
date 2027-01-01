@@ -29,7 +29,7 @@ test("title, description and canonical address", () => {
   for (const p of ["og:title", "og:description", "og:url", "og:image", "og:locale"])
     assert.ok(meta("property", p), p);
   assert.equal(meta("property", "og:url"), URL);
-  assert.equal(meta("property", "og:image"), URL + "icons/og-image.png");
+  assert.equal(meta("property", "og:image"), URL + "icons/og-image.png?v=2");
   const png = fs.readFileSync(path.join(ROOT, "icons/og-image.png"));
   assert.deepEqual(
     [png.readUInt32BE(16), png.readUInt32BE(20)],

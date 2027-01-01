@@ -95,7 +95,7 @@ function build() {
 <meta property="og:url" content="${URL}words.html" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(desc)}" />
-<meta property="og:image" content="${URL}icons/og-image.png" />
+<meta property="og:image" content="${URL}icons/og-image.png?v=2" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>

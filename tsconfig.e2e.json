@@ -5,5 +5,5 @@
     "moduleResolution": "nodenext",
     "types": ["node"]
   },
-  "include": ["e2e/**/*.js"]
+  "include": ["e2e/**/*.js", "tools/make-og.js"]
 }

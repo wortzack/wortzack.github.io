@@ -1,6 +1,7 @@
 // Google Analytics 4, only with consent, and the screen names it gets.
 
 import { MODES } from "./config.js";
+import { dictPage } from "./dict.js";
 import { tr, docPage } from "./i18n.js";
 import { POS, secLabel } from "./home.js";
 import { render } from "./main.js";
@@ -11,7 +12,7 @@ import { $, btn, el } from "./util.js";
 // not on localhost or from a file, and only once GA_ID is set. Until the visitor taps "Allow"
 // nothing of Google loads and no cookie is set; "No, thanks" or the switch in the settings stops it.
 // The page is one screen that redraws itself, so each screen is sent as a page of its own:
-// /, /pos/verb, /topic/inf, /round/inf/choice, /done/inf/choice …
+// /, /pos/verb, /topic/inf, /round/inf/choice, /done/inf/choice, /dict, /dict/word …
 const GA_ID = "G-VW0WXZRD6B"; // from analytics.google.com: the web stream of wortzack.github.io
 const CONSENT_KEY = "wortzack.stats"; // "1" allowed, "0" refused, nothing: not asked yet
 // not const: the tests switch it on
@@ -115,6 +116,9 @@ export function statsToggle() {
   );
 }
 function screenOf() {
+  // before the round: the dictionary keeps it open. Neither the word nor what was typed is sent
+  if (tab === "dict")
+    return { path: dictPage() === "dict" ? "/dict" : "/dict/word", title: tr("dict.title") };
   if (tab === "stats") return { path: "/stats", title: tr("stats.title") };
   if (tab === "set") return { path: "/settings", title: tr("settings.title") };
   if (tab === "home") return { path: "/", title: tr("ga.screen.home") };

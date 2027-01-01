@@ -14,7 +14,12 @@ test("index.html and the manifest are built from their templates as they are now
 });
 
 test("the templates and the builders hold no Russian text of their own", () => {
-  const files = [...PAGES.map(([from]) => from), "tools/build-site.js", "tools/build-words.js"];
+  const files = [
+    ...PAGES.map(([from]) => from),
+    "tools/build-site.js",
+    "tools/build-words.js",
+    "tools/make-og.js",
+  ];
   for (const f of files)
     assert.equal(
       read(f)
@@ -26,7 +31,9 @@ test("the templates and the builders hold no Russian text of their own", () => {
 });
 
 test("site/ru.json: every text is used", () => {
-  const sources = [...PAGES.map(([from]) => from), "tools/build-words.js"].map(read).join("\n");
+  const sources = [...PAGES.map(([from]) => from), "tools/build-words.js", "tools/make-og.js"]
+    .map(read)
+    .join("\n");
   for (const key of Object.keys(JSON.parse(read("site/ru.json")))) {
     const faq = key.match(/^words\.faq\.\w+\.[qa]$/); // asked for by a built key, one per question
     assert.ok(faq || sources.includes(key), `${key} is not used`);

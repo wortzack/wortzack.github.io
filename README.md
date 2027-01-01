@@ -60,6 +60,8 @@ Its translation: `{ "de": "gehen", "tr": "…", "example": "…", "perfektExampl
 
 New words are recorded with `python3 tools/make-audio.py <model.onnx> --only-new`, once for each voice (Thorsten and Kerstin, Piper); setup is described at the top of the script.
 
+The picture of a shared link is drawn by `node tools/make-og.js`; run it when the number of verbs or the levels change.
+
 ## Languages
 
 The language is the one chosen in the settings, saved on the device; else Russian for who already has progress or has Russian among the device languages, else English (`pickLang`). A language in `UNFINISHED` (now English) is never picked by itself, and what it has not translated shows in Russian. "My hint" is kept for each language apart.
