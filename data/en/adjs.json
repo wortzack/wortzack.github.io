@@ -1,402 +1,502 @@
 [
   {
     "de": "gut",
-    "tr": "good"
+    "tr": "good",
+    "example": "The food is very good."
   },
   {
     "de": "schlecht",
-    "tr": "bad"
+    "tr": "bad",
+    "example": "The weather is bad."
   },
   {
     "de": "groß",
-    "tr": "big"
+    "tr": "big",
+    "example": "Our house is big."
   },
   {
     "de": "klein",
-    "tr": "small"
+    "tr": "small",
+    "example": "The flat is small."
   },
   {
     "de": "alt",
-    "tr": "old"
+    "tr": "old",
+    "example": "My car is old."
   },
   {
     "de": "neu",
-    "tr": "new"
+    "tr": "new",
+    "example": "The mobile phone is new."
   },
   {
     "de": "jung",
-    "tr": "young"
+    "tr": "young",
+    "example": "My sister is young."
   },
   {
     "de": "lang",
-    "tr": "long"
+    "tr": "long",
+    "example": "The way is long."
   },
   {
     "de": "kurz",
-    "tr": "short"
+    "tr": "short",
+    "example": "The film is short."
   },
   {
     "de": "schön",
-    "tr": "beautiful"
+    "tr": "beautiful",
+    "example": "The city is beautiful."
   },
   {
     "de": "hoch",
-    "tr": "high"
+    "tr": "high",
+    "example": "The mountain is very high."
   },
   {
     "de": "niedrig",
-    "tr": "low"
+    "tr": "low",
+    "example": "The table is too low."
   },
   {
     "de": "breit",
-    "tr": "wide"
+    "tr": "wide",
+    "example": "The street is wide."
   },
   {
     "de": "schmal",
-    "tr": "narrow"
+    "tr": "narrow",
+    "example": "The path is narrow."
   },
   {
     "de": "dick",
-    "tr": "thick, fat"
+    "tr": "thick, fat",
+    "example": "The book is thick."
   },
   {
     "de": "dünn",
-    "tr": "thin"
+    "tr": "thin",
+    "example": "He is very thin."
   },
   {
     "de": "schwer",
-    "tr": "heavy"
+    "tr": "heavy",
+    "example": "The suitcase is heavy."
   },
   {
     "de": "leicht",
-    "tr": "light, easy"
+    "tr": "light, easy",
+    "example": "The bag is light."
   },
   {
     "de": "stark",
-    "tr": "strong"
+    "tr": "strong",
+    "example": "My brother is strong."
   },
   {
     "de": "schwach",
-    "tr": "weak"
+    "tr": "weak",
+    "example": "I feel weak."
   },
   {
     "de": "warm",
-    "tr": "warm"
+    "tr": "warm",
+    "example": "It's warm today."
   },
   {
     "de": "kalt",
-    "tr": "cold"
+    "tr": "cold",
+    "example": "The water is cold."
   },
   {
     "de": "heiß",
-    "tr": "hot"
+    "tr": "hot",
+    "example": "The tea is hot."
   },
   {
     "de": "kühl",
-    "tr": "cool"
+    "tr": "cool",
+    "example": "The evening is cool."
   },
   {
     "de": "nass",
-    "tr": "wet"
+    "tr": "wet",
+    "example": "My shoes are wet."
   },
   {
     "de": "trocken",
-    "tr": "dry"
+    "tr": "dry",
+    "example": "The washing is dry."
   },
   {
     "de": "hell",
-    "tr": "bright"
+    "tr": "bright",
+    "example": "The room is bright."
   },
   {
     "de": "dunkel",
-    "tr": "dark"
+    "tr": "dark",
+    "example": "In winter it gets dark early."
   },
   {
     "de": "laut",
-    "tr": "loud"
+    "tr": "loud",
+    "example": "The music is too loud."
   },
   {
     "de": "leise",
-    "tr": "quiet"
+    "tr": "quiet",
+    "example": "Please speak quietly!"
   },
   {
     "de": "schnell",
-    "tr": "fast"
+    "tr": "fast",
+    "example": "The train is fast."
   },
   {
     "de": "langsam",
-    "tr": "slow"
+    "tr": "slow",
+    "example": "Please speak slowly."
   },
   {
     "de": "früh",
-    "tr": "early"
+    "tr": "early",
+    "example": "I get up early."
   },
   {
     "de": "spät",
-    "tr": "late"
+    "tr": "late",
+    "example": "It's already late."
   },
   {
     "de": "nah",
-    "tr": "near"
+    "tr": "near",
+    "example": "The station is near."
   },
   {
     "de": "weit",
-    "tr": "far"
+    "tr": "far",
+    "example": "The school is far away."
   },
   {
     "de": "viel",
-    "tr": "much, many"
+    "tr": "much, many",
+    "example": "I have a lot of work."
   },
   {
     "de": "wenig",
-    "tr": "little, few"
+    "tr": "little, few",
+    "example": "We have little time."
   },
   {
     "de": "voll",
-    "tr": "full"
+    "tr": "full",
+    "example": "The bus is full."
   },
   {
     "de": "leer",
-    "tr": "empty"
+    "tr": "empty",
+    "example": "The fridge is empty."
   },
   {
     "de": "teuer",
-    "tr": "expensive"
+    "tr": "expensive",
+    "example": "The hotel is expensive."
   },
   {
     "de": "billig",
-    "tr": "cheap"
+    "tr": "cheap",
+    "example": "The T-shirt is cheap."
   },
   {
     "de": "reich",
-    "tr": "rich"
+    "tr": "rich",
+    "example": "He is very rich."
   },
   {
     "de": "arm",
-    "tr": "poor"
+    "tr": "poor",
+    "example": "The family is poor."
   },
   {
     "de": "richtig",
-    "tr": "right"
+    "tr": "right",
+    "example": "The answer is right."
   },
   {
     "de": "falsch",
-    "tr": "wrong"
+    "tr": "wrong",
+    "example": "That's wrong."
   },
   {
     "de": "einfach",
-    "tr": "simple"
+    "tr": "simple",
+    "example": "The task is simple."
   },
   {
     "de": "schwierig",
-    "tr": "difficult"
+    "tr": "difficult",
+    "example": "German is difficult."
   },
   {
     "de": "wichtig",
-    "tr": "important"
+    "tr": "important",
+    "example": "The appointment is important."
   },
   {
     "de": "sicher",
-    "tr": "safe, sure"
+    "tr": "safe, sure",
+    "example": "Are you sure?"
   },
   {
     "de": "glücklich",
-    "tr": "happy"
+    "tr": "happy",
+    "example": "I'm very happy."
   },
   {
     "de": "traurig",
-    "tr": "sad"
+    "tr": "sad",
+    "example": "Why are you sad?"
   },
   {
     "de": "müde",
-    "tr": "tired"
+    "tr": "tired",
+    "example": "I'm tired today."
   },
   {
     "de": "wach",
-    "tr": "awake"
+    "tr": "awake",
+    "example": "Are you awake already?"
   },
   {
     "de": "krank",
-    "tr": "ill"
+    "tr": "ill",
+    "example": "My child is ill."
   },
   {
     "de": "gesund",
-    "tr": "healthy"
+    "tr": "healthy",
+    "example": "Fruit is healthy."
   },
   {
     "de": "ruhig",
-    "tr": "calm"
+    "tr": "calm",
+    "example": "The street is quiet."
   },
   {
     "de": "nervös",
-    "tr": "nervous"
+    "tr": "nervous",
+    "example": "I'm nervous before the exam."
   },
   {
     "de": "froh",
-    "tr": "glad"
+    "tr": "glad",
+    "example": "I'm glad you're here."
   },
   {
     "de": "böse",
-    "tr": "angry"
+    "tr": "angry",
+    "example": "Are you angry with me?"
   },
   {
     "de": "nett",
-    "tr": "nice"
+    "tr": "nice",
+    "example": "The neighbour is nice."
   },
   {
     "de": "freundlich",
-    "tr": "friendly"
+    "tr": "friendly",
+    "example": "The shop assistant is friendly."
   },
   {
     "de": "lustig",
-    "tr": "funny"
+    "tr": "funny",
+    "example": "The film is funny."
   },
   {
     "de": "ernst",
-    "tr": "serious"
+    "tr": "serious",
+    "example": "That's a serious problem."
   },
   {
     "de": "klug",
-    "tr": "clever"
+    "tr": "clever",
+    "example": "She is very clever."
   },
   {
     "de": "dumm",
-    "tr": "stupid"
+    "tr": "stupid",
+    "example": "That was a stupid idea."
   },
   {
     "de": "fleißig",
-    "tr": "hard-working"
+    "tr": "hard-working",
+    "example": "He is a hard-working pupil."
   },
   {
     "de": "faul",
-    "tr": "lazy"
+    "tr": "lazy",
+    "example": "I'm lazy on Sundays."
   },
   {
     "de": "höflich",
-    "tr": "polite"
+    "tr": "polite",
+    "example": "The child is polite."
   },
   {
     "de": "ehrlich",
-    "tr": "honest"
+    "tr": "honest",
+    "example": "Please be honest!"
   },
   {
     "de": "frisch",
-    "tr": "fresh"
+    "tr": "fresh",
+    "example": "The bread is fresh."
   },
   {
     "de": "süß",
-    "tr": "sweet"
+    "tr": "sweet",
+    "example": "The cake is very sweet."
   },
   {
     "de": "sauer",
-    "tr": "sour"
+    "tr": "sour",
+    "example": "The lemon is sour."
   },
   {
     "de": "salzig",
-    "tr": "salty"
+    "tr": "salty",
+    "example": "The soup is too salty."
   },
   {
     "de": "scharf",
-    "tr": "spicy, sharp"
+    "tr": "spicy, sharp",
+    "example": "The food is spicy."
   },
   {
     "de": "lecker",
-    "tr": "tasty"
+    "tr": "tasty",
+    "example": "The pizza is tasty."
   },
   {
     "de": "sauber",
-    "tr": "clean"
+    "tr": "clean",
+    "example": "The kitchen is clean."
   },
   {
     "de": "schmutzig",
-    "tr": "dirty"
+    "tr": "dirty",
+    "example": "The trousers are dirty."
   },
   {
     "de": "bequem",
-    "tr": "comfortable"
+    "tr": "comfortable",
+    "example": "The sofa is comfortable."
   },
   {
     "de": "praktisch",
-    "tr": "practical"
+    "tr": "practical",
+    "example": "The bag is practical."
   },
   {
     "de": "rot",
-    "tr": "red"
+    "tr": "red",
+    "example": "The tomato is red."
   },
   {
     "de": "blau",
-    "tr": "blue"
+    "tr": "blue",
+    "example": "The sky is blue."
   },
   {
     "de": "grün",
-    "tr": "green"
+    "tr": "green",
+    "example": "The grass is green."
   },
   {
     "de": "gelb",
-    "tr": "yellow"
+    "tr": "yellow",
+    "example": "The banana is yellow."
   },
   {
     "de": "schwarz",
-    "tr": "black"
+    "tr": "black",
+    "example": "My cat is black."
   },
   {
     "de": "weiß",
-    "tr": "white"
+    "tr": "white",
+    "example": "The snow is white."
   },
   {
     "de": "grau",
-    "tr": "grey"
+    "tr": "grey",
+    "example": "The sky is grey today."
   },
   {
     "de": "braun",
-    "tr": "brown"
+    "tr": "brown",
+    "example": "The table is brown."
   },
   {
     "de": "bunt",
-    "tr": "colourful"
+    "tr": "colourful",
+    "example": "The dress is colourful."
   },
   {
     "de": "rosa",
-    "tr": "pink"
+    "tr": "pink",
+    "example": "She's wearing a pink jacket."
   },
   {
     "de": "interessant",
-    "tr": "interesting"
+    "tr": "interesting",
+    "example": "The book is interesting."
   },
   {
     "de": "langweilig",
-    "tr": "boring"
+    "tr": "boring",
+    "example": "The film was boring."
   },
   {
     "de": "modern",
-    "tr": "modern"
+    "tr": "modern",
+    "example": "The kitchen is modern."
   },
   {
     "de": "fremd",
-    "tr": "foreign, strange"
+    "tr": "foreign, strange",
+    "example": "I'm a stranger here."
   },
   {
     "de": "bekannt",
-    "tr": "known"
+    "tr": "known",
+    "example": "The song is very well known."
   },
   {
     "de": "berühmt",
-    "tr": "famous"
+    "tr": "famous",
+    "example": "He is a famous singer."
   },
   {
     "de": "gefährlich",
-    "tr": "dangerous"
+    "tr": "dangerous",
+    "example": "The road is dangerous."
   },
   {
     "de": "ledig",
-    "tr": "single"
+    "tr": "single",
+    "example": "I'm single."
   },
   {
     "de": "verheiratet",
-    "tr": "married"
+    "tr": "married",
+    "example": "My parents are married."
   },
   {
     "de": "kaputt",
-    "tr": "broken"
+    "tr": "broken",
+    "example": "My mobile phone is broken."
   }
 ]

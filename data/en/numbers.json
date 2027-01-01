@@ -1,0 +1,217 @@
+[
+  {
+    "de": "null",
+    "tr": "zero (0)",
+    "example": "The score is nil-nil."
+  },
+  {
+    "de": "eins",
+    "tr": "one (1)",
+    "example": "Bus number one goes to the station.",
+    "note": "eins when counting; before a noun: ein Apfel"
+  },
+  {
+    "de": "zwei",
+    "tr": "two (2)",
+    "example": "I have two children."
+  },
+  {
+    "de": "drei",
+    "tr": "three (3)",
+    "example": "We're staying in Berlin for three days."
+  },
+  {
+    "de": "vier",
+    "tr": "four (4)",
+    "example": "The flat has four rooms."
+  },
+  {
+    "de": "fünf",
+    "tr": "five (5)",
+    "example": "It's five o'clock."
+  },
+  {
+    "de": "sechs",
+    "tr": "six (6)",
+    "example": "The course starts at six."
+  },
+  {
+    "de": "sieben",
+    "tr": "seven (7)",
+    "example": "The week has seven days."
+  },
+  {
+    "de": "acht",
+    "tr": "eight (8)",
+    "example": "I work eight hours a day."
+  },
+  {
+    "de": "neun",
+    "tr": "nine (9)",
+    "example": "The child is nine years old."
+  },
+  {
+    "de": "zehn",
+    "tr": "ten (10)",
+    "example": "That costs ten euros."
+  },
+  {
+    "de": "elf",
+    "tr": "eleven (11)",
+    "example": "The train arrives at eleven o'clock."
+  },
+  {
+    "de": "zwölf",
+    "tr": "twelve (12)",
+    "example": "A year has twelve months."
+  },
+  {
+    "de": "dreizehn",
+    "tr": "thirteen (13)",
+    "example": "My son is thirteen."
+  },
+  {
+    "de": "vierzehn",
+    "tr": "fourteen (14)",
+    "example": "I have fourteen days' holiday.",
+    "note": "vierzehn Tage — a fortnight"
+  },
+  {
+    "de": "fünfzehn",
+    "tr": "fifteen (15)",
+    "example": "The bus is coming in fifteen minutes."
+  },
+  {
+    "de": "sechzehn",
+    "tr": "sixteen (16)",
+    "example": "She is sixteen years old.",
+    "note": "sechs → sech-: no s"
+  },
+  {
+    "de": "siebzehn",
+    "tr": "seventeen (17)",
+    "example": "We live at number seventeen.",
+    "note": "sieben → sieb-"
+  },
+  {
+    "de": "achtzehn",
+    "tr": "eighteen (18)",
+    "example": "At eighteen you're allowed to drive."
+  },
+  {
+    "de": "neunzehn",
+    "tr": "nineteen (19)",
+    "example": "There are nineteen people on the course."
+  },
+  {
+    "de": "zwanzig",
+    "tr": "twenty (20)",
+    "example": "I've been waiting for twenty minutes."
+  },
+  {
+    "de": "einundzwanzig",
+    "tr": "twenty-one (21)",
+    "example": "He is twenty-one years old.",
+    "note": "units come first: ein-und-zwanzig, the same from 21 to 99"
+  },
+  {
+    "de": "dreißig",
+    "tr": "thirty (30)",
+    "example": "The month has thirty days.",
+    "note": "with ß, not -zig"
+  },
+  {
+    "de": "vierzig",
+    "tr": "forty (40)",
+    "example": "My father is forty."
+  },
+  {
+    "de": "fünfzig",
+    "tr": "fifty (50)",
+    "example": "The ticket costs fifty euros."
+  },
+  {
+    "de": "sechzig",
+    "tr": "sixty (60)",
+    "example": "An hour has sixty minutes.",
+    "note": "sechs → sech-: no s"
+  },
+  {
+    "de": "siebzig",
+    "tr": "seventy (70)",
+    "example": "My granny is seventy.",
+    "note": "sieben → sieb-"
+  },
+  {
+    "de": "achtzig",
+    "tr": "eighty (80)",
+    "example": "You can drive at eighty here."
+  },
+  {
+    "de": "neunzig",
+    "tr": "ninety (90)",
+    "example": "The film lasts ninety minutes."
+  },
+  {
+    "de": "hundert",
+    "tr": "a hundred (100)",
+    "example": "The bike costs a hundred euros."
+  },
+  {
+    "de": "tausend",
+    "tr": "a thousand (1000)",
+    "example": "A thousand people live here."
+  },
+  {
+    "de": "eine Million",
+    "tr": "a million",
+    "example": "The city has a million inhabitants.",
+    "note": "a noun: zwei Millionen"
+  },
+  {
+    "de": "erste",
+    "tr": "first (1st)",
+    "example": "Today is the first of May.",
+    "note": "dates take the ordinal: der erste Mai"
+  },
+  {
+    "de": "zweite",
+    "tr": "second (2nd)",
+    "example": "The second street on the left."
+  },
+  {
+    "de": "dritte",
+    "tr": "third (3rd)",
+    "example": "She lives on the third floor.",
+    "note": "exception: dritte"
+  },
+  {
+    "de": "vierte",
+    "tr": "fourth (4th)",
+    "example": "This is the fourth lesson today.",
+    "note": "up to 19: number + -te"
+  },
+  {
+    "de": "fünfte",
+    "tr": "fifth (5th)",
+    "example": "My birthday is on the fifth of July."
+  },
+  {
+    "de": "siebte",
+    "tr": "seventh (7th)",
+    "example": "Year seven is hard.",
+    "note": "sieben → siebte"
+  },
+  {
+    "de": "achte",
+    "tr": "eighth (8th)",
+    "example": "Today is the eighth of June.",
+    "note": "only one t: achte"
+  },
+  {
+    "de": "zwanzigste",
+    "tr": "twentieth (20th)",
+    "example": "We're going away on the twentieth of May.",
+    "note": "from 20: number + -ste"
+  }
+]

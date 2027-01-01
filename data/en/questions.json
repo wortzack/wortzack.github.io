@@ -1,82 +1,116 @@
 [
   {
     "de": "wer",
-    "tr": "who"
+    "tr": "who",
+    "example": "Who is that?",
+    "note": "who does it: Nominativ"
   },
   {
     "de": "was",
-    "tr": "what"
+    "tr": "what",
+    "example": "What are you doing today?"
   },
   {
     "de": "wo",
-    "tr": "where"
+    "tr": "where",
+    "example": "Where do you live?",
+    "note": "place: wo? — in der Stadt"
   },
   {
     "de": "wohin",
-    "tr": "where to"
+    "tr": "where to",
+    "example": "Where are you driving to?",
+    "note": "direction: wohin? — in die Stadt"
   },
   {
     "de": "woher",
-    "tr": "where from"
+    "tr": "where from",
+    "example": "Where do you come from?",
+    "note": "Woher kommst du? — Aus …"
   },
   {
     "de": "wann",
-    "tr": "when"
+    "tr": "when",
+    "example": "When does the course start?"
   },
   {
     "de": "warum",
-    "tr": "why"
+    "tr": "why",
+    "example": "Why are you learning German?",
+    "note": "with weil, the verb goes to the end of the answer"
   },
   {
     "de": "wie",
-    "tr": "how"
+    "tr": "how",
+    "example": "What's your name?"
   },
   {
     "de": "wie viel",
-    "tr": "how much"
+    "tr": "how much",
+    "example": "How much is that?",
+    "note": "wie viel + Geld, Zeit, Wasser"
   },
   {
     "de": "wie viele",
-    "tr": "how many"
+    "tr": "how many",
+    "example": "How many children do you have?",
+    "note": "wie viele + plural: Kinder, Tage"
   },
   {
     "de": "wen",
-    "tr": "whom"
+    "tr": "whom",
+    "example": "Who are you visiting at the weekend?",
+    "note": "Akkusativ of wer"
   },
   {
     "de": "wem",
-    "tr": "to whom"
+    "tr": "to whom",
+    "example": "Whose bag is this?",
+    "note": "Dativ of wer"
   },
   {
     "de": "welcher",
-    "tr": "which"
+    "tr": "which",
+    "example": "Which bus goes to the station?",
+    "note": "like der: welcher / welche / welches"
   },
   {
     "de": "was für ein",
-    "tr": "what kind of"
+    "tr": "what kind of",
+    "example": "What kind of car do you have?",
+    "note": "was für ein / eine + noun"
   },
   {
     "de": "wie alt",
-    "tr": "how old"
+    "tr": "how old",
+    "example": "How old is your son?",
+    "note": "Wie alt bist du? — Ich bin 30."
   },
   {
     "de": "wie lange",
-    "tr": "how long"
+    "tr": "how long",
+    "example": "How long is the film?"
   },
   {
     "de": "wie oft",
-    "tr": "how often"
+    "tr": "how often",
+    "example": "How often do you do sport?"
   },
   {
     "de": "um wie viel Uhr",
-    "tr": "at what time"
+    "tr": "at what time",
+    "example": "What time are you coming?",
+    "note": "answer: um acht Uhr"
   },
   {
     "de": "seit wann",
-    "tr": "since when"
+    "tr": "since when",
+    "example": "How long have you lived here?",
+    "note": "answer: seit + Dativ"
   },
   {
     "de": "bis wann",
-    "tr": "until when"
+    "tr": "until when",
+    "example": "How late are you working today?"
   }
 ]

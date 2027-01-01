@@ -68,7 +68,7 @@ The language is the one chosen in the settings, saved on the device; else Russia
 
 The code takes texts by key: `tr("quiz.streak", { n })`, `trn("count.block", n)` for plurals, `trNodes` for texts with links. Write the whole key literally and translate whole phrases; the tests check keys, parameters and plural forms.
 
-A new language needs `lang/<code>.json`, a complete `data/<code>/`, `site/<code>.json`, the code in `LANGS` (`js/i18n.js`), `data/<code>` in `tools/build-sw.js`, and its own `privacy.html`, `licenses.html`, `llms.txt` (the English ones are in `en/`). The site builders still build Russian only (`tools/site-texts.js`). English: `lang/en.json` is ready, `data/en/` has the A1, A2 and B1 verbs in full and short meanings for much of the rest.
+A new language needs `lang/<code>.json`, a complete `data/<code>/`, `site/<code>.json`, the code in `LANGS` (`js/i18n.js`), `data/<code>` in `tools/build-sw.js`, and its own `privacy.html`, `licenses.html`, `llms.txt` (the English ones are in `en/`). The site builders still build Russian only (`tools/site-texts.js`). English: `lang/en.json` is ready, `data/en/` has every word the app shows (the hidden B2 verbs have only short meanings).
 
 ## Licence
 

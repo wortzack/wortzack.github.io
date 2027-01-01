@@ -1,0 +1,128 @@
+[
+  {
+    "de": "und",
+    "tr": "and",
+    "example": "I drink coffee and eat a roll.",
+    "note": "the word order does not change"
+  },
+  {
+    "de": "oder",
+    "tr": "or",
+    "example": "Would you like tea or coffee?",
+    "note": "the word order does not change"
+  },
+  {
+    "de": "aber",
+    "tr": "but",
+    "example": "The car is old but good.",
+    "note": "the word order does not change"
+  },
+  {
+    "de": "denn",
+    "tr": "for, as",
+    "example": "I'm staying at home, for I'm ill.",
+    "note": "the word order does not change: denn ich bin krank"
+  },
+  {
+    "de": "weil",
+    "tr": "because",
+    "example": "I'm staying at home because I'm ill.",
+    "note": "the verb goes to the end: weil ich krank bin"
+  },
+  {
+    "de": "wenn",
+    "tr": "if, when(ever)",
+    "example": "If it rains, I stay at home.",
+    "note": "verb at the end; then the verb comes first: bleibe ich"
+  },
+  {
+    "de": "dass",
+    "tr": "that",
+    "example": "I know that you're tired.",
+    "note": "verb at the end: dass du müde bist"
+  },
+  {
+    "de": "sondern",
+    "tr": "but (rather)",
+    "example": "That isn't red, it's blue.",
+    "note": "after a negation: nicht …, sondern …"
+  },
+  {
+    "de": "als",
+    "tr": "than",
+    "example": "He is taller than me.",
+    "note": "after a comparative: größer als"
+  },
+  {
+    "de": "so … wie",
+    "tr": "as … as",
+    "example": "She is as tall as her brother.",
+    "note": "equality: so groß wie"
+  },
+  {
+    "de": "ob",
+    "tr": "whether",
+    "example": "I don't know whether he's coming.",
+    "note": "verb at the end"
+  },
+  {
+    "de": "obwohl",
+    "tr": "although",
+    "example": "I'm going for a walk although it's raining.",
+    "note": "verb at the end"
+  },
+  {
+    "de": "damit",
+    "tr": "so that",
+    "example": "I study a lot so that I pass the exam.",
+    "note": "verb at the end"
+  },
+  {
+    "de": "bevor",
+    "tr": "before",
+    "example": "I have breakfast before I go to work.",
+    "note": "verb at the end"
+  },
+  {
+    "de": "nachdem",
+    "tr": "after",
+    "example": "After I've eaten, I go to bed.",
+    "note": "verb at the end"
+  },
+  {
+    "de": "während",
+    "tr": "while",
+    "example": "I listen to music while I cook.",
+    "note": "verb at the end"
+  },
+  {
+    "de": "bis",
+    "tr": "until",
+    "example": "Wait until I come.",
+    "note": "verb at the end"
+  },
+  {
+    "de": "deshalb",
+    "tr": "so, that's why",
+    "example": "I'm ill, so I'm staying at home.",
+    "note": "deshalb is followed directly by the verb"
+  },
+  {
+    "de": "trotzdem",
+    "tr": "nevertheless, anyway",
+    "example": "It's raining, but I'm going out anyway.",
+    "note": "trotzdem is followed directly by the verb"
+  },
+  {
+    "de": "falls",
+    "tr": "in case",
+    "example": "In case it rains, I'll take an umbrella.",
+    "note": "verb at the end"
+  },
+  {
+    "de": "sobald",
+    "tr": "as soon as",
+    "example": "I'll call as soon as I arrive.",
+    "note": "verb at the end"
+  }
+]
