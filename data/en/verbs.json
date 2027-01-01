@@ -752,7 +752,9 @@
   },
   {
     "de": "funktionieren",
-    "tr": "to work, function"
+    "tr": "to work, function",
+    "example": "The computer isn't working.",
+    "perfektExample": "The mobile started working again."
   },
   {
     "de": "reparieren",
@@ -792,7 +794,9 @@
   },
   {
     "de": "zurückkommen",
-    "tr": "to come back"
+    "tr": "to come back",
+    "example": "When are you coming back?",
+    "perfektExample": "She came back yesterday."
   },
   {
     "de": "aufhören",
@@ -880,7 +884,9 @@
   },
   {
     "de": "sich entscheiden",
-    "tr": "to decide"
+    "tr": "to decide",
+    "example": "I can't decide.",
+    "perfektExample": "She decided on the red dress."
   },
   {
     "de": "passen",
@@ -1650,779 +1656,1167 @@
   },
   {
     "de": "abbiegen",
-    "tr": "to turn (off)"
+    "tr": "to turn (off)",
+    "example": "Turn left at the traffic lights.",
+    "perfektExample": "We turned right at the junction."
   },
   {
     "de": "abheben",
-    "tr": "to withdraw (money)"
+    "tr": "to withdraw (money)",
+    "example": "I'm withdrawing money from the cash machine.",
+    "perfektExample": "She withdrew 100 euros."
   },
   {
     "de": "abhängen",
-    "tr": "to depend"
+    "tr": "to depend",
+    "example": "That depends on the weather.",
+    "perfektExample": "Everything depended on his answer."
   },
   {
     "de": "ablehnen",
-    "tr": "to reject, refuse"
+    "tr": "to reject, refuse",
+    "example": "He is rejecting the offer.",
+    "perfektExample": "The company rejected my application."
   },
   {
     "de": "abmachen",
-    "tr": "to agree on, arrange"
+    "tr": "to agree on, arrange",
+    "example": "We're arranging an appointment.",
+    "perfektExample": "We agreed that you would do the cooking."
   },
   {
     "de": "abnehmen",
-    "tr": "to lose weight; to take off"
+    "tr": "to lose weight; to take off",
+    "example": "I lose a kilo every month.",
+    "perfektExample": "He has lost ten kilos."
   },
   {
     "de": "abonnieren",
-    "tr": "to subscribe"
+    "tr": "to subscribe",
+    "example": "I subscribe to the newspaper.",
+    "perfektExample": "She has subscribed to the channel."
   },
   {
     "de": "absagen",
-    "tr": "to cancel"
+    "tr": "to cancel",
+    "example": "I'm cancelling the appointment.",
+    "perfektExample": "He cancelled the party."
   },
   {
     "de": "abschreiben",
-    "tr": "to copy (down)"
+    "tr": "to copy (down)",
+    "example": "He is copying the homework.",
+    "perfektExample": "She copied the text from the board."
   },
   {
     "de": "abstimmen",
-    "tr": "to vote"
+    "tr": "to vote",
+    "example": "We're voting on the proposal.",
+    "perfektExample": "The citizens voted yesterday."
   },
   {
     "de": "abwaschen",
-    "tr": "to wash up"
+    "tr": "to wash up",
+    "example": "I wash up after the meal.",
+    "perfektExample": "Have you washed up yet?"
   },
   {
     "de": "achten",
-    "tr": "to pay attention; to respect"
+    "tr": "to pay attention; to respect",
+    "example": "Please watch out for the traffic.",
+    "perfektExample": "He didn't keep an eye on the time."
   },
   {
     "de": "akzeptieren",
-    "tr": "to accept"
+    "tr": "to accept",
+    "example": "I accept your decision.",
+    "perfektExample": "She has accepted the terms."
   },
   {
     "de": "sich amüsieren",
-    "tr": "to have fun"
+    "tr": "to have fun",
+    "example": "The children are having fun in the park.",
+    "perfektExample": "We had a great time at the party."
   },
   {
     "de": "analysieren",
-    "tr": "to analyse"
+    "tr": "to analyse",
+    "example": "The doctor is analysing the blood.",
+    "perfektExample": "We have analysed the results."
   },
   {
     "de": "anerkennen",
-    "tr": "to recognise, acknowledge"
+    "tr": "to recognise, acknowledge",
+    "example": "His diploma is recognised in Germany.",
+    "perfektExample": "The authority has recognised my degree."
   },
   {
     "de": "angeben",
-    "tr": "to state; to show off"
+    "tr": "to state; to show off",
+    "example": "Please state your address.",
+    "perfektExample": "He gave a false name."
   },
   {
     "de": "anhaben",
-    "tr": "to have on, wear"
+    "tr": "to have on, wear",
+    "example": "She's wearing a red dress today.",
+    "perfektExample": "What were you wearing yesterday?"
   },
   {
     "de": "ankündigen",
-    "tr": "to announce"
+    "tr": "to announce",
+    "example": "The boss announces a meeting.",
+    "perfektExample": "The railway company has announced a strike."
   },
   {
     "de": "annehmen",
-    "tr": "to accept; to assume"
+    "tr": "to accept; to assume",
+    "example": "I'm happy to accept the invitation.",
+    "perfektExample": "He has accepted the job."
   },
   {
     "de": "anschaffen",
-    "tr": "to buy, acquire"
+    "tr": "to buy, acquire",
+    "example": "We're getting ourselves a new car.",
+    "perfektExample": "They have got a dog."
   },
   {
     "de": "anschließen",
-    "tr": "to connect"
+    "tr": "to connect",
+    "example": "I'm connecting the printer to the computer.",
+    "perfektExample": "Have you connected the washing machine?"
   },
   {
     "de": "anschnallen",
-    "tr": "to fasten (seat belt)"
+    "tr": "to fasten (seat belt)",
+    "example": "You always fasten your seat belt in the car.",
+    "perfektExample": "Have you strapped the child in?"
   },
   {
     "de": "ansprechen",
-    "tr": "to speak to, address"
+    "tr": "to speak to, address",
+    "example": "He speaks to the woman on the train.",
+    "perfektExample": "A tourist spoke to me in English."
   },
   {
     "de": "anstellen",
-    "tr": "to switch on; to employ"
+    "tr": "to switch on; to employ",
+    "example": "I'm turning the heating on.",
+    "perfektExample": "The company has taken on two new people."
   },
   {
     "de": "sich anstrengen",
-    "tr": "to make an effort"
+    "tr": "to make an effort",
+    "example": "I'm making an effort in the exam.",
+    "perfektExample": "She tried very hard."
   },
   {
     "de": "anwenden",
-    "tr": "to apply, use"
+    "tr": "to apply, use",
+    "example": "We're applying the new rule.",
+    "perfektExample": "He used the medicine correctly."
   },
   {
     "de": "anzeigen",
-    "tr": "to show; to report"
+    "tr": "to show; to report",
+    "example": "The display shows the time.",
+    "perfektExample": "She reported the theft to the police."
   },
   {
     "de": "atmen",
-    "tr": "to breathe"
+    "tr": "to breathe",
+    "example": "Breathe in deeply.",
+    "perfektExample": "He was breathing heavily."
   },
   {
     "de": "auffallen",
-    "tr": "to stand out, be noticed"
+    "tr": "to stand out, be noticed",
+    "example": "I notice a mistake.",
+    "perfektExample": "Everyone noticed his red jacket."
   },
   {
     "de": "auffordern",
-    "tr": "to ask, invite (to do)"
+    "tr": "to ask, invite (to do)",
+    "example": "The teacher asks us to speak.",
+    "perfektExample": "The police told him to stop."
   },
   {
     "de": "aufführen",
-    "tr": "to perform, stage"
+    "tr": "to perform, stage",
+    "example": "The pupils are performing a play.",
+    "perfektExample": "The pupils performed a play."
   },
   {
     "de": "aufgeben",
-    "tr": "to give up; to post"
+    "tr": "to give up; to post",
+    "example": "I'm not giving up!",
+    "perfektExample": "He has given up smoking."
   },
   {
     "de": "aufhalten",
-    "tr": "to hold up, delay"
+    "tr": "to hold up, delay",
+    "example": "I don't want to keep you long.",
+    "perfektExample": "The traffic jam held us up for an hour."
   },
   {
     "de": "aufheben",
-    "tr": "to pick up; to keep"
+    "tr": "to pick up; to keep",
+    "example": "He picks the key up off the floor.",
+    "perfektExample": "I have kept all the letters."
   },
   {
     "de": "aufladen",
-    "tr": "to charge"
+    "tr": "to charge",
+    "example": "I'm charging my mobile.",
+    "perfektExample": "Have you charged the battery?"
   },
   {
     "de": "auflösen",
-    "tr": "to dissolve"
+    "tr": "to dissolve",
+    "example": "Sugar dissolves in water.",
+    "perfektExample": "The band has split up."
   },
   {
     "de": "aufnehmen",
-    "tr": "to record; to take in"
+    "tr": "to record; to take in",
+    "example": "We're recording a video.",
+    "perfektExample": "He recorded the conversation."
   },
   {
     "de": "aufregen",
-    "tr": "to upset, excite"
+    "tr": "to upset, excite",
+    "example": "The noise upsets me.",
+    "perfektExample": "He got upset about the price."
   },
   {
     "de": "aufschreiben",
-    "tr": "to write down"
+    "tr": "to write down",
+    "example": "I'm writing the number down.",
+    "perfektExample": "Have you written down the address?"
   },
   {
     "de": "auftreten",
-    "tr": "to perform, appear"
+    "tr": "to perform, appear",
+    "example": "The band is playing tonight.",
+    "perfektExample": "She has performed in many cities."
   },
   {
     "de": "aufwachen",
-    "tr": "to wake up"
+    "tr": "to wake up",
+    "example": "I wake up at six every day.",
+    "perfektExample": "The baby woke up during the night."
   },
   {
     "de": "ausdrucken",
-    "tr": "to print out"
+    "tr": "to print out",
+    "example": "I'm printing out the ticket.",
+    "perfektExample": "Have you printed out the photos?"
   },
   {
     "de": "ausfallen",
-    "tr": "to be cancelled; to fail"
+    "tr": "to be cancelled; to fail",
+    "example": "There's no class today.",
+    "perfektExample": "The train was cancelled because of the storm."
   },
   {
     "de": "ausreichen",
-    "tr": "to be enough"
+    "tr": "to be enough",
+    "example": "The money is enough for a week.",
+    "perfektExample": "There wasn't enough time."
   },
   {
     "de": "ausrichten",
-    "tr": "to pass on (a message)"
+    "tr": "to pass on (a message)",
+    "example": "I'll give him your regards.",
+    "perfektExample": "Did you give her my message?"
   },
   {
     "de": "ausschließen",
-    "tr": "to exclude, rule out"
+    "tr": "to exclude, rule out",
+    "example": "I don't rule out a mistake.",
+    "perfektExample": "He was expelled from the club."
   },
   {
     "de": "ausstellen",
-    "tr": "to exhibit; to issue"
+    "tr": "to exhibit; to issue",
+    "example": "The museum is exhibiting paintings by Klee.",
+    "perfektExample": "The authority has issued me a new passport."
   },
   {
     "de": "aussuchen",
-    "tr": "to choose, pick"
+    "tr": "to choose, pick",
+    "example": "Choose yourself an ice cream!",
+    "perfektExample": "We have picked a lovely hotel."
   },
   {
     "de": "auswählen",
-    "tr": "to select"
+    "tr": "to select",
+    "example": "Select an answer.",
+    "perfektExample": "She selected the best photo."
   },
   {
     "de": "beachten",
-    "tr": "to observe, follow"
+    "tr": "to observe, follow",
+    "example": "Please observe the rules.",
+    "perfektExample": "He didn't take notice of the traffic sign."
   },
   {
     "de": "beantragen",
-    "tr": "to apply for"
+    "tr": "to apply for",
+    "example": "I'm applying for a visa.",
+    "perfektExample": "She has applied for child benefit."
   },
   {
     "de": "bedienen",
-    "tr": "to serve; to operate"
+    "tr": "to serve; to operate",
+    "example": "The waiter serves the guests.",
+    "perfektExample": "Are you being served?"
   },
   {
     "de": "beeinflussen",
-    "tr": "to influence"
+    "tr": "to influence",
+    "example": "The weather affects my mood.",
+    "perfektExample": "His parents influenced him strongly."
   },
   {
     "de": "sich befinden",
-    "tr": "to be located"
+    "tr": "to be located",
+    "example": "The office is on the first floor.",
+    "perfektExample": "Where was the entrance?"
   },
   {
     "de": "begegnen",
-    "tr": "to meet, come across"
+    "tr": "to meet, come across",
+    "example": "I often run into him on the bus.",
+    "perfektExample": "Yesterday I ran into my teacher."
   },
   {
     "de": "begleiten",
-    "tr": "to accompany"
+    "tr": "to accompany",
+    "example": "I'll come with you to the station.",
+    "perfektExample": "He went with his mother to the doctor."
   },
   {
     "de": "begrüßen",
-    "tr": "to greet, welcome"
+    "tr": "to greet, welcome",
+    "example": "The director welcomes the guests.",
+    "perfektExample": "She greeted us warmly."
   },
   {
     "de": "behalten",
-    "tr": "to keep; to remember"
+    "tr": "to keep; to remember",
+    "example": "You can keep the book.",
+    "perfektExample": "I didn't remember his name."
   },
   {
     "de": "behandeln",
-    "tr": "to treat"
+    "tr": "to treat",
+    "example": "The doctor is treating the patient.",
+    "perfektExample": "We were treated very kindly."
   },
   {
     "de": "behaupten",
-    "tr": "to claim"
+    "tr": "to claim",
+    "example": "He claims that he is ill.",
+    "perfektExample": "She claimed the opposite."
   },
   {
     "de": "behindern",
-    "tr": "to hinder, obstruct"
+    "tr": "to hinder, obstruct",
+    "example": "The car is obstructing the traffic.",
+    "perfektExample": "The snow hindered the work."
   },
   {
     "de": "beißen",
-    "tr": "to bite"
+    "tr": "to bite",
+    "example": "The dog doesn't bite.",
+    "perfektExample": "A mosquito bit me."
   },
   {
     "de": "beleidigen",
-    "tr": "to insult"
+    "tr": "to insult",
+    "example": "He insults his colleagues.",
+    "perfektExample": "Have I offended you?"
   },
   {
     "de": "bemerken",
-    "tr": "to notice"
+    "tr": "to notice",
+    "example": "I notice a mistake.",
+    "perfektExample": "Nobody noticed the thief."
   },
   {
     "de": "sich bemühen",
-    "tr": "to try hard"
+    "tr": "to try hard",
+    "example": "I try hard to be on time.",
+    "perfektExample": "He made an effort to get a job."
   },
   {
     "de": "benötigen",
-    "tr": "to need, require"
+    "tr": "to need, require",
+    "example": "We need your signature.",
+    "perfektExample": "I needed more time."
   },
   {
     "de": "beobachten",
-    "tr": "to watch, observe"
+    "tr": "to watch, observe",
+    "example": "I watch the birds in the garden.",
+    "perfektExample": "The police watched the house."
   },
   {
     "de": "berechnen",
-    "tr": "to calculate; to charge"
+    "tr": "to calculate; to charge",
+    "example": "The computer calculates the price.",
+    "perfektExample": "The garage charged 200 euros."
   },
   {
     "de": "beruhigen",
-    "tr": "to calm"
+    "tr": "to calm",
+    "example": "The mother calms the child.",
+    "perfektExample": "The news calmed me down."
   },
   {
     "de": "beschließen",
-    "tr": "to decide, resolve"
+    "tr": "to decide, resolve",
+    "example": "We decide to leave earlier.",
+    "perfektExample": "The government has passed a new law."
   },
   {
     "de": "beschränken",
-    "tr": "to limit"
+    "tr": "to limit",
+    "example": "We're limiting the number of guests.",
+    "perfektExample": "The time was limited to ten minutes."
   },
   {
     "de": "beschädigen",
-    "tr": "to damage"
+    "tr": "to damage",
+    "example": "The storm is damaging many roofs.",
+    "perfektExample": "Someone has damaged my car."
   },
   {
     "de": "beschäftigen",
-    "tr": "to occupy; to employ"
+    "tr": "to occupy; to employ",
+    "example": "The company employs 50 people.",
+    "perfektExample": "The problem was on my mind for a long time."
   },
   {
     "de": "besetzen",
-    "tr": "to occupy, take"
+    "tr": "to occupy, take",
+    "example": "Is this seat taken?",
+    "perfektExample": "Who was in the toilet for so long?"
   },
   {
     "de": "besitzen",
-    "tr": "to own"
+    "tr": "to own",
+    "example": "He owns two houses.",
+    "perfektExample": "She has never owned a car."
   },
   {
     "de": "besorgen",
-    "tr": "to get, buy"
+    "tr": "to get, buy",
+    "example": "I'll get the drinks.",
+    "perfektExample": "Have you got the tickets?"
   },
   {
     "de": "besprechen",
-    "tr": "to discuss"
+    "tr": "to discuss",
+    "example": "We'll discuss the problem tomorrow.",
+    "perfektExample": "They discussed the plan in the team."
   },
   {
     "de": "bestrafen",
-    "tr": "to punish"
+    "tr": "to punish",
+    "example": "The court punishes the offender.",
+    "perfektExample": "He was fined."
   },
   {
     "de": "sich beteiligen",
-    "tr": "to take part"
+    "tr": "to take part",
+    "example": "I'm taking part in the project.",
+    "perfektExample": "Everyone took part in the discussion."
   },
   {
     "de": "betreuen",
-    "tr": "to look after"
+    "tr": "to look after",
+    "example": "She looks after small children.",
+    "perfektExample": "Who looked after the dog during the holiday?"
   },
   {
     "de": "betrügen",
-    "tr": "to cheat, deceive"
+    "tr": "to cheat, deceive",
+    "example": "He cheats his customers.",
+    "perfektExample": "I was cheated when I bought it."
   },
   {
     "de": "bewegen",
-    "tr": "to move"
+    "tr": "to move",
+    "example": "I don't move enough.",
+    "perfektExample": "The film moved me deeply."
   },
   {
     "de": "beweisen",
-    "tr": "to prove"
+    "tr": "to prove",
+    "example": "I can prove it.",
+    "perfektExample": "The police haven't proved anything."
   },
   {
     "de": "bieten",
-    "tr": "to offer"
+    "tr": "to offer",
+    "example": "The city offers many courses.",
+    "perfektExample": "I was offered a good job."
   },
   {
     "de": "blitzen",
-    "tr": "to flash (lightning)"
+    "tr": "to flash (lightning)",
+    "example": "There's thunder and lightning.",
+    "perfektExample": "There was a lot of lightning in the night."
   },
   {
     "de": "bloggen",
-    "tr": "to blog"
+    "tr": "to blog",
+    "example": "She blogs about travel.",
+    "perfektExample": "He blogged for three years."
   },
   {
     "de": "bluten",
-    "tr": "to bleed"
+    "tr": "to bleed",
+    "example": "My finger is bleeding.",
+    "perfektExample": "The wound bled heavily."
   },
   {
     "de": "blühen",
-    "tr": "to bloom"
+    "tr": "to bloom",
+    "example": "The trees blossom in May.",
+    "perfektExample": "The roses bloomed for a long time."
   },
   {
     "de": "brechen",
-    "tr": "to break"
+    "tr": "to break",
+    "example": "Be careful or you'll break your leg!",
+    "perfektExample": "He has broken his arm."
   },
   {
     "de": "bremsen",
-    "tr": "to brake"
+    "tr": "to brake",
+    "example": "The driver brakes before the traffic lights.",
+    "perfektExample": "She braked too late."
   },
   {
     "de": "brennen",
-    "tr": "to burn"
+    "tr": "to burn",
+    "example": "A fire is burning in the fireplace.",
+    "perfektExample": "The house burned all night."
   },
   {
     "de": "campen",
-    "tr": "to camp"
+    "tr": "to camp",
+    "example": "In summer we camp by the lake.",
+    "perfektExample": "We camped in Italy for a week."
   },
   {
     "de": "checken",
-    "tr": "to check; to get it"
+    "tr": "to check; to get it",
+    "example": "I'm quickly checking my emails.",
+    "perfektExample": "Have you checked the timetable?"
   },
   {
     "de": "darstellen",
-    "tr": "to show, represent"
+    "tr": "to show, represent",
+    "example": "The picture shows a city.",
+    "perfektExample": "The report described the situation well."
   },
   {
     "de": "dekorieren",
-    "tr": "to decorate"
+    "tr": "to decorate",
+    "example": "We're decorating the room for the party.",
+    "perfektExample": "She decorated the table beautifully."
   },
   {
     "de": "dienen",
-    "tr": "to serve"
+    "tr": "to serve",
+    "example": "The room serves as an office.",
+    "perfektExample": "He served in the army for two years."
   },
   {
     "de": "donnern",
-    "tr": "to thunder"
+    "tr": "to thunder",
+    "example": "It's thundering, a storm is about to come.",
+    "perfektExample": "There was loud thunder in the night."
   },
   {
     "de": "drehen",
-    "tr": "to turn"
+    "tr": "to turn",
+    "example": "I turn the key in the lock.",
+    "perfektExample": "He turned towards me."
   },
   {
     "de": "duzen",
-    "tr": "to say «du» to someone"
+    "tr": "to say «du» to someone",
+    "example": "Everyone in the team says «du» to each other.",
+    "perfektExample": "We were on «du» terms straight away."
   },
   {
     "de": "sich eignen",
-    "tr": "to be suitable"
+    "tr": "to be suitable",
+    "example": "The book is well suited to beginners.",
+    "perfektExample": "He was well suited to the job."
   },
   {
     "de": "eilen",
-    "tr": "to hurry"
+    "tr": "to hurry",
+    "example": "The letter is urgent, please send it today.",
+    "perfektExample": "She hurried home."
   },
   {
     "de": "einbrechen",
-    "tr": "to break in"
+    "tr": "to break in",
+    "example": "Burglars often break in during the holidays.",
+    "perfektExample": "Someone has broken into our neighbours' house."
   },
   {
     "de": "einfallen",
-    "tr": "to occur to, come to mind"
+    "tr": "to occur to, come to mind",
+    "example": "I can't think of his name.",
+    "perfektExample": "A good idea has occurred to me."
   },
   {
     "de": "einfügen",
-    "tr": "to insert, paste"
+    "tr": "to insert, paste",
+    "example": "I'm inserting the picture into the text.",
+    "perfektExample": "Have you inserted the table?"
   },
   {
     "de": "einführen",
-    "tr": "to introduce; to import"
+    "tr": "to introduce; to import",
+    "example": "The company is introducing a new system.",
+    "perfektExample": "Euro cash was introduced in 2002."
   },
   {
     "de": "sich einigen",
-    "tr": "to agree"
+    "tr": "to agree",
+    "example": "We're agreeing on a date.",
+    "perfektExample": "The parties have reached an agreement."
   },
   {
     "de": "einnehmen",
-    "tr": "to take (medicine)"
+    "tr": "to take (medicine)",
+    "example": "Take the tablets after meals.",
+    "perfektExample": "Have you taken the medicine?"
   },
   {
     "de": "einrichten",
-    "tr": "to furnish, set up"
+    "tr": "to furnish, set up",
+    "example": "We're furnishing the children's room.",
+    "perfektExample": "She has furnished the flat in a modern style."
   },
   {
     "de": "einschalten",
-    "tr": "to switch on"
+    "tr": "to switch on",
+    "example": "I'm switching the light on.",
+    "perfektExample": "Who switched on the television?"
   },
   {
     "de": "einsetzen",
-    "tr": "to use, employ; to insert"
+    "tr": "to use, employ; to insert",
+    "example": "The company is using new technology.",
+    "perfektExample": "More buses were put into service."
   },
   {
     "de": "einstellen",
-    "tr": "to hire; to adjust"
+    "tr": "to hire; to adjust",
+    "example": "The company is hiring new staff.",
+    "perfektExample": "I've set the alarm clock for six."
   },
   {
     "de": "eintreten",
-    "tr": "to enter; to join"
+    "tr": "to enter; to join",
+    "example": "Please come in!",
+    "perfektExample": "He has joined a sports club."
   },
   {
     "de": "einzahlen",
-    "tr": "to pay in"
+    "tr": "to pay in",
+    "example": "I'm paying money into my account.",
+    "perfektExample": "She paid in 500 euros."
   },
   {
     "de": "empfangen",
-    "tr": "to receive"
+    "tr": "to receive",
+    "example": "We receive the guests at the entrance.",
+    "perfektExample": "I didn't get any signal here."
   },
   {
     "de": "entdecken",
-    "tr": "to discover"
+    "tr": "to discover",
+    "example": "On holiday we discover new places.",
+    "perfektExample": "Columbus discovered America."
   },
   {
     "de": "entfernen",
-    "tr": "to remove"
+    "tr": "to remove",
+    "example": "This product removes every stain.",
+    "perfektExample": "The doctor removed the splinter."
   },
   {
     "de": "entgegenkommen",
-    "tr": "to come towards; to meet halfway"
+    "tr": "to come towards; to meet halfway",
+    "example": "A cyclist is coming towards us.",
+    "perfektExample": "The landlord met us halfway on the price."
   },
   {
     "de": "enthalten",
-    "tr": "to contain"
+    "tr": "to contain",
+    "example": "The juice contains a lot of sugar.",
+    "perfektExample": "The letter contained important information."
   },
   {
     "de": "entlassen",
-    "tr": "to dismiss; to discharge"
+    "tr": "to dismiss; to discharge",
+    "example": "The company is dismissing a hundred employees.",
+    "perfektExample": "He was discharged from hospital."
   },
   {
     "de": "sich entschließen",
-    "tr": "to decide"
+    "tr": "to decide",
+    "example": "I'm deciding to learn German.",
+    "perfektExample": "She decided to move house."
   },
   {
     "de": "entsorgen",
-    "tr": "to dispose of"
+    "tr": "to dispose of",
+    "example": "Where do you dispose of old batteries?",
+    "perfektExample": "We have disposed of the old sofa."
   },
   {
     "de": "entstehen",
-    "tr": "to arise, come into being"
+    "tr": "to arise, come into being",
+    "example": "A new residential area is being built here.",
+    "perfektExample": "The damage was caused by water."
   },
   {
     "de": "enttäuschen",
-    "tr": "to disappoint"
+    "tr": "to disappoint",
+    "example": "The film disappoints me.",
+    "perfektExample": "The result disappointed us."
   },
   {
     "de": "entwickeln",
-    "tr": "to develop"
+    "tr": "to develop",
+    "example": "The company develops new products.",
+    "perfektExample": "The child has developed well."
   },
   {
     "de": "sich ereignen",
-    "tr": "to happen, occur"
+    "tr": "to happen, occur",
+    "example": "Where is the accident happening?",
+    "perfektExample": "The accident happened on the motorway."
   },
   {
     "de": "erfahren",
-    "tr": "to find out, learn"
+    "tr": "to find out, learn",
+    "example": "When will I find out the result?",
+    "perfektExample": "I found it out from the newspaper."
   },
   {
     "de": "erfinden",
-    "tr": "to invent; to make up"
+    "tr": "to invent; to make up",
+    "example": "He is always making up new excuses.",
+    "perfektExample": "Who invented the telephone?"
   },
   {
     "de": "erfordern",
-    "tr": "to require"
+    "tr": "to require",
+    "example": "The work requires a lot of patience.",
+    "perfektExample": "The project took a lot of time."
   },
   {
     "de": "erfüllen",
-    "tr": "to fulfil"
+    "tr": "to fulfil",
+    "example": "He is making a dream come true.",
+    "perfektExample": "She has met all the conditions."
   },
   {
     "de": "ergänzen",
-    "tr": "to complete, add"
+    "tr": "to complete, add",
+    "example": "Complete the sentences.",
+    "perfektExample": "I have added to the list."
   },
   {
     "de": "erhalten",
-    "tr": "to receive"
+    "tr": "to receive",
+    "example": "You'll receive the answer by post.",
+    "perfektExample": "I have received your letter."
   },
   {
     "de": "sich erholen",
-    "tr": "to recover, relax"
+    "tr": "to recover, relax",
+    "example": "I recover well on holiday.",
+    "perfektExample": "Have you had a good rest?"
   },
   {
     "de": "erhöhen",
-    "tr": "to raise, increase"
+    "tr": "to raise, increase",
+    "example": "The company is raising prices.",
+    "perfektExample": "The rent has been increased."
   },
   {
     "de": "erkennen",
-    "tr": "to recognise"
+    "tr": "to recognise",
+    "example": "I hardly recognise you.",
+    "perfektExample": "She recognised him by his voice."
   },
   {
     "de": "sich erkundigen",
-    "tr": "to enquire"
+    "tr": "to enquire",
+    "example": "I'm asking the way.",
+    "perfektExample": "He enquired about the prices."
   },
   {
     "de": "erleben",
-    "tr": "to experience"
+    "tr": "to experience",
+    "example": "We experience a lot on holiday.",
+    "perfektExample": "We had a great time."
   },
   {
     "de": "erledigen",
-    "tr": "to get done, deal with"
+    "tr": "to get done, deal with",
+    "example": "I'll take care of that right away.",
+    "perfektExample": "Have you done the shopping?"
   },
   {
     "de": "erleichtern",
-    "tr": "to make easier"
+    "tr": "to make easier",
+    "example": "The mobile makes everyday life easier.",
+    "perfektExample": "Your help made the work easier for me."
   },
   {
     "de": "ernähren",
-    "tr": "to feed, nourish"
+    "tr": "to feed, nourish",
+    "example": "I eat healthily.",
+    "perfektExample": "She fed her family on her own."
   },
   {
     "de": "erschrecken",
-    "tr": "to be frightened"
+    "tr": "to be frightened",
+    "example": "I get a fright at every noise.",
+    "perfektExample": "The child was frightened of the dog."
   },
   {
     "de": "ersetzen",
-    "tr": "to replace; to compensate"
+    "tr": "to replace; to compensate",
+    "example": "Nothing can replace a good friend.",
+    "perfektExample": "The insurance company paid for the damage."
   },
   {
     "de": "erstellen",
-    "tr": "to create, draw up"
+    "tr": "to create, draw up",
+    "example": "I'm making a list.",
+    "perfektExample": "He has drawn up a plan for the project."
   },
   {
     "de": "erwarten",
-    "tr": "to expect"
+    "tr": "to expect",
+    "example": "We're expecting guests.",
+    "perfektExample": "I expected more from the film."
   },
   {
     "de": "erziehen",
-    "tr": "to raise, educate"
+    "tr": "to raise, educate",
+    "example": "She is bringing up her children alone.",
+    "perfektExample": "His grandparents brought him up."
   },
   {
     "de": "eröffnen",
-    "tr": "to open"
+    "tr": "to open",
+    "example": "A new café opens tomorrow.",
+    "perfektExample": "I have opened an account."
   },
   {
     "de": "fangen",
-    "tr": "to catch"
+    "tr": "to catch",
+    "example": "The cat catches a mouse.",
+    "perfektExample": "He caught a big fish."
   },
   {
     "de": "fassen",
-    "tr": "to grab; to catch"
+    "tr": "to grab; to catch",
+    "example": "The child grabs its mother's hand.",
+    "perfektExample": "The police caught the thief."
   },
   {
     "de": "faulenzen",
-    "tr": "to laze about"
+    "tr": "to laze about",
+    "example": "I like lazing about on Sundays.",
+    "perfektExample": "On holiday we just lazed about."
   },
   {
     "de": "faxen",
-    "tr": "to fax"
+    "tr": "to fax",
+    "example": "I'll fax you the form.",
+    "perfektExample": "Have you faxed the contract yet?"
   },
   {
     "de": "festhalten",
-    "tr": "to hold (on to)"
+    "tr": "to hold (on to)",
+    "example": "I always hold on tight on the bus.",
+    "perfektExample": "She held the child by the arm."
   },
   {
     "de": "festlegen",
-    "tr": "to fix, set"
+    "tr": "to fix, set",
+    "example": "We're fixing the date.",
+    "perfektExample": "The rules were precisely laid down."
   },
   {
     "de": "festnehmen",
-    "tr": "to arrest"
+    "tr": "to arrest",
+    "example": "The police arrest the thief.",
+    "perfektExample": "Two men have been arrested."
   },
   {
     "de": "festsetzen",
-    "tr": "to set, fix"
+    "tr": "to set, fix",
+    "example": "The city sets the fees.",
+    "perfektExample": "The price was set at 20 euros."
   },
   {
     "de": "feststehen",
-    "tr": "to be certain, fixed"
+    "tr": "to be certain, fixed",
+    "example": "The date has already been fixed.",
+    "perfektExample": "The result was clear early on."
   },
   {
     "de": "feststellen",
-    "tr": "to find, establish"
+    "tr": "to find, establish",
+    "example": "The doctor diagnoses the flu.",
+    "perfektExample": "I have found a mistake."
   },
   {
     "de": "finanzieren",
-    "tr": "to finance"
+    "tr": "to finance",
+    "example": "The city is financing the project.",
+    "perfektExample": "He financed his studies himself."
   },
   {
     "de": "fliehen",
-    "tr": "to flee"
+    "tr": "to flee",
+    "example": "Many people flee from war.",
+    "perfektExample": "The family fled their country."
   },
   {
     "de": "fließen",
-    "tr": "to flow"
+    "tr": "to flow",
+    "example": "The Rhine flows through Cologne.",
+    "perfektExample": "The water flowed into the cellar."
   },
   {
     "de": "folgen",
-    "tr": "to follow"
+    "tr": "to follow",
+    "example": "Please follow me!",
+    "perfektExample": "The dog followed me home."
   },
   {
     "de": "fordern",
-    "tr": "to demand"
+    "tr": "to demand",
+    "example": "The workers are demanding more money.",
+    "perfektExample": "She demanded an explanation."
   },
   {
     "de": "fortsetzen",
-    "tr": "to continue"
+    "tr": "to continue",
+    "example": "We'll continue the conversation tomorrow.",
+    "perfektExample": "We carried on working after the break."
   },
   {
     "de": "fressen",
-    "tr": "to eat (of animals)"
+    "tr": "to eat (of animals)",
+    "example": "The cow eats grass.",
+    "perfektExample": "The dog has eaten all the meat."
   },
   {
     "de": "frieren",
-    "tr": "to be cold, freeze"
+    "tr": "to be cold, freeze",
+    "example": "I'm cold, please close the window.",
+    "perfektExample": "We were freezing in the tent."
   },
   {
     "de": "fördern",
-    "tr": "to support, promote"
+    "tr": "to support, promote",
+    "example": "The state supports young families.",
+    "perfektExample": "The city has funded the project."
   },
   {
     "de": "führen",
-    "tr": "to lead, run"
+    "tr": "to lead, run",
+    "example": "The path leads to the lake.",
+    "perfektExample": "She ran the company for ten years."
   },
   {
     "de": "fürchten",
-    "tr": "to fear"
+    "tr": "to fear",
+    "example": "I'm afraid we'll be late.",
+    "perfektExample": "He was afraid of the dog."
   },
   {
     "de": "füttern",
-    "tr": "to feed"
+    "tr": "to feed",
+    "example": "I'm feeding the cat.",
+    "perfektExample": "Have you fed the fish?"
   },
   {
     "de": "garantieren",
-    "tr": "to guarantee"
+    "tr": "to guarantee",
+    "example": "We guarantee fast delivery.",
+    "perfektExample": "The seller guaranteed me the quality."
   },
   {
     "de": "gebrauchen",
-    "tr": "to use"
+    "tr": "to use",
+    "example": "Can you still use that?",
+    "perfektExample": "I have never used the tool."
   },
   {
     "de": "gelingen",
-    "tr": "to succeed"
+    "tr": "to succeed",
+    "example": "The cake always turns out well for me.",
+    "perfektExample": "The experiment was a success."
   },
   {
     "de": "gelten",
-    "tr": "to be valid; to be considered"
+    "tr": "to be valid; to be considered",
+    "example": "The ticket is valid for one day.",
+    "perfektExample": "This rule applied to us too."
   },
   {
     "de": "genehmigen",
-    "tr": "to approve"
+    "tr": "to approve",
+    "example": "The boss approves my holiday.",
+    "perfektExample": "The city has approved the building work."
   },
   {
     "de": "genießen",
-    "tr": "to enjoy"
+    "tr": "to enjoy",
+    "example": "I'm enjoying the sun.",
+    "perfektExample": "We thoroughly enjoyed the evening."
   },
   {
     "de": "genügen",
-    "tr": "to be enough"
+    "tr": "to be enough",
+    "example": "Two hours are enough.",
+    "perfektExample": "The money was enough for the trip."
   },
   {
     "de": "geschehen",
-    "tr": "to happen"
+    "tr": "to happen",
+    "example": "What's happening here?",
+    "perfektExample": "What happened yesterday?"
   },
   {
     "de": "gewöhnen",
-    "tr": "to get used to"
+    "tr": "to get used to",
+    "example": "I'm getting used to the weather.",
+    "perfektExample": "He quickly got used to the work."
   },
   {
     "de": "gießen",
-    "tr": "to water; to pour"
+    "tr": "to water; to pour",
+    "example": "I'm watering the flowers.",
+    "perfektExample": "Have you watered the plants?"
   },
   {
     "de": "googeln",
-    "tr": "to google"
+    "tr": "to google",
+    "example": "I'll google that quickly.",
+    "perfektExample": "She googled the way."
   },
   {
     "de": "greifen",
-    "tr": "to grab, reach"
+    "tr": "to grab, reach",
+    "example": "The child reaches for the ball.",
+    "perfektExample": "He reached for the phone."
   },
   {
     "de": "gründen",
-    "tr": "to found"
+    "tr": "to found",
+    "example": "She is founding her own company.",
+    "perfektExample": "My father founded the company in 1990."
   },
   {
     "de": "grüßen",
-    "tr": "to greet"
+    "tr": "to greet",
+    "example": "The neighbour greets me every morning.",
+    "perfektExample": "He said hello to me in the street."
   },
   {
     "de": "gucken",
-    "tr": "to look, watch"
+    "tr": "to look, watch",
+    "example": "We're watching a film tonight.",
+    "perfektExample": "Have you looked at the clock yet?"
   },
   {
     "de": "hageln",
-    "tr": "to hail"
+    "tr": "to hail",
+    "example": "It has been hailing for ten minutes.",
+    "perfektExample": "It hailed heavily yesterday."
   },
   {
     "de": "handeln",
-    "tr": "to act; to trade"
+    "tr": "to act; to trade",
+    "example": "We have to act quickly.",
+    "perfektExample": "The company traded in fruit."
   },
   {
     "de": "hassen",
-    "tr": "to hate"
+    "tr": "to hate",
+    "example": "I hate Mondays.",
+    "perfektExample": "As a child I hated spinach."
   },
   {
     "de": "heben",
-    "tr": "to lift"
+    "tr": "to lift",
+    "example": "He lifts the heavy suitcase.",
+    "perfektExample": "She raised her hand."
   },
   {
     "de": "heizen",
-    "tr": "to heat"
+    "tr": "to heat",
+    "example": "In winter we heat with gas.",
+    "perfektExample": "We had the heating on all night."
   },
   {
     "de": "herausfinden",
-    "tr": "to find out"
+    "tr": "to find out",
+    "example": "I'll find out when the train leaves.",
+    "perfektExample": "Have you found out his address?"
   },
   {
     "de": "herunterfahren",
-    "tr": "to shut down"
+    "tr": "to shut down",
+    "example": "I'm shutting down the computer.",
+    "perfektExample": "Have you shut down the laptop?"
   },
   {
     "de": "hinterlassen",
-    "tr": "to leave (behind)"
+    "tr": "to leave (behind)",
+    "example": "She leaves a message.",
+    "perfektExample": "He left me a note."
   },
   {
     "de": "hinweisen",
-    "tr": "to point out"
+    "tr": "to point out",
+    "example": "I'd like to point out a mistake to you.",
+    "perfektExample": "The teacher pointed out the rules to us."
   },
   {
     "de": "hochladen",
-    "tr": "to upload"
+    "tr": "to upload",
+    "example": "I'm uploading the photos.",
+    "perfektExample": "She has uploaded the video."
   },
   {
     "de": "hupen",
-    "tr": "to honk"
+    "tr": "to honk",
+    "example": "Why is the driver honking?",
+    "perfektExample": "The taxi driver honked loudly."
   },
   {
     "de": "informieren",
@@ -2432,395 +2826,591 @@
   },
   {
     "de": "installieren",
-    "tr": "to install"
+    "tr": "to install",
+    "example": "I'm installing a new app.",
+    "perfektExample": "The technician has installed the program."
   },
   {
     "de": "integrieren",
-    "tr": "to integrate"
+    "tr": "to integrate",
+    "example": "The course integrates new pupils quickly.",
+    "perfektExample": "He has fitted into the group well."
   },
   {
     "de": "sich irren",
-    "tr": "to be mistaken"
+    "tr": "to be mistaken",
+    "example": "I'm never wrong.",
+    "perfektExample": "You were mistaken there."
   },
   {
     "de": "jobben",
-    "tr": "to do odd jobs"
+    "tr": "to do odd jobs",
+    "example": "In summer I work in a café.",
+    "perfektExample": "He did lots of odd jobs as a student."
   },
   {
     "de": "kaputtgehen",
-    "tr": "to break (down)"
+    "tr": "to break (down)",
+    "example": "The old car often breaks down.",
+    "perfektExample": "My washing machine has broken down."
   },
   {
     "de": "kaputtmachen",
-    "tr": "to break"
+    "tr": "to break",
+    "example": "The children break everything.",
+    "perfektExample": "Who broke the lamp?"
   },
   {
     "de": "klagen",
-    "tr": "to complain"
+    "tr": "to complain",
+    "example": "He complains of headaches.",
+    "perfektExample": "The neighbours complained about the noise."
   },
   {
     "de": "kleben",
-    "tr": "to stick, glue"
+    "tr": "to stick, glue",
+    "example": "I'm sticking a stamp on the letter.",
+    "perfektExample": "He stuck a photo on the wall."
   },
   {
     "de": "klettern",
-    "tr": "to climb"
+    "tr": "to climb",
+    "example": "The children are climbing the tree.",
+    "perfektExample": "We climbed up the mountain."
   },
   {
     "de": "klicken",
-    "tr": "to click"
+    "tr": "to click",
+    "example": "Click on the link.",
+    "perfektExample": "I clicked on \"Send\"."
   },
   {
     "de": "klingeln",
-    "tr": "to ring"
+    "tr": "to ring",
+    "example": "Someone is ringing the doorbell.",
+    "perfektExample": "Did the phone ring?"
   },
   {
     "de": "klingen",
-    "tr": "to sound"
+    "tr": "to sound",
+    "example": "That sounds good!",
+    "perfektExample": "His voice sounded sad."
   },
   {
     "de": "klopfen",
-    "tr": "to knock"
+    "tr": "to knock",
+    "example": "Someone is knocking at the door.",
+    "perfektExample": "Didn't you knock?"
   },
   {
     "de": "klären",
-    "tr": "to clarify, sort out"
+    "tr": "to clarify, sort out",
+    "example": "We'll sort out the problem right away.",
+    "perfektExample": "Have you cleared up the question?"
   },
   {
     "de": "konsumieren",
-    "tr": "to consume"
+    "tr": "to consume",
+    "example": "We consume too much sugar.",
+    "perfektExample": "The Germans consumed more coffee."
   },
   {
     "de": "sich konzentrieren",
-    "tr": "to concentrate"
+    "tr": "to concentrate",
+    "example": "I'm concentrating on the exam.",
+    "perfektExample": "He concentrated on his work."
   },
   {
     "de": "kopieren",
-    "tr": "to copy"
+    "tr": "to copy",
+    "example": "I'm copying the documents.",
+    "perfektExample": "Have you copied the text?"
   },
   {
     "de": "korrigieren",
-    "tr": "to correct"
+    "tr": "to correct",
+    "example": "The teacher is correcting the tests.",
+    "perfektExample": "He corrected my mistakes."
   },
   {
     "de": "kritisieren",
-    "tr": "to criticise"
+    "tr": "to criticise",
+    "example": "He always criticises everything.",
+    "perfektExample": "The newspaper criticised the plan."
   },
   {
     "de": "kämpfen",
-    "tr": "to fight"
+    "tr": "to fight",
+    "example": "She fights for her rights.",
+    "perfektExample": "We fought hard for the victory."
   },
   {
     "de": "küssen",
-    "tr": "to kiss"
+    "tr": "to kiss",
+    "example": "He kisses his wife.",
+    "perfektExample": "She kissed him goodbye."
   },
   {
     "de": "landen",
-    "tr": "to land"
+    "tr": "to land",
+    "example": "The plane lands at eight o'clock.",
+    "perfektExample": "We landed in Berlin on time."
   },
   {
     "de": "sich langweilen",
-    "tr": "to be bored"
+    "tr": "to be bored",
+    "example": "I'm bored in class.",
+    "perfektExample": "The children were bored in the car."
   },
   {
     "de": "leiden",
-    "tr": "to suffer"
+    "tr": "to suffer",
+    "example": "He suffers from headaches.",
+    "perfektExample": "She suffered badly from the heat."
   },
   {
     "de": "leisten",
-    "tr": "to achieve; to afford"
+    "tr": "to achieve; to afford",
+    "example": "I can't afford that.",
+    "perfektExample": "The employees have done good work."
   },
   {
     "de": "leiten",
-    "tr": "to lead, manage"
+    "tr": "to lead, manage",
+    "example": "Ms Schmidt manages the department.",
+    "perfektExample": "He led the project for two years."
   },
   {
     "de": "loben",
-    "tr": "to praise"
+    "tr": "to praise",
+    "example": "The teacher praises the pupils.",
+    "perfektExample": "The boss praised me."
   },
   {
     "de": "sich lohnen",
-    "tr": "to be worth it"
+    "tr": "to be worth it",
+    "example": "The trip is worth it.",
+    "perfektExample": "The work was worth it."
   },
   {
     "de": "losfahren",
-    "tr": "to set off"
+    "tr": "to set off",
+    "example": "We're setting off at seven.",
+    "perfektExample": "The bus left without us."
   },
   {
     "de": "lächeln",
-    "tr": "to smile"
+    "tr": "to smile",
+    "example": "The baby is smiling.",
+    "perfektExample": "She smiled kindly."
   },
   {
     "de": "löschen",
-    "tr": "to delete; to put out"
+    "tr": "to delete; to put out",
+    "example": "I'm deleting the old file.",
+    "perfektExample": "The fire brigade put out the fire."
   },
   {
     "de": "lösen",
-    "tr": "to solve"
+    "tr": "to solve",
+    "example": "I'm solving the puzzle.",
+    "perfektExample": "We have solved the problem."
   },
   {
     "de": "mailen",
-    "tr": "to email"
+    "tr": "to email",
+    "example": "I'll email you the photos.",
+    "perfektExample": "She emailed me the plan."
   },
   {
     "de": "markieren",
-    "tr": "to mark"
+    "tr": "to mark",
+    "example": "Mark the correct answer.",
+    "perfektExample": "I have marked the important words."
   },
   {
     "de": "melden",
-    "tr": "to report; to register"
+    "tr": "to report; to register",
+    "example": "I'll get in touch with you tomorrow.",
+    "perfektExample": "He reported the accident to the police."
   },
   {
     "de": "messen",
-    "tr": "to measure"
+    "tr": "to measure",
+    "example": "The doctor is measuring the blood pressure.",
+    "perfektExample": "Have you taken the temperature?"
   },
   {
     "de": "mischen",
-    "tr": "to mix"
+    "tr": "to mix",
+    "example": "I'm mixing flour and sugar.",
+    "perfektExample": "He shuffled the cards."
   },
   {
     "de": "mitteilen",
-    "tr": "to inform, tell"
+    "tr": "to inform, tell",
+    "example": "I'm informing you of my new address.",
+    "perfektExample": "We were told the result."
   },
   {
     "de": "nachdenken",
-    "tr": "to think (about)"
+    "tr": "to think (about)",
+    "example": "I'm thinking about your question.",
+    "perfektExample": "Have you thought about it?"
   },
   {
     "de": "nachschlagen",
-    "tr": "to look up"
+    "tr": "to look up",
+    "example": "I'm looking the word up in the dictionary.",
+    "perfektExample": "She looked up the rule in the book."
   },
   {
     "de": "nutzen",
-    "tr": "to use"
+    "tr": "to use",
+    "example": "I use my bike every day.",
+    "perfektExample": "We made good use of the time."
   },
   {
     "de": "nähen",
-    "tr": "to sew"
+    "tr": "to sew",
+    "example": "My granny is sewing a dress.",
+    "perfektExample": "She sewed me a dress."
   },
   {
     "de": "sich nähern",
-    "tr": "to approach"
+    "tr": "to approach",
+    "example": "The train is approaching the station.",
+    "perfektExample": "The storm approached quickly."
   },
   {
     "de": "nützen",
-    "tr": "to be of use"
+    "tr": "to be of use",
+    "example": "That's no use to me.",
+    "perfektExample": "The course was very useful to me."
   },
   {
     "de": "operieren",
-    "tr": "to operate"
+    "tr": "to operate",
+    "example": "The doctor is operating on the knee.",
+    "perfektExample": "She had heart surgery."
   },
   {
     "de": "ordnen",
-    "tr": "to sort, arrange"
+    "tr": "to sort, arrange",
+    "example": "I'm sorting my papers.",
+    "perfektExample": "She arranged the books by colour."
   },
   {
     "de": "pflanzen",
-    "tr": "to plant"
+    "tr": "to plant",
+    "example": "We're planting a tree.",
+    "perfektExample": "We planted tomatoes in spring."
   },
   {
     "de": "pflegen",
-    "tr": "to care for"
+    "tr": "to care for",
+    "example": "She looks after her sick mother.",
+    "perfektExample": "He has looked after the garden well."
   },
   {
     "de": "produzieren",
-    "tr": "to produce"
+    "tr": "to produce",
+    "example": "The company produces car parts.",
+    "perfektExample": "We have produced too much rubbish."
   },
   {
     "de": "protestieren",
-    "tr": "to protest"
+    "tr": "to protest",
+    "example": "The students are protesting against the fees.",
+    "perfektExample": "Many people protested against the law."
   },
   {
     "de": "präsentieren",
-    "tr": "to present"
+    "tr": "to present",
+    "example": "I'm presenting the project.",
+    "perfektExample": "She presented her results."
   },
   {
     "de": "rasieren",
-    "tr": "to shave"
+    "tr": "to shave",
+    "example": "He shaves every morning.",
+    "perfektExample": "Didn't you shave today?"
   },
   {
     "de": "reagieren",
-    "tr": "to react"
+    "tr": "to react",
+    "example": "How does he react to the news?",
+    "perfektExample": "She reacted immediately."
   },
   {
     "de": "realisieren",
-    "tr": "to realise"
+    "tr": "to realise",
+    "example": "We'll complete the project by May.",
+    "perfektExample": "He has carried out his plan."
   },
   {
     "de": "reduzieren",
-    "tr": "to reduce"
+    "tr": "to reduce",
+    "example": "The shop is reducing its prices.",
+    "perfektExample": "I have cut down on sugar."
   },
   {
     "de": "regeln",
-    "tr": "to regulate, arrange"
+    "tr": "to regulate, arrange",
+    "example": "A police officer is directing the traffic.",
+    "perfektExample": "We have arranged everything."
   },
   {
     "de": "reichen",
-    "tr": "to be enough; to pass"
+    "tr": "to be enough; to pass",
+    "example": "The money isn't enough.",
+    "perfektExample": "He passed me the salt."
   },
   {
     "de": "reinigen",
-    "tr": "to clean"
+    "tr": "to clean",
+    "example": "I'm cleaning the carpet.",
+    "perfektExample": "We gave the flat a thorough clean."
   },
   {
     "de": "rennen",
-    "tr": "to run"
+    "tr": "to run",
+    "example": "The children run to the playground.",
+    "perfektExample": "He ran for the bus."
   },
   {
     "de": "retten",
-    "tr": "to rescue, save"
+    "tr": "to rescue, save",
+    "example": "The fire brigade rescues the cat.",
+    "perfektExample": "The doctor saved his life."
   },
   {
     "de": "runterwerfen",
-    "tr": "to throw down"
+    "tr": "to throw down",
+    "example": "I'll throw the key down to you.",
+    "perfektExample": "He threw the ball down from the balcony."
   },
   {
     "de": "schaden",
-    "tr": "to harm"
+    "tr": "to harm",
+    "example": "Smoking damages your health.",
+    "perfektExample": "The rain harmed the harvest."
   },
   {
     "de": "schalten",
-    "tr": "to switch"
+    "tr": "to switch",
+    "example": "The driver changes into second gear.",
+    "perfektExample": "The traffic light turned green."
   },
   {
     "de": "schauen",
-    "tr": "to look"
+    "tr": "to look",
+    "example": "I look out of the window.",
+    "perfektExample": "Have you looked at the calendar yet?"
   },
   {
     "de": "schieben",
-    "tr": "to push"
+    "tr": "to push",
+    "example": "He pushes the pram.",
+    "perfektExample": "We pushed the car to the side."
   },
   {
     "de": "schießen",
-    "tr": "to shoot"
+    "tr": "to shoot",
+    "example": "He scores a goal.",
+    "perfektExample": "The hunter shot a hare."
   },
   {
     "de": "schlagen",
-    "tr": "to hit"
+    "tr": "to hit",
+    "example": "You don't hit children.",
+    "perfektExample": "The boy hit his brother."
   },
   {
     "de": "schreien",
-    "tr": "to scream"
+    "tr": "to scream",
+    "example": "The baby screams all night.",
+    "perfektExample": "He shouted loudly for help."
   },
   {
     "de": "schweigen",
-    "tr": "to be silent"
+    "tr": "to be silent",
+    "example": "He is silent and says nothing.",
+    "perfektExample": "She was silent for a long time."
   },
   {
     "de": "schwitzen",
-    "tr": "to sweat"
+    "tr": "to sweat",
+    "example": "I sweat a lot in summer.",
+    "perfektExample": "We sweated a lot doing sport."
   },
   {
     "de": "schätzen",
-    "tr": "to estimate; to value"
+    "tr": "to estimate; to value",
+    "example": "I guess it will take an hour.",
+    "perfektExample": "I have always appreciated his help."
   },
   {
     "de": "schütteln",
-    "tr": "to shake"
+    "tr": "to shake",
+    "example": "He shakes my hand.",
+    "perfektExample": "She shook her head."
   },
   {
     "de": "schützen",
-    "tr": "to protect"
+    "tr": "to protect",
+    "example": "The cream protects the skin from the sun.",
+    "perfektExample": "The helmet protected him."
   },
   {
     "de": "senden",
-    "tr": "to send; to broadcast"
+    "tr": "to send; to broadcast",
+    "example": "I'll send you a message.",
+    "perfektExample": "The match was broadcast live on television."
   },
   {
     "de": "sichern",
-    "tr": "to save; to secure"
+    "tr": "to save; to secure",
+    "example": "I'm backing up the data to a USB stick.",
+    "perfektExample": "Have you saved the file?"
   },
   {
     "de": "siegen",
-    "tr": "to win"
+    "tr": "to win",
+    "example": "The better team wins.",
+    "perfektExample": "Our team won 3:1."
   },
   {
     "de": "siezen",
-    "tr": "to say «Sie» to someone"
+    "tr": "to say «Sie» to someone",
+    "example": "I call my boss «Sie».",
+    "perfektExample": "We called each other «Sie» for a long time."
   },
   {
     "de": "sinken",
-    "tr": "to sink, fall"
+    "tr": "to sink, fall",
+    "example": "Prices are falling.",
+    "perfektExample": "The ship sank quickly."
   },
   {
     "de": "sorgen",
-    "tr": "to take care"
+    "tr": "to take care",
+    "example": "She takes care of her parents.",
+    "perfektExample": "Who took care of the drinks?"
   },
   {
     "de": "springen",
-    "tr": "to jump"
+    "tr": "to jump",
+    "example": "The child jumps into the water.",
+    "perfektExample": "The dog jumped over the fence."
   },
   {
     "de": "spülen",
-    "tr": "to wash up; to rinse"
+    "tr": "to wash up; to rinse",
+    "example": "I'm washing the dishes.",
+    "perfektExample": "Have you done the washing-up yet?"
   },
   {
     "de": "spüren",
-    "tr": "to feel"
+    "tr": "to feel",
+    "example": "I can feel the cold.",
+    "perfektExample": "She felt a pain in her back."
   },
   {
     "de": "stammen",
-    "tr": "to come from"
+    "tr": "to come from",
+    "example": "My family comes from Poland.",
+    "perfektExample": "The recipe came from my granny."
   },
   {
     "de": "starten",
-    "tr": "to start, take off"
+    "tr": "to start, take off",
+    "example": "The plane takes off on time.",
+    "perfektExample": "The rocket took off this morning."
   },
   {
     "de": "staubsaugen",
-    "tr": "to vacuum"
+    "tr": "to vacuum",
+    "example": "I'm vacuuming the living room.",
+    "perfektExample": "Have you vacuumed yet?"
   },
   {
     "de": "stechen",
-    "tr": "to sting, prick"
+    "tr": "to sting, prick",
+    "example": "Bees sting.",
+    "perfektExample": "A wasp has stung me."
   },
   {
     "de": "stecken",
-    "tr": "to put; to be stuck"
+    "tr": "to put; to be stuck",
+    "example": "The key is in the door.",
+    "perfektExample": "He put the money in his pocket."
   },
   {
     "de": "stehen bleiben",
-    "tr": "to stop"
+    "tr": "to stop",
+    "example": "The clock keeps stopping.",
+    "perfektExample": "We stopped in front of the shop window."
   },
   {
     "de": "stehlen",
-    "tr": "to steal"
+    "tr": "to steal",
+    "example": "Bicycles are often stolen here.",
+    "perfektExample": "My mobile has been stolen."
   },
   {
     "de": "steigen",
-    "tr": "to climb, rise"
+    "tr": "to climb, rise",
+    "example": "The temperature is rising.",
+    "perfektExample": "Prices have risen sharply."
   },
   {
     "de": "stimmen",
-    "tr": "to be right; to vote"
+    "tr": "to be right; to vote",
+    "example": "That's not true!",
+    "perfektExample": "Many voted for the proposal."
   },
   {
     "de": "stinken",
-    "tr": "to stink"
+    "tr": "to stink",
+    "example": "The rubbish stinks.",
+    "perfektExample": "The socks stank terribly."
   },
   {
     "de": "stoppen",
-    "tr": "to stop"
+    "tr": "to stop",
+    "example": "The police stop the car.",
+    "perfektExample": "He timed it."
   },
   {
     "de": "stoßen",
-    "tr": "to push; to bump"
+    "tr": "to push; to bump",
+    "example": "I bump into the table.",
+    "perfektExample": "He hit his head."
   },
   {
     "de": "streiken",
-    "tr": "to strike"
+    "tr": "to strike",
+    "example": "The pilots are on strike.",
+    "perfektExample": "The train drivers were on strike for three days."
   },
   {
     "de": "stürzen",
-    "tr": "to fall"
+    "tr": "to fall",
+    "example": "Be careful not to fall!",
+    "perfektExample": "She fell off her bike."
   },
   {
     "de": "tanken",
-    "tr": "to fill up (fuel)"
+    "tr": "to fill up (fuel)",
+    "example": "I'll fill up at the next petrol station.",
+    "perfektExample": "Have you filled up yet?"
   },
   {
     "de": "tauchen",
-    "tr": "to dive"
+    "tr": "to dive",
+    "example": "On holiday we go diving in the sea.",
+    "perfektExample": "He dived to the bottom."
   },
   {
     "de": "tauschen",
@@ -2830,399 +3420,597 @@
   },
   {
     "de": "testen",
-    "tr": "to test"
+    "tr": "to test",
+    "example": "We're testing the new program.",
+    "perfektExample": "Have you tested the device?"
   },
   {
     "de": "tippen",
-    "tr": "to type; to guess"
+    "tr": "to type; to guess",
+    "example": "She types very fast.",
+    "perfektExample": "I pressed the wrong button."
   },
   {
     "de": "transportieren",
-    "tr": "to transport"
+    "tr": "to transport",
+    "example": "The lorry is transporting furniture.",
+    "perfektExample": "We moved the piano ourselves."
   },
   {
     "de": "treiben",
-    "tr": "to do (sport); to drive"
+    "tr": "to do (sport); to drive",
+    "example": "I like doing sport.",
+    "perfektExample": "He used to do a lot of sport."
   },
   {
     "de": "trennen",
-    "tr": "to separate"
+    "tr": "to separate",
+    "example": "We separate our rubbish.",
+    "perfektExample": "The two of them have split up."
   },
   {
     "de": "treten",
-    "tr": "to step; to kick"
+    "tr": "to step; to kick",
+    "example": "Don't step on the flowers!",
+    "perfektExample": "He kicked the ball."
   },
   {
     "de": "trocknen",
-    "tr": "to dry"
+    "tr": "to dry",
+    "example": "The washing is drying in the sun.",
+    "perfektExample": "I have dried my hair."
   },
   {
     "de": "twittern",
-    "tr": "to tweet"
+    "tr": "to tweet",
+    "example": "The politician tweets every day.",
+    "perfektExample": "She tweeted about the match."
   },
   {
     "de": "umarmen",
-    "tr": "to hug"
+    "tr": "to hug",
+    "example": "She hugs her friend.",
+    "perfektExample": "He hugged his mother."
   },
   {
     "de": "umdrehen",
-    "tr": "to turn round"
+    "tr": "to turn round",
+    "example": "I turn round.",
+    "perfektExample": "He turned round to look at her."
   },
   {
     "de": "umgehen",
-    "tr": "to handle, deal with"
+    "tr": "to handle, deal with",
+    "example": "He is good with children.",
+    "perfektExample": "She was careful with the money."
   },
   {
     "de": "umtauschen",
-    "tr": "to exchange"
+    "tr": "to exchange",
+    "example": "I'm exchanging the shoes.",
+    "perfektExample": "Have you exchanged the jacket?"
   },
   {
     "de": "unterbrechen",
-    "tr": "to interrupt"
+    "tr": "to interrupt",
+    "example": "He keeps interrupting me.",
+    "perfektExample": "We broke our journey in Vienna."
   },
   {
     "de": "unterlassen",
-    "tr": "to refrain from"
+    "tr": "to refrain from",
+    "example": "Please refrain from smoking.",
+    "perfektExample": "He didn't make the call."
   },
   {
     "de": "unterrichten",
-    "tr": "to teach"
+    "tr": "to teach",
+    "example": "She teaches maths.",
+    "perfektExample": "He taught German for ten years."
   },
   {
     "de": "unterscheiden",
-    "tr": "to distinguish"
+    "tr": "to distinguish",
+    "example": "I can't tell the twins apart.",
+    "perfektExample": "We distinguished three groups."
   },
   {
     "de": "unterstreichen",
-    "tr": "to underline"
+    "tr": "to underline",
+    "example": "Underline the verbs.",
+    "perfektExample": "I have underlined the important sentences."
   },
   {
     "de": "unterstützen",
-    "tr": "to support"
+    "tr": "to support",
+    "example": "My parents support me.",
+    "perfektExample": "Many friends have supported us."
   },
   {
     "de": "verabreden",
-    "tr": "to arrange to meet"
+    "tr": "to arrange to meet",
+    "example": "I'm arranging to meet Anna.",
+    "perfektExample": "We have arranged to meet on Saturday."
   },
   {
     "de": "verabschieden",
-    "tr": "to say goodbye"
+    "tr": "to say goodbye",
+    "example": "I say goodbye to everyone.",
+    "perfektExample": "She said goodbye at the station."
   },
   {
     "de": "verbessern",
-    "tr": "to improve; to correct"
+    "tr": "to improve; to correct",
+    "example": "I'm improving my German.",
+    "perfektExample": "He has improved his marks."
   },
   {
     "de": "verbieten",
-    "tr": "to forbid"
+    "tr": "to forbid",
+    "example": "The doctor forbids him to smoke.",
+    "perfektExample": "Parking has been banned here."
   },
   {
     "de": "verbinden",
-    "tr": "to connect; to bandage"
+    "tr": "to connect; to bandage",
+    "example": "The bridge connects two cities.",
+    "perfektExample": "The doctor bandaged the wound."
   },
   {
     "de": "verbrauchen",
-    "tr": "to use up, consume"
+    "tr": "to use up, consume",
+    "example": "The car uses little petrol.",
+    "perfektExample": "We have used too much electricity."
   },
   {
     "de": "verbrennen",
-    "tr": "to burn"
+    "tr": "to burn",
+    "example": "I burn myself on the cooker.",
+    "perfektExample": "She burned the old letters."
   },
   {
     "de": "verbringen",
-    "tr": "to spend (time)"
+    "tr": "to spend (time)",
+    "example": "We spend the summer by the sea.",
+    "perfektExample": "I spent the weekend at home."
   },
   {
     "de": "sich vergnügen",
-    "tr": "to amuse oneself"
+    "tr": "to amuse oneself",
+    "example": "The children have fun in the snow.",
+    "perfektExample": "We enjoyed ourselves at the festival."
   },
   {
     "de": "vergrößern",
-    "tr": "to enlarge"
+    "tr": "to enlarge",
+    "example": "I'm enlarging the photo.",
+    "perfektExample": "The company has expanded its office."
   },
   {
     "de": "verhaften",
-    "tr": "to arrest"
+    "tr": "to arrest",
+    "example": "The police arrest the offender.",
+    "perfektExample": "He was arrested at the airport."
   },
   {
     "de": "sich verhalten",
-    "tr": "to behave"
+    "tr": "to behave",
+    "example": "He behaves very politely.",
+    "perfektExample": "The children behaved well."
   },
   {
     "de": "verhindern",
-    "tr": "to prevent"
+    "tr": "to prevent",
+    "example": "The helmet prevents serious injuries.",
+    "perfektExample": "The police prevented the accident."
   },
   {
     "de": "verlangen",
-    "tr": "to demand"
+    "tr": "to demand",
+    "example": "The landlord asks for a deposit.",
+    "perfektExample": "He demanded his money back."
   },
   {
     "de": "verlassen",
-    "tr": "to leave"
+    "tr": "to leave",
+    "example": "I leave the house at eight.",
+    "perfektExample": "She has left her home country."
   },
   {
     "de": "sich verlaufen",
-    "tr": "to get lost"
+    "tr": "to get lost",
+    "example": "I always get lost in the old town.",
+    "perfektExample": "We got lost in the forest."
   },
   {
     "de": "verlängern",
-    "tr": "to extend"
+    "tr": "to extend",
+    "example": "I'm renewing my passport.",
+    "perfektExample": "She has extended her visa."
   },
   {
     "de": "vermeiden",
-    "tr": "to avoid"
+    "tr": "to avoid",
+    "example": "I avoid mistakes.",
+    "perfektExample": "We avoided the traffic jam."
   },
   {
     "de": "vermissen",
-    "tr": "to miss"
+    "tr": "to miss",
+    "example": "I miss my family.",
+    "perfektExample": "He missed you a lot."
   },
   {
     "de": "vermuten",
-    "tr": "to suppose"
+    "tr": "to suppose",
+    "example": "I suppose he isn't coming.",
+    "perfektExample": "The police suspected an accident."
   },
   {
     "de": "verpacken",
-    "tr": "to pack, wrap"
+    "tr": "to pack, wrap",
+    "example": "I'm wrapping the present.",
+    "perfektExample": "Have you packed the glasses well?"
   },
   {
     "de": "verpflegen",
-    "tr": "to cater for"
+    "tr": "to cater for",
+    "example": "The hotel feeds its guests well.",
+    "perfektExample": "We were well fed at the camp."
   },
   {
     "de": "verraten",
-    "tr": "to give away, betray"
+    "tr": "to give away, betray",
+    "example": "I'll tell you a secret.",
+    "perfektExample": "He gave away the end of the film."
   },
   {
     "de": "verschmutzen",
-    "tr": "to pollute"
+    "tr": "to pollute",
+    "example": "Cars pollute the air.",
+    "perfektExample": "The factory has polluted the river."
   },
   {
     "de": "verschreiben",
-    "tr": "to prescribe"
+    "tr": "to prescribe",
+    "example": "The doctor prescribes me tablets.",
+    "perfektExample": "The doctor prescribed me some medicine."
   },
   {
     "de": "verschwinden",
-    "tr": "to disappear"
+    "tr": "to disappear",
+    "example": "The sun disappears behind the clouds.",
+    "perfektExample": "My key has disappeared."
   },
   {
     "de": "versichern",
-    "tr": "to insure; to assure"
+    "tr": "to insure; to assure",
+    "example": "I'm insuring my car.",
+    "perfektExample": "He assured me that everything was fine."
   },
   {
     "de": "versprechen",
-    "tr": "to promise"
+    "tr": "to promise",
+    "example": "I promise you to be on time.",
+    "perfektExample": "He helped me, as he had promised."
   },
   {
     "de": "verstecken",
-    "tr": "to hide"
+    "tr": "to hide",
+    "example": "The child hides behind the tree.",
+    "perfektExample": "Where did you hide the present?"
   },
   {
     "de": "versäumen",
-    "tr": "to miss"
+    "tr": "to miss",
+    "example": "I don't miss a single lesson.",
+    "perfektExample": "He missed the appointment."
   },
   {
     "de": "verteilen",
-    "tr": "to distribute"
+    "tr": "to distribute",
+    "example": "The teacher hands out the worksheets.",
+    "perfektExample": "We have shared out the tasks."
   },
   {
     "de": "vertrauen",
-    "tr": "to trust"
+    "tr": "to trust",
+    "example": "I trust you.",
+    "perfektExample": "She always trusted him."
   },
   {
     "de": "vertreten",
-    "tr": "to stand in for; to represent"
+    "tr": "to stand in for; to represent",
+    "example": "Ms Meyer is standing in for the boss today.",
+    "perfektExample": "Who stood in for you during your holiday?"
   },
   {
     "de": "verursachen",
-    "tr": "to cause"
+    "tr": "to cause",
+    "example": "The storm causes great damage.",
+    "perfektExample": "A driver caused the accident."
   },
   {
     "de": "verurteilen",
-    "tr": "to sentence"
+    "tr": "to sentence",
+    "example": "The court sentences the thief.",
+    "perfektExample": "He was sentenced to two years."
   },
   {
     "de": "verwechseln",
-    "tr": "to mix up"
+    "tr": "to mix up",
+    "example": "I mix up the two words.",
+    "perfektExample": "She mixed up the names."
   },
   {
     "de": "verwenden",
-    "tr": "to use"
+    "tr": "to use",
+    "example": "I only use fresh ingredients.",
+    "perfektExample": "We reused the old wood."
   },
   {
     "de": "verzeihen",
-    "tr": "to forgive"
+    "tr": "to forgive",
+    "example": "Excuse me, where is the station?",
+    "perfektExample": "She forgave him the mistake."
   },
   {
     "de": "verzichten",
-    "tr": "to do without"
+    "tr": "to do without",
+    "example": "I'm giving up sugar.",
+    "perfektExample": "He has done without the car."
   },
   {
     "de": "verändern",
-    "tr": "to change"
+    "tr": "to change",
+    "example": "The city is changing quickly.",
+    "perfektExample": "You haven't changed at all."
   },
   {
     "de": "veröffentlichen",
-    "tr": "to publish"
+    "tr": "to publish",
+    "example": "The newspaper publishes the article.",
+    "perfektExample": "He has published his first book."
   },
   {
     "de": "vorhaben",
-    "tr": "to plan, intend"
+    "tr": "to plan, intend",
+    "example": "What are you doing at the weekend?",
+    "perfektExample": "We had planned a trip."
   },
   {
     "de": "vorkommen",
-    "tr": "to occur, happen"
+    "tr": "to occur, happen",
+    "example": "That often happens.",
+    "perfektExample": "Nothing like that has ever happened to me."
   },
   {
     "de": "vorlesen",
-    "tr": "to read aloud"
+    "tr": "to read aloud",
+    "example": "I read the children a story.",
+    "perfektExample": "The mother read a fairy tale aloud."
   },
   {
     "de": "vorschlagen",
-    "tr": "to suggest"
+    "tr": "to suggest",
+    "example": "I suggest we go to the cinema.",
+    "perfektExample": "He suggested a new date."
   },
   {
     "de": "wachsen",
-    "tr": "to grow"
+    "tr": "to grow",
+    "example": "Children grow so fast.",
+    "perfektExample": "The tree has grown very tall."
   },
   {
     "de": "warnen",
-    "tr": "to warn"
+    "tr": "to warn",
+    "example": "I'm warning you about the dog.",
+    "perfektExample": "We were warned about the storm."
   },
   {
     "de": "sich weigern",
-    "tr": "to refuse"
+    "tr": "to refuse",
+    "example": "He refuses to pay that.",
+    "perfektExample": "She refused to help."
   },
   {
     "de": "wenden",
-    "tr": "to turn"
+    "tr": "to turn",
+    "example": "The driver turns the car round.",
+    "perfektExample": "We turned round at the junction."
   },
   {
     "de": "werfen",
-    "tr": "to throw"
+    "tr": "to throw",
+    "example": "He throws the ball.",
+    "perfektExample": "Who threw the stone?"
   },
   {
     "de": "wetten",
-    "tr": "to bet"
+    "tr": "to bet",
+    "example": "I bet he'll be late.",
+    "perfektExample": "We bet ten euros."
   },
   {
     "de": "widersprechen",
-    "tr": "to contradict"
+    "tr": "to contradict",
+    "example": "He contradicts his boss.",
+    "perfektExample": "She contradicted me at once."
   },
   {
     "de": "wiegen",
-    "tr": "to weigh"
+    "tr": "to weigh",
+    "example": "The suitcase weighs 20 kilos.",
+    "perfektExample": "The shop assistant weighed the apples."
   },
   {
     "de": "winken",
-    "tr": "to wave"
+    "tr": "to wave",
+    "example": "The child waves from the window.",
+    "perfektExample": "She waved goodbye to us."
   },
   {
     "de": "wirken",
-    "tr": "to work; to seem"
+    "tr": "to work; to seem",
+    "example": "The tablet works quickly.",
+    "perfektExample": "He seemed very tired."
   },
   {
     "de": "sich wundern",
-    "tr": "to be surprised"
+    "tr": "to be surprised",
+    "example": "I'm surprised at his answer.",
+    "perfektExample": "We were surprised at the price."
   },
   {
     "de": "wünschen",
-    "tr": "to wish"
+    "tr": "to wish",
+    "example": "I wish you all the best.",
+    "perfektExample": "What did you wish for for your birthday?"
   },
   {
     "de": "zelten",
-    "tr": "to camp"
+    "tr": "to camp",
+    "example": "We're camping by the river.",
+    "perfektExample": "On holiday we camped by the lake."
   },
   {
     "de": "zerstören",
-    "tr": "to destroy"
+    "tr": "to destroy",
+    "example": "The storm destroys many houses.",
+    "perfektExample": "The fire destroyed the house."
   },
   {
     "de": "ziehen",
-    "tr": "to pull; to move"
+    "tr": "to pull; to move",
+    "example": "The horse pulls the cart.",
+    "perfektExample": "He pulled the heavy suitcase behind him."
   },
   {
     "de": "zubereiten",
-    "tr": "to prepare (food)"
+    "tr": "to prepare (food)",
+    "example": "I'm making dinner.",
+    "perfektExample": "The cook prepared a fish."
   },
   {
     "de": "zugehen",
-    "tr": "to approach; to go on"
+    "tr": "to approach; to go on",
+    "example": "He comes up to me.",
+    "perfektExample": "The party was great fun."
   },
   {
     "de": "zunehmen",
-    "tr": "to gain weight; to increase"
+    "tr": "to gain weight; to increase",
+    "example": "I always put on weight in winter.",
+    "perfektExample": "He has put on three kilos."
   },
   {
     "de": "zurechtkommen",
-    "tr": "to cope"
+    "tr": "to cope",
+    "example": "Are you managing with the new mobile?",
+    "perfektExample": "She managed well on her own."
   },
   {
     "de": "zusagen",
-    "tr": "to accept, agree"
+    "tr": "to accept, agree",
+    "example": "I'm saying yes to Saturday.",
+    "perfektExample": "All the guests have accepted."
   },
   {
     "de": "zusammenfassen",
-    "tr": "to sum up"
+    "tr": "to sum up",
+    "example": "I'll briefly sum up the text.",
+    "perfektExample": "He summarised the results."
   },
   {
     "de": "zuschauen",
-    "tr": "to watch"
+    "tr": "to watch",
+    "example": "We're watching the football.",
+    "perfektExample": "I watched him cook."
   },
   {
     "de": "zustimmen",
-    "tr": "to agree"
+    "tr": "to agree",
+    "example": "I agree with you.",
+    "perfektExample": "Everyone agreed to the plan."
   },
   {
     "de": "zweifeln",
-    "tr": "to doubt"
+    "tr": "to doubt",
+    "example": "I doubt his honesty.",
+    "perfektExample": "She never doubted him."
   },
   {
     "de": "zwingen",
-    "tr": "to force"
+    "tr": "to force",
+    "example": "Nobody is forcing you to do it.",
+    "perfektExample": "The rain forced us to turn back."
   },
   {
     "de": "zählen",
-    "tr": "to count"
+    "tr": "to count",
+    "example": "The child counts to ten.",
+    "perfektExample": "Have you counted the money?"
   },
   {
     "de": "überfahren",
-    "tr": "to run over"
+    "tr": "to run over",
+    "example": "Be careful not to run over the cat!",
+    "perfektExample": "He drove through a red light."
   },
   {
     "de": "überholen",
-    "tr": "to overtake"
+    "tr": "to overtake",
+    "example": "You mustn't overtake here.",
+    "perfektExample": "A motorbike overtook us."
   },
   {
     "de": "überlegen",
-    "tr": "to think over"
+    "tr": "to think over",
+    "example": "I'm thinking about what to cook.",
+    "perfektExample": "Have you thought it through?"
   },
   {
     "de": "übernehmen",
-    "tr": "to take over"
+    "tr": "to take over",
+    "example": "I'll pay the costs.",
+    "perfektExample": "She has taken over her father's company."
   },
   {
     "de": "überprüfen",
-    "tr": "to check"
+    "tr": "to check",
+    "example": "The police check the papers.",
+    "perfektExample": "Have you checked the bill?"
   },
   {
     "de": "überqueren",
-    "tr": "to cross"
+    "tr": "to cross",
+    "example": "We cross the road at the traffic lights.",
+    "perfektExample": "They crossed the river by boat."
   },
   {
     "de": "überraschen",
-    "tr": "to surprise"
+    "tr": "to surprise",
+    "example": "I surprise my wife with flowers.",
+    "perfektExample": "The news surprised us."
   },
   {
     "de": "überreden",
-    "tr": "to persuade"
+    "tr": "to persuade",
+    "example": "I'm persuading him to come along.",
+    "perfektExample": "She talked me into a coffee."
   },
   {
     "de": "übertreiben",
-    "tr": "to exaggerate"
+    "tr": "to exaggerate",
+    "example": "You always exaggerate!",
+    "perfektExample": "He overdid the sport."
   },
   {
     "de": "überzeugen",
-    "tr": "to convince"
+    "tr": "to convince",
+    "example": "The offer convinces me.",
+    "perfektExample": "She convinced me of her idea."
   },
   {
     "de": "spazieren gehen",
@@ -3232,7 +4020,9 @@
   },
   {
     "de": "sich scheiden lassen",
-    "tr": "to get divorced"
+    "tr": "to get divorced",
+    "example": "They are getting divorced.",
+    "perfektExample": "My parents got divorced five years ago."
   },
   {
     "de": "bezeichnen",
