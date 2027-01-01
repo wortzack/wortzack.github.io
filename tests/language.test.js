@@ -76,4 +76,12 @@ test("English: the A1 verbs in English, what is not translated yet in Russian", 
     "a list with no English file at all",
   );
   assert.equal(s.docPage("privacy.html"), "en/privacy.html");
+  // the dictionary: "to", "the" and "a" before an English word change nothing; the word meaning just this is first
+  const first = (q) => s.searchDict(q)[0].word;
+  assert.equal(first("to go"), "gehen");
+  assert.equal(first("go"), "gehen");
+  assert.equal(first("to die"), "sterben");
+  assert.equal(first("the house"), "Haus");
+  assert.equal(first("a table"), "Tisch");
+  assert.equal(first("gehen"), "gehen");
 });

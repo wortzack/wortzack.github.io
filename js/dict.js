@@ -25,6 +25,15 @@ export const fold = (s) =>
     .replace(/[^\p{L}\p{N} -]+/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
+// English words said before a meaning ("to go", "the house"): neither typed nor looked for. German has none
+// of them at the start of a word, except "an", which only goes with a space after it
+const LEAD = LANG === "en" ? /^(to|the|an|a) / : /^(?!)/;
+// the meanings of a word one by one, without what is in brackets: "to turn (off)" → "turn"
+const sensesOf = (mean) =>
+  mean
+    .replace(/\([^)]*\)/g, " ")
+    .split(/[,;]/)
+    .map((s) => fold(s).replace(LEAD, ""));
 // the Wiktionary in the language of the page, for the second link of a word's page (none: no link)
 /** @type {Record<string, string>} */
 const WIKT = { ru: "https://ru.wiktionary.org/wiki/", en: "https://en.wiktionary.org/wiki/" };
@@ -44,7 +53,7 @@ const GENDER = { der: tr("dict.gender.der"), die: tr("dict.gender.die"), das: tr
 /**
  * @typedef {{ id: string, pos: string, sec: string, n: number, head: string, word: string, level: string,
  *   mean: string, ipa: string, pic: string, sde: string, smean: string, forms: string[],
- *   rows: [string, string][], note: string, whole?: string[], key?: string, fforms?: string[], fmean?: string }} Entry
+ *   rows: [string, string][], note: string, whole?: string[], key?: string, fforms?: string[], fmean?: string, senses?: string[] }} Entry
  */
 /** @type {Entry[] | null} */
 let entries = null;
@@ -144,6 +153,7 @@ function allEntries() {
     e.fforms = e.forms.map(fold);
     e.whole = (e.whole ?? e.forms).map(fold);
     e.fmean = fold(e.mean);
+    e.senses = sensesOf(e.mean);
   }
   entries = shown;
   return shown;
@@ -153,19 +163,25 @@ function rank(e, q) {
   if (e.key === q) return 0;
   if (e.whole?.includes(q)) return 1;
   if (e.fforms?.includes(q)) return 2;
-  if (e.key.startsWith(q)) return 3;
+  // one of the meanings is just this: gehen for "go", before googeln, which only starts so. A first meaning
+  // (gehen, "to go") before a later one (fahren, "to drive, to go")
+  const sense = e.senses?.indexOf(q) ?? -1;
+  if (sense >= 0) return sense === 0 ? 3 : 3.5;
+  if (e.key.startsWith(q)) return 4;
   const words = e.fmean.split(/[ ,-]+/);
-  if (words.includes(q)) return 4;
-  if (words.some((w) => w.startsWith(q))) return 5;
-  if (e.fforms?.some((f) => f.startsWith(q))) return 6;
-  if (q.length > 2 && e.key.includes(q)) return 7;
-  if (q.length > 2 && e.fmean.includes(q)) return 8;
+  if (words.includes(q)) return 5;
+  if (words.some((w) => w.startsWith(q))) return 6;
+  if (e.fforms?.some((f) => f.startsWith(q))) return 7;
+  if (q.length > 2 && e.key.includes(q)) return 8;
+  if (q.length > 2 && e.fmean.includes(q)) return 9;
   return null;
 }
 const SHOWN = 50;
 /** @param {string} typed */
 export function searchDict(typed) {
-  const q = fold(typed).replace(/^(der|die|das|sich) /, "");
+  const q = fold(typed)
+    .replace(/^(der|die|das|sich) /, "")
+    .replace(LEAD, "");
   if (!q) return [];
   return allEntries()
     .map((e) => ({ e, r: rank(e, q) }))
