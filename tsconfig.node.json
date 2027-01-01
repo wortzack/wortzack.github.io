@@ -6,5 +6,6 @@
     "lib": ["ES2023"],
     "types": ["node"]
   },
-  "include": ["tools/**/*.js"]
+  "include": ["tools/**/*.js"],
+  "exclude": ["tools/make-og.js"]
 }

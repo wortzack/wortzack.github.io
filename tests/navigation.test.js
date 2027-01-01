@@ -475,6 +475,11 @@ test("visits: each screen has its own path", async () => {
   assert.deepEqual(s.screenOf(), { path: "/round/inf/choice", title: "Глаголы · Инфинитив · Выбор" });
   s.round.i = s.round.list.length;
   assert.equal(s.screenOf().path, "/done/inf/choice");
+  // the dictionary keeps the round open, and is still a screen of its own
+  s.go("dict");
+  assert.deepEqual(s.screenOf(), { path: "/dict", title: "Словарик" });
+  s.showInDict("verb:1");
+  assert.deepEqual(s.screenOf(), { path: "/dict/word", title: "Словарик" });
 });
 
 // the page as it is on the site, with a stand-in for <head> that records the scripts added to it
