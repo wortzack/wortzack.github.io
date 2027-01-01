@@ -10,7 +10,6 @@ import {
   blockRange,
   blockWords,
   blocksOf,
-  LEVELS,
   done,
   favList,
   fill,
@@ -30,6 +29,7 @@ import {
   LOCKED,
   MODES,
   MODE_HINT,
+  LEVELS,
   OPEN_LEVELS,
   PAIRS,
   PASSES,
@@ -582,7 +582,7 @@ function blockTile(sec, i, b, st) {
 /** @type {Record<string, string>} */
 const shownLevel = {};
 // the levels as tabs, each with its share done; under them the blocks of one level only. The next level is
-// coming, a closed tab: the first one not open yet of a topic open for some levels (Perfekt: B2), else B1
+// coming, a closed tab: the first one not open yet of a topic open for some levels (spelling of persons: A2), else B1
 function blockGrid(sec, b) {
   const soon = OPEN_LEVELS[sec] ? LEVELS.find((l) => !OPEN_LEVELS[sec].includes(l)) : "B1";
   const list = blocksOf(sec),

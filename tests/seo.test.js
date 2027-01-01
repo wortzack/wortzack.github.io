@@ -14,9 +14,15 @@ const meta = (attr, name) => {
 };
 const URL = "https://wortzack.github.io/";
 
+// the verbs the app shows: B2 is in the data but hidden
+const shownVerbs = () => {
+  const { LEVELS } = require("../tools/site-texts.js");
+  return JSON.parse(read("data/verbs.json")).filter((v) => LEVELS.includes(v.level));
+};
+
 test("title, description and canonical address", () => {
   const title = html.match(/<title>([^<]*)<\/title>/)[1];
-  assert.ok(title.length <= 65 && /A1–B2/.test(title), title);
+  assert.ok(title.length <= 65 && /A1–B1/.test(title), title);
   const d = meta("name", "description");
   assert.ok(d && d.length >= 70 && d.length <= 170, "description of a search snippet's length: " + d);
   assert.match(html, new RegExp(`<link rel="canonical" href="${URL}"`));
@@ -42,7 +48,7 @@ test("structured data is valid JSON for a free web app", () => {
 });
 
 test("the static text before the app is drawn names the real number of verbs", () => {
-  const verbs = JSON.parse(read("data/verbs.json")).length;
+  const verbs = shownVerbs().length;
   assert.equal(Number(html.match(/<span id="intro-verbs">(\d+)<\/span>/)[1]), verbs);
   assert.ok(meta("name", "description").includes(verbs + " глагол"));
   assert.ok(html.includes("now " + verbs + " verbs"), "claude:search");
@@ -68,7 +74,7 @@ test("words.html: every verb by level, and its questions as structured data", ()
   ].map((m) => m[1]);
   assert.deepEqual(
     rows,
-    ["A1", "A2", "B1", "B2"].flatMap((l) => verbs.filter((v) => v.level === l).map((v) => v.de)),
+    ["A1", "A2", "B1"].flatMap((l) => verbs.filter((v) => v.level === l).map((v) => v.de)),
   );
   const ld = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(ld[0]["@type"], "FAQPage");
@@ -78,7 +84,7 @@ test("words.html: every verb by level, and its questions as structured data", ()
 
 test("llms.txt names the real number of verbs and the pages", () => {
   const llms = read("llms.txt");
-  const verbs = JSON.parse(read("data/verbs.json")).length;
+  const verbs = shownVerbs().length;
   assert.ok(llms.startsWith("# Wortzack\n"));
   assert.ok(llms.includes(verbs + " глагол"));
   for (const p of ["", "words.html", "privacy.html"]) assert.ok(llms.includes("(" + URL + p + ")"), p);
@@ -110,5 +116,5 @@ test("en/: the documents in English, their local links leading somewhere", () =>
     for (const m of s.matchAll(/(?:href="|url\()(\.\.\/[^")#]*)/g))
       assert.ok(fs.existsSync(path.join(ROOT, "en", m[1])), `en/${f}: ${m[1]}`);
   }
-  assert.ok(read("en/llms.txt").includes(JSON.parse(read("data/verbs.json")).length + " verbs"));
+  assert.ok(read("en/llms.txt").includes(shownVerbs().length + " verbs"));
 });

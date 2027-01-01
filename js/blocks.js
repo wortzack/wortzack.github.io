@@ -1,6 +1,6 @@
 // Blocks of words, passes, which rounds can be continued.
 
-import { CORE, MODES, OPEN_LEVELS, PAIRS, PASSES, ROUND } from "./config.js";
+import { CORE, LEVELS, MODES, OPEN_LEVELS, PAIRS, PASSES, ROUND } from "./config.js";
 import { BYKEY, ITEMS, VERBS } from "./data.js";
 import { render } from "./main.js";
 import { favWords, state, stats } from "./progress.js";
@@ -31,7 +31,6 @@ export const pool = (sec) =>
 // 3 — before B1 became a level of its own (its words were in the last blocks of A2): found by their words too;
 // 4 — now.
 export const BLOCK_V = 4;
-export const LEVELS = ["A1", "A2", "B1", "B2"];
 const blockCache = {};
 export function blocksOf(sec) {
   const l = pool(sec);

@@ -26,4 +26,12 @@ function plural(key, n) {
   return fill(forms[rules.select(n)] ?? forms.other, { n });
 }
 
-module.exports = { LANG, t, plural };
+// the levels the app shows, as js/config.js names them
+const found = fs
+  .readFileSync(path.join(__dirname, "..", "js", "config.js"), "utf8")
+  .match(/LEVELS = (\[.*\]);/);
+if (!found) throw new Error("no LEVELS in js/config.js");
+/** @type {string[]} */
+const LEVELS = JSON.parse(found[1]);
+
+module.exports = { LANG, LEVELS, t, plural };

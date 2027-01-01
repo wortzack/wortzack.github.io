@@ -5,7 +5,7 @@
 // {{app:key}} a text of the app (lang/<language>.json), {{verbs}} the number itself.
 const fs = require("node:fs");
 const path = require("node:path");
-const { LANG, t } = require("./site-texts.js");
+const { LANG, LEVELS, t } = require("./site-texts.js");
 
 const ROOT = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -21,7 +21,7 @@ const escJson = (s) => JSON.stringify(s).slice(1, -1).replace(/</g, "\\u003c");
 /** the built text of one template */
 function build(template) {
   const app = JSON.parse(read(`lang/${LANG}.json`));
-  const verbs = JSON.parse(read("data/verbs.json")).length;
+  const verbs = JSON.parse(read("data/verbs.json")).filter((v) => LEVELS.includes(v.level)).length;
   const fill = (text, esc) =>
     text.replace(/\{\{(app:)?([\w.]+)\}\}/g, (_, fromApp, key) => {
       if (fromApp) {
