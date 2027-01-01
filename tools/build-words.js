@@ -4,7 +4,7 @@
 // Only parts of speech that are open in the app go here: their lists are checked against the exam lists.
 const fs = require("node:fs");
 const path = require("node:path");
-const { LANG, t, plural } = require("./site-texts.js");
+const { LANG, LEVELS, t, plural } = require("./site-texts.js");
 
 const ROOT = path.join(__dirname, "..");
 const URL = "https://wortzack.github.io/";
@@ -19,10 +19,14 @@ const sources = () => [
   ["Goethe-Zertifikat A2", "https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf"],
   ["Goethe-Zertifikat B1", "https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf"],
   ["telc «Deutsch-Test für Zuwanderer»", "https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf"],
-  [
-    t("words.source.dere"),
-    "https://www.ids-mannheim.de/en/s/corpus-linguistics/projects/methods-of-analysis/corpus-based-lemma-and-word-form-lists/",
-  ],
+  ...(LEVELS.includes("B2")
+    ? [
+        [
+          t("words.source.dere"),
+          "https://www.ids-mannheim.de/en/s/corpus-linguistics/projects/methods-of-analysis/corpus-based-lemma-and-word-form-lists/",
+        ],
+      ]
+    : []),
 ];
 
 function build() {
@@ -35,9 +39,9 @@ function build() {
     example: { de: v.example.de, tr: words[i].example },
   }));
   const by = (l) => verbs.filter((v) => v.level === l);
-  const levels = ["A1", "A2", "B1", "B2"].map((l) => [l, by(l)]).filter(([, list]) => list.length);
+  const levels = LEVELS.map((l) => [l, by(l)]).filter(([, list]) => list.length);
   const n = (l) => by(l).length;
-  const shown = verbs.length;
+  const shown = levels.reduce((sum, [, list]) => sum + list.length, 0);
   const perf = (v) => v.perfekt.aux + " " + (v.de.startsWith("sich ") ? "sich " : "") + v.perfekt.participle;
   const row = (v) =>
     `<tr><td lang="de" class="de">${esc(v.de)}${v.ipa ? `<span class="ipa">[${esc(v.ipa)}]</span>` : ""}</td><td class="ru">${esc(v.tr)}</td>` +
@@ -54,7 +58,7 @@ function build() {
     b2: verbCount(n("B2")),
     shown: verbCount(shown),
   };
-  const faq = ["a1", "a2", "b1", "b2", "src"].map((k) => [
+  const faq = ["a1", "a2", "b1", ...(LEVELS.includes("B2") ? ["b2"] : []), "src"].map((k) => [
     t(`words.faq.${k}.q`),
     t(`words.faq.${k}.a`, numbers),
   ]);

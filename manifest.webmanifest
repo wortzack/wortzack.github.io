@@ -1,7 +1,7 @@
 {
-  "name": "Wortzack — немецкие слова A1–B2",
+  "name": "Wortzack — немецкие слова A1–B1",
   "short_name": "Wortzack",
-  "description": "Тренажёр немецких слов A1–B2 к экзаменам Goethe и telc: карточки, выбор и написание",
+  "description": "Тренажёр немецких слов A1–B1 к экзаменам Goethe и telc: карточки, выбор и написание",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",

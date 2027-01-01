@@ -69,8 +69,8 @@ test("English: the A1 verbs in English, what is not translated yet in Russian", 
   const word = (sec, de) => s.ITEMS[sec].find((x) => x.de === de);
   assert.equal(word("inf", "gehen").mean, "to go, to walk");
   assert.equal(word("inf", "gehen").smean, "I'm going home.");
-  const b2 = s.ITEMS.inf.find((x) => x.level === "B2");
-  assert.ok(b2.mean && b2.smean, "a short meaning, the example still in Russian");
+  const b1 = s.ITEMS.inf.find((x) => x.level === "B1");
+  assert.ok(b1.mean && b1.smean, "a short meaning, the example still in Russian");
   assert.ok(
     s.ITEMS.num.every((x) => x.mean),
     "a list with no English file at all",

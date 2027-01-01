@@ -442,7 +442,8 @@ test("audio cards: a B2 word is read by the device's voice, no recording is aske
     this.text = text;
   };
   try {
-    const v = s.ITEMS.inf.find((x) => x.level === "B2");
+    // hidden for now, so made from an item shown
+    const v = { ...s.ITEMS.inf[0], level: "B2" };
     s.sayAudio(v);
     assert.deepEqual(
       spoken.map((u) => u.text),
@@ -488,7 +489,7 @@ test("cards: with the answer a Пример link opens the example sentence; the
   assert.ok(!app.text().includes(words[1].sde));
 });
 
-test("Perfekt: open up to B1; B2 is coming, a starred B2 verb is not asked there", async () => {
+test("Perfekt: every level shown is open; a starred B2 verb is not asked", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
   assert.equal(s.LOCKED.perf, undefined, "open");
@@ -496,15 +497,15 @@ test("Perfekt: open up to B1; B2 is coming, a starred B2 verb is not asked there
   const tabs = app.byClass("segc lvseg")[0].kids;
   assert.deepEqual(
     tabs.map((x) => x.kids[0]._t),
-    ["A1", "A2", "B1", "B2"],
+    ["A1", "A2", "B1"],
   );
-  assert.equal(app.byClass("lockb")[0].getAttribute("aria-label"), "Уровень B2 в разработке");
+  assert.equal(app.byClass("lockb").length, 0);
   assert.ok(s.blocksOf("perf").every((b) => ["A1", "A2", "B1"].includes(b.level)));
   assert.ok(s.blocksOf("perf").some((b) => b.level === "B1"));
   assert.deepEqual(s.modesOf("perf"), ["cards", "choice", "type"]);
-  const b1 = s.VERBS.find((v) => v.level === "B2");
+  const b2 = s.RAW.verbs.findIndex((v) => v.level === "B2") + 1;
   const a1 = s.VERBS.find((v) => v.level === "A1");
-  s.toggleFav(b1.n);
+  s.toggleFav(b2);
   s.toggleFav(a1.n);
   assert.deepEqual(
     s.favList("perf").map((v) => v.de),

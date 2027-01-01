@@ -1,10 +1,10 @@
 # Wortzack
 
-German vocabulary trainer (A1–B2) for Russian speakers preparing for the Goethe, telc and ÖSD exams.
+German vocabulary trainer (A1–B1) for Russian speakers preparing for the Goethe, telc and ÖSD exams.
 
 **https://wortzack.github.io/**
 
-865 verbs with translation, IPA, audio, Perfekt and examples (B2 uses the device voice for now). Nouns, adjectives, prepositions and question words are in the data but locked (`LOCKED` in `js/config.js`). Words are learned in blocks of 10 in three modes (cards, choice, spelling), with favourites, statistics, Google sync and offline use (PWA).
+670 verbs with translation, IPA, audio, Perfekt and examples. The data also has 195 B2 verbs, hidden for now (`LEVELS` in `js/config.js`). Nouns, adjectives, prepositions and question words are in the data but locked (`LOCKED` in `js/config.js`). Words are learned in blocks of 10 in three modes (cards, choice, spelling), with favourites, statistics, Google sync and offline use (PWA).
 
 Levels follow the official lists: [A1](https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf), [A2](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A2_Wortliste.pdf), [B1](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf), [DTZ](https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf). There is no official B2 list: B2 verbs are the most frequent ones in [DeReWo](https://www.ids-mannheim.de/en/s/corpus-linguistics/projects/methods-of-analysis/corpus-based-lemma-and-word-form-lists/) missing from A1–B1, checked against Goethe and telc B2 model tests.
 

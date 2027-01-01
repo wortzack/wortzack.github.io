@@ -111,7 +111,7 @@ test("statistics: the level once as a heading, a block's numbers on its row", as
     .nodes()
     .filter((e) => e.className === "blv")
     .map((e) => e._t);
-  assert.deepEqual(levels, ["A1", "A2", "B1", "B2"]);
+  assert.deepEqual(levels, ["A1", "A2", "B1"]);
   const rows = app
     .nodes()
     .filter((e) => e.className === "bl")
@@ -441,24 +441,23 @@ test("the level and the star sit in the corner of the word card", async () => {
   assert.ok(app.byClass("qrow wcard")[0].kids.includes(corner), "the corner is inside the card");
 });
 
-test("the levels of every open topic: its own up to B2, or a lock for the one coming next", async () => {
+test("the levels of every open topic: its own, and a lock for the one coming next; no B2 anywhere", async () => {
   const app = await loadApp({ unlock: false });
   const s = app.scope;
   for (const sec of Object.keys(s.SECS).filter((k) => !s.LOCKED[k])) {
     s.go(sec);
     const has = (l) => s.blocksOf(sec).some((b) => b.level === l);
-    // a topic open for some levels: the first one not open is coming (Perfekt: B2); the others: B1
+    // a topic open for some levels: the first one not open is coming; one open for all shown has no lock
     const soon = s.OPEN_LEVELS[sec] ? s.LEVELS.find((l) => !s.OPEN_LEVELS[sec].includes(l)) : "B1";
-    const tabs = app.byClass("segc lvseg")[0].kids;
     const locks = app.byClass("lockb");
-    assert.equal(locks.length, has(soon) ? 0 : 1, sec + ": a closed tab for " + soon);
-    if (!has(soon)) assert.equal(locks[0].getAttribute("aria-label"), "Уровень " + soon + " в разработке");
-    const last = has("B2") ? "B2" : has(soon) ? "B1" : soon;
-    assert.ok(JSON.stringify(tabs.at(-1).kids.map((k) => k._t)).includes(last), sec + ": the last level tab");
+    assert.equal(locks.length, !soon || has(soon) ? 0 : 1, sec + ": a closed tab for " + soon);
+    if (locks.length) assert.equal(locks[0].getAttribute("aria-label"), "Уровень " + soon + " в разработке");
+    assert.ok(
+      !JSON.stringify(app.byClass("segc lvseg")[0].kids.map((x) => x.kids.map((k) => k._t))).includes("B2"),
+    );
   }
-  // the verbs have their B1 and B2 words now, B2 after B1
   const lv = [...new Set(s.blocksOf("inf").map((b) => b.level))];
-  assert.deepEqual(lv, ["A1", "A2", "B1", "B2"]);
+  assert.deepEqual(lv, ["A1", "A2", "B1"]);
 });
 
 test("visits: each screen has its own path", async () => {
@@ -605,7 +604,7 @@ test("statistics: Не надо is remembered; the switch in the settings turns 
   assert.equal(globalThis.window.dataLayer.length, n, "no more page views");
 });
 
-test("the settings link the word lists the words come from: the official ones, the frequency list for B2", async () => {
+test("the settings link the word lists the words come from: the official ones", async () => {
   const app = await loadApp();
   const s = app.scope;
   s.go("set");
@@ -614,12 +613,11 @@ test("the settings link the word lists the words come from: the official ones, t
     .nodes()
     .filter((e) => e.tag === "a")
     .map((a) => a.href);
-  for (const [name, href] of s.SOURCES) {
-    if (name.startsWith("B2")) assert.match(href, /^https:\/\/www\.ids-mannheim\.de\//);
-    else assert.match(href, /^https:\/\/www\.goethe\.de\/.+\.pdf$/);
+  for (const [, href] of s.SOURCES) {
+    assert.match(href, /^https:\/\/www\.goethe\.de\/.+\.pdf$/);
     assert.ok(hrefs.includes(href), href);
   }
-  assert.ok(app.text().includes("Официального списка B2 нет"), "B2 says where it comes from");
+  assert.ok(!app.text().includes("B2"), "B2 is hidden");
 });
 
 test("statistics has a back arrow to where it was opened, and the button closes it too", async () => {

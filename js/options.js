@@ -2,7 +2,7 @@
 
 import { tr } from "./i18n.js";
 import { shuffle } from "./blocks.js";
-import { CONJ, ITEMS, VERBS } from "./data.js";
+import { CONJ, ITEMS, VERB, VERBS } from "./data.js";
 
 function perfOptions(v) {
   const { aux, part: P } = v,
@@ -17,7 +17,7 @@ function perfOptions(v) {
       ...(south ? [] : [flip + " " + m + P]),
       aux + " " + m + endT,
       aux + " " + m + geT,
-      aux + " " + VERBS[v.n - 1].de,
+      aux + " " + VERB[v.n].de,
       ...(south ? [] : [flip + " " + m + endT, flip + " " + m + geT]),
     ]),
   ].filter((x) => x !== v.de && !(v.also || []).includes(x));
@@ -154,7 +154,7 @@ export function options(v) {
   if (v.sec === "noun") return nounOptions(v);
   if (v.sec === "comp") return compOptions(v);
   if (v.sec === "per") {
-    const forms = [...new Set(CONJ[VERBS[v.vn - 1].de])].filter((x) => x !== v.de);
+    const forms = [...new Set(CONJ[VERB[v.vn].de])].filter((x) => x !== v.de);
     const more = shuffle(VERBS.filter((o) => o.n !== v.vn).map((o) => CONJ[o.de][v.p])).filter(
       (x) => x !== v.de && !forms.includes(x),
     );

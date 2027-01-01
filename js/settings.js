@@ -1,5 +1,6 @@
 // The settings screen: moving progress, sources.
 
+import { LEVELS } from "./config.js";
 import { gaOn, statsToggle } from "./analytics.js";
 import { accountCard, cloudUser } from "./cloud.js";
 import { POS, pageTop } from "./home.js";
@@ -197,11 +198,15 @@ const SOURCES = [
   [tr("source.b1"), "https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf"],
   [tr("source.dtz"), "https://www.goethe.de/resources/files/pdf209/dtz_wortliste.pdf"],
   // B2 has no official word list: the most frequent verbs, checked against the model tests of Goethe and telc
-  [
-    tr("source.b2"),
-    "https://www.ids-mannheim.de/en/s/corpus-linguistics/projects/methods-of-analysis/corpus-based-lemma-and-word-form-lists/",
-    tr("source.b2.hint"),
-  ],
+  ...(LEVELS.includes("B2")
+    ? [
+        [
+          tr("source.b2"),
+          "https://www.ids-mannheim.de/en/s/corpus-linguistics/projects/methods-of-analysis/corpus-based-lemma-and-word-form-lists/",
+          tr("source.b2.hint"),
+        ],
+      ]
+    : []),
 ];
 function sourcesCard() {
   return el(

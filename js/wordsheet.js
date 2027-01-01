@@ -116,7 +116,8 @@ export function openWordSheet(w, sec, changed) {
   hintPending?.();
   hintPending = null;
   const verb = VERB_SECS.has(sec);
-  const v = verb ? ITEMS.inf[w.n - 1] : w;
+  // a word of a block or a favourite: always one of those shown
+  const v = verb ? /** @type {Item} */ (ITEMS.inf.find((x) => x.n === w.n)) : w;
   const statSec = verb ? "inf" : sec;
   back = /** @type {HTMLElement | null} */ (document.activeElement);
   backN = w.n;

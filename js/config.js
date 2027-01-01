@@ -35,6 +35,9 @@ export const LOCKED = {
   ppers: true,
   pposs: true,
 };
+// the levels the app shows. The data also has B2 verbs (with translations and, later, recordings): they are
+// hidden everywhere, their numbers stay theirs. The site builders read this line (tools/site-texts.js)
+export const LEVELS = ["A1", "A2", "B1"];
 // a topic open only for some levels (the others come later): Perfekt and Präteritum up to B1, the others A1
 /** @type {Record<string, string[]>} */
 export const OPEN_LEVELS = {
@@ -51,7 +54,8 @@ export const OPEN_LEVELS = {
   adv: ["A1"],
   conj: ["A1", "A2"],
 };
-export const levelOpen = (sec, level) => !OPEN_LEVELS[sec] || OPEN_LEVELS[sec].includes(level);
+export const levelOpen = (sec, level) =>
+  LEVELS.includes(level) && (!OPEN_LEVELS[sec] || OPEN_LEVELS[sec].includes(level));
 export const ROUND = 10;
 // recog goes the other way: the German word, Russian options. It comes first, as the easiest step, and is
 // not needed to finish a block (CORE): its passes count, the block is done by the other three

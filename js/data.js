@@ -1,6 +1,6 @@
 // The word lists (data/*.json) and the items every section asks about.
 
-import { PERSONS, PREP_CASE, levelOpen } from "./config.js";
+import { LEVELS, PERSONS, PREP_CASE, levelOpen } from "./config.js";
 import { LANG, UNFINISHED, showLoadFail, tr } from "./i18n.js";
 
 // ---- word lists, loaded before anything else (a module may wait at the top level): data/<list>.json holds
@@ -105,7 +105,8 @@ const simpleItems = (sec, list) =>
       also: d.also || [],
     }))
     .filter((x) => levelOpen(sec, x.level));
-// a verb's number n is its position in the list (1-based); statistics are stored by it
+// a verb's number n is its position in the list (1-based); statistics are stored by it. Only the verbs of the
+// levels shown are here, so a verb is found by VERB[n], not by its place in VERBS
 export const VERBS = VERB_DATA.map((d, i) => ({
   n: i + 1,
   de: d.de,
@@ -113,7 +114,8 @@ export const VERBS = VERB_DATA.map((d, i) => ({
   mean: d.mean,
   ex: d.example.de,
   ipa: d.ipa || "",
-}));
+})).filter((v) => LEVELS.includes(v.level));
+export const VERB = Object.fromEntries(VERBS.map((v) => [v.n, v]));
 const byVerb = (f) => Object.fromEntries(VERB_DATA.map((d) => [d.de, f(d)]));
 export const CONJ = byVerb((d) => d.present);
 const PIC = byVerb((d) => d.pic);
@@ -304,8 +306,8 @@ export const SEIN_REASON = {
   event: tr("perf.reason.event"),
 };
 VERB_DATA.forEach((d, i) => {
-  const v = VERBS[i];
-  if (!levelOpen("perf", v.level)) return;
+  const v = VERB[i + 1];
+  if (!v || !levelOpen("perf", v.level)) return;
   const { aux, participle: part, reason, alsoAux, note } = d.perfekt;
   const refl = d.de.startsWith("sich ");
   const mid = refl ? "sich " : "";
@@ -341,8 +343,8 @@ VERB_DATA.forEach((d, i) => {
 // Präteritum: the er form is asked ("Präteritum: gehen" → ging); the three forms come with the answer, and
 // what kind of verb it is: strong (the vowel changes), weak (stem + -te) or irregular (both)
 VERB_DATA.forEach((d, i) => {
-  const v = VERBS[i];
-  if (!levelOpen("prat", v.level)) return;
+  const v = VERB[i + 1];
+  if (!v || !levelOpen("prat", v.level)) return;
   const er = d.praeteritum[2];
   const pres = d.present[2];
   const tail = er.split(" ").slice(1).join(" ");

@@ -2,7 +2,7 @@
 // with all that is known of it: translation, forms, example, links to the big dictionaries.
 
 import { cardSpeak, exSpeak } from "./audio.js";
-import { PERSONS, PREP_CASE } from "./config.js";
+import { LEVELS, PERSONS, PREP_CASE } from "./config.js";
 import { ITEMS, RAW, SEIN_REASON } from "./data.js";
 import { pageTop } from "./home.js";
 import { LANG, tr, trn } from "./i18n.js";
@@ -138,14 +138,15 @@ function allEntries() {
     list.forEach((d, i) => {
       out.push(base(sec, sec, d, i));
     });
-  for (const e of out) {
+  const shown = out.filter((e) => LEVELS.includes(e.level));
+  for (const e of shown) {
     e.key = fold(bare(e.word));
     e.fforms = e.forms.map(fold);
     e.whole = (e.whole ?? e.forms).map(fold);
     e.fmean = fold(e.mean);
   }
-  entries = out;
-  return out;
+  entries = shown;
+  return shown;
 }
 // how well a word fits the query: lower is better, null for no match
 function rank(e, q) {
@@ -161,7 +162,6 @@ function rank(e, q) {
   if (q.length > 2 && e.fmean.includes(q)) return 8;
   return null;
 }
-const LEVEL_ORDER = ["A1", "A2", "B1", "B2"];
 const SHOWN = 50;
 /** @param {string} typed */
 export function searchDict(typed) {
@@ -173,7 +173,7 @@ export function searchDict(typed) {
     .sort(
       (a, b) =>
         (a.r ?? 9) - (b.r ?? 9) ||
-        LEVEL_ORDER.indexOf(a.e.level) - LEVEL_ORDER.indexOf(b.e.level) ||
+        LEVELS.indexOf(a.e.level) - LEVELS.indexOf(b.e.level) ||
         (a.e.key ?? "").localeCompare(b.e.key ?? "", "de"),
     )
     .map((x) => x.e);
@@ -269,7 +269,14 @@ export function renderDict(view) {
   if (e) return renderEntry(view, e);
   picked = null;
   const all = allEntries();
-  view.append(pageTop(tr("dict.title"), trn("count.word", all.length) + " A1–B2", backTo, tr("nav.back")));
+  view.append(
+    pageTop(
+      tr("dict.title"),
+      trn("count.word", all.length) + " " + LEVELS[0] + "–" + LEVELS.at(-1),
+      backTo,
+      tr("nav.back"),
+    ),
+  );
   const input = el("input", {
     type: "search",
     id: "dq",
@@ -304,7 +311,7 @@ function renderEntry(view, e) {
   // the item a round would ask: its speaker and star
   // (a word of a level its topic has not opened yet is not among them: the same, from the word itself)
   const it =
-    (e.sec === "inf" ? ITEMS.inf[e.n - 1] : ITEMS[e.sec]?.find((x) => x.n === e.n)) ??
+    ITEMS[e.sec]?.find((x) => x.n === e.n) ??
     /** @type {Item} */ ({
       sec: e.sec,
       n: e.n,
